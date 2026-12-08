@@ -12,6 +12,13 @@ const fs = require('fs'), path = require('path'), os = require('os');
 const WIN = process.platform === 'win32';
 const CHROME = process.env.CHROME || (WIN ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'google-chrome');
 const LOCK = path.join(os.tmpdir(), 'geo-chrome.lock');
+/* 남은 메모리: 맥은 os.freemem()이 '비어 있는 쪽'만 세어(곧바로 다시 쓰는 inactive 메모리를 빼서) 실제보다 훨씬 작게 나옴 → vm_stat의 free + inactive + speculative로 잼(2026-12-08). 윈도·리눅스는 그대로 */
+function freeMem() {
+  if (process.platform !== 'darwin') return os.freemem();
+  try { const t = require('child_process').execSync('vm_stat', { encoding: 'utf8' }), pg = +(/page size of (\d+)/.exec(t) || [0, 16384])[1];
+    const g = k => +((new RegExp(k + ':\\s+(\\d+)').exec(t) || [0, 0])[1]);
+    return (g('Pages free') + g('Pages inactive') + g('Pages speculative')) * pg; } catch (e) { return os.freemem(); }
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CHECK = `(()=>{const st=document.getElementById('stage'),sr=st.getBoundingClientRect(),sc=sr.width/1920,sec=Deck.list[Deck.i];
 const small=[],out=[];
@@ -57,8 +64,8 @@ async function run(jobs, log = r => console.log(JSON.stringify(r))) {
   }
   const killer = setTimeout(() => { log({ fatal: '5분을 넘겨 강제로 닫음' }); cleanup(); process.exit(2); }, 300000);
   try {
-    for (let n = 0; os.freemem() < 1536 * 1048576 && n < 40; n++) await sleep(3000);   // 남은 메모리가 1.5GB 아래면 기다림(최대 2분)
-    if (os.freemem() < 1536 * 1048576) throw new Error('남은 메모리가 1.5GB 아래라 크롬을 띄우지 않음(기다리거나 교사에게 알릴 것): ' + Math.round(os.freemem() / 1048576) + 'MB');
+    for (let n = 0; freeMem() < 1536 * 1048576 && n < 40; n++) await sleep(3000);   // 남은 메모리가 1.5GB 아래면 기다림(최대 2분)
+    if (freeMem() < 1536 * 1048576) throw new Error('남은 메모리가 1.5GB 아래라 크롬을 띄우지 않음(기다리거나 교사에게 알릴 것): ' + Math.round(freeMem() / 1048576) + 'MB');
     const port = 9300 + (process.pid % 600);
     prof = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-geo-'));
     proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + prof, '--window-size=1920,1080', '--hide-scrollbars',
