@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>수업 슬라이드로 이동 중 - 진광고등학교 교사 김덕영</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f5f7;color:#1d1d1f;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+  main{max-width:520px;padding:32px;text-align:center;line-height:1.6}
+  a{color:#0066cc}
+</style>
+</head>
+<body>
+<main id="m">수업 슬라이드로 이동하는 중입니다…</main>
+<script>
+/* 학생용 인쇄물의 QR 코드가 오는 곳 — QR 주소는 https://earth.esbest.net/qr/#단원키.장id
+   단원키는 아래 표의 한 글자(또는 두 글자). 한 번 쓴 키는 수업을 지워도 다시 쓰지 않는다(이미 인쇄한 QR 이 다른 수업으로 가지 않게).
+   새 수업의 PDF 에 QR 을 넣으려면: ① 아래 표에 다음 키를 한 줄 추가 ② 그 수업 <head> 에 <meta name="qr-unit" content="키"> ③ QR 을 넣을 장에 data-qr 속성.
+   장 id 를 바꾸지 않는 한 장을 넣고 빼고 옮겨도 QR 은 안 틀어진다. 없는 장 id 면 그 수업의 첫 장으로 감. 다음에 쓸 키: l */
+const UNITS={
+  a:'통합과학1/II.1.1bigbang.html',
+  b:'통합과학1/II.1.2stars.html',
+  c:'통합과학1/II.2.1silicate.html',
+  d:'통합과학2/II.1.3change.html',
+  e:'통합과학2/II.1.3climate.html',
+  f:'과학탐구실험2/I.06environment.html',
+  g:'지구시스템과학/II.04surge.html',
+  h:'지구시스템과학/II.05tide.html',
+  i:'지구시스템과학/III.01-02atmosphere.html',
+  j:'지구시스템과학/III.03stability.html',
+  k:'지구시스템과학/III.04-05wind.html'
+};
+(function(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}
+  const dot=h.indexOf('.'),key=dot<0?h:h.slice(0,dot),id=dot<0?'':h.slice(dot+1),path=UNITS[key];
+  if(path){
+    location.replace('../'+path.split('/').map(encodeURIComponent).join('/')+'?s=1'+(id?'#'+encodeURIComponent(id):''));
+  }else{
+    document.getElementById('m').innerHTML='이 QR 코드가 가리키는 수업을 찾지 못했습니다.<br><a href="../">수업 자료 첫 화면으로 가기</a>';
+  }
+})();
+</script>
+</body>
+</html>

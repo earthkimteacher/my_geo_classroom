@@ -267,6 +267,13 @@ html.still #hud,html.still #progress,html.still #stepdots{display:none!important
 html.student #notes{display:none!important}
 /* ?print=1: 어두운 장을 흰 배경으로 인쇄할 때 원래 밝은 글자·선·면을 어둡게(또는 연하게) 바꾼다 */
 html.print .slide{background:#fff!important}
+/* 학생용 인쇄의 QR 상자(deck.js qrMount): 오른쪽 위 키워드 단추 줄(x 1421~1876)과 좌우를 맞추고 그 아래 16px, 본문(y 250) 위에 12px 남김 */
+html.print .qrbox{position:absolute;left:1421px;top:96px;width:455px;height:142px;box-sizing:border-box;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 28px;background:#fff;border:2px solid #d2d2d7;border-radius:20px;color:#1d1d1f}
+html.print .qrbox .qt{display:flex;flex-direction:column;gap:4px;min-width:0}
+html.print .qrbox .qt b{font-size:34px;font-weight:700;line-height:1.15}
+html.print .qrbox .qn{font-size:27px;font-weight:700;line-height:1.2;color:#0066cc}
+html.print .qrbox .qh{font-size:26px;line-height:1.2;color:#6e6e73}
+html.print .qrbox svg{flex:none;width:116px;height:116px;shape-rendering:crispEdges}
 html.print .was-dark [fill="#f5f5f7"]{fill:#1d1d1f}
 html.print .was-dark [stroke="#f5f5f7"]{stroke:#1d1d1f}
 html.print .was-dark [style*="background:rgba(255,255,255"]{background:rgba(0,0,0,.09)!important}   /* 어두운 면에서 흐린 흰색으로 깐 바탕(막대의 100% 칸 등)은 흰 종이에서 사라지므로 연한 회색으로 */

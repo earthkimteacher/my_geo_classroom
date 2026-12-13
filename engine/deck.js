@@ -11,6 +11,7 @@ document.body.insertAdjacentHTML('beforeend',"<div id=\"hud\">\n  <button id=\"b
 'use strict';
 const SW=1920,SH=1080;
 const Q=new URLSearchParams(location.search);
+const ENG_DIR=((document.currentScript&&document.currentScript.src)||'').replace(/[^\/]*$/,'');   // 이 엔진 파일이 있는 폴더 주소(인쇄용 QR 생성 코드를 불러올 때만 씀)
 const STILL=Q.get('still')==='1', STUDENT=Q.get('s')==='1';
 const rootEl=document.documentElement;
 if(STILL)rootEl.classList.add('still');
@@ -1195,6 +1196,30 @@ function pvSet(v){
   const b=document.getElementById('b-pv');if(b)b.classList.toggle('on',v);
 }
 
+// ── 학생용 인쇄의 QR 상자: 같은 폴더의 vendor/qrcodegen/qrcodegen.js(MIT)를 불러와 SVG 로 그림 ──
+const QR_ORIGIN='https://earth.esbest.net';
+function qrLib(){
+  if(window.qrcodegen)return window.qrcodegen;
+  try{const x=new XMLHttpRequest();x.open('GET',ENG_DIR+'vendor/qrcodegen/qrcodegen.js',false);x.send();
+    if(x.status===200||(x.status===0&&x.responseText))(0,eval)(x.responseText+'\n;window.qrcodegen=qrcodegen;');}catch(e){}
+  return window.qrcodegen||null;
+}
+function qrMount(){
+  const marked=Array.from(stage.querySelectorAll(':scope > .slide[data-qr]'));if(!marked.length)return;
+  const mu=document.querySelector('meta[name="qr-unit"]'),unit=mu&&mu.content.trim(),lib=qrLib();
+  if(!unit||!lib){console.warn('QR 상자를 만들 수 없음: '+(!unit?'<meta name="qr-unit"> 없음':'QR 생성 코드를 못 불러옴'));return;}
+  marked.forEach(sec=>{
+    const target=sec.dataset.qr||sec.id,url=QR_ORIGIN+'/qr/#'+unit+'.'+target;
+    const q=lib.QrCode.encodeText(url,lib.QrCode.Ecc.LOW),n=q.size;let d='';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.getModule(x,y))d+='M'+x+' '+y+'h1v1h-1z';
+    const note=sec.dataset.qrText||(target===sec.id?'이 장을 직접 해 볼 수 있어요':'다음 장에 있어요');
+    const box=document.createElement('div');box.className='qrbox';
+    box.innerHTML='<div class="qt"><b>직접 해 보기</b><span class="qn"></span><span class="qh">QR을 찍어 보세요</span></div>'
+      +'<svg viewBox="0 0 '+n+' '+n+'" aria-hidden="true"><path d="'+d+'" fill="#000"/></svg>';
+    box.querySelector('.qn').textContent=note;
+    sec.appendChild(box);
+  });
+}
 Deck.start=function(){
   stage=document.getElementById('stage');viewport=document.getElementById('viewport');
   hud=document.getElementById('hud');progI=document.querySelector('#progress i');dotsEl=document.getElementById('stepdots');
@@ -1205,6 +1230,9 @@ Deck.start=function(){
     if(/black|dark|graphite/.test(sec.dataset.tile)){sec.dataset.tile='light';sec.classList.add('was-dark');}
   });
   Deck.list=Array.from(stage.querySelectorAll(':scope > .slide'));
+  // ?print=1 학생용 인쇄: data-qr 가 있는 장에 '이 장(또는 data-qr 가 가리키는 장)을 휴대폰으로 열어 보는' QR 상자를 넣는다(2026-12-13 교사 요청 — 직접 해 보기·움직이는 장).
+  // QR 주소 = https://earth.esbest.net/qr/#단원키.장id → qr/index.html 이 그 수업의 그 장(?s=1 학생 모드)으로 보냄. 단원키는 <meta name="qr-unit" content="c">.
+  if(rootEl.classList.contains('print'))qrMount();
   Deck.list.forEach(sec=>{
     sec.querySelectorAll('[data-fx="draw"]').forEach(el=>{
       (el.matches(GEOM)?[el]:Array.from(el.querySelectorAll(GEOM))).forEach(g=>g.setAttribute('pathLength','1'));
@@ -1272,7 +1300,9 @@ Deck.start=function(){
   });
   try{localStorage.removeItem('deck-pos:'+location.pathname);}catch(e){}   // 예전 자동 저장 값 정리
   Deck.go=(i,k,o)=>show(i,k||0,o||{});Deck.pause=setPause;Deck.laser=LZ;   // 발표자 보기의 미리보기 창이 부름 · 확인용
-  const marks=readMarks(),h=parseInt(location.hash.slice(1))||1,kk=parseInt(Q.get('k'))||0;
+  const hv=decodeURIComponent(location.hash.slice(1));let h=parseInt(hv)||1;   // #3 = 3번 장, #s11 = id 가 s11 인 장(없는 id 면 1번 장). 장을 넣고 빼도 QR 이 안 틀어짐
+  if(hv&&!/^\d+$/.test(hv)){const j=Deck.list.findIndex(sec=>sec.id===hv);if(j>=0)h=j+1;}
+  const marks=readMarks(),kk=parseInt(Q.get('k'))||0;
   QUIET++;try{show(h-1,kk,{instant:kk>0||STILL});}finally{QUIET--;}   // 처음 여는 것은 다른 창에 보내지 않음
   if(ROLE==='main'&&!STILL&&!Q.has('k')&&h===1&&marks.length)offerResume(marks);
   lkInit();

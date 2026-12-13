@@ -97,6 +97,7 @@
 ```
 my_geo_classroom/
 ├─ engine/                           모든 수업 슬라이드가 함께 쓰는 엔진(deck.css · deck.js), 단일 파일 만들기(build_single.py)
+├─ qr/                               학생용 인쇄물의 QR 코드가 오는 안내 페이지(index.html)
 ├─ 통합과학1/
 │  ├─ II.1.1bigbang.html             우주 초기에 생성된 원소 슬라이드
 │  ├─ II.1.2stars.html               별의 진화와 원소의 생성 슬라이드

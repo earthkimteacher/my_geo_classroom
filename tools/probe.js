@@ -38,7 +38,7 @@ const n=Deck.list.length,last=()=>Deck.i===n-1&&Deck.k===(Deck.list[n-1].__steps
 while(!last()&&f<2500){key('ArrowRight');await sl(60);f++;}
 const atEnd=[Deck.i,Deck.k];
 while(!(Deck.i===0&&Deck.k===0)&&b<2500){key('ArrowLeft');await sl(40);b++;}
-const bad=[];Deck.list.forEach(s=>{const at=[...s.attributes].map(a=>a.name).filter(a=>!['class','id','data-tile','data-title','data-notes','style'].includes(a));if(at.length)bad.push(s.id+' 속성:'+at.join(','));
+const bad=[];Deck.list.forEach(s=>{const at=[...s.attributes].map(a=>a.name).filter(a=>!['class','id','data-tile','data-title','data-notes','style','data-qr','data-qr-text'].includes(a));if(at.length)bad.push(s.id+' 속성:'+at.join(','));
  if([...s.childNodes].some(c=>c.nodeType===3&&c.textContent.trim()))bad.push(s.id+' 글자 노드(노트의 큰따옴표?)');if(!s.dataset.title)bad.push(s.id+' 제목 없음');});
 const ids={},dup=[];document.querySelectorAll('[id]').forEach(e=>{if(ids[e.id])dup.push(e.id);ids[e.id]=1;});
 return {n,forwardKeys:f,backKeys:b,atEnd,backAt:[Deck.i,Deck.k],bad,dup:[...new Set(dup)].slice(0,30),kwLen:window.KW?window.KW.at.length:null,steps:Deck.list.map(s=>s.id+':'+(s.__steps||0)).join(' ')};})()`;
