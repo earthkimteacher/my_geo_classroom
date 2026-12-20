@@ -1072,7 +1072,7 @@ html.print #s25d-st{background:#3a3a3c}
 <!-- ═══ s17 ═══ -->
 <section class="slide" id="s17" data-tile="black" data-title="대기 대순환" data-notes="교과서 85쪽 그림 II-11. 앞 장(위도에 따른 에너지 불균형)에 이어, 대기 대순환은 위도에 따른 에너지 불균형과 지구 자전에 의해 생기는 지구 전체 규모의 순환입니다. 지구 왼쪽 가장자리에 지표를 따라 이어진 고리 셋 = 대기 대순환의 단면(자오면 순환, 점이 흐르는 방향과 화살촉이 공기가 움직이는 방향). 1단계: 세 순환의 고리(적도~30°, 30°~60°, 60°~극) — 적도와 위도 60°에서는 이웃한 두 고리의 공기가 함께 상승하고(구름·비), 위도 30°와 90°에서는 함께 하강합니다(구름 없음). 고리의 높이는 적도 쪽이 높고 극 쪽이 낮게 그렸습니다(대류권은 적도에서 두껍고 극에서 얇음). 2단계: 상승 기류가 발달하는 적도와 60°는 저압대, 하강 기류가 발달하는 30°와 극은 고압대입니다 — 위도 0°는 적도 저압대, 위도 30°는 아열대 고압대(그림의 이름표: 적도 저압대 · 상승 기류, 아열대 고압대 · 하강 기류, 저압대 · 상승 기류). 3단계: 지표 부근의 바람 — 무역풍(적도~30°), 편서풍(30°~60°), 극동풍(60°~극). 북반구에서 무역풍은 북동쪽에서, 편서풍은 남서쪽에서, 극동풍은 북동쪽에서 불어옵니다. 화살표는 처음에는 남북 방향으로 가다가 지구 자전 때문에 점점 동서 방향으로 휘는 모양입니다(같은 바람의 화살표는 모두 같은 모양으로 그린 모식). 남반구는 적도를 기준으로 대칭입니다(바람 이름표는 북반구에만). 4~5단계: 대기 대순환은 위도에 따른 에너지 불균형과 지구 자전에 의해 생기는 지구 전체 규모의 순환. 6단계 해들리 순환(적도~30°): 적도에서 가열된 공기가 상승해 고위도로 이동하다가 위도 30° 부근에서 하강합니다. 지상에는 무역풍이 붑니다(지구 자전으로 휘어짐). 이 단계에서는 그림의 해들리 순환 고리와 무역풍만 진하게 남고 나머지는 흐려집니다. 7~9단계: 위도 30° 부근은 하강 기류가 형성되어 맑고 건조한 날씨가 지속되므로 사막이 많이 분포합니다(9단계에서 지구에 사막이 모래색으로 나타남) → 다음 장에서 세계 지도로 사막의 위치를 확인합니다. 덧붙일 말: 나머지 두 순환의 이름은 페렐 순환(30°~60°), 극순환(60°~극)입니다(중학교 3학년에서 배움, 화면에는 넣지 않음. 제트류 등 세부 내용은 다루지 않음). 적도와 60°는 강수량이 많고 30°와 90°는 강수량이 적다는 것은 개략적인 경향일 뿐, 실제로는 육지와 해양의 분포, 기온, 해류 등에 따라 30°라고 해서 반드시 강수량이 적은 것은 아닙니다. 지구가 자전하지 않는다면 적도에서 상승한 공기가 극에서 하강하는 큰 순환 하나만 생깁니다. 순환의 높이는 실제보다 훨씬 크게 그렸습니다(실제 대류권 두께는 지구 반지름의 약 1/500).">
   <style>
-  #s17 #s17-globe{left:260px;top:340px;width:800px;height:800px}
+  #s17 #s17-globe,#s17 #s17-wind{left:260px;top:340px;width:800px;height:800px}
   #s17 .ws-card{left:1160px;top:250px;width:640px;padding:24px 36px 24px;background:rgba(255,255,255,.96);border:0}
   #s17 .ws-card .ws-row{padding:0;border-top:0;font-size:34px;line-height:1.5}
   /* 해들리 순환 = 보조 내용: 연한 바탕의 안쪽 상자 + 한 단계 작은 글자 */
@@ -1088,6 +1088,7 @@ html.print #s25d-st{background:#3a3a3c}
   <div class="scene">
     <svg id="s17-bg" viewBox="0 0 1920 1080"></svg>
     <canvas id="s17-globe" width="560" height="560"></canvas>
+    <canvas id="s17-wind" width="800" height="800" data-step="3" data-fx="fade"></canvas>
     <svg id="s17-fx" viewBox="0 0 1920 1080"></svg>
   </div>
   <div class="hd" data-in><div class="eb"><b>3</b>사막화</div><h2>대기 대순환</h2></div>
@@ -3093,8 +3094,10 @@ Deck.scene('s16',{enter(c){
    2026-11-25 교사 지시로 다시 그림: ① 자오면 순환 = 지표에 붙어 위도 범위(0~30°, 30~60°, 60~90°)를 채우는 둥근 모서리의 닫힌 고리 셋.
      위도 φ, 높이 r인 곳 = (cx − r·cosφ, cy − r·sinφ). 윗면(s17top)은 적도 쪽이 높고 극 쪽이 낮음(높이 자체는 실제보다 훨씬 크게)
    ② 지표 부근의 바람 = 위도대 가운데(15°·45°·75°)에 같은 모양·같은 간격으로 놓은 휜 화살표(처음에는 남북 방향, 갈수록 동서 방향으로 휨)
+     → 2026-12-20 교사 결정(시험 장 A '흐르는 바람 지구본'의 표현 방법만 가져옴): 지구본 위를 흐르는 바람 입자 수천 개(s17-wind 캔버스, S17W·s17wf·s17streams·s17windDraw)로 바꾸고,
+       휜 화살표는 이름표 옆에 위도대마다 하나씩만 남김(방향 표시 — 정지 화면·인쇄에서도 바람 방향이 읽히게). 입자는 지구본에 붙어 함께 돌므로, 바람 방향이 화면에서도 그대로 보이게 자전을 1초에 1.2°로 늦춤(그 전에는 5°)
    ③ 이름표 알약(s17pill)의 폭 = 실제 글자 폭 + 양쪽 20px(장면에 들어올 때 s17fit이 글자 폭을 재서 맞춤) */
-const S17={cx:660,cy:740,R:400,r1:409,gap:1.4,
+const S17={cx:660,cy:740,R:400,r1:409,gap:1.4,L0:48,W:1.2,LS:28,   // L0 처음 화면 가운데 경도, W 자전(°/초, 서 → 동), LS 정지 화면·인쇄의 가운데 경도
   cells:[[0,30,'a','h'],[30,60,'b','f'],[60,90,'a','p'],[-30,0,'b','h'],[-60,-30,'a','f']]};   // [위도 a, b, 상승하는 쪽(a|b), 종류]
 const s17A=(r,ph)=>[S17.cx-r*Math.cos(ph*D2R),S17.cy-r*Math.sin(ph*D2R)];
 const s17P=(lat,lam)=>[S17.cx+S17.R*Math.cos(lat*D2R)*Math.sin(lam*D2R),S17.cy-S17.R*Math.sin(lat*D2R)];   // 지구 앞면의 점(가운데 경도에서 lam만큼 동쪽)
@@ -3166,8 +3169,8 @@ function s17build(){
   /* 3단계: 지표 부근의 바람(북반구: 무역풍 북동 → 남서, 편서풍 남서 → 북동, 극동풍 북동 → 남서. 남반구는 적도에 대칭) */
   const wg=svgEl('g',{'data-step':3,'data-fx':'fade'},fx),wd={};['t','w','p'].forEach(q=>wd[q]=svgEl('g',{class:'wd','data-w':q},wg));
   [1,-1].forEach(sg=>{
-    [500,650,800].forEach(x=>s17wind(wd.t,x,sg*23,sg*7,-110));      // 무역풍: 적도 쪽으로 가며 서쪽으로 휨
-    [380,530,680].forEach(x=>s17wind(wd.w,x,sg*37,sg*54,125));      // 편서풍: 고위도 쪽으로 가며 동쪽으로 휨
+    s17wind(wd.t,800,sg*23,sg*7,-110);      // 무역풍: 적도 쪽으로 가며 서쪽으로 휨(이름표 옆에 하나 — 나머지는 흐르는 입자가 보여 줌)
+    s17wind(wd.w,680,sg*37,sg*54,125);      // 편서풍: 고위도 쪽으로 가며 동쪽으로 휨
   });
   s17wind(wd.p,690,83,66,-140);                                      // 극동풍: 저위도 쪽으로 가며 서쪽으로 휨
   const nm=(q,x,y,s)=>s17pill(wd[q],x,y,s,{fs:28,bg:'rgba(255,255,255,.96)',col:'#1d1d1f'});
@@ -3185,24 +3188,104 @@ function s17build(){
     svgEl('path',{d:lineD(P)+'Z',fill:K.sand,'fill-opacity':.3,stroke:K.sand,'stroke-width':2.5},bd);});
 }
 s17build();
-function s17paint(c,t){globePaint(c.ctx,c.tab,48-t*5,{night:.55,pal:{sand:[lerp(74,214,c.des),lerp(134,180,c.des),lerp(82,112,c.des)]}});}   // 서 → 동으로 자전(72초에 한 바퀴)
-function s17draw(c,t){
-  if(c.fr++%2===0)s17paint(c,t);
+/* ═ 지표 부근의 바람 입자(시험 장 A '흐르는 바람 지구본'의 방식을 이 장의 지구본에 맞춰 다시 짬) ═
+   s17wf(위도°, 경도°, 결과): 위도대별 평균 바람(모식, 관측 자료 아님) — 결과[0] = 동서 성분(동쪽으로 +), 결과[1] = 남북 성분(북쪽으로 +), 단위 °/초(그림 속 빠르기)
+     북반구 기준(남반구는 남북 성분의 부호만 반대 = 적도 대칭), 소용돌이(저기압·태풍)는 넣지 않음:
+     0°~30° 무역풍  서쪽으로·적도 쪽으로(북동풍)  … 30°에서 남북 방향으로 출발해 적도에 가까울수록 동서 방향으로 휨
+     30°~60° 편서풍 동쪽으로·극 쪽으로(남서풍)    … 30°에서 남북 방향으로 출발해 60°에 가까울수록 동서 방향으로 휨
+     60°~90° 극동풍 서쪽으로·적도 쪽으로(북동풍)  … 극에서 남북 방향으로 출발해 60°에 가까울수록 동서 방향으로 휨
+     남북 성분은 0°·30°·60°·90°에서 0(0°·60°로 모여들고 30°·90°에서 퍼져 나감 = 순환 고리의 상승·하강 위도와 같음). 경도 방향의 약한 물결을 더함(위도대 경계에서는 0)
+   s17streams(): 입자 N개의 바람길(점 M개, 지구본에 고정된 단위 벡터)을 처음 한 번만 미리 적분(중점법). 수명 4~6.7초, 다시 나타날 때까지 0.3~1.7초, 시작 위상은 제각각
+   s17windDraw(ctx, 화면 가운데 경도, t, 입자 수, zw): t초의 머리와 그 뒤 TAIL개의 꼬리 토막(뒤로 갈수록 투명). zw[무역풍, 편서풍, 극동풍] = 위도대별 밝기(6단계에 무역풍만 진하게) */
+const S17W={N:3800,NMIN:1300,M:96,DT:1/14,TAIL:9,TS:1.15,NB:10,T0:30,F:{UT:9,VT:5,UW:10,VW:4.6,UP:6.5,VP:3.6},S:null};
+function s17wf(lat,lon,o){
+  const x=Math.min(90,Math.abs(lat)),s=lat<0?-1:1,F=S17W.F,lr=lon*D2R,xr=x*D2R,ph=s<0?1.9:0;let u,v,t;
+  if(x<30){t=x/30;u=-F.UT*Math.cos(Math.PI/2*t)*(.55+.55*sm(t/.3));v=-F.VT*Math.sin(Math.PI*Math.pow(t,.85));}
+  else if(x<60){t=(x-30)/30;u=F.UW*Math.sin(Math.PI*Math.pow(t,1.25));v=F.VW*Math.sin(Math.PI*Math.pow(t,.8));}
+  else{t=(x-60)/30;const q=Math.sin(Math.PI*Math.pow(t,.8));u=-F.UP*q*Math.sqrt(q);v=-F.VP*Math.sin(Math.PI*Math.pow(t,1.2));}
+  u*=1+.15*Math.sin(2*lr+.4-3*xr+ph);
+  v=v*(1+.28*Math.sin(3*lr+1.3+4*xr+ph))+.9*Math.sin(Math.PI*t)*Math.sin(4*lr+2.1+5*xr-ph);
+  o[0]=u;o[1]=s*v;
+}
+function s17streams(){
+  if(S17W.S)return S17W.S;
+  const N=S17W.N,M=S17W.M,DT=S17W.DT,P=new Float32Array(N*M*3),life=new Float32Array(N),per=new Float32Array(N),off=new Float32Array(N),w=[0,0];
+  for(let i=0;i<N;i++){
+    let la=Math.asin(2*rnd(i*5+1)-1)/D2R,lo=rnd(i*5+2)*360-180;   // 시작점은 구면 위에 고르게(넓이 기준)
+    const L=56+Math.floor(rnd(i*5+3)*39);
+    life[i]=(L-1)*DT;per[i]=life[i]+.3+rnd(i*5+4)*1.4;off[i]=rnd(i*5+5)*per[i];
+    for(let j=0;j<M;j++){
+      const a=la*D2R,b=lo*D2R,cs=Math.cos(a),k=(i*M+j)*3;
+      P[k]=cs*Math.sin(b);P[k+1]=Math.sin(a);P[k+2]=cs*Math.cos(b);
+      if(j>=L)continue;
+      s17wf(la,lo,w);
+      const la2=la+w[1]*DT/2,lo2=lo+w[0]*DT/2/Math.max(.06,Math.cos(la*D2R));
+      s17wf(la2,lo2,w);
+      lo+=w[0]*DT/Math.max(.06,Math.cos(la2*D2R));la=clamp(la+w[1]*DT,-89.6,89.6);
+    }
+  }
+  return S17W.S={P,life,per,off};
+}
+const s17run=Array.from({length:S17W.NB},()=>[]),s17cnt=new Int32Array(S17W.NB);   // 토막을 투명도 NB단계로 모았다가 단계마다 한 번에 그림(프레임당 stroke NB번)
+function s17windDraw(ctx,lon0,t,n,zw){
+  const S=s17streams(),P=S.P,M=S17W.M,NB=S17W.NB,TAIL=S17W.TAIL,TS=S17W.TS,DT=S17W.DT,C=400,R=S17.R,cl=Math.cos(lon0*D2R),sl=Math.sin(lon0*D2R);
+  s17cnt.fill(0);
+  for(let i=0;i<n;i++){
+    const lf=S.life[i],tau=(t+S.off[i])%S.per[i];if(tau>=lf)continue;
+    const h=tau/DT,fd=Math.min(1,tau/.45,(lf-tau)/.7);
+    let px=0,py=0,ok=false,za=1;
+    for(let k=0;k<=TAIL;k++){
+      const j=h-k*TS;if(j<0)break;
+      const i0=j|0,f=j-i0,q=(i*M+i0)*3;
+      const gx=P[q]+(P[q+3]-P[q])*f,gy=P[q+1]+(P[q+4]-P[q+1])*f,gz=P[q+2]+(P[q+5]-P[q+2])*f,zz=gz*cl+gx*sl;   // zz = 보는 사람 쪽(+)
+      if(k===0){if(zz<-.2)break;const ay=Math.abs(gy);za=zw[ay<.5?0:ay<.8660254?1:2]*fd;if(za<.03)break;}
+      if(zz<.02){ok=false;continue;}   // 뒷면은 그리지 않음
+      const x=C+R*(gx*cl-gz*sl),y=C-R*gy;
+      if(ok){const a=(1-(k-1)/TAIL)*za*Math.min(1,zz*5);
+        if(a>.04){const b=Math.min(NB-1,(a*NB)|0),r=s17run[b],m=s17cnt[b];r[m]=px;r[m+1]=py;r[m+2]=x;r[m+3]=y;s17cnt[b]=m+4;}}
+      px=x;py=y;ok=true;
+    }
+  }
+  ctx.clearRect(0,0,2*C,2*C);ctx.lineCap='round';ctx.lineWidth=2.2;
+  for(let b=0;b<NB;b++){const m=s17cnt[b];if(!m)continue;const r=s17run[b];
+    ctx.globalAlpha=(b+1)/NB;ctx.strokeStyle=b>=NB-3?'#E9FFF6':'#7BF0C0';
+    ctx.beginPath();for(let q=0;q<m;q+=4){ctx.moveTo(r[q],r[q+1]);ctx.lineTo(r[q+2],r[q+3]);}ctx.stroke();}
+  ctx.globalAlpha=1;
+}
+const s17lon=t=>STILL()?S17.LS:S17.L0-S17.W*t;   // 화면 가운데 경도: 서 → 동으로 자전(1초에 1.2°)
+function s17paint(c,lon0){globePaint(c.ctx,c.tab,lon0,{night:.55,pal:{sand:[lerp(74,214,c.des),lerp(134,180,c.des),lerp(82,112,c.des)]}});}
+/* 한 프레임: 지구본(조금 돌았거나 사막 색이 바뀌었을 때만 다시 칠함) + 바람 입자(3단계부터) + 순환 고리의 흐르는 점·화살표의 빛·비.
+   느린 PC에서는 입자 수를 줄임: 1.2초마다 초당 38장 아래이거나 입자를 그리는 데 9 ms 넘게 걸리면 22 % 줄이고, 여유가 생기면 되돌림 */
+function s17draw(c,t,dt){
+  const lon0=s17lon(t),st=STILL();
+  if(c.dirty||Math.abs(lon0-c.lonP)>.07){s17paint(c,lon0);c.lonP=lon0;c.dirty=false;}
+  if(c.k>=3){const t0=performance.now();   // 그리는 데 걸린 시간만 잼(움직임의 시간은 엔진의 c.loop가 줌 — 일시정지 P가 먹음)
+    s17windDraw(c.wc,lon0,st?S17W.T0:t,c.n,c.zw);
+    if(!st&&dt){const ms=performance.now()-t0;c.ed=c.ed==null?dt:c.ed*.94+dt*.06;c.em=c.em==null?ms:c.em*.94+ms*.06;c.at+=dt;
+      if(c.at>=1.2){c.at=0;
+        if((c.ed>.026||c.em>9)&&c.n>S17W.NMIN)c.n=Math.max(S17W.NMIN,Math.round(c.n*.78));
+        else if(c.ed<.0185&&c.em<4.5&&c.n<S17W.N)c.n=Math.min(S17W.N,Math.round(c.n*1.12));}}}
+  if(st)t=4;
   const off=f1(-(t*38)%24);c.fl.forEach(e=>e.setAttribute('stroke-dashoffset',off));
   const o2=f1(-(t*150)%256);c.sk.forEach(e=>e.setAttribute('stroke-dashoffset',o2));
   c.rn.forEach((e,i)=>{const L=+e.dataset.l,y=12+((t*70+i*17)%(L-14));e.setAttribute('y1',f1(y));e.setAttribute('y2',f1(Math.min(y+10,L)));e.setAttribute('opacity',f2(sm((L-y)/10)));});
 }
 Deck.scene('s17',{steps:9,enter(c){
-  c.ctx=c.$('#s17-globe').getContext('2d');c.tab=globeTable(560,0);c.fr=0;c.des=0;c.k=0;
+  c.ctx=c.$('#s17-globe').getContext('2d');c.tab=globeTable(560,0);c.des=0;c.k=0;c.dirty=true;c.lonP=1e9;c.tL=0;
+  const wv=c.$('#s17-wind'),sc=(window.devicePixelRatio||1)>=1.5?1.5:1;   // 고해상도 화면에서는 입자 캔버스를 1.5배로(교실 PC·프로젝터는 1배 그대로)
+  wv.width=wv.height=800*sc;c.wc=wv.getContext('2d');c.wc.setTransform(sc,0,0,sc,0,0);c.zw=[1,1,1];c.zt=[1,1,1];c.n=S17W.N;c.at=-1.5;
   c.fl=c.$$('.fl');c.sk=c.$$('.sk');c.rn=c.$$('.rn');
   const pl=c.$$('.s17-pl');s17fit(pl);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>s17fit(pl));   // 알약 폭을 실제 글자 폭에 맞춤(글꼴이 늦게 와도 다시)
-  s17draw(c,STILL()?4:0);
-  if(!STILL())c.loop(t=>s17draw(c,t));
+  s17draw(c,0,0);
+  if(!STILL())c.loop((t,dt)=>{c.tL=t;s17draw(c,t,dt);});
 },go(c,k){
   c.k=k;const hd=k===6;   // 6단계(해들리 순환): 해들리 순환 고리와 무역풍만 진하게
   c.$$('.cl[data-c="p"]').forEach(e=>e.style.opacity=k>=6?.3:1);c.$$('.cl[data-c="f"]').forEach(e=>e.style.opacity=hd?.3:1);
   c.$$('.wd').forEach(e=>e.style.opacity=hd&&e.dataset.w!=='t'?.25:1);c.$('#s17-hh').style.opacity=hd?1:0;
-  if(k===9)return c.tween(2200,p=>{c.des=p;if(STILL()||c.instant)s17paint(c,4);},{ease:'inOut'});
+  const zt=hd?[1,.16,.16]:[1,1,1];   // 바람 입자도 같은 단계에 같은 대상만 진하게(무역풍)
+  if(zt[1]!==c.zt[1]){const z0=c.zw.slice();c.zt=zt;c.tween(700,p=>{for(let i=0;i<3;i++)c.zw[i]=lerp(z0[i],zt[i],p);},{ease:'inOut'});}
+  if(STILL()||c.instant)s17draw(c,c.tL,0);   // 정지 화면·건너뛰어 들어올 때: 이 단계의 모습을 바로 그림
+  if(k===9)return c.tween(2200,p=>{c.des=p;c.dirty=true;if(STILL()||c.instant)s17draw(c,c.tL,0);},{ease:'inOut'});
 }});
 
 /* ─── s18 ─── */
