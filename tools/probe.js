@@ -1,4 +1,4 @@
-// 헤드리스 크롬 검사 도구(수업 슬라이드용) — 한 번에 하나만 뜨도록 잠금(lock)을 쓰고, 끝나면 프로세스째 닫는다.
+// 헤드리스 크롬 검사 도구(수업 슬라이드용) — 여러 검사를 함께 돌릴 수 있게 검사마다 다른 포트를 잡고(2026-12-23, 예전에는 한 번에 하나), 끝나면 프로세스째 닫는다.
 // 보통은 check.js를 쓴다(이 파일을 불러 씀). 직접 쓸 때: node tools/probe.js jobs.json
 //   jobs.json = [{"url":"http://localhost:8080/과목폴더/수업.html?still=1&k=99#3","out":"C:/.../a.png","wait":1200,"eval":"식","check":true,"walk":false,"scale":0.5}, ...]  (한 번에 16개까지)
 //   url   : 주소(#N = N번째 장, &k=단계, ?still=1 = 정지 화면). 같은 문서라도 새로 불러오도록 r= 값을 자동으로 붙인다.
@@ -11,7 +11,7 @@ const { spawn, execSync } = require('child_process');
 const fs = require('fs'), path = require('path'), os = require('os');
 const WIN = process.platform === 'win32';
 const CHROME = process.env.CHROME || (WIN ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'google-chrome');
-const LOCK = path.join(os.tmpdir(), 'geo-chrome.lock');
+const LOCK = port => path.join(os.tmpdir(), 'geo-chrome-' + port + '.lock');   // 포트마다 하나: 두 검사가 같은 크롬을 잡지 않게
 /* 남은 메모리: 맥은 os.freemem()이 '비어 있는 쪽'만 세어(곧바로 다시 쓰는 inactive 메모리를 빼서) 실제보다 훨씬 작게 나옴 → vm_stat의 free + inactive + speculative로 잼(2026-12-08). 윈도·리눅스는 그대로 */
 function freeMem() {
   if (process.platform !== 'darwin') return os.freemem();
@@ -44,29 +44,26 @@ const ids={},dup=[];document.querySelectorAll('[id]').forEach(e=>{if(ids[e.id])d
 return {n,forwardKeys:f,backKeys:b,atEnd,backAt:[Deck.i,Deck.k],bad,dup:[...new Set(dup)].slice(0,30),kwLen:window.KW?window.KW.at.length:null,steps:Deck.list.map(s=>s.id+':'+(s.__steps||0)).join(' ')};})()`;
 
 async function lock() {
-  const t0 = Date.now();
-  for (;;) {
-    try { fs.mkdirSync(LOCK); return; } catch (e) {
-      try { if (Date.now() - fs.statSync(LOCK).mtimeMs > 300000) { fs.rmSync(LOCK, { recursive: true, force: true }); continue; } } catch (_) {}
-      if (Date.now() - t0 > 900000) throw new Error('다른 검사가 끝나지 않아 기다리다 멈춤(lock timeout)');
-      await sleep(600 + Math.random() * 800);
-    }
+  for (let n = 0; n < 600; n++) {
+    const port = 9300 + ((process.pid + n) % 600), dir = LOCK(port);
+    try { if (Date.now() - fs.statSync(dir).mtimeMs > 360000) fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
+    try { fs.mkdirSync(dir); return port; } catch (e) {}
   }
+  throw new Error('빈 포트가 없음');
 }
 async function run(jobs, log = r => console.log(JSON.stringify(r))) {
   jobs = jobs.slice(0, 16); const results = [];
-  await lock();
+  const port = await lock();
   let proc = null, prof = null;
   function cleanup() {
     try { if (proc && proc.pid) { if (WIN) execSync('taskkill /PID ' + proc.pid + ' /T /F', { stdio: 'ignore' }); else proc.kill('SIGKILL'); } } catch (e) {}
     try { if (prof) fs.rmSync(prof, { recursive: true, force: true }); } catch (e) {}
-    try { fs.rmSync(LOCK, { recursive: true, force: true }); } catch (e) {}
+    try { fs.rmSync(LOCK(port), { recursive: true, force: true }); } catch (e) {}
   }
   const killer = setTimeout(() => { log({ fatal: '5분을 넘겨 강제로 닫음' }); cleanup(); process.exit(2); }, 300000);
   try {
     for (let n = 0; freeMem() < 1536 * 1048576 && n < 40; n++) await sleep(3000);   // 남은 메모리가 1.5GB 아래면 기다림(최대 2분)
     if (freeMem() < 1536 * 1048576) throw new Error('남은 메모리가 1.5GB 아래라 크롬을 띄우지 않음(기다리거나 교사에게 알릴 것): ' + Math.round(freeMem() / 1048576) + 'MB');
-    const port = 9300 + (process.pid % 600);
     prof = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-geo-'));
     proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + prof, '--window-size=1920,1080', '--hide-scrollbars',
       '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', '--force-device-scale-factor=1', '--disable-background-timer-throttling', 'about:blank'], { stdio: 'ignore' });
