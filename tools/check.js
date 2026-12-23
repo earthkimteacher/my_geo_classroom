@@ -14,7 +14,7 @@ const { run } = require('./probe.js');
 const a = process.argv.slice(2), mode = a[0], url = a[1];
 const opt = (n, d) => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; };
 const BOXES = a.includes('--boxes');
-const line = r => { if (r.fatal) return 'FATAL ' + r.fatal; const c = r.check || {}, bad = (r.errors || []).length || (c.small || []).length || (c.out || []).length;
+const line = r => { if (r.fatal) return 'FATAL ' + r.fatal; const c = r.check || {}, bad = !c.slide || (r.errors || []).length || (c.small || []).length || (c.out || []).length;
   return (bad ? 'PROBLEM ' : '') + (c.slide || '') + ' #' + ((c.i ?? -1) + 1) + ' k=' + c.k + '/' + c.steps + (bad ? ' small=' + JSON.stringify(c.small) + ' out=' + JSON.stringify(c.out) + ' errors=' + JSON.stringify(r.errors) : ' ok') + (r.out ? '  → ' + path.basename(r.out) : '') + (BOXES && c.boxes ? '\n    ' + c.boxes.join('\n    ') : ''); };
 (async () => {
   if (mode === 'walk') { const r = await run([{ url: url + '#1', wait: 1500, walk: true }], () => {}); console.log(JSON.stringify(r[0], null, 1));

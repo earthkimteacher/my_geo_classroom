@@ -66,6 +66,7 @@ async function run(jobs, log = r => console.log(JSON.stringify(r))) {
     if (freeMem() < 1536 * 1048576) throw new Error('남은 메모리가 1.5GB 아래라 크롬을 띄우지 않음(기다리거나 교사에게 알릴 것): ' + Math.round(freeMem() / 1048576) + 'MB');
     prof = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-geo-'));
     proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + prof, '--window-size=1920,1080', '--hide-scrollbars',
+      '--disable-quic',   // 글꼴(jsDelivr)을 받다가 멈추는 일이 있어 끔: 페이지가 27초 넘게 안 열리던 것이 0.2초로(2026-12-23)
       '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', '--force-device-scale-factor=1', '--disable-background-timer-throttling', 'about:blank'], { stdio: 'ignore' });
     let target = null;
     for (let n = 0; n < 60 && !target; n++) { await sleep(250); try { const l = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json(); target = l.find(t => t.type === 'page'); } catch (e) {} }
@@ -89,6 +90,7 @@ async function run(jobs, log = r => console.log(JSON.stringify(r))) {
       url = base + (base.includes('?') ? '&' : '?') + 'r=' + Date.now() + i + hash;
       await send('Page.navigate', { url });
       for (let n = 0; n < 80 && !evs.includes('Page.loadEventFired'); n++) await sleep(150);
+      for (let n = 0; n < 100 && !(await ev("document.readyState==='complete'&&(!document.querySelector('script[src*=\"engine/deck.js\"]')||!!(window.Deck&&Deck.list&&Deck.list.length&&document.fonts.status==='loaded'))")); n++) await sleep(150);   // 수업이 시작되고 글꼴이 올 때까지(여러 검사를 함께 돌리면 늦어짐, 최대 15초)
       await sleep(j.wait == null ? 1200 : j.wait);
       const res = { i, url: j.url, out: j.out || null };
       if (j.eval) { res.eval = await ev(j.eval, true); await sleep(j.wait2 == null ? 300 : j.wait2); }
