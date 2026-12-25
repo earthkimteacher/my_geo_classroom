@@ -364,8 +364,7 @@ html.noans #s25-svg [data-step]{visibility:hidden!important}   /* 학생용 인�
 #s02 .k-w b{display:block;font-size:32px;font-weight:800;color:var(--wind);letter-spacing:-.02em}
 #s02 .k-w b.k-ink{color:#1d1d1f}
 #s02 .k-w .k-d{display:block;font-size:26px;font-weight:500;color:#5c5c61;margin-top:4px;word-break:keep-all}
-#s02 .k-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-#s02 .k-chip{font-size:26px;font-weight:700;line-height:1.3;padding:1px 13px;border-radius:9999px;border:2.5px solid currentColor;white-space:nowrap}
+#s02 .k-fs{display:flex;gap:22px;margin-top:6px;font-size:28px;font-weight:800;line-height:1.3;letter-spacing:-.02em;white-space:nowrap}
 /* 5 일기도: 위 칸은 상층의 바람, 아래 칸은 지상의 바람과 같은 높이 */
 #s02 .k-m{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
 #s02 .k-m2{margin-top:20px;padding-top:20px;border-top:1.5px solid #e5e5ea}
@@ -593,13 +592,13 @@ html.print #s11d .v3-t.dk{color:#1d1d1f}html.print #s11d .v3-t.om{color:#8A6800}
 
   <div class="k-card" id="s02-c3" style="left:910px;top:250px;width:580px;height:350px" data-in="1500">
     <div class="k-hd"><span class="k-no">3</span>상층의 바람<span class="k-sub">높이 약 1 km 이상</span></div>
-    <div class="k-w"><svg id="s02-w1" viewBox="0 0 120 110"></svg><div><b>지균풍</b><div class="k-chips"><span class="k-chip c-pgf">기압 경도력</span><span class="k-chip c-cor">전향력</span></div></div></div>
-    <div class="k-w"><svg id="s02-w2" viewBox="0 0 120 110"></svg><div><b>경도풍</b><div class="k-chips"><span class="k-chip c-pgf">기압 경도력</span><span class="k-chip c-cor">전향력</span><span class="k-chip c-cen">원심력</span></div></div></div>
+    <div class="k-w"><svg id="s02-w1" viewBox="0 0 120 110"></svg><div><b>지균풍</b><div class="k-fs"><span class="c-pgf">기압 경도력</span><span class="c-cor">전향력</span></div></div></div>
+    <div class="k-w"><svg id="s02-w2" viewBox="0 0 120 110"></svg><div><b>경도풍</b><div class="k-fs"><span class="c-pgf">기압 경도력</span><span class="c-cor">전향력</span><span class="c-cen">원심력</span></div></div></div>
   </div>
 
   <div class="k-card" id="s02-c4" style="left:910px;top:640px;width:580px;height:350px" data-in="1800">
     <div class="k-hd"><span class="k-no">4</span>지상의 바람<span class="k-sub">높이 약 1 km까지</span></div>
-    <div class="k-w"><svg id="s02-w3" viewBox="0 0 120 110"></svg><div><b>지상풍</b><div class="k-chips"><span class="k-chip c-pgf">기압 경도력</span><span class="k-chip c-cor">전향력</span><span class="k-chip c-fric">마찰력</span></div></div></div>
+    <div class="k-w"><svg id="s02-w3" viewBox="0 0 120 110"></svg><div><b>지상풍</b><div class="k-fs"><span class="c-pgf">기압 경도력</span><span class="c-cor">전향력</span><span class="c-fric">마찰력</span></div></div></div>
     <div class="k-w"><svg id="s02-w4" viewBox="0 0 120 110"></svg><div><b class="k-ink">경각</b><span class="k-d">지상풍이 등압선과 이루는 각</span></div></div>
   </div>
 
@@ -3324,8 +3323,7 @@ Deck.scene('s25',{steps:3,
     farrow(g,128,258,128,150,'pgf',{lab:false});farrow(g,128,346,128,454,'grav',{lab:false});
     txt(g,128,128,'연직 기압 경도력',Object.assign({'font-size':26,'font-weight':800,fill:C.pgf,'text-anchor':'middle'},halo('#fff',7)));
     txt(g,128,488,'중력',Object.assign({'font-size':26,'font-weight':800,fill:C.grav,'text-anchor':'middle'},halo('#fff',7)));
-    svgEl('rect',{x:42,y:512,width:172,height:44,rx:22,fill:'#1d1d1f'},g);
-    txt(g,128,543,'정역학 평형',{'font-size':27,'font-weight':800,fill:'#fff','text-anchor':'middle'});
+    txt(g,128,546,'정역학 평형',Object.assign({'font-size':32,'font-weight':800,fill:'#1d1d1f','text-anchor':'middle'},halo('#fff',10)));
   }
   /* 2 네 힘: 무엇을 하는 힘인지 보이는 작은 그림(진회색 = 움직이는 방향) */
   g=$('s02-f1');if(g){txt(g,12,41,'고',{'font-size':24,'font-weight':800,fill:C.ink,'text-anchor':'middle'});txt(g,86,41,'저',{'font-size':24,'font-weight':800,fill:C.ink,'text-anchor':'middle'});

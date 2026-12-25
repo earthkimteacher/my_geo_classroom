@@ -200,22 +200,16 @@ html.noans .exq .res>*{visibility:hidden!important}
   #s02 .rg{font-size:26px;font-weight:600;color:#5c5c61;line-height:1.35}
   #s02 .kc svg{width:100%;flex:1;min-height:0;display:block;border-radius:16px}
   #s02 .chev{display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:300;color:#aeaeb2}
-  #s02 .cps{display:flex;flex-wrap:wrap;gap:10px;min-height:102px;align-content:flex-start}
-  #s02 .cps .chip{padding:0 15px}
   </style>
   <div class="hd" data-in><div class="eb">학습 안내</div><h2>오늘의 키워드</h2></div>
   <div class="flowk">
-    <div class="kc" data-in="150"><div class="kh"><span class="no">1</span><span class="nm">지질 시대와 화석</span></div><div class="rg">지층 속에 남은 과거의 기록</div><svg id="s02-k1" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip fc">시상 화석</span><span class="chip ix">표준 화석</span></div></div>
+    <div class="kc" data-in="150"><div class="kh"><span class="no">1</span><span class="nm">지질 시대와 화석</span></div><div class="rg">지층 속에 남은 과거의 기록</div><svg id="s02-k1" viewBox="0 0 340 497"></svg></div>
     <div class="chev" data-in="300">›</div>
-    <div class="kc" data-in="420"><div class="kh"><span class="no">2</span><span class="nm">지질 시대의 구분</span></div><div class="rg">생물이 크게 바뀐 곳이 경계</div><svg id="s02-k2" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip pc">선캄브리아시대</span><span class="chip pa">고생대</span><span class="chip mz">중생대</span><span class="chip cz">신생대</span></div></div>
+    <div class="kc" data-in="420"><div class="kh"><span class="no">2</span><span class="nm">지질 시대의 구분</span></div><div class="rg">생물이 크게 바뀐 곳이 경계</div><svg id="s02-k2" viewBox="0 0 340 497"></svg></div>
     <div class="chev" data-in="570">›</div>
-    <div class="kc" data-in="690"><div class="kh"><span class="no">3</span><span class="nm">지질 시대의<br>환경과 생물</span></div><div class="rg">환경이 변하면 생물도 변함</div><svg id="s02-k3" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip ox">산소와 오존층</span><span class="chip ld">수륙 분포</span><span class="chip tp">기온</span></div></div>
+    <div class="kc" data-in="690"><div class="kh"><span class="no">3</span><span class="nm">지질 시대의<br>환경과 생물</span></div><div class="rg">환경이 변하면 생물도 변함</div><svg id="s02-k3" viewBox="0 0 340 497"></svg></div>
     <div class="chev" data-in="840">›</div>
-    <div class="kc" data-in="960"><div class="kh"><span class="no">4</span><span class="nm">생물 대멸종과<br>생물다양성</span></div><div class="rg">사라지고, 다시 늘어난 생물</div><svg id="s02-k4" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip ex">생물 대멸종</span><span class="chip">생물다양성</span></div></div>
+    <div class="kc" data-in="960"><div class="kh"><span class="no">4</span><span class="nm">생물 대멸종과<br>생물다양성</span></div><div class="rg">사라지고, 다시 늘어난 생물</div><svg id="s02-k4" viewBox="0 0 340 497"></svg></div>
   </div>
   <div class="fine">모식 그림 · 시대의 색은 이 수업 끝까지 같은 색</div>
 </section>
@@ -1644,21 +1638,31 @@ Deck.scene('s01',{steps:0,enter(c){c.o=s01build(c);s01draw(c.o,STILL()?50:0);if(
 /* s02 오늘의 키워드: k1 지층 속 화석(훑는 빛) · k2 시대 띠 고리와 시곗바늘 · k3 교과서 그림 I-4가 옆으로 흐름 · k4 해양 생물 과의 수 곡선을 따라가는 점 */
 function s02build(R){const q=s=>R.$?R.$(s):R.querySelector(s),o={};
   let sv=q('#s02-k1');clearEl(sv);let d=svgEl('defs',{},sv);
-  const L=['#C9AE84','#B08E5F','#D4BE97','#9C7A4E','#C2A273','#8A6A42'];let y=0;L.forEach((c,i)=>{const h=[62,48,70,46,60,60][i],w=(a)=>Array.from({length:12},(_,k)=>[k*32-4,a+6*Math.sin(k*.9+i*1.7)]);
+  const L=['#C9AE84','#B08E5F','#D4BE97','#9C7A4E','#C2A273','#8A6A42'];let y=0;L.forEach((c,i)=>{const h=[92,70,104,70,88,90][i],w=(a)=>Array.from({length:12},(_,k)=>[k*32-4,a+6*Math.sin(k*.9+i*1.7)]);
     svgEl('path',{d:smoothD(w(y))+' L352 '+(y+h+14)+' L-6 '+(y+h+14)+'Z',fill:c},sv);for(let k=0;k<16;k++)svgEl('ellipse',{cx:f1(rnd(i*31+k)*340),cy:f1(y+14+rnd(i*17+k*3)*(h-12)),rx:f1(2+3*rnd(k+i)),ry:f1(1.4+1.6*rnd(k*2+i)),fill:i%2?'#fff':'#5b4022','fill-opacity':.22},sv);y+=h;});
-  o.foss=[['img/I.1.1/p17_암모나이트.png',206,18,96,89],['img/I.1.1/p16_삼엽충.png',34,112,150,124],['img/I.1.1/w13_스트로마톨라이트_단면.jpg',204,232,104,82]].map((a,i)=>{const id='s02-cp'+i,cp=svgEl('clipPath',{id},d);svgEl('rect',{x:a[1],y:a[2],width:a[3],height:a[4],rx:i===2?14:0},cp);
+  o.foss=[['img/I.1.1/p17_암모나이트.png',190,218,118,109],['img/I.1.1/p16_삼엽충.png',24,300,158,130],['img/I.1.1/p15_고사리_화석.jpg',70,26,200,132]].map((a,i)=>{const id='s02-cp'+i,cp=svgEl('clipPath',{id},d);svgEl('rect',{x:a[1],y:a[2],width:a[3],height:a[4],rx:i===2?14:0},cp);
     return svgEl('image',{href:a[0],x:a[1],y:a[2],width:a[3],height:a[4],preserveAspectRatio:i===2?'xMidYMid slice':'xMidYMid meet','clip-path':i===2?'url(#'+id+')':'none'},sv);});
-  sv=q('#s02-k2');clearEl(sv);const cx=170,cy=165,r0=88,r1=140,arc=(a,b,c)=>{const P=(r,t)=>[cx+r*Math.sin(t),cy-r*Math.cos(t)],big=b-a>Math.PI?1:0,A=P(r1,a),B=P(r1,b),C=P(r0,b),D=P(r0,a);svgEl('path',{d:`M${f2(A[0])} ${f2(A[1])} A${r1} ${r1} 0 ${big} 1 ${f2(B[0])} ${f2(B[1])} L${f2(C[0])} ${f2(C[1])} A${r0} ${r0} 0 ${big} 0 ${f2(D[0])} ${f2(D[1])}Z`,fill:c,stroke:'#fff','stroke-width':2},sv);};
+  svgEl('path',{d:'M262 378L252 334M204 412L176 392',stroke:KT.ix,'stroke-width':3,'stroke-linecap':'round',fill:'none'},sv);
+  [['시상 화석',170,196,KT.fc],['표준 화석',256,418,KT.ix]].forEach(e=>txt(sv,e[1],e[2],e[0],Object.assign({'font-size':31,'font-weight':800,'text-anchor':'middle',fill:e[3]},halo('#F7EFE2',9))));
+  sv=q('#s02-k2');clearEl(sv);const cx=170,cy=256,r0=74,r1=120,arc=(a,b,c)=>{const P=(r,t)=>[cx+r*Math.sin(t),cy-r*Math.cos(t)],big=b-a>Math.PI?1:0,A=P(r1,a),B=P(r1,b),C=P(r0,b),D=P(r0,a);svgEl('path',{d:`M${f2(A[0])} ${f2(A[1])} A${r1} ${r1} 0 ${big} 1 ${f2(B[0])} ${f2(B[1])} L${f2(C[0])} ${f2(C[1])} A${r0} ${r0} 0 ${big} 0 ${f2(D[0])} ${f2(D[1])}Z`,fill:c,stroke:'#fff','stroke-width':2},sv);};
   let a=0;ERA.forEach(e=>{const b=a+e.w/100*TAU;arc(a,b,K[e.k]);a=b;});
-  svgEl('circle',{cx,cy,r:r0-10,fill:'#f5f5f7'},sv);o.hand=svgEl('line',{x1:cx,y1:cy,stroke:K.ink,'stroke-width':6,'stroke-linecap':'round'},sv);svgEl('circle',{cx,cy,r:10,fill:K.ink},sv);
-  sv=q('#s02-k3');clearEl(sv);o.pan=svgEl('g',{},sv);
+  svgEl('circle',{cx,cy,r:r0-10,fill:'#f5f5f7'},sv);
+  [['선캄브리아시대',170,430,170,380,170,398,KT.pc],['고생대',50,96,106,150,66,108,KT.pa],['중생대',126,46,143,135,132,58,KT.mz],['신생대',264,74,165,131,220,80,KT.cz]].forEach(e=>{svgEl('line',{x1:e[3],y1:e[4],x2:e[5],y2:e[6],stroke:e[7],'stroke-width':3,'stroke-linecap':'round'},sv);txt(sv,e[1],e[2],e[0],{'font-size':30,'font-weight':800,'text-anchor':'middle',fill:e[7]});});
+  o.hand=svgEl('line',{x1:cx,y1:cy,stroke:K.ink,'stroke-width':6,'stroke-linecap':'round'},sv);svgEl('circle',{cx,cy,r:10,fill:K.ink},sv);
+  sv=q('#s02-k3');clearEl(sv);d=svgEl('defs',{},sv);const c3=svgEl('clipPath',{id:'s02-c3'},d);svgEl('rect',{width:340,height:446,rx:16},c3);const g3=svgEl('g',{'clip-path':'url(#s02-c3)'},sv);svgEl('rect',{width:340,height:446,fill:'#fff'},g3);o.pan=svgEl('g',{},g3);
   /* 그림 I-4의 고생대(왼쪽 쪽)와 중생대(오른쪽 쪽) 부분 */
-  o.im=[['img/I.1.1/p16_선캄브리아시대와_고생대.jpg',0],['img/I.1.1/p17_중생대와_신생대.jpg',1]].map(p=>svgEl('image',{href:p[0],x:p[1]*560,y:-42,width:560,height:386},o.pan));
-  sv=q('#s02-k4');clearEl(sv);svgEl('rect',{width:340,height:330,fill:'#F7F7F9'},sv);const X=o.X=t=>22+(6.28-t)/6.28*300,Y=o.Y=v=>268-v/905*226;
-  eraBand(sv,{X,y:276,h:22,from:6.28,names:false});svgEl('path',{d:lineD(FAMS.map(p=>[X(p[0]),Y(p[1])])),fill:'none',stroke:K.fam,'stroke-width':4.5,'stroke-linejoin':'round'},sv);
+  o.im=[['img/I.1.1/p16_선캄브리아시대와_고생대.jpg',0],['img/I.1.1/p17_중생대와_신생대.jpg',1]].map(p=>svgEl('image',{href:p[0],x:p[1]*560,y:62,width:560,height:386},o.pan));
+  svgEl('path',{d:'M-10 0H350V62Q170 38 -10 62Z',fill:'#E3F0FD'},g3);svgEl('path',{d:'M-10 62Q170 38 350 62',fill:'none',stroke:K.ox,'stroke-width':7,'stroke-opacity':.55},g3);
+  svgEl('path',{d:'M24 80v25',stroke:'#c7c7cc','stroke-width':11,'stroke-linecap':'round'},g3);svgEl('path',{d:'M24 90v15',stroke:K.tp,'stroke-width':6,'stroke-linecap':'round'},g3);svgEl('circle',{cx:24,cy:110,r:10,fill:K.tp},g3);
+  [['산소와 오존층',170,35,'middle',KT.ox],['기온',44,112,'start',KT.tp]].forEach(e=>txt(g3,e[1],e[2],e[0],Object.assign({'font-size':30,'font-weight':800,'text-anchor':e[3],fill:e[4]},halo(e[0]==='기온'?'#fff':'#E3F0FD',6))));
+  txt(sv,170,486,'수륙 분포',{'font-size':30,'font-weight':800,'text-anchor':'middle',fill:KT.ld});
+  sv=q('#s02-k4');clearEl(sv);svgEl('rect',{width:340,height:497,fill:'#F7F7F9'},sv);const X=o.X=t=>22+(6.28-t)/6.28*300,Y=o.Y=v=>428-v/905*372;
+  eraBand(sv,{X,y:438,h:28,from:6.28,names:false});svgEl('path',{d:lineD(FAMS.map(p=>[X(p[0]),Y(p[1])])),fill:'none',stroke:K.fam,'stroke-width':4.5,'stroke-linejoin':'round'},sv);
+  svgEl('path',{d:'M178 96L278 156M222 366L207 '+f1(Y(251)+13),fill:'none',stroke:'#a1a1a6','stroke-width':3,'stroke-linecap':'round'},sv);
+  [['생물다양성',104,92,KT.fam],['생물 대멸종',244,398,KT.ex]].forEach(e=>txt(sv,e[1],e[2],e[0],{'font-size':30,'font-weight':800,'text-anchor':'middle',fill:e[3]}));
   EXT.forEach(e=>svgEl('circle',{cx:f1(X(e[0])),cy:f1(Y(e[1])),r:8,fill:K.ex,stroke:'#fff','stroke-width':2.5},sv));o.dot=svgEl('circle',{r:9,fill:'#0066cc',stroke:'#fff','stroke-width':3},sv);
   return o;}
-function s02draw(o,t){const u=(t*.09)%1,a=u*TAU;o.hand.setAttribute('x2',f1(170+72*Math.sin(a)));o.hand.setAttribute('y2',f1(165-72*Math.cos(a)));
+function s02draw(o,t){const u=(t*.09)%1,a=u*TAU;o.hand.setAttribute('x2',f1(170+58*Math.sin(a)));o.hand.setAttribute('y2',f1(256-58*Math.cos(a)));
   const s=.5-.5*Math.cos(t*.16);o.pan.setAttribute('transform','translate('+f1(-140-s*560)+' 0)');
   const g=6.28*(1-((t*.1)%1));o.dot.setAttribute('cx',f1(o.X(g)));o.dot.setAttribute('cy',f1(o.Y(atT(FAMS,g))));}
 s02draw(s02build(document),3.2);

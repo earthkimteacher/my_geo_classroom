@@ -181,21 +181,16 @@ html.print #s01 .hd{background:none}
   #s02 .rg{font-size:26px;font-weight:600;color:#5c5c61;line-height:1.35}
   #s02 .kc svg{width:100%;flex:1;min-height:0;display:block;border-radius:16px}
   #s02 .chev{display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:300;color:#aeaeb2}
-  #s02 .cps{display:flex;flex-wrap:wrap;gap:10px;min-height:102px;align-content:flex-start}
   </style>
   <div class="hd" data-in><div class="eb">학습 안내</div><h2>오늘의 키워드</h2></div>
   <div class="flowk">
-    <div class="kc" data-in="150"><div class="kh"><span class="no">1</span><span class="nm">지구시스템</span></div><div class="rg">큰 시스템 안의 작은 시스템</div><svg id="s02-k1" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip at">기권</span><span class="chip hy">수권</span><span class="chip ge">지권</span><span class="chip bi">생물권</span></div></div>
+    <div class="kc" data-in="150"><div class="kh"><span class="no">1</span><span class="nm">지구시스템</span></div><div class="rg">큰 시스템 안의 작은 시스템</div><svg id="s02-k1" viewBox="0 0 340 497"></svg></div>
     <div class="chev" data-in="300">›</div>
-    <div class="kc" data-in="420"><div class="kh"><span class="no">2</span><span class="nm">구성 요소의<br>층상 구조</span></div><div class="rg">층을 나누는 기준과 까닭</div><svg id="s02-k2" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip at">기권</span><span class="chip hy">해수</span><span class="chip ge">지권</span></div></div>
+    <div class="kc" data-in="420"><div class="kh"><span class="no">2</span><span class="nm">구성 요소의<br>층상 구조</span></div><div class="rg">층을 나누는 기준과 까닭</div><svg id="s02-k2" viewBox="0 0 340 497"></svg></div>
     <div class="chev" data-in="570">›</div>
-    <div class="kc" data-in="690"><div class="kh"><span class="no">3</span><span class="nm">물질 순환과<br>에너지 흐름</span></div><div class="rg">권역 사이를 도는 것</div><svg id="s02-k3" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip">물의 순환</span><span class="chip">탄소의 순환</span></div></div>
+    <div class="kc" data-in="690"><div class="kh"><span class="no">3</span><span class="nm">물질 순환과<br>에너지 흐름</span></div><div class="rg">권역 사이를 도는 것</div><svg id="s02-k3" viewBox="0 -78 340 497"></svg></div>
     <div class="chev" data-in="840">›</div>
-    <div class="kc" data-in="960"><div class="kh"><span class="no">4</span><span class="nm">상호작용과 균형</span></div><div class="rg">서로 영향을 주고받는 권역</div><svg id="s02-k4" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip">권역 사이의 변화</span><span class="chip">균형과 보전</span></div></div>
+    <div class="kc" data-in="960"><div class="kh"><span class="no">4</span><span class="nm">상호작용과 균형</span></div><div class="rg">서로 영향을 주고받는 권역</div><svg id="s02-k4" viewBox="0 -24 340 497"></svg></div>
   </div>
   <div class="fine">모식 그림 · 권역의 색은 이 수업 끝까지 같은 색</div>
 </section>
@@ -1921,33 +1916,39 @@ s01Draw(s01Build(document),4);
 Deck.scene('s01',{steps:0,enter(c){c.o=s01Build(c);s01Draw(c.o,4);if(!STILL())c.loop(t=>s01Draw(c.o,t+4));}});
 
 /* ─── s02 ─── */
-/* s02 오늘의 키워드: 네 칸의 작은 움직이는 그림. k1 태양 둘레를 도는 행성들과 지구 · k2 기권·해수 그래프와 지구 단면 · k3 물(파랑)과 탄소(검정)의 고리 · k4 네 권역과 오가는 알갱이 */
+/* s02 오늘의 키워드: 네 칸의 작은 움직이는 그림. k1 태양 둘레를 도는 행성들과 지구, 아래에 크게 본 지구와 네 권역의 이름 · k2 기권·해수 그래프와 지구 단면 · k3 물(파랑)과 탄소(검정)의 고리 · k4 네 권역과 오가는 알갱이 */
 function s02build(R){
   const q=s=>R.$?R.$(s):R.querySelector(s),o={};
   let sv=q('#s02-k1');clearEl(sv);let d=svgEl('defs',{},sv);
-  svgEl('rect',{width:340,height:330,rx:16,fill:PRINT?'#eef0f6':'#0B1230'},sv);if(!PRINT)stars(sv,46,5,340,330,{rmax:1.8});
+  svgEl('rect',{width:340,height:497,rx:16,fill:PRINT?'#eef0f6':'#0B1230'},sv);if(!PRINT)stars(sv,56,5,340,497,{rmax:1.8});
+  o.zm=[-1,1].map(()=>svgEl('line',{stroke:PRINT?'#9aa3bd':'#9BC8FF','stroke-opacity':.6,'stroke-width':2,'stroke-dasharray':'5 7'},sv));const big=sv;sv=svgEl('g',{transform:'translate(170 112) scale(.7) translate(-170 -165)'},big);
   grad(d,'s02-sun',[[0,'#FFF3B0'],[.4,'#FFD23E'],[1,'#FF9F0A']],{r:.6});svgEl('circle',{cx:170,cy:165,r:54,fill:'#FFD23E',opacity:.16},sv);svgEl('circle',{cx:170,cy:165,r:30,fill:'url(#s02-sun)'},sv);
   o.pl=[[58,.24,7,'#C9B8A0'],[86,.62,10,'#E9C27A'],[118,1,15,null],[150,1.88,9,'#D0704B']].map((p,i)=>{svgEl('ellipse',{cx:170,cy:165,rx:p[0],ry:p[0]*.86,fill:'none',stroke:PRINT?'#9aa3bd':'#fff','stroke-opacity':i===2?.75:.28,'stroke-width':i===2?2.6:1.6},sv);
     const g=svgEl('g',{},sv);if(p[3])svgEl('circle',{r:p[2],fill:p[3]},g);else{svgEl('circle',{r:p[2]+5,fill:'#5AC8FA',opacity:.35},g);svgEl('circle',{r:p[2],fill:'#1F7AE0'},g);svgEl('path',{d:'M-9 -7 Q-2 -13 4 -9 Q3 -2 -3 0 Q-9 3 -12 -1Z M3 4 Q9 2 11 6 Q8 12 2 12Z',fill:'#34B35F'},g);}return {g,p};});
+  {const g=svgEl('g',{transform:'translate(170 364)'},big),L='M-47 -36 Q-10 -68 21 -47 Q16 -10 -16 0 Q-47 16 -62 -5Z M16 21 Q47 10 57 31 Q42 62 10 62Z',cl=svgEl('clipPath',{id:'s02-ld'},d);svgEl('path',{d:L},cl);   // 크게 본 지구
+    svgEl('circle',{r:93,fill:'#5AC8FA','fill-opacity':PRINT?.3:.28},g);svgEl('circle',{r:78,fill:'#1F7AE0'},g);svgEl('path',{d:L,fill:'#B9824A'},g);const v=svgEl('g',{'clip-path':'url(#s02-ld)',fill:'#34B35F'},g);[[-34,-16,24,17],[2,-44,18,11],[42,46,20,14]].forEach(e=>svgEl('ellipse',{cx:e[0],cy:e[1],rx:e[2],ry:e[3]},v));
+    [['기권',298,268,226,298,'#A9E4FF',KT.at],['수권',296,446,222,360,'#9CC4FF',KT.hy],['지권',44,276,146,330,'#EDBE8A',KT.ge],['생물권',52,470,136,352,'#86E3A8',KT.bi]].forEach(e=>{svgEl('line',{x1:e[3],y1:e[4],x2:e[1]+(e[3]-e[1])*.28,y2:e[2]+(e[4]>e[2]?8:-28),stroke:PRINT?'#48484a':'#fff','stroke-width':2.5,'stroke-linecap':'round'},big);svgEl('circle',{cx:e[3],cy:e[4],r:4.5,fill:PRINT?'#48484a':'#fff'},big);txt(big,e[1],e[2],e[0],{'font-size':30,'font-weight':800,'text-anchor':'middle',fill:PRINT?e[6]:e[5]});});}
   sv=q('#s02-k2');clearEl(sv);
-  o.a=ATMgraph(sv,'s02-a',{x:4,y:8,w:106,h:314,names:false,axis:false,cw:6});o.s=SEAgraph(sv,'s02-s',{x:117,y:8,w:106,h:314,names:false,axis:false,cw:6});
-  d=svgEl('defs',{},sv);const cp=svgEl('clipPath',{id:'s02-cp'},d);svgEl('rect',{x:230,y:8,width:106,height:314,rx:14},cp);const w=svgEl('g',{'clip-path':'url(#s02-cp)'},sv);
-  svgEl('rect',{x:230,y:8,width:106,height:314,fill:'#2A1E1A'},w);[[314,'#8A5A33'],[310,'#B4532A'],[171,'#F08A2E'],[63,'#FFE08A']].forEach(c=>svgEl('circle',{cx:283,cy:324,r:c[0],fill:c[1]},w));
+  o.a=ATMgraph(sv,'s02-a',{x:4,y:6,w:106,h:430,names:false,axis:false,cw:6});o.s=SEAgraph(sv,'s02-s',{x:117,y:6,w:106,h:430,names:false,axis:false,cw:6});
+  d=svgEl('defs',{},sv);const cp=svgEl('clipPath',{id:'s02-cp'},d);svgEl('rect',{x:230,y:6,width:106,height:430,rx:14},cp);const w=svgEl('g',{'clip-path':'url(#s02-cp)'},sv);
+  svgEl('rect',{x:230,y:6,width:106,height:430,fill:'#2A1E1A'},w);[[430,'#8A5A33'],[425,'#B4532A'],[234,'#F08A2E'],[86,'#FFE08A']].forEach(c=>svgEl('circle',{cx:283,cy:438,r:c[0],fill:c[1]},w));
+  [['기권',57,KT.at],['해수',170,KT.hy],['지권',283,KT.ge]].forEach(e=>txt(sv,e[1],480,e[0],{'font-size':30,'font-weight':800,'text-anchor':'middle',fill:e[2]}));
   sv=q('#s02-k3');clearEl(sv);d=svgEl('defs',{},sv);
   const ring=(cx,cy,r,col)=>svgEl('circle',{cx,cy,r,fill:'none',stroke:col,'stroke-width':26,'stroke-opacity':.18},sv);
-  ring(118,120,82,K.hy);ring(222,208,82,'#2b2b2e');
+  ring(110,70,92,K.hy);ring(230,232,92,'#2b2b2e');
   o.w=Array.from({length:14},()=>svgEl('circle',{r:7,fill:K.hy,stroke:'#fff','stroke-width':2},sv));o.c=Array.from({length:14},()=>svgEl('circle',{r:7,fill:'#2b2b2e',stroke:'#fff','stroke-width':2},sv));
-  txt(sv,118,130,'물',{'font-size':32,'font-weight':800,'text-anchor':'middle',fill:KT.hy});txt(sv,222,218,'탄소',{'font-size':32,'font-weight':800,'text-anchor':'middle',fill:'#2b2b2e'});
+  [['물의',110,62,KT.hy],['순환',110,100,KT.hy],['탄소의',230,224,'#2b2b2e'],['순환',230,262,'#2b2b2e']].forEach(e=>txt(sv,e[1],e[2],e[0],{'font-size':31,'font-weight':800,'text-anchor':'middle',fill:e[3]}));
   sv=q('#s02-k4');clearEl(sv);const N=o.N=[[170,62,'기권',K.at,'#073B52'],[284,250,'수권',K.hy,'#fff'],[56,250,'지권',K.ge,'#fff'],[170,186,'생물권',K.bi,'#fff']];
   o.ln=[[0,1],[1,2],[2,0],[0,3],[1,3],[2,3]].map(e=>{const a=N[e[0]],b=N[e[1]];svgEl('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#c7c7cc','stroke-width':5},sv);return [a,b];});
   o.dt=o.ln.flatMap((e,i)=>[0,1].map(k=>({e,k,ph:rnd(i*2+k),c:svgEl('circle',{r:7,stroke:'#fff','stroke-width':2,fill:e[k][3]},sv)})));
   N.forEach(n=>{svgEl('circle',{cx:n[0],cy:n[1],r:46,fill:n[3],stroke:'#fff','stroke-width':5},sv);txt(sv,n[0],n[1]+10,n[2],{'font-size':28,'font-weight':800,'text-anchor':'middle',fill:n[4]});});
+  svgEl('line',{x1:170,y1:264,x2:170,y2:340,stroke:'#8e8e93','stroke-width':2.5,'stroke-linecap':'round'},sv);[['권역 사이의 변화',374],['균형과 보전',424]].forEach(e=>txt(sv,170,e[1],e[0],{'font-size':30,'font-weight':800,'text-anchor':'middle',fill:'#1d1d1f'}));
   return o;}
 function s02draw(o,t){
-  o.pl.forEach((e,i)=>{const a=-t*.5/e.p[1]+i*1.9+.4;e.g.setAttribute('transform','translate('+f1(170+e.p[0]*Math.cos(a))+' '+f1(165+e.p[0]*.86*Math.sin(a))+')');});
+  o.pl.forEach((e,i)=>{const a=-t*.5/e.p[1]+i*1.9+.4;e.g.setAttribute('transform','translate('+f1(170+e.p[0]*Math.cos(a))+' '+f1(165+e.p[0]*.86*Math.sin(a))+')');if(i===2)o.zm.forEach((l,j)=>{const m=j?1:-1;l.setAttribute('x1',f1(170+82.6*Math.cos(a)+m*11));l.setAttribute('y1',f1(112+71*Math.sin(a)));l.setAttribute('x2',170+m*78);l.setAttribute('y2',330);});});
   const u=.5-.5*Math.cos(t*.55);o.a.dot(lerp(1,112,u));o.s.dot(lerp(.03,.95,u));
-  o.w.forEach((c,i)=>{const a=i/14*TAU+t*.45;c.setAttribute('cx',f1(118+82*Math.cos(a)));c.setAttribute('cy',f1(120+82*Math.sin(a)));});
-  o.c.forEach((c,i)=>{const a=i/14*TAU-t*.45;c.setAttribute('cx',f1(222+82*Math.cos(a)));c.setAttribute('cy',f1(208+82*Math.sin(a)));});
+  o.w.forEach((c,i)=>{const a=i/14*TAU+t*.45;c.setAttribute('cx',f1(110+92*Math.cos(a)));c.setAttribute('cy',f1(70+92*Math.sin(a)));});
+  o.c.forEach((c,i)=>{const a=i/14*TAU-t*.45;c.setAttribute('cx',f1(230+92*Math.cos(a)));c.setAttribute('cy',f1(232+92*Math.sin(a)));});
   o.dt.forEach(e=>{const u2=((e.ph+t*.22)%1),a=e.e[e.k],b=e.e[1-e.k],L=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/L*8,ny=(b[0]-a[0])/L*8;e.c.setAttribute('cx',f1(lerp(a[0],b[0],u2)+nx));e.c.setAttribute('cy',f1(lerp(a[1],b[1],u2)+ny));});}
 s02draw(s02build(document),2.2);
 Deck.scene('s02',{steps:0,enter(c){c.o=s02build(c);s02draw(c.o,2.2);if(!STILL())c.loop(t=>s02draw(c.o,t+2.2));}});

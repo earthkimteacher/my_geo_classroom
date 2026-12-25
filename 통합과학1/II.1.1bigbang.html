@@ -52,10 +52,6 @@
 /* 장면 안 이름표(HTML): 어두운 알약 / 밝은 알약 */
 .lab{position:absolute;display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:9999px;background:rgba(18,18,20,.78);color:#fff;font-size:28px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;z-index:3}
 .lab.w{background:rgba(255,255,255,.94);color:#1d1d1f;box-shadow:0 4px 16px rgba(0,0,0,.18)}
-/* 칩(개념 이름 알약, HTML): .chip + 색(.qk .el .pr .nt .he .lt) — 같은 개념은 수업 끝까지 같은 색 칩 */
-.chip{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:9999px;font-size:26px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;background:#f0f0f3;color:#1d1d1f}
-.chip.qk{background:#F0E2FF;color:#7B3FB5} .chip.el{background:#DBEAFF;color:#005BB8} .chip.pr{background:#FFE0DC;color:#C9251B}
-.chip.nt{background:#ECECEF;color:#3a3a3c} .chip.he{background:#FFE7C2;color:#B25000} .chip.lt{background:#FFF1BF;color:#8A6500}
 /* 큰 숫자 */
 .big-n{font-size:120px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .big-u{font-size:44px;font-weight:700;letter-spacing:-.01em}
@@ -147,7 +143,7 @@ html.print text[paint-order="stroke"]{stroke:none}
 </section>
 
 <!-- ═══ s02 ═══ -->
-<section class="slide" id="s02" data-tile="parchment" data-title="오늘의 키워드" data-notes="이 단원에서 배울 개념이 이어지는 흐름입니다. ① 스펙트럼: 빛을 프리즘에 통과시키면 파장에 따라 나뉜 띠가 나타납니다. 연속 스펙트럼, 방출 스펙트럼, 흡수 스펙트럼 세 가지를 구분하고, 원소마다 선의 위치가 고유하다는 것을 배웁니다. ② 우주의 구성 원소: 별빛의 스펙트럼에 나타난 검은 선(흡수선)의 위치를 분석해, 우주를 구성하는 주요 원소가 수소와 헬륨임을 알아냅니다. ③ 빅뱅 우주론: 우주에 수소와 헬륨이 많은 까닭을 설명하는 이론 — 약 138억 년 전 한 점에서 시작한 우주가 팽창하며 식어 왔습니다(그림: 은하들이 서로 멀어짐, 뒤의 모눈은 공간 자체가 늘어남을 나타냄). ④ 초기 우주의 원소 생성: 빅뱅 직후 쿼크와 전자 → 양성자와 중성자 → 빅뱅 후 약 3분까지 헬륨 원자핵 → 약 38만 년 후 수소 원자와 헬륨 원자가 만들어진 과정. ②칸의 수소·헬륨과 ④칸의 수소 원자·헬륨 원자는 같은 색 칩입니다 — 별빛에서 찾은 원소가 초기 우주에서 만들어졌다는 흐름. 입자의 색(쿼크 보라, 전자 파랑, 양성자 빨강, 중성자 회색, 헬륨 주황)은 교과서 그림 II-7과 같고 이 수업 끝까지 같습니다. 스펙트럼 선의 위치는 실제 파장이고, 입자의 크기는 실제 비율과 다릅니다.">
+<section class="slide" id="s02" data-tile="parchment" data-title="오늘의 키워드" data-notes="이 단원에서 배울 개념이 이어지는 흐름입니다. ① 스펙트럼: 빛을 프리즘에 통과시키면 파장에 따라 나뉜 띠가 나타납니다. 연속 스펙트럼, 방출 스펙트럼, 흡수 스펙트럼 세 가지를 구분하고, 원소마다 선의 위치가 고유하다는 것을 배웁니다. ② 우주의 구성 원소: 별빛의 스펙트럼에 나타난 검은 선(흡수선)의 위치를 분석해, 우주를 구성하는 주요 원소가 수소와 헬륨임을 알아냅니다. ③ 빅뱅 우주론: 우주에 수소와 헬륨이 많은 까닭을 설명하는 이론 — 약 138억 년 전 한 점에서 시작한 우주가 팽창하며 식어 왔습니다(그림: 은하들이 서로 멀어짐, 뒤의 모눈은 공간 자체가 늘어남을 나타냄). ④ 초기 우주의 원소 생성: 빅뱅 직후 쿼크와 전자 → 양성자와 중성자 → 빅뱅 후 약 3분까지 헬륨 원자핵 → 약 38만 년 후 수소 원자와 헬륨 원자가 만들어진 과정. ②칸의 수소·헬륨과 ④칸의 수소 원자·헬륨 원자는 이름의 색이 같습니다 — 별빛에서 찾은 원소가 초기 우주에서 만들어졌다는 흐름. 입자의 색(쿼크 보라, 전자 파랑, 양성자 빨강, 중성자 회색, 헬륨 주황)은 교과서 그림 II-7과 같고 이 수업 끝까지 같습니다. 스펙트럼 선의 위치는 실제 파장이고, 입자의 크기는 실제 비율과 다릅니다.">
   <style>
   #s02 .k-card{position:absolute;top:250px;height:740px;border-radius:22px;background:#fff;padding:26px 24px;display:flex;flex-direction:column;z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.07)}
   #s02 .k-hd{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
@@ -155,11 +151,10 @@ html.print text[paint-order="stroke"]{stroke:none}
   #s02 .k-sub{margin-top:10px;font-size:26px;font-weight:600;color:var(--t2);line-height:1.3;letter-spacing:-.02em;white-space:nowrap}
   #s02 .k-fig{display:block;margin-top:18px;border-radius:16px;flex:none}
   #s02 .k-dn{text-align:center;font-size:28px;font-weight:800;color:#aeaeb2;line-height:38px}
-  #s02 .k-chips{display:flex;justify-content:center;gap:12px}
   #s02 .k-st{display:flex;align-items:center;gap:14px;height:114px;border-radius:16px;background:#f5f5f7;padding:0 14px}
   #s02 .k-st svg{flex:none;width:150px;height:100px}
-  #s02 .k-st .cc{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-  #s02 .k-st .chip{height:42px;font-size:25px;padding:0 15px}
+  #s02 .k-st .cc{display:flex;flex-direction:column;gap:2px;font-size:30px;font-weight:800;line-height:1.35;letter-spacing:-.02em;white-space:nowrap}
+  #s02 .cc .qk{color:#7B3FB5} #s02 .cc .el{color:#005BB8} #s02 .cc .pr{color:#C9251B} #s02 .cc .nt{color:#5c5c61} #s02 .cc .he{color:#B25000}
   #s02 .k-chain{margin-top:18px;display:flex;flex-direction:column}
   #s02 .k-chain .k-dn{line-height:36px}
   #s02 .k-gt{position:absolute;top:574px;width:52px;text-align:center;font-size:72px;font-weight:300;line-height:92px;color:#aeaeb2;z-index:3}
@@ -177,9 +172,7 @@ html.print text[paint-order="stroke"]{stroke:none}
   <div class="k-card" style="left:532px;width:360px" data-in="600">
     <div class="k-hd"><span class="k-no">2</span>우주의 구성 원소</div>
     <div class="k-sub">별빛의 스펙트럼 분석</div>
-    <svg class="k-fig" id="s02-f2" viewBox="0 0 312 480" width="312" height="480"></svg>
-    <div class="k-dn" style="margin-top:8px">↓</div>
-    <div class="k-chips" style="margin-top:6px"><span class="chip pr">수소</span><span class="chip he">헬륨</span></div>
+    <svg class="k-fig" id="s02-f2" viewBox="0 0 312 572" width="312" height="572"></svg>
   </div>
   <div class="k-gt" style="left:892px" data-in="850" data-fx="fade">›</div>
 
@@ -194,13 +187,13 @@ html.print text[paint-order="stroke"]{stroke:none}
     <div class="k-hd"><span class="k-no">4</span>초기 우주의 원소 생성</div>
     <div class="k-sub">빅뱅 후 약 3분 · 약 38만 년</div>
     <div class="k-chain">
-      <div class="k-st"><svg id="s02-p1" viewBox="0 0 150 100"></svg><div class="cc"><span class="chip qk">쿼크</span><span class="chip el">전자</span></div></div>
+      <div class="k-st"><svg id="s02-p1" viewBox="0 0 150 100"></svg><div class="cc"><span class="qk">쿼크</span><span class="el">전자</span></div></div>
       <div class="k-dn">↓</div>
-      <div class="k-st"><svg id="s02-p2" viewBox="0 0 150 100"></svg><div class="cc"><span class="chip pr">양성자</span><span class="chip nt">중성자</span></div></div>
+      <div class="k-st"><svg id="s02-p2" viewBox="0 0 150 100"></svg><div class="cc"><span class="pr">양성자</span><span class="nt">중성자</span></div></div>
       <div class="k-dn">↓</div>
-      <div class="k-st"><svg id="s02-p3" viewBox="0 0 150 100"></svg><div class="cc"><span class="chip he">헬륨 원자핵</span></div></div>
+      <div class="k-st"><svg id="s02-p3" viewBox="0 0 150 100"></svg><div class="cc"><span class="he">헬륨 원자핵</span></div></div>
       <div class="k-dn">↓</div>
-      <div class="k-st"><svg id="s02-p4" viewBox="0 0 150 100"></svg><div class="cc"><span class="chip pr">수소 원자</span><span class="chip he">헬륨 원자</span></div></div>
+      <div class="k-st"><svg id="s02-p4" viewBox="0 0 150 100"></svg><div class="cc"><span class="pr">수소 원자</span><span class="he">헬륨 원자</span></div></div>
     </div>
   </div>
   <div class="fine">입자의 색은 이 수업 끝까지 같은 입자의 색(교과서 그림 II-7과 같음)</div>
@@ -1061,13 +1054,14 @@ function s02build(R){
     const y=150+i*142,bd=s01band(a,20,y,272,68,{id:'s02-b'+i,kind:b[0],lines:b[1],lw:5,rx:6,stroke:'rgba(255,255,255,.28)'});
     txt(a,20,y+102,b[2],{'font-size':26,'font-weight':800,fill:'#fff'});return bd;});
   // ② 우주의 구성 원소: 별빛 → 흡수선이 있는 스펙트럼 → 수소(빨강 표시)·헬륨(주황 표시)
-  const b=q('#s02-f2');clearEl(b);svgEl('rect',{width:312,height:480,rx:16,fill:BG},b);
+  const b=q('#s02-f2');clearEl(b);svgEl('rect',{width:312,height:572,rx:16,fill:BG},b);
   const db=svgEl('defs',{},b);grad(db,'s02-sg',[[0,'#FFF3C2',.75],[.45,'#FFD27A',.22],[1,'#FFD27A',0]],{r:.5});grad(db,'s02-sc',[[0,'#FFFDF2'],[.6,'#FFE08A'],[1,'#FFB23A']],{cx:.42,cy:.4,r:.7});
   stars(b,30,91,312,290,{rmax:1.8});
   o.glow=svgEl('circle',{cx:156,cy:122,r:108,fill:'url(#s02-sg)'},b);svgEl('circle',{cx:156,cy:122,r:46,fill:'url(#s02-sc)'},b);
-  o.rays=[-2,-1,0,1,2].map(i=>svgEl('line',{x1:f1(156+i*14),y1:f1(178-Math.abs(i)*3),x2:f1(156+i*56),y2:338,stroke:'#FFF6D6','stroke-opacity':.85,'stroke-width':3,'stroke-linecap':'round','stroke-dasharray':'12 14'},b));
-  o.b2=s01band(b,20,346,272,74,{id:'s02-bs',kind:'abs',lines:S01NM.H.concat(S01NM.He),lw:4.4,rx:6,stroke:'rgba(255,255,255,.28)'});
-  [['H',K.pr],['He',K.he]].forEach(e=>S01NM[e[0]].forEach(L=>{const x=o.b2.X(L[0]);svgEl('polygon',{points:f1(x)+',428 '+f1(x-7)+',446 '+f1(x+7)+',446',fill:e[1]},b);}));
+  o.rays=[-2,-1,0,1,2].map(i=>svgEl('line',{x1:f1(156+i*14),y1:f1(178-Math.abs(i)*3),x2:f1(156+i*56),y2:366,stroke:'#FFF6D6','stroke-opacity':.85,'stroke-width':3,'stroke-linecap':'round','stroke-dasharray':'12 14'},b));
+  o.b2=s01band(b,20,374,272,74,{id:'s02-bs',kind:'abs',lines:S01NM.H.concat(S01NM.He),lw:4.4,rx:6,stroke:'rgba(255,255,255,.28)'});
+  [['H',K.pr],['He',K.he]].forEach(e=>S01NM[e[0]].forEach(L=>{const x=o.b2.X(L[0]);svgEl('polygon',{points:f1(x)+',456 '+f1(x-7)+',474 '+f1(x+7)+',474',fill:e[1]},b);}));
+  [['수소',90,'#FF8A80'],['헬륨',222,'#FFB75E']].forEach((e,i)=>{svgEl('polygon',{points:(e[1]-46)+',508 '+(e[1]-57)+',528 '+(e[1]-35)+',528',fill:[K.pr,K.he][i]},b);txt(b,e[1]+14,530,e[0],{'font-size':32,'font-weight':800,fill:e[2],'text-anchor':'middle'});});
   // ③ 빅뱅 우주론: 은하들이 서로 멀어짐(공간을 나타내는 모눈도 함께 늘어남, 은하 자체의 크기는 그대로)
   const c3=q('#s02-f3');clearEl(c3);const dc=svgEl('defs',{},c3);
   svgEl('rect',{width:332,height:572,rx:16},svgEl('clipPath',{id:'s02-gc'},dc));grad(dc,'s02-gal',[[0,'#fff',.95],[.3,'#DCE6FF',.55],[1,'#9FB6FF',0]],{r:.5});

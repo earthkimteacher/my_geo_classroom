@@ -53,10 +53,6 @@
 /* 장면 안 이름표(HTML): 어두운 알약 / 밝은 알약 */
 .lab{position:absolute;display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:9999px;background:rgba(18,18,20,.78);color:#fff;font-size:28px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;z-index:3}
 .lab.w{background:rgba(255,255,255,.94);color:#1d1d1f;box-shadow:0 4px 16px rgba(0,0,0,.18)}
-/* 칩(개념 이름 알약, HTML): .chip + 색(.pr .nt .el .he .gv .ps .bb .sf .sn) — 같은 개념은 수업 끝까지 같은 색 칩 */
-.chip{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:9999px;font-size:26px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;background:#f0f0f3;color:#1d1d1f}
-.chip.pr{background:#FFE0DC;color:#C9251B} .chip.nt{background:#ECECEF;color:#3a3a3c} .chip.el{background:#DBEAFF;color:#005BB8} .chip.he{background:#FFE7C2;color:#B25000} .chip.gv{background:#D5F4E5;color:#157F4A}
-.chip.ps{background:#FFE0F0;color:#B8357A} .chip.bb{background:#D9F3FF;color:#0A7EA4} .chip.sf{background:#FFF1BF;color:#8A6500} .chip.sn{background:#F0E2FF;color:#7B3FB5}
 /* 큰 숫자 */
 .big-n{font-size:120px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .big-u{font-size:44px;font-weight:700;letter-spacing:-.01em}
@@ -146,18 +142,13 @@ html.print text[paint-order="stroke"]{stroke:none}
 </section>
 
 <!-- ═══ s02 ═══ -->
-<section class="slide" id="s02" data-tile="parchment" data-title="오늘의 키워드" data-notes="이 단원에서 배울 개념이 이어지는 흐름입니다. ① 별의 탄생: 우주 공간의 성간 물질이 모여 성운을 이루고, 성운 속에서 물질이 중력으로 모여 원시별이 되며, 중심부 온도가 충분히 높아지면 수소 핵융합 반응이 시작되어 스스로 빛나는 별이 됩니다. ② 별의 진화와 원소의 생성: 별 내부의 핵융합 반응으로 헬륨, 탄소부터 철까지 만들어지고(별의 질량에 따라 만들어지는 원소가 다름), 철보다 무거운 금과 같은 원소는 초신성 폭발 과정에서 만들어집니다. 그림의 별 단면은 바깥에서 안으로 갈수록 무거운 원소의 층입니다. ③ 태양계와 지구의 형성: 약 50억 년 전 태양계 성운이 회전하며 수축해 원시 태양과 납작한 원시 원반이 만들어졌고, 원반에서 행성이 만들어졌습니다. ④ 원소의 유래: 지구와 생명체를 이루는 원소가 어디에서 왔는지 — 수소는 빅뱅(초기 우주), 탄소·산소·철 등은 별 내부의 핵융합, 철보다 무거운 원소는 초신성 폭발 — 를 정리하고, 지구와 생명체의 역사가 우주 역사의 일부임을 이해합니다. 흐름: 별이 태어나고(①) → 별이 살고 죽으며 원소를 만들고(②) → 그 원소로 태양계와 지구가 만들어지고(③) → 그래서 우리 주변의 원소는 우주에서 왔다(④). ②칸의 칩과 ④칸의 칩은 같은 색입니다 — 금색은 별 내부의 핵융합, 보라는 초신성 폭발, 하늘색은 빅뱅에서 만들어진 원소이고, 이 색은 수업 끝까지 같습니다. 그림은 모두 모식 그림으로 크기와 시간은 실제 비율과 다릅니다.">
+<section class="slide" id="s02" data-tile="parchment" data-title="오늘의 키워드" data-notes="이 단원에서 배울 개념이 이어지는 흐름입니다. ① 별의 탄생: 우주 공간의 성간 물질이 모여 성운을 이루고, 성운 속에서 물질이 중력으로 모여 원시별이 되며, 중심부 온도가 충분히 높아지면 수소 핵융합 반응이 시작되어 스스로 빛나는 별이 됩니다. ② 별의 진화와 원소의 생성: 별 내부의 핵융합 반응으로 헬륨, 탄소부터 철까지 만들어지고(별의 질량에 따라 만들어지는 원소가 다름), 철보다 무거운 금과 같은 원소는 초신성 폭발 과정에서 만들어집니다. 그림의 별 단면은 바깥에서 안으로 갈수록 무거운 원소의 층입니다. ③ 태양계와 지구의 형성: 약 50억 년 전 태양계 성운이 회전하며 수축해 원시 태양과 납작한 원시 원반이 만들어졌고, 원반에서 행성이 만들어졌습니다. ④ 원소의 유래: 지구와 생명체를 이루는 원소가 어디에서 왔는지 — 수소는 빅뱅(초기 우주), 탄소·산소·철 등은 별 내부의 핵융합, 철보다 무거운 원소는 초신성 폭발 — 를 정리하고, 지구와 생명체의 역사가 우주 역사의 일부임을 이해합니다. 흐름: 별이 태어나고(①) → 별이 살고 죽으며 원소를 만들고(②) → 그 원소로 태양계와 지구가 만들어지고(③) → 그래서 우리 주변의 원소는 우주에서 왔다(④). ②칸과 ④칸에 적은 이름은 같은 색입니다 — 금색은 별 내부의 핵융합, 보라는 초신성 폭발, 하늘색은 빅뱅에서 만들어진 원소이고, 이 색은 수업 끝까지 같습니다. 그림은 모두 모식 그림으로 크기와 시간은 실제 비율과 다릅니다.">
   <style>
   #s02 .k-card{position:absolute;top:250px;height:740px;border-radius:22px;background:#fff;padding:26px 24px;display:flex;flex-direction:column;z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.07)}
   #s02 .k-hd{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
   #s02 .k-no{flex:none;width:48px;height:48px;border-radius:50%;background:var(--act);color:#fff;font-size:28px;font-weight:800;display:grid;place-items:center;letter-spacing:0}
   #s02 .k-sub{margin-top:10px;font-size:26px;font-weight:600;color:var(--t2);line-height:1.3;letter-spacing:-.02em;white-space:nowrap}
   #s02 .k-fig{display:block;margin-top:18px;border-radius:16px;flex:none}
-  #s02 .k-two{display:grid;grid-template-columns:1fr 1fr;justify-items:center;align-items:center}
-  #s02 .k-two>div{display:flex;gap:10px}
-  #s02 .k-dn{text-align:center;font-size:28px;font-weight:800;color:#aeaeb2;line-height:38px}
-  #s02 .k-col{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
-  #s02 .k-col .chip{height:42px;font-size:25px;padding:0 15px}
   #s02 .k-gt{position:absolute;top:574px;width:52px;text-align:center;font-size:72px;font-weight:300;line-height:92px;color:#aeaeb2;z-index:3}
   html.print #s02 .k-card{background:#f5f5f7;box-shadow:none}
   </style>
@@ -173,9 +164,7 @@ html.print text[paint-order="stroke"]{stroke:none}
   <div class="k-card" style="left:476px;width:484px" data-in="600">
     <div class="k-hd"><span class="k-no">2</span>별의 진화와 원소의 생성</div>
     <div class="k-sub">핵융합 반응 · 초신성 폭발</div>
-    <svg class="k-fig" id="s02-f2" viewBox="0 0 436 480" width="436" height="480"></svg>
-    <div class="k-two k-dn" style="margin-top:8px"><span>↓</span><span>↓</span></div>
-    <div class="k-two" style="margin-top:6px"><div><span class="chip sf">탄소</span><span class="chip sf">철</span></div><div><span class="chip sn">금</span></div></div>
+    <svg class="k-fig" id="s02-f2" viewBox="0 0 436 572" width="436" height="572"></svg>
   </div>
   <div class="k-gt" style="left:960px" data-in="850" data-fx="fade">›</div>
 
@@ -189,8 +178,7 @@ html.print text[paint-order="stroke"]{stroke:none}
   <div class="k-card" style="left:1504px;width:296px" data-in="1400">
     <div class="k-hd"><span class="k-no">4</span>원소의 유래</div>
     <div class="k-sub">우주 역사의 일부</div>
-    <div class="k-col"><span class="chip bb">빅뱅</span><span class="chip sf">별 내부의 핵융합</span><span class="chip sn">초신성 폭발</span></div>
-    <svg class="k-fig" id="s02-f4" viewBox="0 0 248 412" width="248" height="412" style="margin-top:12px"></svg>
+    <svg class="k-fig" id="s02-f4" viewBox="0 -160 248 572" width="248" height="572"></svg>
   </div>
   <div class="fine">색은 이 수업 끝까지 같은 뜻(하늘색 = 빅뱅, 금색 = 별 내부의 핵융합, 보라 = 초신성 폭발)</div>
 </section>
@@ -1246,7 +1234,7 @@ Deck.scene('s01',{enter(c){
 
 /* ─── s02 ─── */
 /* s02 오늘의 키워드: 개념 흐름 한 장 — 별의 탄생 › 별의 진화와 원소의 생성 › 태양계와 지구의 형성 › 원소의 유래. 칸마다 작은 그림이 조금씩 움직임.
-   ①은 자연스러운 색(성운·별빛), ②·④의 칩·알갱이는 원소가 만들어진 곳의 색(bb·sf·sn). 초신성 그림은 s01nova, 별 속 층의 색은 S01.ON */
+   ①은 자연스러운 색(성운·별빛), ②·④의 이름·알갱이는 원소가 만들어진 곳의 색(bb·sf·sn). 초신성 그림은 s01nova, 별 속 층의 색은 S01.ON */
 function s02build(R){
   const q=s=>R.$?R.$(s):R.querySelector(s),o={},BG='#0E1326';
   const soft=(d,id,col,a)=>grad(d,id,[[0,col,a],[.55,col,a*.42],[1,col,0]],{r:.5});
@@ -1269,12 +1257,15 @@ function s02build(R){
   o.sg=svgEl('circle',{cx:128,cy:470,r:72,fill:'url(#s02-sg)'},a);o.sk=spikes(a,128,470,50);svgEl('circle',{cx:128,cy:470,r:14,fill:'#FFFBEA'},a);
   lab(a,128,556,'별');
   // ② 별의 진화와 원소의 생성: 별의 단면(바깥 → 안으로 갈수록 무거운 원소의 층)과 초신성 폭발
-  const b=q('#s02-f2');clearEl(b);svgEl('rect',{width:436,height:480,rx:16,fill:BG},b);const db=svgEl('defs',{},b);
-  stars(b,34,57,436,480,{rmax:1.6});
-  soft(db,'s02-og','#FF5A36',.5);o.og=svgEl('circle',{cx:112,cy:210,r:134,fill:'url(#s02-og)'},b);
-  o.on=[1,.8,.63,.47,.32,.17].map((k,i)=>svgEl('circle',{cx:112,cy:210,r:f1(96*k),fill:S01.ON[i],stroke:'#5A1A10','stroke-opacity':.3,'stroke-width':1.2},b));
-  o.nv=s01nova(b,db,'s02-nv',326,210,.62);
-  lab(b,112,432,'핵융합 반응');lab(b,326,432,'초신성 폭발');
+  const b=q('#s02-f2');clearEl(b);svgEl('rect',{width:436,height:572,rx:16,fill:BG},b);const db=svgEl('defs',{},b);
+  stars(b,34,57,436,572,{rmax:1.6});
+  soft(db,'s02-og','#FF5A36',.5);o.og=svgEl('circle',{cx:112,cy:230,r:134,fill:'url(#s02-og)'},b);
+  o.on=[1,.8,.63,.47,.32,.17].map((k,i)=>svgEl('circle',{cx:112,cy:230,r:f1(96*k),fill:S01.ON[i],stroke:'#5A1A10','stroke-opacity':.3,'stroke-width':1.2},b));
+  o.nv=s01nova(b,db,'s02-nv',326,230,.62);
+  lab(b,112,84,'핵융합 반응');lab(b,326,84,'초신성 폭발');
+  // 만들어지는 원소의 이름: 그 층에서 지시선으로(탄소 = 가운데 층, 철 = 중심, 금 = 초신성)
+  const el=(x,y,s,c,x1,y1)=>{const g=svgEl('g',{},b);svgEl('line',{x1,y1,x2:x,y2:y-40,stroke:'#fff','stroke-width':2.5,'stroke-linecap':'round'},g);svgEl('circle',{cx:x1,cy:y1,r:4.5,fill:'#fff'},g);txt(g,x,y,s,{'font-size':34,'font-weight':800,fill:c,'text-anchor':'middle'});return g;};
+  o.nm=[el(62,452,'탄소','#FFD54A',76,268),el(162,452,'철','#FFD54A',112,230)];o.gd=el(326,452,'금','#D9A8FF',326,300);
   // ③ 태양계와 지구의 형성: 원시 원반 → 행성(안쪽일수록 빠르게 돎)
   const c3=q('#s02-f3');clearEl(c3);svgEl('rect',{width:392,height:572,rx:16,fill:BG},c3);const dc=svgEl('defs',{},c3);
   stars(c3,40,77,392,572,{rmax:1.6});
@@ -1293,8 +1284,9 @@ function s02build(R){
   o.pl=[[58,5.5,'#D6C4B0'],[94,7,'#7FB2FF'],[136,13,'#E8BE8A'],[178,10.5,'#A8DCEC']].map((p,i)=>({e:svgEl('circle',{r:p[1],fill:p[2]},o.pf),a:p[0],th:rnd(i*13+7)*TAU,front:true}));
   lab(c3,196,536,'행성');
   // ④ 원소의 유래: 빅뱅·별 내부의 핵융합·초신성 폭발에서 만들어진 원소가 지구와 사람으로
-  const e4=q('#s02-f4');clearEl(e4);svgEl('rect',{width:248,height:412,rx:16,fill:BG},e4);const de=svgEl('defs',{},e4);
-  stars(e4,22,123,248,412,{rmax:1.5});
+  const e4=q('#s02-f4');clearEl(e4);svgEl('rect',{y:-160,width:248,height:572,rx:16,fill:BG},e4);const de=svgEl('defs',{},e4);
+  stars(e4,22,123,248,412,{rmax:1.5});stars(svgEl('g',{transform:'translate(0 -160)'},e4),10,211,248,160,{rmax:1.5});
+  [['빅뱅','#8FE0FF'],['별 내부의 핵융합','#FFD54A'],['초신성 폭발','#D9A8FF']].forEach((v,i)=>txt(e4,124,-112+i*42,v[0],{'font-size':28,'font-weight':800,fill:v[1],'text-anchor':'middle'}));
   soft(de,'s02-ea','#6FB8FF',.5);svgEl('circle',{cx:124,cy:290,r:96,fill:'url(#s02-ea)'},e4);
   grad(de,'s02-eg',[[0,'#7FD0FF'],[.6,'#2F7FE0'],[1,'#123E9A']],{cx:.38,cy:.34,r:.8});
   svgEl('circle',{cx:124,cy:290,r:66,fill:'url(#s02-eg)'},e4);
@@ -1317,8 +1309,9 @@ function s02draw(o,t){
   o.sg.setAttribute('r',f1(72+5*Math.sin(t*2.3)));o.sk.setAttribute('opacity',f2(.78+.22*Math.sin(t*3.1)));
   // ② 층이 바깥부터 안쪽으로 하나씩 · 초신성 폭발(7초마다)
   o.on.forEach((e,i)=>e.setAttribute('opacity',f2(seg(t,.9+i*.4,1.3+i*.4))));
+  o.nm.forEach((e,i)=>e.setAttribute('opacity',f2(seg(t,2.3+i*.8,2.7+i*.8))));   // 그 층이 생긴 뒤 원소 이름
   o.og.setAttribute('opacity',f2(.85+.15*Math.sin(t*1.4)));
-  s01novaSet(o.nv,(((t-3.6)%7+7)%7)/7*12,1);
+  const nv=(((t-3.6)%7+7)%7)/7*12;s01novaSet(o.nv,nv,1);o.gd.setAttribute('opacity',f2(seg(nv,.2,.9)*(1-seg(nv,7.8,8.6))));   // 금은 폭발한 뒤에
   // ③ 원반의 티끌과 행성
   o.dg.forEach(g=>{const th=g.th+t*.6*Math.pow(60/g.a,1.5);g.e.setAttribute('cx',f1(g.a*Math.cos(th)));g.e.setAttribute('cy',f1(g.a*.298*Math.sin(th)));});
   o.pl.forEach(pl=>{const th=pl.th+t*.6*Math.pow(58/pl.a,1.5),fr=Math.sin(th)>0;

@@ -145,12 +145,12 @@ html.print #s01 #s01-cloud,html.print #s01 #s01-lamp{display:none}
   #s02 .k-two{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1.5px solid #dcdce1;margin-top:14px;padding-top:14px;align-content:center}
   #s02 .k-two svg{display:block;width:100%;border-radius:12px}
   #s02 .k-row{display:flex;align-items:center;gap:14px;margin-top:8px}
-  #s02 .k-chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
-  #s02 .k-chip{font-size:26px;font-weight:700;line-height:1.35;padding:1px 14px;border-radius:9999px;border:2.5px solid #8e8e93;color:#3a3a3c;white-space:nowrap;background:#fff}
-  #s02 .k-chip i{font-style:normal;font-weight:800;margin-left:6px}
-  #s02 .k-chip .dn{color:#0a4f80} #s02 .k-chip .up{color:#C4391B}
+  #s02 .k-ws{display:flex;gap:26px;margin-left:auto}
+  #s02 .k-ws span,#s02 .k-wrap span{font-size:28px;font-weight:700;line-height:1.35;color:#3a3a3c;letter-spacing:-.02em;white-space:nowrap}
+  #s02 .k-ws i{font-style:normal;font-weight:800;margin-left:6px}
+  #s02 .k-ws .dn{color:#0a4f80} #s02 .k-ws .up{color:#C4391B}
   #s02 .k-lb{font-size:28px;font-weight:800;color:#5c5c61;letter-spacing:-.02em;margin-bottom:8px}
-  #s02 .k-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  #s02 .k-wrap{display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 44px;margin-top:14px}
   #s02 .k-ic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
   #s02 .k-ic b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;color:#1d1d1f;margin-top:4px;white-space:nowrap}
   html.print #s02 .k-card{outline:2.5px solid #c7c7cc;outline-offset:-1px}
@@ -210,7 +210,7 @@ html.print #s01 #s01-cloud,html.print #s01 #s01-lamp{display:none}
     <div class="k-b">
       <svg id="s02-c" viewBox="0 0 672 170" style="height:170px"></svg>
       <div class="k-row"><div class="k-n" style="margin:0">파장이 매우 긴 파동</div>
-        <div class="k-chips"><span class="k-chip">속도<i class="dn">↓</i></span><span class="k-chip">파장<i class="dn">↓</i></span><span class="k-chip">파고<i class="up">↑</i></span></div></div>
+        <div class="k-ws"><span>속도<i class="dn">↓</i></span><span>파장<i class="dn">↓</i></span><span>파고<i class="up">↑</i></span></div></div>
     </div>
   </div>
 
@@ -227,7 +227,7 @@ html.print #s01 #s01-cloud,html.print #s01 #s01-lamp{display:none}
         <path d="M352 66V46l14-11l14 11V66Z" fill="#8e8e93"/>
         <path d="M70 100V74" stroke="#0a4f80" stroke-width="5" stroke-linecap="round"/><path d="M70 62l-9 15h18Z" fill="#0a4f80"/>
       </svg>
-      <div class="k-wrap"><span class="k-chip">만조</span><span class="k-chip">위험 반원</span><span class="k-chip">수심이 얕아지는 곳</span><span class="k-chip">지진의 규모</span></div>
+      <div class="k-wrap"><span>만조</span><span>수심이 얕아지는 곳</span><span>위험 반원</span><span>지진의 규모</span></div>
     </div>
     <div class="k-b">
       <div class="k-lb">대처</div>

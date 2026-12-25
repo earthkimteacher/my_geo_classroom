@@ -55,9 +55,6 @@
 /* 장면 안 이름표(HTML): 어두운 알약 / 밝은 알약 */
 .lab{position:absolute;display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:9999px;background:rgba(18,18,20,.78);color:#fff;font-size:28px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;z-index:3}
 .lab.w{background:rgba(255,255,255,.94);color:#1d1d1f;box-shadow:0 4px 16px rgba(0,0,0,.18)}
-/* 칩(개념 이름 알약, HTML): .chip + 색(.eq .vo .pb .dv .cv .cg) — 같은 개념은 수업 끝까지 같은 색 칩 */
-.chip{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:9999px;font-size:26px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;background:#f0f0f3;color:#1d1d1f}
-.chip.eq{background:#EFDFFC;color:#7B2FB8} .chip.vo{background:#FFE0DC;color:#C9251B} .chip.pb{background:#1d1d1f;color:#fff} .chip.dv{background:#FFF0B8;color:#7A5900} .chip.cv{background:#D8F2E0;color:#157F3C} .chip.cg{background:#D8E6FB;color:#0B55B8}
 /* 큰 숫자 */
 .big-n{font-size:120px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .big-u{font-size:44px;font-weight:700;letter-spacing:-.01em}
@@ -232,22 +229,17 @@ html.print .c-tray,html.print #s06 .c-film .tab{display:none}
   #s02 .rg{font-size:26px;font-weight:600;color:#5c5c61;line-height:1.35}
   #s02 .kc svg{width:100%;flex:1;min-height:0;display:block;border-radius:16px}
   #s02 .chev{display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:300;color:#aeaeb2}
-  #s02 .cps{display:flex;flex-wrap:wrap;gap:10px;min-height:102px;align-content:flex-start}
   html.print #s02 .kc{outline:2px solid #c7c7cc}
   </style>
   <div class="hd" data-in><div class="eb">학습 안내</div><h2>오늘의 키워드</h2></div>
   <div class="flowk">
-    <div class="kc" data-in="150"><div class="kh"><span class="no">1</span><span class="nm">지진대와 화산대</span></div><div class="rg">지진과 화산 활동이 자주<br>일어나는 곳</div><svg id="s02-k1" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip eq">지진대</span><span class="chip vo">화산대</span></div></div>
+    <div class="kc" data-in="150"><div class="kh"><span class="no">1</span><span class="nm">지진대와 화산대</span></div><div class="rg">지진과 화산 활동이 자주<br>일어나는 곳</div><svg id="s02-k1" viewBox="0 0 340 462"></svg></div>
     <div class="chev" data-in="300">›</div>
-    <div class="kc" data-in="420"><div class="kh"><span class="no">2</span><span class="nm">판 구조론</span></div><div class="rg">지구의 겉을 이루는<br>여러 조각의 판</div><svg id="s02-k2" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip">암석권</span><span class="chip">연약권</span><span class="chip">맨틀 대류</span><span class="chip eq">지진의 구분</span></div></div>
+    <div class="kc" data-in="420"><div class="kh"><span class="no">2</span><span class="nm">판 구조론</span></div><div class="rg">지구의 겉을 이루는<br>여러 조각의 판</div><svg id="s02-k2" viewBox="0 -14 340 462"></svg></div>
     <div class="chev" data-in="570">›</div>
-    <div class="kc" data-in="690"><div class="kh"><span class="no">3</span><span class="nm">판의 경계</span></div><div class="rg">두 판의 상대적인<br>이동 방향으로 구분</div><svg id="s02-k3" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip dv">발산형</span><span class="chip cv">보존형</span><span class="chip cg">수렴형</span></div></div>
+    <div class="kc" data-in="690"><div class="kh"><span class="no">3</span><span class="nm">판의 경계</span></div><div class="rg">두 판의 상대적인<br>이동 방향으로 구분</div><svg id="s02-k3" viewBox="0 0 340 462"></svg></div>
     <div class="chev" data-in="840">›</div>
-    <div class="kc" data-in="960"><div class="kh"><span class="no">4</span><span class="nm">지구시스템에<br>미치는 영향</span></div><div class="rg">피해를 주기도 하고<br>이로움을 주기도 하는 변화</div><svg id="s02-k4" viewBox="0 0 340 330"></svg>
-      <div class="cps"><span class="chip vo">화산 활동</span><span class="chip eq">지진</span></div></div>
+    <div class="kc" data-in="960"><div class="kh"><span class="no">4</span><span class="nm">지구시스템에<br>미치는 영향</span></div><div class="rg">피해를 주기도 하고<br>이로움을 주기도 하는 변화</div><svg id="s02-k4" viewBox="0 -132 340 462"></svg></div>
   </div>
   <div class="fine">모식 그림 · 색은 이 수업 끝까지 같은 뜻</div>
 </section>
@@ -1498,40 +1490,48 @@ function s02build(R){
   const q=s=>R.$?R.$(s):R.querySelector(s),o={};
   /* ① 지도: 동경 90°~서경 60°, 북위 62°~남위 58° */
   let sv=q('#s02-k1');clearEl(sv);let d=svgEl('defs',{},sv);const k=340/210,X=l=>(((l-90)%360+360)%360)*k,Xr=l=>(l-90)*k,Y=l=>(64-l)*k*1.62;
-  svgEl('rect',{width:340,height:330,fill:'#DCECF7'},sv);
+  svgEl('rect',{width:340,height:404,rx:16,fill:'#DCECF7'},sv);
   [0,360].forEach(a=>svgEl('path',{d:landPath(WORLD,l=>Xr(l+a),Y),fill:'#C9CFC4',stroke:'#fff','stroke-width':1},sv));
   let e='',v='';for(let i=0;i<C_EQ.length;i+=2){const lo=C_EQ[i]/10,la=C_EQ[i+1]/10,x=X(lo);if(x<340&&(i/2)%2===0)e+='M'+f1(x)+' '+f1(Y(la))+'h0';}
   for(let i=0;i<C_VO.length;i+=2){const lo=C_VO[i]/10,la=C_VO[i+1]/10,x=X(lo);if(x<338&&(i/2)%2===0)v+='M'+f1(x)+' '+f1(Y(la)-5)+'l5 9h-10z';}
   o.eq=svgEl('path',{d:e,fill:'none',stroke:K.eq,'stroke-width':6,'stroke-linecap':'round','stroke-opacity':.55},sv);o.vo=svgEl('path',{d:v,fill:K.vo,stroke:'#fff','stroke-width':.8},sv);
+  svgEl('rect',{y:404,width:340,height:60,fill:'#fff'},sv);svgEl('circle',{cx:44,cy:436,r:9,fill:K.eq},sv);svgEl('path',{d:'M200 424l11 21h-22z',fill:K.vo},sv);[['지진대',60,KT.eq],['화산대',218,KT.vo]].forEach(a=>txt(sv,a[1],447,a[0],{'font-size':30,'font-weight':800,fill:a[2]}));   // 지도의 범례
   /* ② 판과 맨틀 대류 */
-  sv=q('#s02-k2');clearEl(sv);d=svgEl('defs',{},sv);grad(d,'s02-as',[[0,'#D9763C'],[1,'#F2A75E']]);svgEl('rect',{width:340,height:330,fill:'#CFE6F5'},sv);svgEl('rect',{y:128,width:340,height:202,fill:'url(#s02-as)'},sv);
+  sv=q('#s02-k2');clearEl(sv);d=svgEl('defs',{},sv);grad(d,'s02-as',[[0,'#D9763C'],[1,'#F2A75E']]);svgEl('rect',{y:-14,width:340,height:340,fill:'#CFE6F5'},sv);svgEl('rect',{y:128,width:340,height:198,fill:'url(#s02-as)'},sv);
   o.pl=svgEl('g',{},sv);o.pr=svgEl('g',{},sv);
   [[o.pl,-60,166],[o.pr,174,400]].forEach(a=>{svgEl('rect',{x:a[1],y:84,width:a[2]-a[1],height:46,fill:M.lm},a[0]);svgEl('rect',{x:a[1],y:72,width:a[2]-a[1],height:15,fill:M.oc},a[0]);});
   svgEl('path',{d:'M162 74 L170 132 L178 74Z',fill:K.vo},sv);
   o.cv=[[1],[-1]].map(s=>{const m=s[0],g=svgEl('path',{d:`M${170+m*12} 296 V${190} Q${170+m*12} 164 ${170+m*40} 164 H${170+m*112} Q${170+m*138} 164 ${170+m*138} 190 V272 Q${170+m*138} 298 ${170+m*112} 298 H${170+m*46}`,fill:'none',stroke:'#7A3A12','stroke-width':15,'stroke-linecap':'round','stroke-linejoin':'round'},sv);
     const w=svgEl('path',{d:g.getAttribute('d'),fill:'none',stroke:'#fff','stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':'20 15'},sv);return w;});
+  [['암석권',80,118,'#3A2A12'],['맨틀',95,226,'#4A1F06'],['대류',95,262,'#4A1F06'],['연약권',245,244,'#4A1F06']].forEach(e=>txt(sv,e[1],e[2],e[0],{'font-size':28,'font-weight':800,'text-anchor':'middle',fill:e[3]}));
+  /* 지진의 구분: 들어가는 판을 따라 깊어지는 진원 셋 */
+  {svgEl('rect',{y:326,width:340,height:124,fill:'#fff'},sv);const cq=svgEl('clipPath',{id:'s02-cq'},d);svgEl('rect',{y:338,width:340,height:110,rx:12},cq);const g=svgEl('g',{'clip-path':'url(#s02-cq)'},sv);svgEl('rect',{y:338,width:340,height:110,fill:'#CFE6F5'},g);svgEl('rect',{y:366,width:340,height:82,fill:'#FBE3CB'},g);
+    const P='M-10 370H168C214 370 236 394 268 452';svgEl('path',{d:P,fill:'none',stroke:M.lm,'stroke-width':22},g);svgEl('path',{d:'M-10 361H170C218 361 244 388 276 446',fill:'none',stroke:M.oc,'stroke-width':6},g);svgEl('path',{d:'M208 352H350V388H252Q236 372 208 361Z',fill:'#C9B08A'},g);
+    [[196,374],[228,396],[254,430]].forEach(p=>svgEl('circle',{cx:p[0],cy:p[1],r:8,fill:K.eq,stroke:'#fff','stroke-width':2.5},g));txt(g,96,424,'지진의 구분',{'font-size':28,'font-weight':800,'text-anchor':'middle',fill:KT.eq});}
   /* ③ 세 경계 */
-  sv=q('#s02-k3');clearEl(sv);svgEl('rect',{width:340,height:330,fill:'#EEF1F5'},sv);d=svgEl('defs',{},sv);const cp=svgEl('clipPath',{id:'s02-c3'},d);[12,117,222].forEach(y=>svgEl('rect',{x:14,y,width:312,height:96,rx:12},cp));
+  sv=q('#s02-k3');clearEl(sv);d=svgEl('defs',{},sv);const cp=svgEl('clipPath',{id:'s02-c3'},d);[4,160,316].forEach(y=>svgEl('rect',{x:0,y,width:340,height:98,rx:12},cp));
+  [['발산형',4,KT.dv],['보존형',160,KT.cv],['수렴형',316,KT.cg]].forEach(e=>txt(sv,170,e[1]+134,e[0],{'font-size':30,'font-weight':800,'text-anchor':'middle',fill:e[2]}));
   const g3=svgEl('g',{'clip-path':'url(#s02-c3)'},sv);o.b3=[];
-  [[12,'dv'],[117,'cv'],[222,'cg']].forEach((r,i)=>{const y=r[0];svgEl('rect',{x:14,y,width:312,height:96,fill:i===0?K.vo:'#8FA0B0'},g3);
+  [[4,'dv'],[160,'cv'],[316,'cg']].forEach((r,i)=>{const y=r[0];svgEl('rect',{x:0,y,width:340,height:98,fill:i===0?K.vo:'#8FA0B0'},g3);
     const mk=(x0,w)=>{const g=svgEl('g',{},g3);svgEl('rect',{x:x0,y:y-30,width:w,height:156,fill:x0<100?'#B9C6D2':'#CBD5DE'},g);for(let j=-6;j<12;j++)svgEl('line',i===1?{x1:x0,x2:x0+w,y1:y+j*22,y2:y+j*22,stroke:'#fff','stroke-width':3,opacity:.75}:{x1:x0+j*26,x2:x0+j*26,y1:y-30,y2:y+126,stroke:'#fff','stroke-width':3,opacity:j*26>=0&&j*26<=w?.75:0},g);return g;};
     const b=mk(170,170),a=mk(0,170);o.b3.push([a,b]);
     const c=K[r[1]],t=KT[r[1]],ar=(x1,y1,x2,y2)=>{arrowO(sv,x1,y1,x2,y2,c,10,'#1d1d1f',3);};
     if(i===0){ar(142,y+48,52,y+48);ar(198,y+48,288,y+48);}else if(i===1){ar(92,y+80,92,y+14);ar(248,y+16,248,y+82);}else{ar(44,y+48,134,y+48);ar(296,y+48,206,y+48);}});
   /* ④ 화산재가 햇빛을 가림 */
-  sv=q('#s02-k4');clearEl(sv);d=svgEl('defs',{},sv);grad(d,'s02-sky',[[0,'#8FB9DB'],[1,'#E9EFF2']]);svgEl('rect',{width:340,height:330,fill:'url(#s02-sky)'},sv);
-  svgEl('circle',{cx:274,cy:58,r:27,fill:'#FFD84D'},sv);o.ash=svgEl('g',{},sv);o.pf=[...Array(20)].map((_,i)=>svgEl('circle',{fill:i%3?'#6d6a70':'#88858b'},o.ash));
+  sv=q('#s02-k4');clearEl(sv);d=svgEl('defs',{},sv);grad(d,'s02-sky',[[0,'#8FB9DB'],[1,'#E9EFF2']]);svgEl('rect',{y:-132,width:340,height:462,fill:'url(#s02-sky)'},sv);
+  svgEl('circle',{cx:270,cy:-66,r:30,fill:'#FFD84D'},sv);o.ash=svgEl('g',{},sv);o.pf=[...Array(20)].map((_,i)=>svgEl('circle',{fill:i%3?'#6d6a70':'#88858b'},o.ash));
   svgEl('path',{d:'M34 272 C84 250 104 188 124 152 L160 152 C180 190 206 252 258 272Z',fill:'#6B5648'},sv);svgEl('path',{d:'M124 152 L160 152 C166 164 172 178 178 190 L162 180 L152 196 L142 176 L130 188 L114 172Z',fill:'#8A7362'},sv);svgEl('path',{d:'M136 152 C138 186 128 206 140 236 C146 252 142 262 148 272 L166 272 C158 246 162 232 154 206 C148 186 152 168 152 152Z',fill:K.vo},sv);
   svgEl('path',{d:'M0 268 Q90 252 180 268 T340 262 V330 H0Z',fill:'#6F9A55'},sv);
   svgEl('path',{d:'M192 330 L208 306 L200 296 L222 280 L216 270 L236 264 L232 274 L246 284 L226 298 L236 308 L222 330Z',fill:'#3d3026'},sv);
   [[262,266,26,34],[296,272,24,26]].forEach((r,i)=>{const g=svgEl('g',{transform:'rotate('+(i?9:-7)+' '+(r[0]+13)+' '+(r[1]+20)+')'},sv);svgEl('rect',{x:r[0],y:r[1]-8,width:r[2],height:r[3],fill:'#F5F1E8'},g);svgEl('path',{d:`M${r[0]-5} ${r[1]-6} L${r[0]+r[2]/2} ${r[1]-24} L${r[0]+r[2]+5} ${r[1]-6}Z`,fill:'#A65A48'},g);});
+  [['화산 활동',68,136,KT.vo],['지진',284,226,KT.eq]].forEach(e=>txt(sv,e[1],e[2],e[0],Object.assign({'font-size':30,'font-weight':800,'text-anchor':'middle',fill:e[3]},halo('#E3ECF1',7))));
   return o;}
 function s02draw(o,t){
   const u=(t*.16)%1,a=STILL()?1:clamp(u*3,0,1),b=STILL()?1:clamp(u*3-1,0,1);o.eq.setAttribute('opacity',f2(.35+.65*a));o.vo.setAttribute('opacity',f2(.35+.65*b));
   const g=(t*3.2)%14;o.cv.forEach(p=>p.setAttribute('stroke-dashoffset',f1(-t*16)));o.pl.setAttribute('transform','translate('+f1(-1-Math.sin(0)*g)+' 0)');
   const s=(t*7)%26,v=(t*7)%22;o.b3[0][0].setAttribute('transform','translate('+f1(-s*.9)+' 0)');o.b3[0][1].setAttribute('transform','translate('+f1(s*.9)+' 0)');
   o.b3[1][0].setAttribute('transform','translate(0 '+f1(-v)+')');o.b3[1][1].setAttribute('transform','translate(0 '+f1(v)+')');o.b3[2][0].setAttribute('transform','translate('+f1(s-26)+' 0)');o.b3[2][1].setAttribute('transform','translate('+f1(26-s)+' 0)');
-  o.pf.forEach((c,i)=>{const p=((t*.07+i/20)%1),x=142+Math.pow(p,1.5)*190+(rnd(i)-.5)*26*p,y=146-Math.sqrt(p)*104+(rnd(i+9)-.5)*22;c.setAttribute('cx',f1(x));c.setAttribute('cy',f1(y));c.setAttribute('r',f1(8+p*28));c.setAttribute('opacity',f2(.92*Math.min(1,p*8)*(1-Math.pow(p,5))));});}
+  o.pf.forEach((c,i)=>{const p=((t*.07+i/20)%1),x=142+Math.pow(p,1.5)*190+(rnd(i)-.5)*26*p,y=146-Math.sqrt(p)*206+(rnd(i+9)-.5)*22;c.setAttribute('cx',f1(x));c.setAttribute('cy',f1(y));c.setAttribute('r',f1(8+p*28));c.setAttribute('opacity',f2(.92*Math.min(1,p*8)*(1-Math.pow(p,5))));});}
 s02draw(s02build(document),3);
 Deck.scene('s02',{enter(c){const o=s02build(c);s02draw(o,3);if(!STILL())c.loop(t=>s02draw(o,t+3));}});
 
