@@ -55,9 +55,6 @@
 /* 장면 안 이름표(HTML): 어두운 알약 / 밝은 알약 */
 .lab{position:absolute;display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:9999px;background:rgba(18,18,20,.78);color:#fff;font-size:28px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;z-index:3}
 .lab.w{background:rgba(255,255,255,.94);color:#1d1d1f;box-shadow:0 4px 16px rgba(0,0,0,.18)}
-/* 칩(개념 이름 알약, HTML): .chip + 색(.sn .pl .gv .vl .ar .fo .ax .pd) — 같은 개념은 수업 끝까지 같은 색 칩 */
-.chip{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:9999px;font-size:26px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;background:#f0f0f3;color:#1d1d1f}
-.chip.sn{background:#FFE8C7;color:#A84C00} .chip.pl{background:#D8E6FB;color:#0B55B8} .chip.gv{background:#D8F2E0;color:#157F3C} .chip.vl{background:#FFE0DC;color:#C9251B} .chip.ar{background:#FFF0B8;color:#7A5900} .chip.fo{background:#EFDFFC;color:#7B2FB8} .chip.ax{background:#CFEFED;color:#0B6E6A} .chip.pd{background:#FFE0EC;color:#B8175A}
 /* 큰 숫자 */
 .big-n{font-size:120px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .big-u{font-size:44px;font-weight:700;letter-spacing:-.01em}
@@ -240,15 +237,13 @@ html.print .slide .vo .sm{color:#48484a!important}
 </section>
 
 <!-- ═══ s02 ═══ -->
-<section class="slide" id="s02" data-tile="black" data-title="오늘의 키워드" data-notes="이 단원에서 배울 개념이 이어지는 흐름입니다. 카메라가 네 장면을 차례로 지나간 뒤 물러나 한눈에 보여 줍니다(기다리지 않고 → 키를 누르면 바로 다 나옵니다). ① 태양의 중력: 태양계를 지배하는 힘입니다. 중력의 크기는 질량과 거리에 따라 달라집니다. ② 타원 궤도 법칙(케플러 제1법칙): 태양의 중력에 묶인 행성이 어떤 모양의 길을 도는지 알아봅니다. ③ 면적 속도 일정 법칙(케플러 제2법칙): 그 길 위에서 어디에서 빠르고 어디에서 느린지 알아봅니다. ④ 조화 법칙(케플러 제3법칙): 궤도의 크기와 공전 주기가 어떤 관계인지 알아봅니다. 알약의 색은 수업 끝까지 같은 개념의 색입니다(중력 초록, 초점과 이심률 보라, 긴반지름 청록, 면적 노랑, 공전 속도 빨강, 공전 주기 분홍). 중력 → 궤도의 모양 → 궤도 위의 빠르기 → 궤도의 크기와 주기 순서로 이어집니다. 끌면 돌려 볼 수 있습니다.">
+<section class="slide" id="s02" data-tile="black" data-title="오늘의 키워드" data-notes="이 단원에서 배울 개념이 이어지는 흐름입니다. 그림 속 이름을 하나씩 짚으며 소개합니다. ① 태양의 중력: 태양계를 지배하는 힘입니다. 중력의 크기는 두 천체의 질량과 그 사이의 거리에 따라 달라집니다. ② 타원 궤도 법칙(케플러 제1법칙): 태양의 중력에 묶인 행성이 어떤 모양의 길을 도는지 알아봅니다. 점선은 긴반지름이 같은 원이고, 이심률은 타원이 원에서 얼마나 납작해졌는지를 나타냅니다. ③ 면적 속도 일정 법칙(케플러 제2법칙): 그 길 위에서 어디에서 빠르고 어디에서 느린지 알아봅니다. 노란 두 부채꼴은 같은 시간 동안 쓸고 지나간 면적이고 넓이가 같습니다. 각운동량은 행성의 질량, 태양까지의 거리, 공전 속도를 곱한 양입니다. ④ 조화 법칙(케플러 제3법칙): 궤도의 크기와 공전 주기가 어떤 관계인지 알아봅니다. 분홍 화살표는 바깥 행성이 한 바퀴 도는 것을 나타냅니다. 이름의 색은 수업 끝까지 같은 개념의 색입니다(중력 초록, 질량 파랑, 초점과 이심률 보라, 거리와 긴반지름 청록, 면적 노랑, 공전 속도 빨강, 공전 주기 분홍). 중력 → 궤도의 모양 → 궤도 위의 빠르기 → 궤도의 크기와 주기 순서로 이어집니다. 끌면 돌려 볼 수 있습니다.">
   <style>
-  #s02 .kk{position:absolute;top:672px;width:400px;z-index:4;text-align:center}
-  #s02 .kh{display:flex;align-items:center;justify-content:center;gap:14px;height:96px}
-  #s02 .no{flex:none;width:52px;height:52px;border-radius:50%;background:#2997ff;color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
-  #s02 .nm{font-size:38px;font-weight:800;line-height:1.2;letter-spacing:-.03em;color:#fff;text-align:left}
-  #s02 .rg{font-size:28px;font-weight:600;color:#d5def2;line-height:1.4;height:80px;margin-top:6px}
-  #s02 .cps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
-  #s02 .chev{position:absolute;top:692px;width:40px;text-align:center;font-size:56px;line-height:56px;font-weight:300;color:#8fa3d6;z-index:4}
+  #s02 .kk{position:absolute;top:752px;width:390px;z-index:4;display:grid;grid-template-columns:52px 1fr;column-gap:16px}
+  #s02 .no{width:52px;height:52px;border-radius:50%;background:#2997ff;color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  #s02 .nm{font-size:42px;font-weight:800;line-height:52px;letter-spacing:-.05em;color:#fff;white-space:nowrap}
+  #s02 .rg{grid-column:2;font-size:32px;font-weight:600;color:#d5def2;line-height:1.45;letter-spacing:-.02em;margin-top:14px;white-space:nowrap}
+  #s02 .chev{position:absolute;top:752px;width:30px;text-align:center;font-size:54px;line-height:46px;font-weight:300;color:#8fa3d6;z-index:4}
   html.print #s02 .nm{color:#1d1d1f} html.print #s02 .rg{color:#48484a}
   </style>
   <div class="scene xbg"></div>
@@ -256,14 +251,14 @@ html.print .slide .vo .sm{color:#48484a!important}
   <svg class="xov" id="s02-ov" viewBox="0 0 1920 1080"></svg>
   <div class="xerr"><span>입체 그림을 불러오지 못했습니다.<br>사이트(earth.esbest.net)에서 열면 보입니다.</span></div>
   <div class="hd" data-in><div class="eb">학습 안내</div><h2>오늘의 키워드</h2></div>
-  <div class="kk" style="left:100px" data-in="500"><div class="kh"><span class="no">1</span><span class="nm">태양의 중력</span></div><div class="rg">태양계를 지배하는 힘</div><div class="cps"><span class="chip gv">중력</span><span class="chip">질량</span><span class="chip">거리</span></div></div>
-  <div class="chev" style="left:500px" data-in="1500">›</div>
-  <div class="kk" style="left:540px" data-in="1700"><div class="kh"><span class="no">2</span><span class="nm">타원 궤도 법칙</span></div><div class="rg">행성이 도는 길의 모양</div><div class="cps"><span class="chip fo">초점</span><span class="chip fo">이심률</span><span class="chip ax">긴반지름</span></div></div>
-  <div class="chev" style="left:940px" data-in="2700">›</div>
-  <div class="kk" style="left:980px" data-in="2900"><div class="kh"><span class="no">3</span><span class="nm">면적 속도<br>일정 법칙</span></div><div class="rg">궤도의 위치에 따라<br>달라지는 빠르기</div><div class="cps"><span class="chip ar">면적</span><span class="chip vl">공전 속도</span><span class="chip">각운동량</span></div></div>
-  <div class="chev" style="left:1380px" data-in="3900">›</div>
-  <div class="kk" style="left:1420px" data-in="4100"><div class="kh"><span class="no">4</span><span class="nm">조화 법칙</span></div><div class="rg">궤도의 크기와<br>공전 주기의 관계</div><div class="cps"><span class="chip ax">긴반지름</span><span class="chip pd">공전 주기</span></div></div>
-  <div class="fine">모식 그림 · 색은 이 수업 끝까지 같은 뜻</div>
+  <div class="kk" style="left:120px" data-in="500"><span class="no">1</span><span class="nm">태양의 중력</span><div class="rg">태양계를 지배하는 힘</div></div>
+  <div class="chev" style="left:510px" data-in="1100">›</div>
+  <div class="kk" style="left:550px" data-in="1300"><span class="no">2</span><span class="nm">타원 궤도 법칙</span><div class="rg">행성이 도는 길의 모양</div></div>
+  <div class="chev" style="left:940px" data-in="1900">›</div>
+  <div class="kk" style="left:980px" data-in="2100"><span class="no">3</span><span class="nm">면적 속도 일정 법칙</span><div class="rg">궤도의 위치에 따라<br>달라지는 빠르기</div></div>
+  <div class="chev" style="left:1370px" data-in="2700">›</div>
+  <div class="kk" style="left:1410px" data-in="2900"><span class="no">4</span><span class="nm">조화 법칙</span><div class="rg">궤도의 크기와<br>공전 주기의 관계</div></div>
+  <div class="fine">모식 그림 · 점선은 원(이심률 0) · 이름의 색은 이 수업 끝까지 같은 뜻</div>
 </section>
 
 <!-- ═══ s03 ═══ -->
@@ -1855,24 +1850,40 @@ Deck.scene('s01',xScene('s01',{t0:9.1,
 }));
 
 /* ─── s02 ─── */
-/* 오늘의 키워드: 우주에 떠 있는 작은 장면 넷. 자리마다 태양 하나와 행성, 카메라가 왼쪽에서 오른쪽으로 지나간 뒤 물러난다 */
-const S02X=[-16.5,-5.5,5.5,16.5],S02E=[3.1,1.55];   // 자리(x), 넷째 자리의 두 궤도 반지름(주기 비 = 반지름의 3/2제곱)
+/* 오늘의 키워드: 우주에 떠 있는 작은 그림 넷. 개념 이름은 그림의 그 자리에 바로 적는다(칩으로 늘어놓지 않음) */
+const S02X=[-14.95,-4.98,4.98,14.95],S02A=[-2.75,2.95],S02E=[3.85,1.15],S02P=4.4;   // 그림의 자리(x) · 첫 그림의 태양과 행성 · 넷째 그림의 두 궤도 반지름(주기 비 = 반지름의 3/2제곱), 한 바퀴 화살표의 반지름
+const s02Lb=(sv,o)=>xLb(sv,Object.assign({fs:28,bg:'rgba(0,0,0,0)',bd:'none'},o));   // 바탕 없는 이름표
 Deck.scene('s02',xScene('s02',{t0:3,
-  st:[{cam:{at:[0,0,0],az:0,el:35,w:47,sx:960,sy:484},show:'',rate:1,on:'g v'}],
+  st:[{cam:{at:[0,0,0],az:0,el:40,w:44.5,sx:960,sy:484},show:'',rate:1,on:'g m1 m2 gn d ec f f2 e a v1 v2 ar vn L ax pa pn'}],
   build(W,g){const T=W.THREE,o={p:[]},S=W.B.sun,sun=(q,r)=>{const m=S.o.clone(),s=S.s.clone();m.material=S.m.clone();s.material=S.s.material.clone();m.material.uniforms.a.value=1;s.material.opacity=1;m.visible=s.visible=true;m.scale.setScalar(r);s.scale.setScalar(r*9);q.add(m,s);o.p.push(m);return m;};
-    const G=S02X.map(x=>{const q=new T.Group();q.position.set(x,0,0);g.add(q);return q;}),ball=(q,tex,r)=>{const b=W.ball({tex,atm:'#8FC0FF'});b.scale.setScalar(r);b.frustumCulled=false;q.add(b);return b;},ring=(q,r,c)=>{const P=[];for(let i=0;i<=160;i++)P.push([r*Math.cos(i/160*TAU),0,r*Math.sin(i/160*TAU)]);return W.curve(P,{col:c,w:3,closed:true,op:.7,into:q});};
-    o.G=G;sun(G[0],1.0);ring(G[0],3.7,'#7C97DD');o.b1=ball(G[0],'x',.52);
-    const el=(q,c)=>{const P=[];for(let i=0;i<=200;i++){const E=i/200*TAU;P.push([10*(EX-Math.cos(E))*1,0,8*Math.sin(E)]);}q.scale.setScalar(.42);q.children.forEach(m=>0);const h=new T.Group();h.position.set(-6,0,0);q.add(h);return [h,W.curve(P,{col:c,w:3.4,closed:true,op:.8,into:h})];};
-    const [h2]=el(G[1],'#B9C9F5');sun(h2,1.75);o.b2=ball(h2,'x',1.15);const f=new T.Mesh(new T.SphereGeometry(.42,24,16),new T.MeshBasicMaterial({color:K.fo}));f.position.set(12,0,0);h2.add(f);W.curve([[6,0,0],[16,0,0]],{col:K.ax,w:7,into:h2});const c=new T.Mesh(new T.SphereGeometry(.26,20,14),new T.MeshBasicMaterial({color:'#ffffff'}));c.position.set(6,0,0);h2.add(c);
-    const [h3]=el(G[2],'#E9D58E');sun(h3,1.75);o.b3=ball(h3,'x',1.15);o.w=Array.from({length:12},()=>W.wedge('x',{par:h3,col:'#FFC83A'}));
-    sun(G[3],.72);o.r4=S02E.map(r=>ring(G[3],r,'#7C97DD'));o.b4=S02E.map((r,i)=>ball(G[3],i?'venus':'x',i?.30:.48));o.a4=S02E.map(r=>{const P=[];for(let i=0;i<=160;i++)P.push([r*Math.cos(i/160*TAU),0,-r*Math.sin(i/160*TAU)]);return W.curve(P,{col:K.pd,w:8,into:G[3]});});return o;},
-  make(c,W,sv){const o=W.S.s02,P=(b)=>{const v=new W.THREE.Vector3();b.getWorldPosition(v);return [v.x,v.y,v.z];},q=()=>P(o.b1),s=[S02X[0],0,0],mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
-    return {g:xAr(sv,{a:()=>mix(q(),s,.19),b:()=>mix(q(),s,.64),col:K.gv,w:10}),v:xAr(sv,{a:()=>P(o.b3),b:()=>{const p=P(o.b3),d=o.d3,k=.42*(1.2+2.1*o.v3);return [p[0]+d[0]*k,0,p[2]+d[1]*k];},col:K.vl,w:9})};},
+    const G=S02X.map((x,i)=>{const q=new T.Group();q.position.set(x+(i?0:S02A[0]),0,0);g.add(q);return q;}),ball=(q,tex,r)=>{const b=W.ball({tex,atm:'#8FC0FF'});b.scale.setScalar(r);b.frustumCulled=false;q.add(b);return b;},arc=(q,r,a,b,p)=>{const P=[];for(let i=0;i<=160;i++){const u=lerp(a,b,i/160)*D2R;P.push([r*Math.cos(u),0,-r*Math.sin(u)]);}return W.curve(P,Object.assign({into:q},p));},dot=(q,x,r,c)=>{const m=new T.Mesh(new T.SphereGeometry(r,24,16),new T.MeshBasicMaterial({color:c}));m.position.set(x,0,0);q.add(m);},gr=PRINT?'#8e8e93':'#8fa3d6';
+    /* 1 태양과 행성, 행성이 도는 길의 한 토막(끝으로 갈수록 흐리게) */
+    const R=S02A[1]-S02A[0];sun(G[0],1.15);o.b1=ball(G[0],'x',.5);o.b1.position.set(R,0,0);[[0,16,.8],[16,24,.45],[24,31,.18]].forEach(([a,b,op])=>[1,-1].forEach(s=>arc(G[0],R,s*a,s*b,{col:'#7C97DD',w:3,op})));
+    /* 2·3 이심률 0.6의 타원(태양이 원점, 근일점이 왼쪽) */
+    const el=(q,c)=>{const P=[];for(let i=0;i<=200;i++){const E=i/200*TAU;P.push([10*(EX-Math.cos(E)),0,8*Math.sin(E)]);}q.scale.setScalar(.41);const h=new T.Group();h.position.set(-6,0,0);q.add(h);W.curve(P,{col:c,w:3.4,closed:true,op:.8,into:h});return h;};
+    const h2=el(G[1],'#B9C9F5'),c2=new T.Group();c2.position.set(6,0,0);h2.add(c2);sun(h2,1.6);o.b2=ball(h2,'x',1.1);arc(c2,10,0,360,{col:gr,w:2.5,closed:true,dash:[.008,.011],op:.9});dot(h2,12,.5,K.fo);dot(h2,6,.3,PRINT?'#1d1d1f':'#ffffff');W.curve([[6,0,0],[16,0,0]],{col:K.ax,w:7,into:h2});
+    const h3=el(G[2],'#E9D58E');sun(h3,1.25);o.b3=ball(h3,'x',1.1);[0,Math.PI].forEach(M=>W.wedge('x',{par:h3,col:'#FFC83A'}).set(M-TAU/20,M+TAU/20,.55));W.curve([[0,0,0],[16,0,0]],{col:K.ax,w:5,into:h3});
+    /* 4 두 행성의 궤도, 바깥 행성의 한 바퀴 */
+    sun(G[3],.55);S02E.forEach(r=>arc(G[3],r,0,360,{col:'#7C97DD',w:3,closed:true,op:.7}));o.b4=S02E.map((r,i)=>ball(G[3],i?'venus':'x',i?.28:.44));W.curve([[0,0,0],[S02E[0],0,0]],{col:K.ax,w:6,into:G[3]});arc(G[3],S02P,128,424,{col:K.pd,w:7});return o;},
+  make(c,W,sv){const C=(k)=>PRINT?KT[k]:KD[k],wh=PRINT?'#1d1d1f':'#ffffff',A=[S02X[0]+S02A[0],0,0],B=[S02X[0]+S02A[1],0,0],q=(i,x,z)=>[S02X[i]+(x-6)*.41,0,(z||0)*.41],on=(a)=>[S02X[3]+S02P*Math.cos(a*D2R),0,-S02P*Math.sin(a*D2R)];
+    return {g:xAr(sv,{a:[B[0]-.55,0,0],b:[B[0]-3,0,0],col:K.gv,w:10}),
+      m1:s02Lb(sv,{s:'질량',at:A,dy:-82,lead:false,col:C('pl')}),m2:s02Lb(sv,{s:'질량',at:B,dx:58,dy:0,lead:false,col:C('pl')}),
+      gn:s02Lb(sv,{s:'중력',at:[B[0]-1.75,0,0],dy:-34,lead:false,col:C('gv')}),
+      d:(()=>{const g=svgEl('g',{},sv),p=svgEl('path',{fill:'none',stroke:K.ax,'stroke-width':4.5,'stroke-linecap':'round'},g),t=txt(g,0,0,'거리',{'font-size':28,'font-weight':800,fill:C('ax'),'text-anchor':'middle'});return {g,draw(W){const a=W.pj(A),b=W.pj(B),y=88;p.setAttribute('d',[a,b].map(e=>'M'+f1(e[0])+' '+f1(e[1]+y-11)+'v22').join('')+'M'+f1(a[0])+' '+f1(a[1]+y)+'L'+f1(b[0])+' '+f1(b[1]+y));t.setAttribute('x',f1((a[0]+b[0])/2));t.setAttribute('y',f1((a[1]+b[1])/2+y+38));}};})(),
+      ec:xAr(sv,{a:q(1,6,-9.9),b:q(1,6,-8.1),col:K.fo,w:6}),
+      e:s02Lb(sv,{s:'이심률',at:q(1,6,-10),dy:-30,lead:false,col:C('fo')}),
+      f:s02Lb(sv,{s:'초점',at:q(1,0),dy:47,lead:false,col:C('fo')}),f2:s02Lb(sv,{s:'초점',at:q(1,12),dx:-11,dy:31,lead:false,col:C('fo')}),
+      a:s02Lb(sv,{s:'긴반지름',at:q(1,11),dy:-28,lead:false,col:C('ax')}),
+      v1:xAr(sv,{a:q(2,-4),b:q(2,-4,8.8),col:K.vl,w:9}),v2:xAr(sv,{a:q(2,16),b:q(2,16,-2.2),col:K.vl,w:9}),
+      ar:(()=>{const g=svgEl('g',{},sv),at=q(2,4,-4.4),ln=[[-1.7,-2.9],[8.4,-.5]].map(p=>[svgEl('line',{stroke:PRINT?'#48484a':'#dfe8ff','stroke-width':2.5,'stroke-linecap':'round'},g),q(2,...p)]),l=s02Lb(g,{s:'면적',at,lead:false,col:C('ar')});return {g,draw(W,a){l.draw(W,a);const c=W.pj(at);ln.forEach(([e,p],i)=>{const b=W.pj(p);e.setAttribute('x1',f1(c[0]+(i?14:-34)));e.setAttribute('y1',f1(c[1]+(i?20:4)));e.setAttribute('x2',f1(b[0]));e.setAttribute('y2',f1(b[1]));});}};})(),
+      vn:s02Lb(sv,{s:'공전 속도',at:q(2,-4,8.8),dx:42,dy:30,lead:false,col:C('vl')}),
+      L:s02Lb(sv,{s:'각운동량',at:q(2,16),dx:-26,dy:130,r0:14,col:wh}),
+      ax:s02Lb(sv,{s:'긴반지름',at:[S02X[3]+2.4,0,0],dy:27,lead:false,col:C('ax')}),
+      pa:xAr(sv,{a:on(418),b:on(431),col:K.pd,w:8,bg:''}),
+      pn:s02Lb(sv,{s:'공전 주기',at:on(98),dy:-26,lead:false,col:C('pd')})};},
   frame(c,W){const t=c.T,o=W.S.s02,lit=(b)=>{const p=b.position;b.material.uniforms.L.value.set(-p.x,-p.y,-p.z).normalize();b.material.uniforms.amb.value=.3;b.rotation.y=t*.5;};o.p.forEach(m=>{m.material.uniforms.t.value=W.clock;});
-    let a=t*.8;o.b1.position.set(3.7*Math.cos(a),0,-3.7*Math.sin(a));lit(o.b1);
-    const X=(M)=>{const k=kep(10,EX,M);return {p:[-k.x,0,k.y],d:[-k.tx,k.ty],v:Math.sqrt(20/k.r-1)};};let s=X(t*.95+2.6);o.b2.position.set(...s.p);lit(o.b2);
-    const M=t*.8+1,n=M/TAU*12,k=Math.floor(n);s=X(M);o.b3.position.set(...s.p);o.d3=s.d;o.v3=s.v;lit(o.b3);o.w.forEach((w,i)=>{const j=((k-i)%12+12)%12,m0=(k-j)/12*TAU;w.set(m0,j?m0+TAU/12:M,j<8?((k-j)%2?.62:.36)*(1-j/9):0);});
-    S02E.forEach((r,i)=>{const w=1.25*Math.pow(S02E[1]/r,1.5),A=t*w+.5;o.b4[i].position.set(r*Math.cos(A),0,-r*Math.sin(A));lit(o.b4[i]);const U=o.a4[i].material.uniforms,h=((A/TAU)%1+1)%1;U.hd.value=h;U.tl.value=Math.max(.02,1.3*w/TAU);U.tk.value=1;U.a.value=.001;});}
+    lit(o.b1);[[o.b2,t*.5+5.6],[o.b3,t*.5]].forEach(([b,M])=>{const k=kep(10,EX,M);b.position.set(-k.x,0,k.y);lit(b);});
+    S02E.forEach((r,i)=>{const A=t*.36*Math.pow(S02E[0]/r,1.5)+.5;o.b4[i].position.set(r*Math.cos(A),0,-r*Math.sin(A));lit(o.b4[i]);});}
 }));
 
 /* ─── s03 ─── */
@@ -2570,7 +2581,7 @@ Deck.scene('s17',xScene('s17',{t0:3.1,grp:'ell',join:true,wait:1500,
       {cam:{at:[2.6,0,0],az:-34,el:22,w:25,sx:960,sy:510},ms:1700,on:'sun pl fo',u:{f1:1}},
       {cam:{at:[6,0,0],az:0,el:89.9,w:44,sx:1300,sy:600},ms:2500,on:'sun pl fo cr c',u:{ax:1}},
       {cam:{at:[12,0,0],az:74,el:12,w:12.5,sx:1200,sy:604},ms:2800,on:'sun pl fo foC',u:{ax:.5,f2:1}},
-      {cam:{at:[6,0,0],az:-22,el:27,w:36,sx:1010,sy:566},ms:2600,on:'sun pl fo foC',u:{ax:0}},
+      {cam:{at:[6,0,0],az:-22,el:27,w:38,sx:1010,sy:552},ms:2600,on:'sun pl fo foC',u:{ax:0}},
       {on:'sun pl fo foC gr'}],
   onk:s17say,build:s17build,
   pre(c,W,dt){W.B.sun.px=s17px(c,.55,26,60);W.B.x.px=s17px(c,.36,17,40);if(c.fd){c.dt+=(dt||0)*1000;const f=sm(seg(c.dt,250,1100)),S=W.B.sun,X=W.B.x;S.a=Math.max(S.a,f);X.a=Math.max(X.a,f);X.la=Math.max(X.la,f);X.ha=Math.max(X.ha,f);S.m.depthTest=S.s.material.depthTest=!c.desk;}},
@@ -2581,8 +2592,8 @@ Deck.scene('s17',xScene('s17',{t0:3.1,grp:'ell',join:true,wait:1500,
       c:xLb(sv,{s:'타원의 중심',at:S17P.c,dx:0,dy:58,fs:32,lead:false}),
       sun:xLb(sv,{s:'태양',at:[0,0,0],dx:0,dy:()=>Math.max(78,sr()+46),fs:32,col:S17C.sn,lead:false}),
       fo:xLb(sv,{s:'초점',at:[0,0,0],dx:0,dy:()=>-Math.max(82,sr()+50),fs:36,col:S17C.fo,lead:false}),
-      foC:xLb(sv,{s:'다른 초점',at:S17P.f2,dx:0,dy:()=>-Math.max(64,.4/W.upx(S17P.f2)+48),fs:36,col:S17C.fo,lead:false}),
-      pl:s17in(xLb(sv,{s:'행성',at:'x',dx:()=>up()?-16:74*out()[0],dy:()=>up()?-66:58*out()[1],fs:32,col:S17C.pl,lead:false}),'x')};},
+      foC:xLb(sv,{s:'다른 초점',at:S17P.f2,dx:0,dy:()=>Math.max(64,.4/W.upx(S17P.f2)+48)*(c.k<4?-1:c.k===4?lerp(-1,1,eIO(clamp(c.ce,0,1))):1),fs:36,col:S17C.fo,lead:false}),
+      pl:s17in(xLb(sv,{s:'행성',at:'x',dx:()=>up()?-16:74*out()[0],dy:()=>up()?-66:(c.k>3?47:58)*out()[1],fs:32,col:S17C.pl,lead:false}),'x')};},
   frame(c,W){s17show(c,W.S.ell);if(c.desk){const a=1-sm(seg(c.dt,250,1350));s12fade(W,a);c.df=sm(seg(1-a,.35,1));if(a<=.003)c.desk=false;}}
 }));
 
