@@ -1,7 +1,8 @@
 # python engine/build_single.py 수업파일.html [출력파일.html]
 #  다른 선생님께 드릴 때(2026-11-05): 공용 엔진(engine/deck.css·deck.js)을 수업 파일 안에 다시 넣고,
 #  그림(img/…)도 파일 안에 넣어(data URI) HTML 하나만으로 열리는 '단일 파일'을 만든다.
-#  - 글꼴(Pretendard)·수식(KaTeX)은 지금처럼 인터넷(jsDelivr)에서 불러온다(인터넷이 없으면 기본 글꼴·수식 대체 글로 보임).
+#  - 수식(engine/vendor/katex@0.16.11)도 글꼴까지 파일 안에 넣는다(2026-12-25). 본문 글꼴(Pretendard)만 인터넷(jsDelivr)에서 불러온다(없으면 기본 글꼴).
+#    수식을 아직 인터넷(jsDelivr)에서 불러오는 수업은 그 줄을 그대로 둔다.
 #  - 출력 파일은 저장소 밖(교사가 정한 폴더)에 두고 커밋하지 않는다. 출력 이름을 안 주면 지금 폴더에 '수업이름_단일파일.html'.
 import sys,os,re,base64,mimetypes
 if len(sys.argv)<2:sys.exit('쓰는 법: python engine/build_single.py 수업파일.html [출력파일.html]')
@@ -18,6 +19,16 @@ s=s.replace(mc.group(0),'<style>\n/* ── 공용 엔진 CSS(engine/deck.css)�
 s=s.replace(mj.group(0),'<script>\n/* ── 공용 엔진(engine/deck.js)을 합친 것 ── */\n'+js+'\n</script>',1)
 # 2) '엔진을 못 찾으면 안내' 스크립트는 필요 없으므로 뺌
 s=re.sub(r'\r?\n?<script>/\* 엔진 파일을 못 찾으면.*?</script>','',s,count=1,flags=re.S)
+# 2-1) 수식(KaTeX): 엔진 폴더의 CSS(글꼴은 woff2만)와 스크립트를 제자리에 넣기
+b64=lambda p:base64.b64encode(open(p,'rb').read()).decode()
+def kcss(m):
+    p=os.path.join(d,m.group(1));k=os.path.dirname(p)
+    c=re.sub(r'src:url\((fonts/[^)]+\.woff2)\) format\("woff2"\)[^;}]*',lambda f:'src:url(data:font/woff2;base64,'+b64(os.path.join(k,f.group(1)))+') format("woff2")',open(p,encoding='utf-8').read())
+    return '<style>\n/* ── 수식(KaTeX 0.16.11)을 합친 것 ──\n'+open(os.path.join(k,'LICENSE'),encoding='utf-8').read()+'*/\n'+c+'\n</style>'
+def kjs(m):
+    return '<script>\n/* ── 수식(KaTeX 0.16.11)을 합친 것 ── */\n'+open(os.path.join(d,m.group(1)),encoding='utf-8').read().replace('</script','<\\/script')+'\n</script>'
+s=re.sub(r'<link rel="stylesheet" href="([^"]*engine/vendor/katex@[^"]*\.css)">',kcss,s,count=1)
+s=re.sub(r'<script src="([^"]*engine/vendor/katex@[^"]*\.js)"></script>',kjs,s,count=1)
 # 3) 그림(img/…)을 파일 안에 넣기
 n=[0]
 def emb(m):
@@ -33,4 +44,4 @@ s=s.replace(' 수업 슬라이드 — 엔진은 공용 파일 ../engine/deck.css
 left=[x for x in re.findall(r'''(?:src|href)=["']([^"'#][^"']*)["']''',s) if not re.match(r'(https?:|data:|mailto:|javascript:)',x) and 'engine/deck.' not in x]   # 엔진 설명 주석 속 경로는 빼고 셈
 open(out,'w',encoding='utf-8').write(s)
 print('만듦:',out)
-print('  크기 %.1f MB · 넣은 그림 %d개'%(os.path.getsize(out)/1048576,n[0])+(' · 아직 바깥 파일을 가리키는 곳: '+', '.join(sorted(set(left))[:8]) if left else ' · 바깥 파일을 가리키는 곳 없음(인터넷 글꼴·수식만)'))
+print('  크기 %.1f MB · 넣은 그림 %d개'%(os.path.getsize(out)/1048576,n[0])+(' · 아직 바깥 파일을 가리키는 곳: '+', '.join(sorted(set(left))[:8]) if left else ' · 바깥 파일을 가리키는 곳 없음(인터넷은 본문 글꼴'+('만)' if 'npm/katex' not in s else '·수식만)')))
