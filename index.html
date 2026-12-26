@@ -213,12 +213,18 @@ footer a:focus-visible{outline-color:var(--on-scene)}
 /* 책갈피가 셋 이하면 상자도 그만큼만 */
 @media (min-width:761px){.resume.n1{width:340px}.resume.n1 ul{grid-template-columns:1fr}}
 @media (min-width:1021px){.resume.n2{width:56%}.resume.n2 ul{grid-template-columns:repeat(2,minmax(0,1fr))}.resume.n3{width:80%}.resume.n3 ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.resume li a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;height:100%;padding:11px 14px;border-radius:12px;background:var(--rowbg);border:1.5px solid transparent}
+.resume li{position:relative;min-width:0}
+.resume li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-content:start;height:100%;padding:11px 14px;border-radius:12px;background:var(--rowbg);border:1.5px solid transparent}
 .resume li a:hover{border-color:var(--accent)}
-.resume b{font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;grid-column:1}
+.resume u{text-decoration:none;font:700 13px var(--font);color:var(--accent);grid-column:1}
+.resume em{grid-column:2;grid-row:1;justify-self:end;font:600 14px var(--font);font-style:normal;color:var(--muted);white-space:nowrap;margin-right:30px}
+.resume b{grid-column:1/-1;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .resume span{grid-column:1/-1;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.resume em{grid-column:2;grid-row:1;justify-self:end;font:600 14px var(--font);color:var(--muted)}
 .resume i{grid-column:1/-1;font:500 14px var(--font);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume .del{position:absolute;top:7px;right:7px;min-width:28px;height:28px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--muted);font:600 14px var(--font);cursor:pointer}
+.resume .del:hover{color:var(--hot);background:var(--surface)}
+.resume .del.on{color:#fff;background:#b8321f;padding:0 10px;font-weight:700}
+.resume li:has(.del.on) em{visibility:hidden}   /* '지우기' 단추가 날짜를 덮지 않게 */
 body.marks .hero{min-height:min(66svh,600px);padding-bottom:44px}
 /* 대단원 소제목, 단원이 8개를 넘는 과목은 대단원별 세 칸 */
 .grp+.grp{margin-top:18px}
@@ -244,12 +250,13 @@ section.many .row .side{grid-column:2;margin-top:4px}
 section.many .row .side:empty{display:none}
 section.many .pdf{padding:3px 10px;font-size:13px}
 /* QR 크게 보기 */
-.qrb{position:absolute;right:-20px;top:50%;margin-top:-17px;z-index:1;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;opacity:0;transition:opacity .12s}
+.qrb{position:relative;z-index:1;flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;opacity:0;transition:opacity .12s}
 .qrb svg{width:20px;height:20px}
 .row:hover .qrb,.qrb:focus-visible{opacity:1}
 .qrb:hover{border-color:var(--accent);color:var(--accent)}
 .qrb:focus-visible,.x:focus-visible,.dock .sj:focus-visible,.resume button:focus-visible,.grp summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
-section.many .qrb{right:-8px;top:8px;margin:0;width:30px;height:30px}
+section.many .qrb{position:absolute;right:6px;top:6px;width:30px;height:30px}
+section.many .row .tt{padding-right:30px}
 @media (hover:none),(max-width:760px){.qrb{display:none}.row .side:not(:has(.pdf,.dev)){display:none}}
 dialog{margin:auto;border:0;padding:0;border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.5);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(4,12,24,.62)}
@@ -301,7 +308,7 @@ dialog::backdrop{background:rgba(4,12,24,.62)}
   .find input{position:absolute;inset:0;opacity:0;cursor:pointer}
   .dock.open .subs{display:none}.dock.open .find{flex:1;width:auto;padding:0 12px;background:var(--rowbg);margin:7px 3px}.dock.open .find input{position:static;opacity:1;cursor:text}
   .hits{left:0;width:100%}
-  .resume{padding:13px 12px 12px}.resume ul{grid-template-columns:1fr;gap:7px}.resume li a{grid-template-columns:auto minmax(0,1fr);padding:9px 12px}.resume b{grid-column:1;grid-row:1/3;font-size:19px;min-width:62px}.resume span{grid-column:2;grid-row:1;padding-right:64px}.resume i{grid-column:2;grid-row:2}.resume b{align-self:center}
+  .resume{padding:13px 12px 12px}.resume ul{grid-template-columns:1fr;gap:7px}.resume li a{padding:9px 12px}.resume b{font-size:18px}
   .resume li:nth-child(n+4){display:none}.resume.all li{display:list-item}
   body.marks .hero{min-height:0}
   .use{grid-template-columns:1fr}.tips .use .keys{display:none}
@@ -845,15 +852,22 @@ const searchReady=loadJS('home/search.js').then(()=>{SLIDES=HOME_SEARCH.slides;Q
   addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();inp.focus();}});
 })();
 /* ── 이어서 수업: 수업 슬라이드에서 M으로 저장한 책갈피(이 브라우저의 localStorage)를 모아 보여 줌. 없으면 아무것도 나오지 않음 ── */
-const resume=()=>{const box=$id('resume'),A=[];box.textContent='';box.className='resume';
-  SUBJECTS.forEach(s=>s.items.forEach(it=>{let m=[];try{m=JSON.parse(localStorage.getItem('deck-marks:'+new URL(encodeURI(it.href),document.baseURI).pathname)||'[]');}catch(e){}const n=(SLIDES[it.href]||[]).length||1e9;if(Array.isArray(m))m.forEach(p=>{if(p&&Number.isInteger(p.i)&&p.i>=0&&p.i<n)A.push({p,it});});}));
+/* 책갈피 하나를 이 기기의 저장에서 지움(이름 · 장 · 단계 · 시각이 모두 같은 것) */
+const dropMark=(key,p)=>{try{const m=JSON.parse(localStorage.getItem(key)||'[]'),j=m.findIndex(q=>q&&q.name===p.name&&q.i===p.i&&q.k===p.k&&q.t===p.t);if(j<0)return;m.splice(j,1);m.length?localStorage.setItem(key,JSON.stringify(m)):localStorage.removeItem(key);}catch(e){}};
+const resume=()=>{const box=$id('resume'),A=[],open=box.classList.contains('all');box.textContent='';box.className='resume';
+  SUBJECTS.forEach(s=>s.items.forEach(it=>{const key='deck-marks:'+new URL(encodeURI(it.href),document.baseURI).pathname;let m=[];try{m=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){}const n=(SLIDES[it.href]||[]).length||1e9;if(Array.isArray(m))m.forEach(p=>{if(p&&Number.isInteger(p.i)&&p.i>=0&&p.i<n)A.push({p,it,s,key});});}));
   document.body.classList.toggle('marks',A.length>0);if(!A.length)return;
   A.sort((x,y)=>(y.p.t||0)-(x.p.t||0));
   const d0=ASTRO.midnight(Date.now()),when=t=>{const q=Math.round((d0-ASTRO.midnight(t))/864e5);return q<=0?'오늘':q===1?'어제':q<7?q+'일 전':new Date(t).getMonth()+1+'월 '+new Date(t).getDate()+'일';};
   if(A.length<4)box.classList.add('n'+A.length);
   const t=el('div','t','이어서 수업'),ul=el('ul');t.appendChild(el('small',null,'이 기기에 저장한 책갈피'));box.append(t,ul);
-  A.forEach(({p,it},n)=>{const li=el('li'),a=el('a'),s=(SLIDES[it.href]||[])[p.i];a.href=encodeURI(it.href)+'?k='+(p.k||0)+'#'+(p.i+1);a.append(el('b',null,p.name||'책갈피'),el('span',null,it.title),el('i',null,(p.i+1)+'쪽'+(s?' '+s[1]:'')),el('em',null,p.t?when(p.t):''));li.appendChild(a);if(n>3)li.hidden=true;ul.appendChild(li);});
-  if(A.length>3){const b=el('button',null,'모두 보기 '+A.length+'개');b.type='button';if(A.length===4)b.className='only4';b.onclick=()=>{const o=box.classList.toggle('all');ul.querySelectorAll('li').forEach((l,i)=>{if(i>3)l.hidden=!o;});b.textContent=o?'접기':'모두 보기 '+A.length+'개';};t.appendChild(b);}
+  A.forEach(({p,it,s:sj,key},n)=>{const li=el('li'),a=el('a'),sl=(SLIDES[it.href]||[])[p.i],name=p.name||'책갈피';a.href=encodeURI(it.href)+'?k='+(p.k||0)+'#'+(p.i+1);a.append(el('u',null,sj.grade+' · '+sj.name),el('em',null,p.t?when(p.t):''),el('b',null,name),el('span',null,it.title),el('i',null,(p.i+1)+'쪽'+(sl?' '+sl[1]:'')));
+    /* 지우기: 잘못 눌러 지우지 않게 두 번 눌러야 지워짐(수업 화면의 책갈피 창과 같음) */
+    const x=el('button','del','✕');x.type='button';x.setAttribute('aria-label',name+' 책갈피 지우기');let armed=0;
+    const disarm=()=>{clearTimeout(armed);armed=0;x.textContent='✕';x.classList.remove('on');};x.onblur=disarm;
+    x.onclick=()=>{if(!armed){x.textContent='지우기';x.classList.add('on');armed=setTimeout(disarm,3000);return;}clearTimeout(armed);dropMark(key,p);resume();};
+    li.append(a,x);if(n>3&&!open)li.hidden=true;ul.appendChild(li);});
+  if(A.length>3){const all=()=>box.classList.contains('all'),label=()=>all()?'접기':'모두 보기 '+A.length+'개';if(open)box.classList.add('all');const b=el('button',null,label());b.type='button';if(A.length===4)b.className='only4';b.onclick=()=>{const o=box.classList.toggle('all');ul.querySelectorAll('li').forEach((l,i)=>{if(i>3)l.hidden=!o;});b.textContent=label();};t.appendChild(b);}
 };
 resume();searchReady.then(resume);   // 장 제목은 찾기 자료가 온 뒤에 붙음(그때 지금은 없는 장을 가리키는 옛 책갈피도 빠짐). 보여 줄 책갈피가 하나도 없으면 상자를 비워 두고, 빈 상자는 .resume:empty가 통째로 없앰
 addEventListener('pageshow',e=>{if(e.persisted)resume();});addEventListener('storage',e=>{if(!e.key||e.key.startsWith('deck-marks:'))resume();});   // 수업에서 저장하고 뒤로 가기로 돌아오거나, 다른 탭에서 저장했을 때
