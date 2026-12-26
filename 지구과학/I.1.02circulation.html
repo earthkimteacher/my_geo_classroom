@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="qr-unit" content="v">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>지구과학 - I.1.02. 해수의 순환 - 진광고등학교 교사 김덕영</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!--
+═══════════════════════════════════════════════════════════════════
+ 수업 슬라이드 — 엔진은 공용 파일 ../engine/deck.css · ../engine/deck.js, 이 파일에는 이 수업의 장·스타일·장면만 (본문 글꼴만 CDN)
+ 지구과학 I.1.02 해수의 순환(미래엔 교과서 20~25쪽, 29쪽) — 2026-12-26 교과서·지도서·참고서로 만든 수업(PPT 없음)
+
+ [슬라이드 추가 방법]
+ 1) <section class="slide" id="s17" data-tile="dark" data-title="제목" data-notes="발표자 노트"> ... </section> 를 추가
+    data-tile : black | dark | graphite (어두운 면)  /  light | parchment (밝은 면)
+ 2) 등장 효과는 HTML 속성으로:
+    data-in="300"            장면에 들어올 때 저절로 (값 = 지연 ms)
+    data-step="2"            2번째 클릭에서 나타남
+    data-fx="rise|fade|pop|left|up|scale|draw|wipe"   등장 모양 (draw = SVG 선 그리기)
+    data-delay / data-dur    지연·길이(ms)
+ 3) 더 복잡한 움직임은 하단 <script>에서 Deck.scene('s17', { enter(c){}, go(c,k){} }) 로 작성
+    c.reveal / c.a / c.tween / c.count / c.loop / c.wait 사용 (장면을 떠나면 자동 정리)
+ 4) 오른쪽 위 키워드 표시는 window.KW 의 items(이름), at(슬라이드별 키워드 번호, 없으면 -1)
+
+ [단축키]  → Space 다음 · ← 이전 · Shift+←/→·휠·아래 ◀ ▶ 버튼 장 넘기기(단계 건너뜀) · N 노트 · O 목차 · P 일시정지 · L 레이저 포인터 · B/W 검은/흰 화면 · F 전체 화면 · V 발표자 보기 · ? 도움말
+ [주소 옵션] ?s=1 학생 모드(노트 숨김) · ?still=1 컨트롤 숨김 정지 화면 · ?screen=1 프로젝터 창(발표자 창을 따라감) · #3 3번 슬라이드 · &k=2 2단계 상태
+═══════════════════════════════════════════════════════════════════
+-->
+<link rel="stylesheet" href="../engine/deck.css">
+<script type="importmap">{"imports":{"three":"../engine/vendor/three@0.160.0/build/three.module.min.js","three/addons/":"../engine/vendor/three@0.160.0/examples/jsm/"}}</script>
+<style>
+/* ── 해수의 순환 수업 전용 스타일(해수의 성질 수업의 스타일을 이어 씀) ──
+   격자(모든 장 공통): 좌우 여백 120px → 내용 x 120~1800(폭 1680), 머리(.hd) 아래 내용 시작 y 250,
+   단·개체 사이 40px, 카드 안쪽 여백 좌우 36px, 내용 아래 끝 y 990 이내. 글자는 무대 기준 24px 이상 */
+
+/* 색 약속(개념마다 한 색, 2026-12-26 구성안): tp 수온 · sn 태양 복사 에너지 · wd 바람과 섞임 · sl 염분·염류 · dn 밀도·등밀도선 · fw 들고 나는 물(증발·강수·강물·얼음) · ox 산소 · cb 이산화 탄소. 바다 단면의 물 색 = 수온(따뜻하면 주황, 차가우면 남색, js의 seaCol). 교과서 지도의 색은 그대로.
+   --x = 글자·가는 선(면의 밝기에 맞춰 자동으로 진하게/밝게), --xF = 넓은 면·굵은 선(어느 면에서나 같은 밝은 색) */
+.slide{--tpF:#FF8A1F;--snF:#FFC400;--wdF:#2FB457;--slF:#8B59C9;--dnF:#2B7DE0;--fwF:#35B8E8;--oxF:#FF5FA2;--cbF:#5A5F68;--grayF:#a1a1a6}
+.slide[data-tile="black"],.slide[data-tile="dark"],.slide[data-tile="graphite"]{--tp:#FFB066;--sn:#FFE066;--wd:#7BE39A;--sl:#D3B5FF;--dn:#8EC5FF;--fw:#86DDF9;--ox:#FFA6CC;--cb:#D5DAE2;--gray:#a1a1a6}
+.slide[data-tile="light"],.slide[data-tile="parchment"],.slide .gl{--tp:#B24A00;--sn:#7D5A00;--wd:#1E7A34;--sl:#6B35B0;--dn:#0B55B8;--fw:#0B6C93;--ox:#C2185B;--cb:#3F444C;--gray:#6e6e73}
+.c-tp{color:var(--tp)} .c-sn{color:var(--sn)} .c-wd{color:var(--wd)} .c-sl{color:var(--sl)} .c-dn{color:var(--dn)} .c-fw{color:var(--fw)} .c-ox{color:var(--ox)} .c-cb{color:var(--cb)} .c-gray{color:var(--gray)}
+
+/* 이 수업에서 더한 색: sf 표층 순환(빨강) · dp 심층 순환(남색) · 수괴(교과서 그림 I-6의 색) ab 남극 저층수 · nd 북대서양 심층수 · ai 남극 중층수 · md 지중해 유출수 */
+.slide{--sfF:#E8412F;--dpF:#2F45C5;--abF:#EE5E99;--ndF:#B58C79;--aiF:#A9D160;--mdF:#2FB08F}
+.slide[data-tile="black"],.slide[data-tile="dark"],.slide[data-tile="graphite"]{--sf:#FF9A8F;--dp:#B3BEFF;--ab:#FFA3C6;--nd:#E6C3B3;--ai:#CBEA94;--md:#7FE0C4}
+.slide[data-tile="light"],.slide[data-tile="parchment"],.slide .gl{--sf:#C0281A;--dp:#2A3FB0;--ab:#B81458;--nd:#7A4A34;--ai:#476F0E;--md:#0A6A5B}
+.c-sf,.ws-row .tm.term.c-sf{color:var(--sf)} .c-dp,.ws-row .tm.term.c-dp{color:var(--dp)} .c-ab,.ws-row .tm.term.c-ab{color:var(--ab)} .c-nd,.ws-row .tm.term.c-nd{color:var(--nd)} .c-ai,.ws-row .tm.term.c-ai{color:var(--ai)} .c-md,.ws-row .tm.term.c-md{color:var(--md)} 
+.ws-card.one .ws-row{grid-template-columns:1fr}
+/* 단계마다 한 줄씩 이어지는 원인과 결과: .chain > .ln(글) + .dn(아래 화살표) */
+.chain{position:absolute;display:flex;flex-direction:column;z-index:3} .chain .ln{font-size:36px;font-weight:600;line-height:1.35;letter-spacing:-.02em;background:#fff;border-radius:16px;padding:12px 26px;color:#1d1d1f} .slide[data-tile="light"] .chain .ln{background:#f5f5f7} .chain .dn{height:34px;display:flex;align-items:center;justify-content:center;color:#8e8e93;font-size:30px;line-height:1}
+html.print .chain .ln{outline:2px solid #c7c7cc}
+.mapbox{position:absolute;z-index:1;border-radius:22px;overflow:hidden} .mapbox svg{display:block}
+
+/* 화면 가득 장면(배경 그림·캔버스): 머리·카드 아래에 깔린다 */
+.scene{position:absolute;inset:0;z-index:0;overflow:hidden}
+.scene>svg,.scene>canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+/* 유리 카드: 어떤 면(어두운 장면 위 포함)에서도 흰 카드 + 진한 글자 — 교실 프로젝터에서 글자 대비를 지킨다 */
+.slide[data-tile] .gl{--t2:#6e6e73;--t3:#6e6e73;--hl:#e0e0e0;--act:#0066cc;color:#1d1d1f;background:rgba(255,255,255,.96);border:0;box-shadow:0 2px 6px rgba(0,0,0,.10),0 22px 60px rgba(0,0,0,.26)}
+.slide .gl .bk{border-bottom-color:#c7c7cc}
+.slide .gl .tm:not(.term){color:#5c5c61}
+.glass{position:absolute;border-radius:22px;padding:26px 36px;z-index:3}
+/* 장면 안 이름표(HTML): 어두운 알약 / 밝은 알약 */
+.lab{position:absolute;display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:9999px;background:rgba(18,18,20,.78);color:#fff;font-size:28px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;z-index:3}
+.lab.w{background:rgba(255,255,255,.94);color:#1d1d1f;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+/* 칩(개념 이름 알약, HTML): .chip + 색(.tp .sn .wd .sl .dn .fw .ox .cb) — 같은 개념은 수업 끝까지 같은 색 칩 */
+.chip{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:9999px;font-size:26px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;background:#f0f0f3;color:#1d1d1f}
+.chip.tp{background:#FFE7CF;color:#B24A00} .chip.sn{background:#FFF0B8;color:#7D5A00} .chip.wd{background:#D9F4DF;color:#1E7A34} .chip.sl{background:#EBDFFA;color:#6B35B0} .chip.dn{background:#D8E8FC;color:#0B55B8} .chip.fw{background:#D3F0FB;color:#0B6C93} .chip.ox{background:#FFE0EC;color:#C2185B} .chip.cb{background:#E4E6EA;color:#3F444C}
+/* 큰 숫자 */
+.big-n{font-size:120px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.big-u{font-size:44px;font-weight:700;letter-spacing:-.01em}
+
+/* 머리 아래 첫 줄 */
+.lead{position:absolute;left:120px;right:120px;top:250px;font-size:40px;font-weight:600;line-height:1.4;letter-spacing:-.015em;z-index:3}
+.lead.mu{font-weight:500;color:var(--t2)}
+/* 그림 상자 .pic(누르면 크게 보기)는 엔진에 있음. 그림 위 이름표만 여기서 */
+.pic .tag{position:absolute;left:20px;top:20px;display:inline-flex;align-items:center;height:56px;padding:0 24px;border-radius:9999px;background:rgba(29,29,31,.8);color:#fff;font-size:30px;font-weight:700;letter-spacing:-.01em}
+/* 학습지 카드: 줄 글자 36px, 용어는 1.1배 굵게(엔진 .tm.term), 항목 이름(.tm)은 설명의 약 0.9배 진한 회색 */
+.ws-card{padding:26px 36px}
+.ws-card .ws-row{font-size:36px;line-height:1.5;padding:14px 0}
+.ws-card .ws-row .tm{font-size:max(26px,.89em)}
+.ws-card .ws-row .tm.term{font-size:1.1em}
+.ws-row .tm.term.c-tp{color:var(--tp)} .ws-row .tm.term.c-sn{color:var(--sn)} .ws-row .tm.term.c-wd{color:var(--wd)} .ws-row .tm.term.c-sl{color:var(--sl)} .ws-row .tm.term.c-dn{color:var(--dn)} .ws-row .tm.term.c-fw{color:var(--fw)} .ws-row .tm.term.c-ox{color:var(--ox)} .ws-row .tm.term.c-cb{color:var(--cb)}
+.ws-card.st .ws-row{grid-template-columns:1fr;gap:2px}
+.ws-card.side .ws-row{grid-template-columns:180px 1fr;gap:24px}
+.ws-card .ws-row .mu{color:var(--t2);font-size:30px}
+.ws-card.num .ws-row{grid-template-columns:44px 1fr;gap:18px;align-items:start}
+.ws-card.num .no{font-size:36px;font-weight:700;line-height:1.5}
+.ws-card .ws-row{transition:background .45s}
+.ws-card .ws-row.cur{background:rgba(0,102,204,.08);border-radius:12px}
+.ws-card .ws-row[data-r]{padding-left:16px;padding-right:16px}
+.ws-row b,.lead b,.sc-q b,.sc-a b{font-weight:800}
+.cap{position:absolute;font-size:30px;font-weight:700;color:var(--t2);z-index:3}
+/* 흐름 칩(원인 → 결과) */
+.ws-card.flow{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.flow .fr-row{display:flex;align-items:center;gap:16px;flex-wrap:nowrap}
+.flow .ld{flex:none;width:72px;text-align:center}
+.flow .ch{display:inline-flex;align-items:center;height:62px;padding:0 28px;border-radius:9999px;background:#f5f5f7;font-size:34px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+.flow .ar{font-size:34px;font-weight:700;color:var(--t2)}
+/* 인터랙티브 장('직접 해 보기'): 장면 상자(x 120~1800, y 250~850) + 아래 조작 막대(y 874~962) */
+.ia-box{position:absolute;left:120px;top:250px;width:1680px;height:600px;border-radius:22px;overflow:hidden;z-index:1}
+.ia-box svg,.ia-box canvas{position:absolute;left:0;top:0;display:block;width:1680px;height:600px}
+.ia-panel{position:absolute;left:120px;width:1680px;top:874px;height:88px;display:flex;align-items:center;gap:28px;padding:0 32px;border-radius:18px;background:#f5f5f7;font-size:32px;font-weight:600;color:#1d1d1f;--act:#0066cc;--t2:#6e6e73;z-index:5}
+.slide[data-tile="parchment"] .ia-panel,.slide[data-tile="black"] .ia-panel,.slide[data-tile="dark"] .ia-panel{background:#fff}
+.ia-panel label{display:flex;align-items:center;gap:16px;white-space:nowrap}
+.ia-panel input[type=range]{width:340px;height:40px;accent-color:var(--act);cursor:pointer}
+.ia-panel .val{min-width:140px;font-variant-numeric:tabular-nums;color:var(--act);font-weight:700}
+.ia-btn{border:0;border-radius:12px;height:62px;padding:0 24px;font:inherit;font-size:32px;font-weight:700;color:#fff;background:#1d1d1f;cursor:pointer;white-space:nowrap}
+.ia-btn.sub{background:#d1d1d6;color:#1d1d1f}
+.ia-btn.on{background:#0066cc;color:#fff}
+.ia-chk{display:flex;align-items:center;gap:12px;cursor:pointer}
+.ia-chk input{width:30px;height:30px;accent-color:var(--act);cursor:pointer}
+.ia-stat{margin-left:auto;display:flex;align-items:center;gap:32px}
+.ia-stat .st{display:flex;flex-direction:column;line-height:1.12;white-space:nowrap}
+.ia-stat .st i{font-style:normal;font-size:26px;font-weight:600;color:var(--t2)}
+.ia-stat .st b{font-size:36px;font-weight:800;color:var(--act);font-variant-numeric:tabular-nums}
+html.print .ia-panel{display:none}
+.dim{filter:opacity(.35);transition:filter .5s}
+html.print .dim{filter:none}
+/* 표 */
+.tbl{position:absolute;border-collapse:separate;border-spacing:0;font-size:32px;line-height:1.4;z-index:3}
+.tbl th,.tbl td{padding:14px 20px;border-top:1px solid var(--hl);text-align:center;vertical-align:middle}
+.tbl thead th{border-top:0;font-size:28px;font-weight:700;color:var(--t2)}
+.tbl tbody th{font-weight:800;text-align:left}
+.tbl tr.cur td,.tbl tr.cur th{background:rgba(0,102,204,.08)}
+html.print .tbl tr.cur td,html.print .tbl tr.cur th,html.print .ws-card .ws-row.cur{background:none}
+.note-box{position:absolute;border-radius:18px;padding:22px 30px;font-size:30px;line-height:1.5;z-index:3}
+.slide[data-tile="light"] .note-box{background:#f5f5f7}
+.slide[data-tile="parchment"] .note-box{background:#fff}
+/* 오개념 문장: 단계가 오면 줄이 그어진다 */
+.strk{position:relative;display:inline-block;color:var(--t2)}
+.strk i{position:absolute;left:-6px;right:-6px;top:50%;height:5px;margin-top:-2px;border-radius:3px;background:#d70015;transform-origin:left center}
+/* '왜?' 줄: 개념(교과서 문장) 바로 아래에 놓는 까닭 한 줄. <div class="ws-row why" data-step="3"><i>왜?</i><span>…</span></div> */
+.ws-card .ws-row.why{grid-template-columns:60px 1fr;gap:16px;align-items:start;background:#f0f0f3;border-radius:14px;border-top:0;margin:2px 0 10px;padding:12px 18px;font-size:32px;line-height:1.42}
+.slide[data-tile="light"] .ws-card:not(.gl) .ws-row.why{background:#e9e9ee}
+.ws-row.why>i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:60px;height:42px;margin-top:2px;border-radius:11px;background:#1d1d1f;color:#fff;font-size:24px;font-weight:800;line-height:1}
+.ws-card .ws-row.why.cur{background:rgba(0,102,204,.12)}
+.ws-row.why+.ws-row{border-top:0}
+/* 한자 풀이(열염·풍성·수괴) */
+.hj{display:inline-block;font-size:32px;font-weight:600;color:#5c5c61;letter-spacing:-.02em;white-space:nowrap}
+.hj b{font-size:36px;font-weight:700;color:#1d1d1f;margin-right:8px}
+/* 값 막대(스크러버)를 어두운 면의 흰 조작 줄에서도 보이게 */
+html.scrub .slide .ia-panel label.scrub{background:rgba(29,29,31,.07)}
+/* 낱말 분수: <span class="wfr"><i>질량</i><i>부피</i></span> */
+.wfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 .15em}.wfr i{font-style:normal;padding:0 .3em}.wfr i:first-child{border-bottom:3px solid currentColor}
+/* 용어 옆 영어 이름 */
+.en{font-size:26px;font-weight:600;color:var(--t2);margin-left:10px;letter-spacing:0}
+/* 스스로 확인하기 공통 */
+.scq .sc-list{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:350px;gap:40px}
+.scq .sc-q{grid-template-columns:220px 1fr;gap:34px;align-items:start;background:#f5f5f7;border-radius:24px;padding:32px;font-size:36px;line-height:1.36}
+.scq .sc-q .sp{display:block;width:220px;height:286px;border-radius:16px} .scq .sc-q p.no{margin:0 0 4px;font-size:32px;line-height:1.2} .scq .sc-q p.no i{font-style:normal;font-size:26px;font-weight:700;color:#5c5c61;margin-left:12px}
+@keyframes sqflow{to{stroke-dashoffset:-48}} .scq .flow{animation:sqflow 1.6s linear infinite} html.still .scq .flow,html.print .scq .flow{animation:none}
+html.print .scq .sc-q{outline:2px solid #c7c7cc}
+.scq .opt{position:relative;display:inline-block;padding:0 .34em;transition:color .5s}
+.scq .opt .ring{position:absolute;left:-4px;top:-4px;overflow:visible;pointer-events:none}
+.scq .opt .ring ellipse{fill:none;stroke:#d70015;stroke-width:5;stroke-linecap:round}
+.scq .sc-q.done .opt.ok{color:#d70015;font-weight:800} .scq .sc-q.done .opt:not(.ok){color:#8e8e93}
+.scq .sc-div{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;color:var(--t2)} .scq .sc-div::after{content:'';flex:1;height:2px;background:var(--hl)}
+.scq .bl{display:inline-block;min-width:4em;text-align:center;border-bottom:4px solid #c7c7cc;line-height:1.25} .scq .bl .a{display:inline-block;font-weight:800;color:#d70015}
+html.noans .ansg{visibility:hidden!important}
+html.noans .scq .ring,html.noans .scq .bl .a{visibility:hidden!important} html.noans .scq .sc-q.done .opt{color:inherit!important;font-weight:inherit!important}
+/* 글자 둘레 흰 띠는 학생용 인쇄에서 뺀다(pdf.js에서 덩어리로 그려짐) */
+html.print text[paint-order="stroke"]{stroke:none}
+html.print .slide:has(.scene) .hd{background:rgba(255,255,255,.93);border-radius:18px;padding:10px 24px;margin:-10px -24px;right:auto;width:max-content} html.print .slide:has(.scene) .hd h2{color:#1d1d1f!important;text-shadow:none} html.print .slide:has(.scene) .hd .eb{color:#48484a!important;text-shadow:none!important} html.print .slide:has(.scene)>.fine{background:rgba(255,255,255,.93)!important;color:#48484a!important;text-shadow:none;border-radius:12px;padding:2px 14px;margin-left:-14px}
+html.print #s01 .hd{background:none}
+/* 기초 표시: <div class="eb"><b>1</b>수온<span class="bs">기초</span></div> */
+.hd .eb .bs{display:inline-flex;align-items:center;height:38px;padding:0 16px;margin-left:16px;border-radius:9999px;font-size:24px;font-weight:700;letter-spacing:-.01em;background:#1d1d1f;color:#fff;vertical-align:3px}
+.slide:is([data-tile="black"],[data-tile="dark"],[data-tile="graphite"]) .hd .eb .bs{background:#f5f5f7;color:#1d1d1f}
+/* 수식(KaTeX): <span class="tx" data-tex="\rho=\dfrac{m}{V}">대체 글</span> — Deck.start() 전에 texAll()이 그림. 색은 \htmlClass{c-dn}{…} */
+.tx{display:inline-block} .tx .katex{font-size:1.15em}
+html.noans .ansg{visibility:hidden!important}
+/* 확인 문제(50~53장): 왼쪽 그림 .pic, 오른쪽 물음 .exq + 보기 줄 .exr(기호 · 문장과 풀이 · ○×) + 고르기 .exo */
+.exq{position:absolute;font-size:36px;font-weight:600;line-height:1.42;letter-spacing:-.02em;z-index:3}
+.exl{position:absolute;display:flex;flex-direction:column;z-index:3}
+.exr{display:grid;grid-template-columns:48px 1fr 72px;gap:14px;align-items:start;border-top:1px solid var(--hl);padding:13px 0;font-size:36px;line-height:1.36;letter-spacing:-.02em;font-weight:500}
+.exr>b{font-weight:800} .exr .ex{display:block;font-size:32px;font-weight:600;color:#0B55B8;margin-top:4px} .exr .ox{width:60px;height:60px;justify-self:end}
+.exo{position:absolute;display:flex;align-items:center;gap:40px;font-size:36px;font-weight:600;letter-spacing:-.01em;z-index:3} .exo span{position:relative;white-space:nowrap}
+.ringx{position:absolute;left:-16px;top:-9px;right:-16px;bottom:-9px;border:5px solid #d70015;border-radius:50%}
+/* 화면 가득 장면 위 카드(유리 카드)의 줄 사이 선을 조금 진하게 */
+.gl .ws-row{border-color:#dedee3}
+/* 답을 고르는 문제(50~53장)·스스로 확인하기의 예시 답안 상자 */
+.anx{font-size:32px;line-height:1.45;border-radius:16px;padding:16px 26px;background:#f0f0f3;color:#1d1d1f} .slide[data-tile="parchment"] .anx{background:#fff}
+html.noans .anx>*{visibility:hidden!important}
+</style>
+</head>
+<body>
+
+<div id="viewport"><div id="stage">
+
+<!-- ═══ s01 ═══ -->
+<section class="slide" id="s01" data-tile="black" data-title="표지" data-notes="지구과학 Ⅰ. 대기와 해양의 상호작용 – 1. 해수의 성질과 순환 – 2. 해수의 순환(교과서 20~25쪽). 들어오기 전에 띄워 두는 화면입니다.&#10;표지 장면: 왼쪽은 저위도, 오른쪽은 얼음이 있는 고위도 바다입니다. 따뜻한 해수(주황)가 표층을 따라 고위도로 가면서 식고, 얼음 옆에서 가라앉아 깊은 곳을 따라 저위도로 돌아갑니다. 알갱이의 색은 수온입니다.&#10;수업을 시작하며 물어볼 만한 것: ‘깊은 바다의 물도 움직일까요?’, ‘가라앉은 물은 어디로 갈까요?’ 답은 말하지 않고 넘어갑니다.&#10;모식: 실제로 한 바퀴 도는 데에는 약 1000~1500년이 걸립니다. 바다의 깊이는 폭에 견주어 크게 그렸습니다.">
+  <style>
+  #s01{background:#03101F}
+  #s01 .cv-top{position:absolute;right:120px;top:84px;font-size:28px;font-weight:600;color:#fff;letter-spacing:.01em;z-index:3;text-shadow:0 1px 10px rgba(4,34,76,.75)}
+  #s01 .cv-eb{position:absolute;left:120px;top:560px;font-size:34px;font-weight:600;color:#dbe8f6;letter-spacing:.01em;z-index:3;text-shadow:0 1px 14px rgba(1,8,20,.8)}
+  #s01 .cv-t{position:absolute;left:110px;top:612px;margin:0;font-size:150px;font-weight:700;line-height:1.14;letter-spacing:-.045em;white-space:nowrap;color:#fff;z-index:3;text-shadow:0 4px 40px rgba(1,8,20,.7),0 0 12px rgba(1,8,20,.45)}
+  html.print #s01{background:#fff} html.print #s01 .scene{opacity:.35}
+  html.print #s01 .cv-t,html.print #s01 .cv-eb,html.print #s01 .cv-top{color:#1d1d1f;text-shadow:none}
+  </style>
+  <div class="scene"><svg id="s01-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="cv-top" data-in="400" data-fx="fade">2026 진광고등학교 교사 김덕영</div>
+  <div class="cv-eb" data-in="500">지구과학 · Ⅰ. 대기와 해양의 상호작용 · 1. 해수의 성질과 순환</div>
+  <h1 class="cv-t" data-in="700">2. 해수의 순환</h1>
+</section>
+
+<!-- ═══ s02 ═══ -->
+<section class="slide" id="s02" data-tile="light" data-title="오늘의 키워드" data-notes="이 단원에서 배울 개념이 이어지는 흐름입니다. 칸은 1부터 차례로 나타나고 그림은 천천히 움직입니다.&#10;① 심층 순환의 발생: 고위도에서 수온이 낮아지고 염분이 높아져 밀도가 커진 해수가 가라앉습니다.&#10;② 심층 순환의 분포: 가라앉은 해수는 성질이 다른 덩어리(수괴)로 나뉘어 깊은 바다를 채웁니다.&#10;③ 표층 순환과 심층 순환: 바람 때문에 생기는 표층 순환(빨강)과 밀도 차 때문에 생기는 심층 순환(남색)은 이어져 있습니다.&#10;④ 해수의 순환과 기후 변화: 담수가 들어와 순환이 약해지면 기후가 달라집니다.&#10;빨강은 표층 순환, 남색은 심층 순환으로 수업 끝까지 같은 색입니다. 여기서는 자세히 설명하지 않고 흐름만 짚습니다.">
+  <style>
+  #s02 .kb{position:absolute;z-index:3;width:800px}
+  #s02 .kh{display:flex;align-items:center;height:56px;margin-bottom:10px;white-space:nowrap}
+  #s02 .kh .no{flex:none;width:50px;height:50px;border-radius:50%;background:var(--act);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  #s02 .kh .nm{margin-left:14px;font-size:40px;font-weight:800;letter-spacing:-.03em}
+  #s02 .kh .rg{margin:6px 0 0 16px;font-size:26px;font-weight:600;color:#5c5c61;letter-spacing:-.02em}
+  #s02 .kb svg{display:block;border-radius:20px}
+  #s02 .chev{position:absolute;left:920px;width:80px;height:72px;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:300;line-height:1;color:#8e8e93;z-index:3}
+  </style>
+  <div class="hd" data-in><div class="eb">학습 안내</div><h2>오늘의 키워드</h2></div>
+  <div class="kb" style="left:120px;top:236px" data-in="150"><div class="kh"><span class="no">1</span><span class="nm">심층 순환의 발생</span><span class="rg">해수의 침강</span></div><svg id="s02-k1" viewBox="0 0 800 300" width="800" height="300"></svg></div>
+  <div class="chev" style="top:416px" data-in="450" data-fx="fade">›</div>
+  <div class="kb" style="left:1000px;top:236px" data-in="550"><div class="kh"><span class="no">2</span><span class="nm">심층 순환의 분포</span><span class="rg">대서양의 수괴</span></div><svg id="s02-k2" viewBox="0 0 800 300" width="800" height="300"></svg></div>
+  <div class="kb" style="left:120px;top:626px" data-in="950"><div class="kh"><span class="no">3</span><span class="nm">표층 순환과 심층 순환</span><span class="rg">하나로 이어진 순환</span></div><svg id="s02-k3" viewBox="0 0 800 300" width="800" height="300"></svg></div>
+  <div class="chev" style="top:806px" data-in="1250" data-fx="fade">›</div>
+  <div class="kb" style="left:1000px;top:626px" data-in="1350"><div class="kh"><span class="no">4</span><span class="nm">해수의 순환과 기후 변화</span><span class="rg">순환이 약해지면</span></div><svg id="s02-k4" viewBox="0 0 800 300" width="800" height="300"></svg></div>
+  <div class="fine">모식 그림 · 빨강(표층 순환)과 남색(심층 순환)은 이 수업 끝까지 같은 색</div>
+</section>
+
+<!-- ═══ s03 ═══ -->
+<section class="slide" id="s03" data-tile="light" data-title="갑자기 찾아온 빙하기" data-notes="교과서 20쪽 도입입니다. ‘해수의 움직임이 바뀌어 갑자기 찾아온 빙하기를 소재로 한 영화가 있다.’&#10;1단계: 바닷가 도시가 눈과 얼음으로 덮입니다.&#10;2단계: 물음이 나옵니다. 학생에게 자유롭게 말하게 합니다.&#10;3단계: 교사용 교과서의 예시 답안입니다. 지금은 읽고 넘어가고, 이 단원의 끝에서 담수와 순환, 기후를 배운 뒤 다시 돌아봅니다.&#10;모식: 도시가 몇 초 만에 얼지만 실제의 변화는 수십 년 넘게 걸립니다. 영화처럼 며칠 만에 얼어붙지는 않습니다.">
+  <style>#s03 .ws-card{left:120px;top:706px;width:1680px}</style>
+  <div class="scene"><svg id="s03-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="hd" data-in><div class="eb"><b>4</b>해수의 순환과 기후 변화</div><h2>갑자기 찾아온 빙하기</h2></div>
+  <div class="ws-card gl one" data-step="2">
+    <div class="ws-row"><span><b>해수의 순환</b>과 <b>기후 변화</b>는 어떤 관련이 있을까?</span></div>
+    <div class="ws-row"><span class="ansg" data-step="3">해수의 순환은 지구의 <b>에너지를 재분배</b>하는 역할을 한다. 해수의 순환에 변화가 생기면<br>에너지 불균형이 일어나 전 지구적인 <b>기후 변화</b>가 일어날 수 있다.</span></div>
+  </div>
+  <div class="fine" style="color:#1d1d1f;background:rgba(255,255,255,.9);border-radius:12px;padding:2px 14px;margin-left:-14px">모식 그림 · 실제의 변화는 수십 년 넘게 걸림</div>
+</section>
+
+<!-- ═══ s04 ═══ -->
+<section class="slide" id="s04" data-tile="dark" data-title="심층 순환" data-notes="1단계 ①심해: 바람이 표층의 해수를 빠르게 움직이지만 깊은 곳에는 바람도 햇빛도 직접 닿지 않습니다. 그런데도 깊은 곳의 해수가 천천히 움직입니다.&#10;2단계 ②밀도: 바람 대신 해수의 밀도 차가 심층 순환을 일으킵니다.&#10;3단계 ③열염 순환. 열은 수온, 염은 염분을 가리킵니다. 한자 풀이가 함께 나옵니다.&#10;4단계 왜?: 앞에서 배운 대로 해수의 밀도는 수온이 낮을수록, 염분이 높을수록 큽니다. 그래서 수온과 염분이 심층 순환을 일으킵니다.&#10;모식: 표층의 두께와 물의 빠르기는 실제 비율이 아닙니다. 실제 심층 해수는 표층 해수보다 훨씬 느립니다. 교과서 20쪽.">
+  <style>#s04 .ws-card{left:850px;top:420px;width:950px} html.print #s04 .scene{opacity:.55}</style>
+  <div class="scene"><svg id="s04-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="hd" data-in><div class="eb"><b>1</b>심층 순환의 발생</div><h2>심층 순환</h2></div>
+  <div class="ws-card gl st" data-in="300">
+    <div class="ws-row"><span class="tm term c-dp">심층 순환</span><span>태양 복사 에너지와 바람의 영향을 직접 받지 않는<br><span class="bk"><span class="n">1</span><span class="a" data-step="1">심해</span></span>에서 일어나는 해수의 순환</span></div>
+    <div class="ws-row"><span class="tm">발생 원인과 다른 이름</span><span>주로 해수의 <span class="bk"><span class="n">2</span><span class="a" data-step="2">밀도</span></span> 차 때문에 발생한다.<br><span class="bk"><span class="n">3</span><span class="a" data-step="3">열염</span></span> 순환이라고도 한다. &nbsp;<span class="hj ansg" data-step="3" data-delay="350"><b>熱鹽</b> 더울 열 · 소금 염</span></span></div>
+    <div class="ws-row why" data-step="4"><i>왜?</i><span>해수의 밀도는 <b class="c-tp">수온(열)</b>과 <b class="c-sl">염분(염)</b>의 영향을 받기 때문이다.</span></div>
+  </div>
+  <div class="fine" style="color:#fff">모식 그림 · 물이 움직이는 빠르기와 깊이는 실제 비율과 다름</div>
+</section>
+
+<!-- ═══ s05 ═══ -->
+<section class="slide" id="s05" data-tile="light" data-title="해 보기 – 심층 순환의 발생 원리 알아보기" data-notes="교과서 20쪽 해 보기의 과정입니다. 문장을 짧게 줄였습니다.&#10;1단계 종이컵과 압정, 2단계 얼음물과 따뜻한 물, 3단계 상온의 물, 4단계 압정 뽑기. 4단계를 누르기 전에 ‘얼음물은 어디로 갈까? 따뜻한 물은?’이라고 묻습니다.&#10;실제로 실험할 때: 종이컵에 압정을 꽂고 뽑을 때 찔리지 않게 장갑을 낍니다. 수조의 물이 많이 흔들리지 않게 천천히 뽑습니다. 압정은 머리가 손에 잡히는 것으로 준비합니다.&#10;움직임: 물이 퍼지는 앞머리의 모양은 모식입니다.">
+  <style>#s05 .ws-card{left:1160px;top:250px;width:640px;padding:16px 32px} #s05 .ws-card .ws-row{grid-template-columns:36px 1fr;gap:14px;padding:12px 0;line-height:1.42;letter-spacing:-.025em} #s05-sv{position:absolute;left:120px;top:250px;border-radius:22px;background:#f5f5f7}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>심층 순환의 발생</div><h2>해 보기 – 심층 순환의 발생 원리 알아보기</h2></div>
+  <svg id="s05-sv" viewBox="0 0 1000 720" width="1000" height="720" data-in="150"></svg>
+  <div class="ws-card num" data-in="300">
+    <div class="ws-row" data-step="1"><span class="no">1</span><span>종이컵 2개의 밑면에 <b>압정</b>을 꽂고 수조의 양쪽 면에 고정한다.</span></div>
+    <div class="ws-row" data-step="2"><span class="no">2</span><span>한쪽에는 파란 <b>얼음물</b>, 다른 쪽에는 빨간 <b>따뜻한 물</b>을 같은 양 채운다.</span></div>
+    <div class="ws-row" data-step="3"><span class="no">3</span><span>수조에 <b>상온의 물</b>을 종이컵 아랫부분이 잠길 정도로 채운다.</span></div>
+    <div class="ws-row" data-step="4"><span class="no">4</span><span>압정을 동시에 뽑고 빠져나오는 물의 움직임을 관찰한다.</span></div>
+  </div>
+  <div class="fine">물이 퍼지는 모양은 모식 그림</div>
+</section>
+
+<!-- ═══ s06 ═══ -->
+<section class="slide" id="s06" data-tile="parchment" data-title="해 보기 – 결과 및 정리" data-notes="교과서 20쪽 결과 및 정리입니다. 답은 교사용 교과서의 예시 답안을 줄인 것입니다.&#10;1단계 ①밑바닥: 얼음물은 수온이 낮아 밀도가 큽니다. 2단계 ②윗부분: 따뜻한 물은 수온이 높아 밀도가 작습니다.&#10;3단계: 물음 2가 나옵니다. 답하기 전에 학생에게 예상하게 합니다.&#10;4단계 ③빨라진다: 그림이 두 수조로 바뀌어 동시에 출발합니다. 소금을 섞은 얼음물이 먼저 건너편에 닿습니다. 밀도 차가 클수록 빨리 이동하기 때문입니다.&#10;5단계: 실험과 실제 바다를 짝짓습니다. 얼음물이 가라앉는 곳은 고위도 해역, 밑바닥을 따라 퍼지는 물은 심층 순환에 해당합니다(완자 29쪽).">
+  <style>#s06 .ws-card{left:950px;top:250px;width:850px} #s06-sv{position:absolute;left:120px;top:250px;border-radius:22px;background:#fff} #s06 .ws-card .ws-row{letter-spacing:-.025em}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>심층 순환의 발생</div><h2>해 보기 – 결과 및 정리</h2></div>
+  <svg id="s06-sv" viewBox="0 0 840 720" width="790" height="677" data-in="150"></svg>
+  <div class="ws-card st" data-in="300">
+    <div class="ws-row"><span class="tm">1. 얼음물과 따뜻한 물은 각각 어떻게 이동하는가?</span><span><b style="color:#1559B8">얼음물</b>은 밀도가 커서 <span class="bk"><span class="n">1</span><span class="a" data-step="1">밑바닥</span></span>을 따라 이동한다.<br><b style="color:#C2203A">따뜻한 물</b>은 밀도가 작아 <span class="bk"><span class="n">2</span><span class="a" data-step="2">윗부분</span></span>을 따라 이동한다.</span></div>
+    <div class="ws-row" data-step="3"><span class="tm">2. 얼음물에 소금을 섞으면 이동 속도는 어떻게 변할까?</span><span>밀도가 더 커지므로 <span class="bk"><span class="n">3</span><span class="a" data-step="4">빨라진다</span></span>.</span></div>
+    <div class="ws-row" data-step="5"><span class="tm">실제 바다와 견주기</span><span>얼음물이 가라앉는 곳은 <b>고위도 해역</b>, 바닥을 따라<br>퍼지는 물은 <b class="c-dp">심층 순환</b>에 해당한다.</span></div>
+  </div>
+  <div class="fine">물이 퍼지는 모양과 빠르기는 모식 그림</div>
+</section>
+
+<!-- ═══ s07 ═══ -->
+<section class="slide" id="s07" data-tile="light" data-title="직접 해 보기 – 수온 · 염분과 물의 이동 속도" data-notes="칸막이 양쪽에 수온과 염분이 다른 해수를 넣고 칸막이를 올려 봅니다.&#10;조작 순서: ① 처음 값(왼쪽 2 ℃, 오른쪽 20 ℃, 염분은 모두 35 psu)에서 [칸막이 올리기]를 누릅니다. 차가운 왼쪽 물이 아래로 파고듭니다. ② 왼쪽 염분을 38 psu로 높이고 다시 올립니다. 이동 속도가 빨라집니다. ③ 왼쪽 수온을 20 ℃, 염분을 35 psu로 맞추면 밀도가 같아 움직이지 않습니다. ④ 왼쪽 수온을 높여 30 ℃로 하면 방향이 반대가 됩니다.&#10;값을 바꾸면 칸막이가 저절로 내려옵니다.&#10;계산: 밀도는 해수 상태 방정식(표층 압력)으로 구했습니다. 이동 속도는 밀도가 다른 두 물이 칸막이를 없앴을 때 흐르는 빠르기의 어림식 0.5 × √(중력 가속도 × 밀도 차의 비율 × 깊이)이고 깊이는 30 cm로 놓았습니다. 화면의 빠르기는 이 값에 비례합니다.">
+  <style>#s07 .ia-panel{gap:18px;padding:0 22px} #s07 .ia-panel input[type=range]{width:170px} #s07 .ia-panel .val{min-width:112px;text-align:right} #s07 .ia-panel label{flex:1}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>심층 순환의 발생</div><h2>직접 해 보기 – 수온 · 염분과 물의 이동 속도</h2></div>
+  <div class="ia-box" data-in="150" style="background:#f5f5f7"><svg id="s07-sv" viewBox="0 0 1680 600"></svg></div>
+  <div class="ia-panel"><label><span>왼쪽 수온</span><input type="range" id="s07-t1" min="0" max="30" step="1" value="2"><span class="val" id="s07-v1">2 ℃</span></label><label><span>왼쪽 염분</span><input type="range" id="s07-s1" min="32" max="38" step=".5" value="35"><span class="val" id="s07-v2">35 psu</span></label><button class="ia-btn on" id="s07-go">칸막이 올리기</button><button class="ia-btn sub" id="s07-rs">처음으로</button></div>
+  <div class="fine">오른쪽 물은 20 ℃, 35 psu · 밀도와 이동 속도는 계산한 값(깊이 30 cm)</div>
+</section>
+
+<!-- ═══ s08 ═══ -->
+<section class="slide" id="s08" data-tile="light" data-title="고위도 해역의 표층 해수" data-notes="1단계 ①낮아진다: 고위도에서는 표층 해수가 차가운 대기에 열을 빼앗깁니다(주황 화살표). 물의 색이 짙은 남색으로 바뀝니다.&#10;2단계 ②높아진다: 해수가 얼 때는 거의 순수한 물만 얼고 염류(보라 알갱이)는 바닷물에 남습니다. 앞 단원에서 배운 결빙입니다.&#10;3단계 ③커진: 수온이 낮고 염분이 높아 밀도가 커집니다.&#10;4단계 ④침강: 무거워진 물이 가라앉으면서 심층 순환이 시작됩니다.&#10;물을 만한 것: ‘적도의 바닷물은 왜 가라앉지 않을까?’ 수온이 높아 밀도가 작기 때문입니다.&#10;교과서 21쪽, 지도서 87쪽. 모식: 염류 알갱이는 실제로 보이지 않습니다.">
+  <style>#s08 .ws-card{left:1000px;top:476px;width:800px} html.print #s08 .scene{opacity:.6}</style>
+  <div class="scene"><svg id="s08-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="hd" data-in><div class="eb"><b>1</b>심층 순환의 발생</div><h2>고위도 해역의 표층 해수</h2></div>
+  <div class="ws-card gl one" data-in="300">
+    <div class="ws-row"><span>대기에 열을 빼앗겨 <b class="c-tp">수온</b>이 <span class="bk"><span class="n">1</span><span class="a" data-step="1">낮아진다</span></span>.</span></div>
+    <div class="ws-row"><span>결빙이 일어날 때 염류가 해수에 남아<br><b class="c-sl">염분</b>이 <span class="bk"><span class="n">2</span><span class="a" data-step="2">높아진다</span></span>.</span></div>
+    <div class="ws-row"><span>수온이 낮고 염분이 높아 <b class="c-dn">밀도</b>가 <span class="bk"><span class="n">3</span><span class="a" data-step="3">커진</span></span> 해수가<br><span class="bk"><span class="n">4</span><span class="a" data-step="4">침강</span></span>하면서 <b class="c-dp">심층 순환</b>이 시작된다.</span></div>
+  </div>
+  <div class="fine" style="color:#fff">모식 그림 · 염류 알갱이는 보이도록 크게 그림</div>
+</section>
+
+<!-- ═══ s09 ═══ -->
+<section class="slide" id="s09" data-tile="light" data-title="심층 순환의 과정" data-notes="완자 29쪽의 심층 순환 모형입니다. 극에서 적도까지의 바다를 옆에서 본 단면이고 네 과정이 차례로 이어집니다.&#10;1단계 ①침강, 2단계 저위도로 이동, 3단계 ②상승: 온대나 열대 해역에서 넓은 곳에 걸쳐 매우 천천히 올라옵니다. 4단계 ③표층: 표층을 따라 다시 극 쪽으로 갑니다.&#10;짚을 점: 침강은 좁은 해역에서 일어나고 상승은 넓은 해역에서 천천히 일어납니다. 그래서 침강 화살표는 굵고 짧게, 상승 화살표는 가늘고 여러 개로 그렸습니다.&#10;모식: 실제로 해수가 한 바퀴 도는 데에는 약 1000년이 걸립니다. 바다의 깊이는 크게 그렸습니다.">
+  <style>#s09-sv{position:absolute;left:120px;top:236px;border-radius:22px} #s09 .pc4{position:absolute;top:780px;width:390px;height:206px;border-radius:20px;background:#f5f5f7;padding:18px 26px;font-size:36px;line-height:1.42;letter-spacing:-.025em;z-index:3} #s09 .pc4 b.no{color:var(--dp);margin-right:10px} html.print #s09 .pc4{outline:2px solid #c7c7cc}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>심층 순환의 발생</div><h2>심층 순환의 과정</h2></div>
+  <svg id="s09-sv" viewBox="0 0 1680 504" width="1680" height="504" data-in="150"></svg>
+  <div class="pc4" style="left:120px" data-in="300"><b class="no">1</b>극 해역에서 냉각된 해수가 <span class="bk"><span class="n">1</span><span class="a" data-step="1">침강</span></span>한다.</div>
+  <div class="pc4" style="left:550px" data-step="2"><b class="no">2</b>깊은 곳을 따라 <b>저위도</b>로 이동한다.</div>
+  <div class="pc4" style="left:980px" data-step="3"><b class="no">3</b>온대나 열대 해역에서 천천히 <span class="bk"><span class="n">2</span><span class="a" data-step="4">상승</span></span>한다.</div>
+  <div class="pc4" style="left:1410px" data-step="5"><b class="no">4</b><span class="bk"><span class="n">3</span><span class="a" data-step="6">표층</span></span>을 따라 극 쪽으로 이동한다.</div>
+  <div class="fine">모식 그림 · 바다의 깊이를 크게 그림 · 교과서 밖(참고서)의 모형</div>
+</section>
+
+<!-- ═══ s10 ═══ -->
+<section class="slide" id="s10" data-tile="dark" data-title="수괴" data-notes="1단계 ①해수 덩어리: 왼쪽 물(차갑고 염분이 낮음)과 오른쪽 물(따뜻하고 염분이 높음)이 저마다 한 덩어리입니다. 대기의 기단과 비슷한 개념이라고 짚습니다.&#10;2단계 ②섞이지 않는다: 두 수괴가 만나도 경계가 유지된 채 밀도가 큰 쪽이 아래로 들어갑니다.&#10;3단계 왜?: 심층에서는 햇빛도 바람도 직접 닿지 않아 수온과 염분을 바꿀 일이 거의 없습니다.&#10;4단계 ③기원: 가라앉을 때의 수온과 염분이 그대로 남아 있으므로, 깊은 곳의 물을 재면 어디에서 왔는지 알 수 있습니다.&#10;교과서 21쪽, 지도서 86~87쪽. 모식: 실제 경계는 선처럼 뚜렷하지 않고 서서히 바뀌며, 아주 오랜 시간이 지나면 조금씩 섞입니다.">
+  <style>#s10 .ws-card{left:120px;top:590px;width:1680px;padding:20px 36px} #s10 .ws-card .ws-row{padding:11px 0} html.print #s10 .scene{opacity:.6}</style>
+  <div class="scene"><svg id="s10-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="hd" data-in><div class="eb"><b>2</b>심층 순환의 분포</div><h2>수괴</h2></div>
+  <div class="ws-card gl side" data-in="300">
+    <div class="ws-row"><span class="tm term">수괴</span><span>수온, 염분 등 물리적, 화학적 성질이 비슷한 <span class="bk"><span class="n">1</span><span class="a" data-step="1">해수 덩어리</span></span> &nbsp;&nbsp;<span class="hj ansg" data-step="1" data-delay="350"><b>水塊</b> 물 수 · 덩어리 괴</span></span></div>
+    <div class="ws-row"><span class="tm">성질</span><span>성질이 다른 수괴는 서로 잘 <span class="bk"><span class="n">2</span><span class="a" data-step="2">섞이지 않는다</span></span>.</span></div>
+    <div class="ws-row why" data-step="3"><i>왜?</i><span>심층의 해수는 햇빛과 바람의 영향을 직접 받지 않아 수온과 염분이 오랫동안 잘 변하지 않는다.</span></div>
+    <div class="ws-row"><span class="tm">이용</span><span>수괴의 수온과 염분을 측정하면 수괴의 <span class="bk"><span class="n">3</span><span class="a" data-step="4">기원</span></span>과 이동 경로를 알 수 있다.</span></div>
+  </div>
+  <div class="fine" style="color:#fff">모식 그림 · 실제 경계는 서서히 바뀜</div>
+</section>
+
+<!-- ═══ s11 ═══ -->
+<section class="slide" id="s11" data-tile="light" data-title="대서양 주요 수괴의 성질" data-notes="교과서 21쪽 그림 I-6입니다. 앞 단원에서 배운 수온 염분도(T-S도)에 수괴의 범위를 나타냈습니다. 상자의 자리와 크기는 교과서 그림에서 읽은 값입니다.&#10;1~4단계: 수괴가 하나씩 나타납니다. 상자를 가리키며 수온과 염분을 읽게 합니다. 지중해 유출수는 수온이 높지만 염분이 매우 높아 밀도가 큰 편입니다. 지중해는 증발이 활발하기 때문입니다(지도서 87쪽).&#10;5단계 ①: 등밀도선에서 오른쪽 아래로 갈수록 밀도가 큽니다. 가장 큰 것은 남극 저층수입니다.&#10;6단계: 밀도가 큰 순서입니다(교과서 21쪽 보충).&#10;각 상자의 색은 뒤에 나오는 대서양 단면에서도 같습니다. 출처: Essentials of Oceanography, 2017.">
+  <style>#s11-sv{position:absolute;left:120px;top:226px} #s11 .tbl{left:1010px;top:250px;width:790px;font-size:36px} #s11 .tbl th,#s11 .tbl td{padding:12px 8px} #s11 .ws-card{left:1010px;top:636px;width:790px} #s11 .ws-card .ws-row{letter-spacing:-.03em}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>심층 순환의 분포</div><h2>대서양 주요 수괴의 성질</h2></div>
+  <svg id="s11-sv" viewBox="0 0 850 780" width="850" height="780" data-in="150"></svg>
+  <table class="tbl" data-in="250"><thead><tr><th style="text-align:left">수괴</th><th>수온(℃)</th><th>염분(psu)</th></tr></thead><tbody>
+    <tr data-step="1"><th class="c-ab">남극 저층수</th><td>약 −1 ~ 1</td><td>약 34.7</td></tr>
+    <tr data-step="2"><th class="c-nd">북대서양 심층수</th><td>약 3 ~ 5</td><td>약 35.0</td></tr>
+    <tr data-step="3"><th class="c-md">지중해 유출수</th><td>약 9 ~ 14</td><td>약 35.6 ~ 36.5</td></tr>
+    <tr data-step="4"><th class="c-ai">남극 중층수</th><td>약 3 ~ 6</td><td>약 34.2</td></tr></tbody></table>
+  <div class="ws-card one" data-step="5">
+    <div class="ws-row"><span>밀도가 가장 큰 수괴는 <span class="bk"><span class="n">1</span><span class="a" data-step="6">남극 저층수</span></span>이다.</span></div>
+    <div class="ws-row" data-step="7"><span class="ansg"><b class="c-ab">남극 저층수</b> &gt; <b class="c-nd">북대서양 심층수</b><br>&gt; <b class="c-md">지중해 유출수</b> &gt; <b class="c-ai">남극 중층수</b></span></div>
+  </div>
+  <div class="fine">표의 값은 교과서 그림에서 읽은 어림값 · 등밀도선은 계산해 그림</div>
+</section>
+
+<!-- ═══ s12 ═══ -->
+<section class="slide" id="s12" data-tile="parchment" data-title="심층 순환이 시작되는 해역" data-notes="심층수가 만들어지는 대표적인 침강 해역 세 곳입니다(교과서 21·23쪽).&#10;1단계 ①웨델해, 2단계 로스해: 남극 대륙 주변입니다. 3단계 ②그린란드 주변: 북대서양입니다.&#10;4단계: 남극 주변에서 침강한 해수는 북쪽으로, 그린란드 주변에서 침강한 해수는 남쪽으로 이동합니다.&#10;물을 만한 것: ‘북태평양에는 왜 없을까?’ 북태평양 고위도의 표층 해수는 염분이 낮아 충분히 무거워지지 못하기 때문이라고 설명할 수 있습니다(교과서 밖).&#10;래브라도해: 침강이 일어나지만 주로 래브라도 중층수가 만들어진다고 알려져 있어 교과서는 대표 해역에 넣지 않았습니다(교과서 23쪽 보충). 참고서(30쪽)는 노르웨이해와 래브라도해를 들어 화면에는 괄호로 함께 적었습니다.">
+  <style>#s12 .ws-card{left:120px;top:746px;width:1680px;padding:14px 36px} #s12 .ws-card .ws-row{padding:11px 0}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>심층 순환의 분포</div><h2>심층 순환이 시작되는 해역</h2></div>
+  <div class="mapbox" style="left:120px;top:236px" data-in="150"><svg id="s12-sv" viewBox="0 0 1680 486" width="1680" height="486"></svg></div>
+  <div class="ws-card side" data-in="300">
+    <div class="ws-row"><span class="tm">침강 해역</span><span>남극 대륙 주변의 <span class="bk"><span class="n">1</span><span class="a" data-step="1">웨델해</span></span>와 <span class="bk"><span class="n">2</span><span class="a" data-step="2">로스해</span></span>,<br>북대서양의 <span class="bk"><span class="n">3</span><span class="a" data-step="3">그린란드</span></span> 주변 해역(노르웨이해, 래브라도해)</span></div>
+    <div class="ws-row" data-step="4"><span class="tm">이동</span><span>이곳에서 침강한 해수가 각각 <b>북쪽</b>과 <b>남쪽</b>으로 이동해 심층 순환이 일어난다.</span></div>
+  </div>
+  <div class="fine">해역의 자리는 교과서 그림에 맞춤 · 화살표는 이동 방향만 나타냄 · 괄호 안은 교과서 밖(참고서)</div>
+</section>
+
+<!-- ═══ s13 ═══ -->
+<section class="slide" id="s13" data-tile="light" data-title="남극 저층수" data-notes="교과서 21쪽 그림 I-7의 대서양 단면입니다. 왼쪽이 북쪽(그린란드), 오른쪽이 남쪽(남극 대륙)입니다. 이어지는 세 장이 같은 단면을 씁니다.&#10;1단계 ①사면: 남극 대륙 주변에서 밀도가 커진 해수가 대륙 사면을 따라 침강합니다.&#10;2단계 ②해저: 해저를 따라 북쪽으로 흘러 30°N 부근까지 갑니다(지도서 86쪽).&#10;3단계 왜?: 전 세계 해양에서 밀도가 가장 커서 가장 아래에 놓입니다.&#10;모식: 바다의 깊이를 폭에 견주어 수백 배 크게 그렸습니다. 실제 바다는 종이처럼 얇습니다. 수괴의 색은 앞의 수온 염분도와 같습니다.">
+  <style>#s13-sv{position:absolute;left:120px;top:218px} #s13 .ws-card{left:120px;top:736px;width:1680px;padding:12px 36px} #s13 .ws-card .ws-row{padding:9px 0}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>심층 순환의 분포</div><h2>남극 저층수</h2></div>
+  <svg id="s13-sv" viewBox="0 0 1680 520" width="1680" height="520" data-in="150"></svg>
+  <div class="ws-card one" data-in="300">
+    <div class="ws-row"><span>남극 대륙 주변에서 형성된 고밀도 해수가 대륙 <span class="bk"><span class="n">1</span><span class="a" data-step="1">사면</span></span>을 따라 침강한다.</span></div>
+    <div class="ws-row"><span>남극 대륙 주위의 <span class="bk"><span class="n">2</span><span class="a" data-step="2">해저</span></span>를 따라 순환하면서 전 세계 해양으로 퍼져 나간다.</span></div>
+    <div class="ws-row why" data-step="3"><i>왜?</i><span>전 세계 해양에서 <b class="c-dn">밀도</b>가 가장 크기 때문에 가장 깊은 곳에 분포한다.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 바다의 깊이를 크게 그림</div>
+</section>
+
+<!-- ═══ s14 ═══ -->
+<section class="slide" id="s14" data-tile="parchment" data-title="북대서양 심층수" data-notes="앞 장과 같은 단면입니다.&#10;1단계 ①밀도: 북대서양의 그린란드 주변 해역에서 밀도가 커진 해수가 침강합니다.&#10;2단계 ②남대서양: 수심 약 1500~4000 m에서 남쪽으로 흘러 남반구 고위도까지 갑니다(지도서 86쪽).&#10;3단계 ③위: 남극 저층수를 만나면 밀도가 작은 북대서양 심층수가 위에 놓입니다.&#10;4단계 왜?: 수온이 남극 저층수보다 높아 밀도가 작습니다. 앞의 수온 염분도를 떠올리게 합니다.">
+  <style>#s14-sv{position:absolute;left:120px;top:218px} #s14 .ws-card{left:120px;top:736px;width:1680px;padding:12px 36px} #s14 .ws-card .ws-row{padding:9px 0}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>심층 순환의 분포</div><h2>북대서양 심층수</h2></div>
+  <svg id="s14-sv" viewBox="0 0 1680 520" width="1680" height="520" data-in="150"></svg>
+  <div class="ws-card one" data-in="300">
+    <div class="ws-row"><span>북대서양의 그린란드 주변 해역(노르웨이해, 래브라도해)에서 <span class="bk"><span class="n">1</span><span class="a" data-step="1">밀도</span></span>가 커진 해수가 침강한다.</span></div>
+    <div class="ws-row"><span><span class="bk"><span class="n">2</span><span class="a" data-step="2">남대서양</span></span>까지 이동해 <b class="c-ab">남극 저층수</b>의 <span class="bk"><span class="n">3</span><span class="a" data-step="3">위</span></span>에 분포한다.</span></div>
+    <div class="ws-row why" data-step="4"><i>왜?</i><span>남극 저층수보다 수온이 높아 <b class="c-dn">밀도</b>가 작기 때문이다.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 바다의 깊이를 크게 그림 · 괄호 안은 교과서 밖(참고서)</div>
+</section>
+
+<!-- ═══ s15 ═══ -->
+<section class="slide" id="s15" data-tile="light" data-title="남극 중층수와 지중해 유출수" data-notes="1단계 남극 중층수: 60°S 부근에서 만들어져 수심 약 1000 m를 따라 20°N까지 갑니다(위도와 이동 범위는 완자 30쪽).&#10;2단계 지중해 유출수: 지중해에서 증발로 염분이 높아진 물이 지브롤터 해협을 지나 대서양으로 나옵니다(지도서 87쪽).&#10;3단계 ①1000: 두 수괴 모두 수심 약 1000 m에 있습니다. 4단계 왜?: 표층수보다 밀도가 크고 북대서양 심층수보다 작기 때문입니다.&#10;5단계 ②아래: 네 수괴를 한꺼번에 보며, 밀도가 큰 수괴일수록 아래에 있다는 규칙으로 정리합니다. 앞의 수온 염분도에서 읽은 밀도 순서와 단면의 위아래 순서가 맞는지 견주게 합니다.">
+  <style>#s15-sv{position:absolute;left:120px;top:218px} #s15 .ws-card{left:120px;top:736px;width:1680px;padding:12px 36px} #s15 .ws-card .ws-row{padding:9px 0}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>심층 순환의 분포</div><h2>남극 중층수와 지중해 유출수</h2></div>
+  <svg id="s15-sv" viewBox="0 0 1680 520" width="1680" height="520" data-in="150"></svg>
+  <div class="ws-card one" data-in="300">
+    <div class="ws-row"><span><b class="c-ai">남극 중층수</b>와 <b class="c-md">지중해 유출수</b>는 수심 약 <span class="bk"><span class="n">1</span><span class="a" data-step="3">1000 m</span></span>에 위치한다.</span></div>
+    <div class="ws-row why" data-step="4"><i>왜?</i><span>표층수보다 <b class="c-dn">밀도</b>가 크고 북대서양 심층수보다 밀도가 작기 때문이다.</span></div>
+    <div class="ws-row"><span>대서양에서는 밀도가 큰 수괴일수록 더 <span class="bk"><span class="n">2</span><span class="a" data-step="5">깊은 곳</span></span>에 분포한다.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 바다의 깊이를 크게 그림</div>
+</section>
+
+<!-- ═══ s16 ═══ -->
+<section class="slide" id="s16" data-tile="light" data-title="직접 해 보기 – 수온과 염분으로 수괴 찾기" data-notes="남대서양 한 지점(약 20°S)에서 관측 기기를 내리며 수온과 염분을 잽니다. 왼쪽 단면에서는 수괴의 이름을 감추고, 오른쪽 수온 염분도에 잰 값이 점으로 찍힙니다.&#10;조작 순서: ① 수심 막대를 천천히 오른쪽으로 끕니다(왼쪽 그림의 기기를 끌어도 됩니다). ② 점이 어느 상자에 가까워지는지 보고 수괴의 이름을 맞히게 합니다. ③ [수괴 이름 보기]를 눌러 확인합니다.&#10;수심 약 1000 m에서 남극 중층수, 약 2000~3500 m에서 북대서양 심층수, 약 4500 m보다 깊은 곳에서 남극 저층수의 상자에 가까워집니다. 물의 성질로 수괴의 기원을 알아내는 방법입니다.&#10;값: 완자 29쪽(천재 교과서 자료)의 수심에 따른 수온 염분도를 바탕으로 만든 모식 값입니다.">
+  <style>#s16 .ia-panel{gap:24px} #s16 .ia-panel label{flex:1} #s16 .ia-panel input[type=range]{width:620px} #s16 .ia-panel .val{min-width:140px;text-align:right}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>심층 순환의 분포</div><h2>직접 해 보기 – 수온과 염분으로 수괴 찾기</h2></div>
+  <div class="ia-box" data-in="150" style="background:#f5f5f7"><svg id="s16-sv" viewBox="0 0 1680 600"></svg></div>
+  <div class="ia-panel"><label><span>수심</span><input type="range" id="s16-d" min="0" max="5000" step="50" value="0"><span class="val" id="s16-v">0 m</span></label><button class="ia-btn sub" id="s16-n">수괴 이름 보기</button></div>
+  <div class="fine">남대서양 20°S 부근 · 수온과 염분은 참고서 자료를 바탕으로 한 모식 값</div>
+</section>
+
+<!-- ═══ s17 ═══ -->
+<section class="slide" id="s17" data-tile="light" data-title="표층 순환" data-notes="1단계 ①바람: 초록 화살표가 대기 대순환의 바람입니다. 중학교에서 배운 내용입니다.&#10;2단계 ②풍성: 바람이 이루었다는 뜻입니다. 심층 순환의 다른 이름인 열염 순환과 짝을 지어 기억하게 합니다.&#10;3단계 ③서쪽: 위도 0°~30°의 무역풍은 동쪽에서 서쪽으로 붑니다. 4단계 ④동쪽: 위도 30°~60°의 편서풍은 서쪽에서 동쪽으로 붑니다.&#10;바람의 이름은 불어오는 쪽을 따라 붙인다는 점을 짚으면 좋습니다. 편서풍은 서쪽에서 불어오는 바람입니다.&#10;학생 질문 대비: 바람과 해류의 방향이 꼭 같지는 않습니다. 지구 자전 때문에 북반구에서는 바람 방향의 오른쪽으로 치우칩니다(완자 26쪽). 까닭은 뒤의 단원에서 배웁니다. 교과서 22쪽 그림 I-8.">
+  <style>#s17 .ws-card{left:1000px;top:250px;width:800px} #s17 .ws-card .ws-row{letter-spacing:-.025em}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>표층 순환과 심층 순환</div><h2>표층 순환</h2></div>
+  <div class="mapbox" style="left:120px;top:250px" data-in="150"><svg id="s17-sv" viewBox="0 0 840 730" width="840" height="730"></svg></div>
+  <div class="ws-card st" data-in="300">
+    <div class="ws-row"><span class="tm term c-sf">표층 순환</span><span>대기 대순환에 의한 <span class="bk"><span class="n">1</span><span class="a" data-step="1">바람</span></span> 때문에 발생하는 수평 방향의 해수 흐름. <span class="bk"><span class="n">2</span><span class="a" data-step="2">풍성</span></span> 순환이라고도 한다.<br><span class="hj ansg" data-step="2" data-delay="350"><b>風成</b> 바람 풍 · 이룰 성</span></span></div>
+    <div class="ws-row"><span class="tm">위도 0°~30° 해역</span><span><b class="c-wd">무역풍</b>의 영향으로 해류가 <span class="bk"><span class="n">3</span><span class="a" data-step="3">서쪽</span></span>으로 흐른다.</span></div>
+    <div class="ws-row"><span class="tm">위도 30°~60° 해역</span><span><b class="c-wd">편서풍</b>의 영향으로 해류가 <span class="bk"><span class="n">4</span><span class="a" data-step="4">동쪽</span></span>으로 흐른다.</span></div>
+  </div>
+  <div class="fine">태평양 · 바람과 해류의 방향을 나타낸 모식 그림</div>
+</section>
+
+<!-- ═══ s18 ═══ -->
+<section class="slide" id="s18" data-tile="parchment" data-title="환류" data-notes="북태평양의 해류 네 개가 고리로 이어지는 과정입니다.&#10;1단계 북적도 해류: 무역풍의 영향으로 서쪽으로 흐릅니다. 2단계 ①대륙: 서쪽 끝에서 아시아 대륙에 막힙니다. 3단계 ②남북: 막힌 해류가 남북으로 나뉘고, 북쪽으로 간 것이 쿠로시오 해류입니다. 4단계 북태평양 해류: 편서풍의 영향으로 동쪽으로 흐릅니다. 5단계 캘리포니아 해류: 북아메리카 대륙에 막혀 남쪽으로 내려옵니다. 6단계 ③규모: 네 해류가 큰 고리를 이룹니다. 이 고리가 환류입니다.&#10;7단계 ④시계: 북반구의 아열대 순환은 시계 방향, 남반구는 시계 반대 방향으로 서로 대칭입니다. 바람이 적도를 기준으로 대칭이기 때문입니다(완자 26·27쪽).&#10;빨강은 난류, 파랑은 한류입니다. 교과서 22쪽 그림 I-8의 색과 같습니다.">
+  <style>#s18 .ws-card{left:1220px;top:250px;width:580px} #s18 .ws-card .ws-row{letter-spacing:-.03em}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>표층 순환과 심층 순환</div><h2>환류</h2></div>
+  <div class="mapbox" style="left:120px;top:250px" data-in="150"><svg id="s18-sv" viewBox="0 0 1060 720" width="1060" height="720"></svg></div>
+  <div class="ws-card one" data-in="300">
+    <div class="ws-row"><span>위도에 평행하게 흐르던 해류는<br><span class="bk"><span class="n">1</span><span class="a" data-step="2">대륙</span></span>에 막혀<br><span class="bk"><span class="n">2</span><span class="a" data-step="3">남북</span></span> 방향으로 나누어진다.</span></div>
+    <div class="ws-row"><span>결국 큰 <span class="bk"><span class="n">3</span><span class="a" data-step="6">규모</span></span>로<br>순환하는 <b class="c-sf">환류</b>를 이룬다.</span></div>
+    <div class="ws-row"><span>아열대 순환은 북반구에서<br><span class="bk"><span class="n">4</span><span class="a" data-step="7">시계</span></span> 방향, 남반구에서<br>시계 반대 방향으로 돈다.</span></div>
+  </div>
+  <div class="fine">북태평양의 아열대 순환 · 모식 그림</div>
+</section>
+
+<!-- ═══ s19 ═══ -->
+<section class="slide" id="s19" data-tile="light" data-title="전 세계의 표층 순환" data-notes="교과서 22쪽 그림 I-9입니다. 그림을 누르면 크게 보입니다.&#10;1단계 ①무역풍: 아열대 순환(빨간 선)은 무역풍과 편서풍이 만듭니다.&#10;2단계 ②극동풍: 북반구의 아한대 순환(파란 선)은 편서풍과 극동풍이 만듭니다. 남반구에는 이 위도에 대륙이 없어 아한대 순환이 나타나지 않습니다.&#10;3단계 남극 순환: 남극 대륙 주위를 편서풍이 돌게 합니다. 막는 대륙이 없어 지구를 한 바퀴 돕니다.&#10;4단계 ③연결: 초록 선(대양 간 순환)을 따라가며 태평양의 물이 인도양과 대서양으로 이어지는 것을 확인합니다.&#10;출처: Ocean Circulation and Climate, 2013.">
+  <style>#s19 .pic{left:120px;top:250px;width:1000px;height:500px} #s19 .lg{position:absolute;left:120px;top:770px;width:1000px;display:flex;justify-content:center;gap:44px;font-size:32px;font-weight:700} #s19 .lg i{display:inline-block;width:56px;height:8px;border-radius:4px;vertical-align:10px;margin-right:14px} #s19 .ws-card.st{left:1160px;top:250px;width:640px;padding:16px 32px} #s19 .ws-card.one{left:120px;top:858px;width:1680px;padding:14px 36px}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>표층 순환과 심층 순환</div><h2>전 세계의 표층 순환</h2></div>
+  <figure class="pic" data-in="150"><img src="img/I.1.02/p22_전_세계의_표층_순환.png" alt="교과서 22쪽 그림 I-9 전 세계의 표층 순환"></figure>
+  <div class="lg" data-in="250"><span><i style="background:#E8412F"></i>아열대 순환</span><span><i style="background:#1F6FBF"></i>아한대 및 남극 순환</span><span><i style="background:#1BA05A"></i>대양 간 순환</span></div>
+  <div class="ws-card st" data-in="300">
+    <div class="ws-row"><span class="tm">아열대 순환</span><span><span class="bk"><span class="n">1</span><span class="a" data-step="1">무역풍</span></span>과 편서풍에 의해 형성된다.</span></div>
+    <div class="ws-row"><span class="tm">북반구의 아한대 순환</span><span>편서풍과 <span class="bk"><span class="n">2</span><span class="a" data-step="2">극동풍</span></span>에 의해 형성된다.</span></div>
+    <div class="ws-row" data-step="3"><span class="tm">남극 순환</span><span>남극 대륙 주위의 편서풍에<br>의해 형성된다.</span></div>
+  </div>
+  <div class="ws-card one" data-in="400"><div class="ws-row"><span>표층 순환은 독립적으로 일어나는 것이 아니라 대양 간 순환 등으로 서로 <span class="bk"><span class="n">3</span><span class="a" data-step="4">연결</span></span>되어 있다.</span></div></div>
+</section>
+
+<!-- ═══ s20 ═══ -->
+<section class="slide" id="s20" data-tile="parchment" data-title="난류와 한류" data-notes="1단계: 난류와 한류의 뜻입니다. 환류의 서쪽(대양의 서안)에는 저위도에서 고위도로 난류가, 동쪽(대양의 동안)에는 고위도에서 저위도로 한류가 흐릅니다.&#10;2단계부터 표가 한 줄씩 나옵니다. 수온을 먼저 묻고, 나머지는 까닭과 함께 짚습니다.&#10;수온이 낮을수록 기체가 많이 녹으므로 한류에 산소가 많습니다. 앞 단원의 용해도에서 배운 내용입니다. 한류에는 식물성 플랑크톤이 쓰는 영양염류도 많아 플랑크톤이 많습니다.&#10;완자 26·27쪽. 교과서에는 없는 표입니다.">
+  <style>#s20 .tbl{left:900px;top:250px;width:900px;font-size:36px;background:#fff;border-radius:20px;overflow:hidden} #s20 .tbl th,#s20 .tbl td{padding:15px 12px} #s20 .tbl tbody th{padding-left:28px;color:#5c5c61;font-size:32px}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>표층 순환과 심층 순환</div><h2>난류와 한류</h2></div>
+  <div class="mapbox" style="left:120px;top:250px" data-in="150"><svg id="s20-sv" viewBox="0 0 740 730" width="740" height="730"></svg></div>
+  <table class="tbl" data-in="300"><thead><tr><th></th><th style="color:var(--sf);font-size:38px">난류</th><th style="color:#1D5A96;font-size:38px">한류</th></tr></thead><tbody>
+    <tr data-step="1"><th>방향</th><td>저위도 → 고위도</td><td>고위도 → 저위도</td></tr>
+    <tr data-step="2"><th>흐르는 곳</th><td>대양의 서쪽 해안</td><td>대양의 동쪽 해안</td></tr>
+    <tr data-step="3"><th>수온</th><td>높다</td><td>낮다</td></tr>
+    <tr data-step="4"><th>염분</th><td>높다</td><td>낮다</td></tr>
+    <tr data-step="5"><th>용존산소량</th><td>적다</td><td>많다</td></tr>
+    <tr data-step="6"><th>영양염류</th><td>적다</td><td>많다</td></tr>
+    <tr data-step="7"><th>예</th><td>쿠로시오 해류<br>멕시코 만류</td><td>캘리포니아 해류<br>페루 해류</td></tr></tbody></table>
+  <div class="fine">교과서 밖(참고서)의 비교표 · 아열대 순환을 이루는 해류를 비교한 것</div>
+</section>
+
+<!-- ═══ s21 ═══ -->
+<section class="slide" id="s21" data-tile="light" data-title="우리나라 주변의 해류" data-notes="교과서 22쪽의 지도입니다. 번호를 짚으며 하나씩 읽습니다. 그림을 누르면 크게 보입니다.&#10;1단계 난류, 2단계 한류, 3단계 서한 연안류: 여름에는 난류, 겨울에는 한류로 계절에 따라 방향이 바뀝니다(완자 27쪽). 지도의 점선은 변동이 심한 해류입니다(지도서 89쪽).&#10;4단계 ①근원: 쿠로시오 해류가 우리나라 주변 난류의 근원입니다. 대마 난류, 동한 난류, 황해 난류, 제주 난류가 여기에서 갈라져 나옵니다.&#10;5단계 ②동해: 남쪽에서 올라온 동한 난류와 북쪽에서 내려온 북한 한류가 만납니다.">
+  <style>#s21 .pic{left:120px;top:250px;width:700px;height:734px} #s21 .tbl{left:860px;top:250px;width:940px;font-size:36px} #s21 .tbl th{white-space:nowrap;padding:26px 20px 26px 4px;vertical-align:top} #s21 .tbl td{text-align:left;padding:26px 0} #s21 .cn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#5c5c61;color:#fff;font-size:26px;font-weight:800;margin-right:8px;vertical-align:4px} #s21 .ws-card{left:860px;top:716px;width:940px}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>표층 순환과 심층 순환</div><h2>우리나라 주변의 해류</h2></div>
+  <figure class="pic" data-in="150"><img src="img/I.1.02/p22_우리나라_주변의_해류.png" alt="교과서 22쪽 우리나라 주변의 해류 지도"></figure>
+  <table class="tbl" data-in="300"><tbody>
+    <tr data-step="1"><th class="c-sf">난류</th><td><span class="cn">1</span>쿠로시오 해류 <span class="cn">2</span>대마 난류 <span class="cn">3</span>동한 난류<br><span class="cn">6</span>황해 난류 <span class="cn">7</span>제주 난류</td></tr>
+    <tr data-step="2"><th style="color:#1D5A96">한류</th><td><span class="cn">4</span>북한 한류 <span class="cn">5</span>연해주 한류</td></tr>
+    <tr data-step="3"><th>연안류</th><td><span class="cn">8</span>서한 연안류: 계절에 따라 방향이 바뀐다.</td></tr></tbody></table>
+  <div class="ws-card one" data-in="400">
+    <div class="ws-row"><span><b>쿠로시오 해류</b>는 우리나라 주변 난류의 <span class="bk"><span class="n">1</span><span class="a" data-step="4">근원</span></span>이다.</span></div>
+    <div class="ws-row"><span><span class="bk"><span class="n">2</span><span class="a" data-step="5">동해</span></span>에서는 동한 난류와 북한 한류가 만난다.</span></div>
+  </div>
+</section>
+
+<!-- ═══ s22 ═══ -->
+<section class="slide" id="s22" data-tile="parchment" data-title="표층 순환과 심층 순환의 비교" data-notes="앞에서 배운 두 순환을 나란히 놓습니다. 표를 먼저 묻고 한 줄씩 확인합니다.&#10;1단계 발생 원인, 2단계 다른 이름, 3단계 흐르는 방향, 4단계 일어나는 깊이(완자 31쪽: 표층 순환은 수심 수백 m 이내), 5단계 빠르기(완자 31쪽).&#10;그림: 위의 빨간 고리는 바람이 만드는 표층 순환, 아래의 남색 흐름은 밀도 차가 만드는 심층 순환입니다. 물 알갱이의 빠르기가 크게 다릅니다.&#10;다음 장에서 두 순환이 하나로 이어진다는 것을 보여 줍니다.">
+  <style>#s22-sv{position:absolute;left:120px;top:250px;border-radius:22px} #s22 .tbl{left:840px;top:250px;width:960px;font-size:36px;background:#fff;border-radius:20px;overflow:hidden} #s22 .tbl th,#s22 .tbl td{padding:28px 10px} #s22 .tbl tbody th{padding-left:28px;color:#5c5c61;font-size:32px} #s22 .tbl thead th{font-size:38px;padding:20px 10px}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>표층 순환과 심층 순환</div><h2>표층 순환과 심층 순환의 비교</h2></div>
+  <svg id="s22-sv" viewBox="0 0 680 730" width="680" height="730" data-in="150"></svg>
+  <table class="tbl" data-in="300"><thead><tr><th></th><th style="color:var(--sf)">표층 순환</th><th style="color:var(--dp)">심층 순환</th></tr></thead><tbody>
+    <tr data-step="1"><th>발생 원인</th><td>대기 대순환의 <b class="c-wd">바람</b></td><td>해수의 <b class="c-dn">밀도 차</b></td></tr>
+    <tr data-step="2"><th>다른 이름</th><td>풍성 순환</td><td>열염 순환</td></tr>
+    <tr data-step="3"><th>흐름</th><td>수평 방향</td><td>침강한 뒤 깊은 곳을 따라</td></tr>
+    <tr data-step="4"><th>깊이</th><td>수심 수백 m 이내</td><td>거의 모든 수심</td></tr>
+    <tr data-step="5"><th>빠르기</th><td>빠르다</td><td>매우 느리다</td></tr></tbody></table>
+  <div class="fine">모식 그림 · 깊이와 빠르기의 비교는 교과서 밖(참고서)</div>
+</section>
+
+<!-- ═══ s23 ═══ -->
+<section class="slide" id="s23" data-tile="light" data-title="심층 순환과 표층 순환의 연결" data-notes="교과서 23쪽 그림 I-10입니다. 남색은 심층 순환, 빨강은 표층 순환입니다. 물 한 덩어리를 따라가듯 차례로 짚습니다.&#10;1단계: 그린란드 주변에서 침강한 북대서양 심층수가 대서양 서쪽을 따라 남쪽으로 흘러 남극 저층수를 만납니다.&#10;2단계: 남극 주위의 해저를 따라 돌며 인도양과 태평양의 심층으로 들어갑니다.&#10;3단계 ①상승: 저위도로 들어간 심층수가 서서히 올라와 표층 순환과 이어집니다.&#10;4단계 ②북대서양: 태평양의 표층수가 인도양과 남대서양을 거쳐 북대서양까지 갑니다. 그린란드 해역에서 식어 다시 가라앉습니다.&#10;5단계: 한 바퀴 도는 데 약 1000~1500년이 걸립니다(참고서 31쪽. 교과서 23쪽은 약 1000년).&#10;물을 만한 것: ‘지금 그린란드 옆에서 가라앉는 물은 언제쯤 다시 돌아올까?’&#10;자료: 미국항공우주국(NASA) 비주얼 스튜디오(svs.gsfc.nasa.gov)에서 전 세계의 표층 순환과 심층 순환 시뮬레이션을 볼 수 있습니다(교과서 23쪽 자료실: 표층 qmt.kr/BuKW9, 심층 qmt.kr/0LGp0).">
+  <style>#s23 .g4{position:absolute;left:120px;top:812px;width:1680px;display:grid;grid-template-columns:820px 820px;gap:14px 40px;z-index:3} #s23 .g4>div{background:#f5f5f7;border-radius:16px;height:82px;display:flex;align-items:center;padding:0 24px;font-size:36px;letter-spacing:-.03em;white-space:nowrap} #s23 .g4 b.no{margin-right:14px;color:var(--act)} html.print #s23 .g4>div{outline:2px solid #c7c7cc}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>표층 순환과 심층 순환</div><h2>심층 순환과 표층 순환의 연결</h2></div>
+  <div class="mapbox" style="left:120px;top:226px" data-in="150"><svg id="s23-sv" viewBox="0 0 1680 566" width="1680" height="566"></svg></div>
+  <div class="g4">
+    <div data-step="1"><b class="no">1</b><span>그린란드 주변에서 <b>침강</b>해 남쪽으로 흐른다.</span></div>
+    <div data-step="2"><b class="no">2</b><span>남극 주변을 돌아 <b>인도양</b>과 <b>태평양</b>으로 간다.</span></div>
+    <div data-step="3"><b class="no">3</b><span>서서히 <span class="bk"><span class="n">1</span><span class="a" data-step="4">상승</span></span>해 표층 순환과 연결된다.</span></div>
+    <div data-step="5"><b class="no">4</b><span>인도양을 거쳐 <span class="bk"><span class="n">2</span><span class="a" data-step="6">북대서양</span></span>까지 이어진다.</span></div>
+  </div>
+  <div class="fine">흐름을 단순하게 나타낸 모식 그림 · 자료: 미국해양대기청(NOAA) · 1000~1500년은 교과서 밖(참고서)</div>
+</section>
+
+<!-- ═══ s24 ═══ -->
+<section class="slide" id="s24" data-tile="light" data-title="에너지 불균형과 해수의 순환" data-notes="위의 그래프와 아래의 바다 단면은 가로축(위도)이 같습니다. 위에서 남고 모자라는 에너지를 아래의 바다가 어떻게 옮기는지 함께 봅니다.&#10;1단계 ①남고: 저위도에서는 흡수하는 태양 복사 에너지가 방출하는 지구 복사 에너지보다 많습니다. 2단계 ②부족: 고위도에서는 반대입니다. 경계는 위도 약 38°입니다(완자 26쪽).&#10;3단계: 표층 순환이 따뜻한 해수를 고위도로 옮깁니다. 4단계 ③차가운: 심층 순환이 차가운 해수를 저위도로 옮깁니다.&#10;5단계 ④재분배: 대기와 해수의 순환이 에너지를 나누어 주므로 저위도가 계속 뜨거워지거나 고위도가 계속 차가워지지 않습니다. 대기도 같은 일을 한다는 점을 함께 말해 줍니다.&#10;교과서 24쪽. 곡선은 연평균 값을 단순하게 나타낸 모식 그래프입니다.">
+  <style>#s24-sv{position:absolute;left:120px;top:236px} #s24 .ws-card{left:1160px;top:250px;width:640px} #s24 .ws-card .ws-row{letter-spacing:-.03em}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>해수의 순환과 기후 변화</div><h2>에너지 불균형과 해수의 순환</h2></div>
+  <svg id="s24-sv" viewBox="0 0 1000 750" width="1000" height="750" data-in="150"></svg>
+  <div class="ws-card st" data-in="300">
+    <div class="ws-row"><span class="tm">위도에 따른 에너지</span><span>저위도는 에너지가 <span class="bk"><span class="n">1</span><span class="a" data-step="1">남고</span></span>,<br>고위도는 에너지가 <span class="bk"><span class="n">2</span><span class="a" data-step="2">부족</span></span>하다.</span></div>
+    <div class="ws-row"><span class="tm">해수의 순환</span><span data-step="3"><b class="c-sf">표층 순환</b>은 따뜻한 해수를<br>고위도로 운반한다.</span><span data-step="3"><b class="c-dp">심층 순환</b>은 <span class="bk"><span class="n">3</span><span class="a" data-step="4">차가운</span></span> 해수를<br>저위도로 운반한다.</span></div>
+    <div class="ws-row"><span class="tm">역할</span><span>고위도와 저위도 사이의 에너지를 <span class="bk"><span class="n">4</span><span class="a" data-step="5">재분배</span></span>한다.</span></div>
+  </div>
+  <div class="fine">모식 그래프 · 바다의 깊이를 크게 그림</div>
+</section>
+
+<!-- ═══ s25 ═══ -->
+<section class="slide" id="s25" data-tile="parchment" data-title="해류와 주변 지역의 기후" data-notes="1단계: 먼저 지도의 두 도시를 보고 1월에 어느 쪽이 더 따뜻할지 묻습니다. 레이캬비크는 약 65°N, 뉴욕은 약 40°N입니다. 대부분 뉴욕이라고 답합니다.&#10;2단계: 1월 평균 기온은 레이캬비크 약 0 ℃, 뉴욕 약 −2 ℃입니다. 위도가 25°나 높은데도 레이캬비크가 더 따뜻합니다.&#10;3단계 ①난류: 멕시코 만류가 북대서양 해류로 이어져 아이슬란드와 영국 부근까지 따뜻한 해수를 나릅니다. 난류는 고위도로 가면서 대기에 열을 내어 줍니다.&#10;4단계 ②서늘하게: 한류의 예입니다. 페루 해류와 벵겔라 해류는 남아메리카와 아프리카의 서해안을 서늘하게 합니다.&#10;완자 30쪽의 자료입니다. 앞에서 배운 표층 순환이 기후에 영향을 준다는 것을 실제 기온으로 확인하는 장입니다.">
+  <style>#s25 .ws-card{left:1180px;top:250px;width:620px} #s25 .ws-card .ws-row{letter-spacing:-.03em}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>해수의 순환과 기후 변화</div><h2>해류와 주변 지역의 기후</h2></div>
+  <div class="mapbox" style="left:120px;top:250px" data-in="150"><svg id="s25-sv" viewBox="0 0 1020 720" width="1020" height="720"></svg></div>
+  <div class="ws-card st" data-in="300">
+    <div class="ws-row"><span class="tm">1월에 더 따뜻한 도시는?</span><span data-step="1"><b>레이캬비크</b>는 뉴욕보다 위도가 약 25° 높지만 1월 평균 기온이 더 높다.</span></div>
+    <div class="ws-row"><span class="tm">까닭</span><span><b class="c-sf">멕시코 만류</b>와 이어진 <span class="bk"><span class="n">1</span><span class="a" data-step="2">난류</span></span>가<br>주변 지역의 기후를 온화하게 만든다.</span></div>
+    <div class="ws-row"><span class="tm">한류의 영향</span><span>페루 해류와 벵겔라 해류는 인접한<br>대륙의 기후를 <span class="bk"><span class="n">2</span><span class="a" data-step="3">서늘하게</span></span> 만든다.</span></div>
+  </div>
+  <div class="fine">교과서 밖(참고서)의 자료 · 해류는 모식</div>
+</section>
+
+<!-- ═══ s26 ═══ -->
+<section class="slide" id="s26" data-tile="light" data-title="해 보기 – 해수의 순환이 기후 변화에 미치는 영향 추론하기" data-notes="교과서 24쪽 해 보기입니다. (가)는 약 14500년 전부터 현재까지 그린란드의 기온 변화, (나)는 북아메리카의 빙하가 녹아 생긴 담수의 이동 경로입니다.&#10;먼저 그래프를 읽습니다. 가로축은 왼쪽이 옛날입니다. 1단계: 담수가 들어온 때(하늘색 띠)와 그 뒤 이어진 빙하기를 짚습니다. 담수가 들어온 바로 뒤에 기온이 크게 낮아졌습니다.&#10;2단계: 물음 1의 예시 답안, 3단계: 물음 2의 예시 답안입니다. 답안은 교사용 교과서의 문장을 줄였습니다.&#10;답을 보기 전에 ‘담수가 들어오면 염분은? 밀도는? 침강은?’을 차례로 묻습니다. 다음 장에서 한 단계씩 확인합니다.&#10;그래프의 곡선은 교과서 그림에서 읽은 값입니다.">
+  <style>#s26-sv{position:absolute;left:120px;top:226px} #s26 .pic{left:1320px;top:236px;width:480px;height:400px} #s26 .q{position:absolute;top:690px;width:820px;height:296px;border-radius:20px;background:#f5f5f7;padding:18px 28px;font-size:36px;line-height:1.38;letter-spacing:-.035em;z-index:3} #s26 .q>b{display:block;font-weight:700} #s26 .q .an{display:block;margin-top:12px;color:#0B55B8;font-weight:600} #s26 .cp{position:absolute;top:642px;font-size:28px;font-weight:700;color:#5c5c61} html.print #s26 .q{outline:2px solid #c7c7cc}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>해수의 순환과 기후 변화</div><h2>해 보기 – 해수의 순환이 기후 변화에 미치는 영향 추론하기</h2></div>
+  <svg id="s26-sv" viewBox="0 0 1160 410" width="1160" height="410" data-in="150"></svg>
+  <figure class="pic" data-in="250"><img src="img/I.1.02/p24_담수의_이동_경로.png" alt="교과서 24쪽 담수의 이동 경로"></figure>
+  <div class="cp" style="left:560px">(가) 그린란드의 기온 변화</div><div class="cp" style="left:1430px">(나) 담수의 이동 경로</div>
+  <div class="q" style="left:120px" data-in="300"><b>1. 담수가 해양으로 흘러 들어가면 심층 순환과 표층 순환은 어떻게 변할까?</b><span class="an ansg" data-step="2">표층 염분과 밀도가 낮아져 해수의 침강이 약해진다. 심층 순환이 약해지고, 이와 연결된 표층 순환도 약해진다.</span></div>
+  <div class="q" style="left:980px" data-in="380"><b>2. 해수의 순환은 기후 변화에 어떤 영향을 미칠까?</b><span class="an ansg" data-step="3">심층 순환이 약해져 그린란드의 기온이 낮아지면서 빙하기가 나타났다. 해수의 순환에 변화가 생기면 기후가 변할 수 있다.</span></div>
+</section>
+
+<!-- ═══ s27 ═══ -->
+<section class="slide" id="s27" data-tile="parchment" data-title="영거 드라이아스" data-notes="앞 장의 답을 원인에서 결과까지 한 단계씩 확인합니다.&#10;1단계: 북아메리카의 거대한 빙하가 녹아 담수(하늘색)가 북대서양으로 흘러듭니다. 2단계 ①낮아진다: 표층 염분이 낮아집니다. 3단계 ②침강: 밀도가 작아져 가라앉지 못합니다. 4단계 ③약해진다: 심층 순환(남색)이 가늘어집니다. 5단계: 이어진 표층 순환(빨강)도 약해져 따뜻한 표층수가 올라오지 못합니다. 6단계: 북대서양이 추워집니다.&#10;이름: 드라이아스는 고위도 고산 지역에 사는 꽃(담자리꽃나무)의 이름입니다. 이 시기에 이 꽃이 번성했습니다. 약 1200년 동안 이어졌습니다.&#10;물을 만한 것: ‘빙하가 녹을 만큼 따뜻했는데 왜 다시 추워졌을까?’&#10;교과서 24쪽. 모식: 해류 선의 굵기는 세기를 나타냅니다. 빙하의 모양은 대략 그렸습니다.">
+  <style>#s27 .ws-card{left:1000px;top:236px;width:800px;padding:14px 30px} #s27 .chain{left:1000px;top:412px;width:800px} #s27 .chain .ln{padding:8px 26px;letter-spacing:-.03em} #s27 .chain .dn{height:27px;font-size:24px}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>해수의 순환과 기후 변화</div><h2>영거 드라이아스</h2></div>
+  <div class="mapbox" style="left:120px;top:236px" data-in="150"><svg id="s27-sv" viewBox="0 0 840 740" width="840" height="740"></svg></div>
+  <div class="ws-card st" data-in="300"><div class="ws-row"><span class="tm term">영거 드라이아스</span><span>약 12900년 전~약 11700년 전의 짧은 빙하기</span></div></div>
+  <div class="chain">
+    <div class="ln" data-step="1">북아메리카의 빙하가 녹아 <b class="c-fw">담수</b>가 대량 유입된다.</div>
+    <div class="dn" data-step="2">▼</div><div class="ln" data-step="2">북대서양의 <b class="c-sl">표층 염분</b>이 <span class="bk"><span class="n">1</span><span class="a" data-step="3">낮아진다</span></span>.</div>
+    <div class="dn" data-step="4">▼</div><div class="ln" data-step="4"><b class="c-dn">밀도</b>가 작아져 해수의 <span class="bk"><span class="n">2</span><span class="a" data-step="5">침강</span></span>이 중단된다.</div>
+    <div class="dn" data-step="6">▼</div><div class="ln" data-step="6"><b class="c-dp">심층 순환</b>이 <span class="bk"><span class="n">3</span><span class="a" data-step="7">약해진다</span></span>.</div>
+    <div class="dn" data-step="8">▼</div><div class="ln" data-step="8">고위도에 <b class="c-sf">따뜻한 표층수</b>의 공급이 중단된다.</div>
+    <div class="dn" data-step="9">▼</div><div class="ln" data-step="9">북대서양에 <b>한랭한 기후</b>가 지속된다.</div>
+  </div>
+  <div class="fine">모식 그림 · 선의 굵기는 해류의 세기</div>
+</section>
+
+<!-- ═══ s28 ═══ -->
+<section class="slide" id="s28" data-tile="light" data-title="한랭한 기후의 지속과 회복" data-notes="왼쪽은 추위가 이어진 까닭, 오른쪽은 다시 따뜻해진 까닭입니다. 둘 다 한랭한 기후에서 출발합니다.&#10;왼쪽(1~3단계): 빙하가 넓어짐 → ①반사율 증가 → 흡수하는 태양 복사 에너지 감소. 결과가 다시 원인을 키우는 고리입니다. 그래서 전 세계의 기후에 영향을 주었습니다(교과서 24쪽).&#10;오른쪽(4~6단계): 기온이 낮아 강수량이 줄면 표층 염분이 높아져 표층수의 ②밀도가 커짐 → 심층 순환과 표층 순환이 강해짐 → 북상하는 따뜻한 표층수 증가 → 다시 온난해짐(교과서 25쪽 빙하기의 회복).&#10;교과서는 ‘한랭한 기후가 지속되면 표층수의 밀도가 커진다’고만 하므로, 밀도가 커지는 까닭은 참고서(완자 31쪽)의 설명을 더했습니다. 강수량이 유일한 원인은 아닙니다. 따뜻하고 염분이 높은 해수의 유입, 해빙의 변화도 함께 영향을 준 것으로 연구되고 있습니다. 차가운 해수는 더 식어도 밀도가 조금만 커지므로 염분의 영향이 큽니다(3 ℃에서 0 ℃로 식는 것과 염분이 약 0.26 psu 높아지는 것이 비슷합니다).&#10;물을 만한 것: ‘두 고리 가운데 어느 쪽이 추위를 키우고 어느 쪽이 되돌릴까?’">
+  <style>#s28 .bx{position:absolute;top:236px;width:820px;height:750px;border-radius:22px;background:#f5f5f7;z-index:1} #s28 svg{position:absolute;top:236px;z-index:2;border-radius:22px 22px 0 0} #s28 .ct{position:absolute;top:480px;font-size:40px;font-weight:800;z-index:3} #s28 .chain{top:548px;width:760px} #s28 .slide .ln,#s28 .chain .ln{background:#fff;padding:9px 24px;letter-spacing:-.03em} #s28 .chain .dn{height:30px;font-size:24px} html.print #s28 .bx{outline:2px solid #c7c7cc}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>해수의 순환과 기후 변화</div><h2>한랭한 기후의 지속과 회복</h2></div>
+  <div class="bx" style="left:120px"></div><div class="bx" style="left:980px"></div>
+  <svg id="s28-a" style="left:120px" viewBox="0 14 820 228" width="820" height="228"></svg><svg id="s28-b" style="left:980px" viewBox="0 14 820 228" width="820" height="228"></svg>
+  <div class="ct" style="left:150px">한랭한 기후의 지속</div><div class="ct" style="left:1010px">빙하기의 회복</div>
+  <div class="chain" style="left:150px">
+    <div class="ln" data-step="1">한랭한 기후로 <b class="c-fw">빙하</b>의 분포 면적이 넓어진다.</div>
+    <div class="dn" data-step="2">▼</div><div class="ln" data-step="2">태양 복사 에너지의 반사율이 <span class="bk"><span class="n">1</span><span class="a" data-step="3">증가한다</span></span>.</div>
+    <div class="dn" data-step="4">▼</div><div class="ln" data-step="4">지구에 흡수되는 태양 복사 에너지가 감소한다.</div>
+    <div class="dn" data-step="5">▼</div><div class="ln" data-step="5">전 세계의 <b>기후 변화</b>에 큰 영향을 준다.</div>
+  </div>
+  <div class="chain" style="left:1010px">
+    <div class="ln" data-step="6">기온이 낮아 강수량이 줄면 <b class="c-sl">표층 염분</b>이 높아져<br>표층수의 <span class="bk"><span class="n">2</span><span class="a" data-step="7">밀도</span></span>가 커진다.</div>
+    <div class="dn" data-step="8">▼</div><div class="ln" data-step="8"><b class="c-dp">심층 순환</b>과 <b class="c-sf">표층 순환</b>이 강해진다.</div>
+    <div class="dn" data-step="9">▼</div><div class="ln" data-step="9">북상하는 따뜻한 표층수의 양이 증가한다.</div>
+    <div class="dn" data-step="10">▼</div><div class="ln" data-step="10">북대서양 주변이 다시 <b class="c-tp">온난한 기후</b>가 된다.</div>
+  </div>
+  <div class="fine">모식 그림 · 강수량과 염분의 변화는 교과서 밖(참고서)</div>
+</section>
+
+<!-- ═══ s29 ═══ -->
+<section class="slide" id="s29" data-tile="parchment" data-title="심층 순환의 약화와 기후 변화" data-notes="교과서 25쪽 그림 I-11을 다시 그렸습니다. 선의 굵기는 해류의 세기입니다(교사용 보충).&#10;왼쪽(1단계): 현재는 북적도 해류, 멕시코 만류, 북대서양 해류로 이어지는 따뜻한 표층수 덕분에 북아메리카와 유럽이 온난합니다.&#10;오른쪽: 만약 극 지역의 빙하가 다시 녹는다면 어떻게 될지 추론합니다. 2단계 ①작아진다, 3단계 ②약해진다, 4단계 ③어렵다. 앞의 영거 드라이아스와 같은 흐름이므로 답을 학생이 먼저 말하게 합니다.&#10;짚을 점: 지구 온난화로 지구 전체는 따뜻해지더라도 북대서양 주변은 오히려 덜 따뜻해지거나 추워질 수 있습니다. 과학자들이 꾸준히 연구하고 있는 주제입니다.&#10;모식: 오른쪽은 순환이 약해진 경우를 가정한 그림이고 예보가 아닙니다. 출처: IPCC, 2023.">
+  <style>#s29 .ws-card{top:700px;width:820px;height:288px;padding:12px 32px;letter-spacing:-.03em} #s29 .ct{position:absolute;top:252px;height:58px;padding:0 24px;border-radius:14px;background:rgba(255,255,255,.95);font-size:34px;font-weight:800;display:flex;align-items:center;z-index:3} #s29 .ws-card .ws-row{line-height:1.46}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>해수의 순환과 기후 변화</div><h2>심층 순환의 약화와 기후 변화</h2></div>
+  <div class="mapbox" style="left:120px;top:236px" data-in="150"><svg id="s29-a" viewBox="0 0 820 440" width="820" height="440"></svg></div><div class="mapbox" style="left:980px;top:236px" data-in="250"><svg id="s29-b" viewBox="0 0 820 440" width="820" height="440"></svg></div>
+  <div class="ct" style="left:136px" data-in="300">현재</div><div class="ct" style="left:996px" data-in="350">심층 순환이 약해질 때</div>
+  <div class="ws-card one" style="left:120px" data-in="350"><div class="ws-row" data-step="1"><span><b class="c-sf">따뜻한 표층수</b>가 저위도에서 고위도로 이동해 북아메리카와 유럽은 <b>온난한 기후</b>를 유지하고 있다.</span></div><div class="ws-row" data-step="1"><span>북적도 해류, 멕시코 만류, 북대서양 해류로 이어진다.</span></div></div>
+  <div class="ws-card one" style="left:980px" data-in="400">
+    <div class="ws-row"><span>극 지역의 빙하가 녹아 표층 염분이 낮아지면<br>표층수의 밀도도 <span class="bk"><span class="n">1</span><span class="a" data-step="2">작아진다</span></span>.</span></div>
+    <div class="ws-row"><span><b class="c-dp">심층 순환</b>과 <b class="c-sf">표층 순환</b>이 <span class="bk"><span class="n">2</span><span class="a" data-step="3">약해져</span></span> 고위도<br>지역은 온난한 기후를 유지하기 <span class="bk"><span class="n">3</span><span class="a" data-step="4">어렵다</span></span>.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 선의 굵기는 해류의 세기 · 자료: IPCC(2023)</div>
+</section>
+
+<!-- ═══ s30 ═══ -->
+<section class="slide" id="s30" data-tile="light" data-title="직접 해 보기 – 담수의 유입과 해수의 순환" data-notes="담수 막대를 움직이면 그린란드 주변 표층수의 염분과 밀도, 두 순환의 세기, 북대서양 주변의 기온이 차례로 바뀝니다.&#10;조작 순서: ① 0에서 천천히 오른쪽으로 끕니다. 지도에서 어느 것이 먼저 바뀌는지, 오른쪽 막대가 어떤 순서로 줄어드는지 말하게 합니다. ② 끝까지 끌면 침강이 멈춥니다. 영거 드라이아스와 같은 상태입니다. ③ 다시 왼쪽으로 끌면 빙하기의 회복에 해당합니다.&#10;물음: ‘담수가 들어왔는데 왜 유럽이 추워질까?’ 막대의 순서대로 말하게 합니다.&#10;모형: 표층 수온은 3 ℃로 두고 염분만 35.0에서 33.5 psu까지 낮추어 밀도를 계산했습니다. 순환의 세기와 기온은 밀도에 비례해 약해지게 만든 모식 값입니다. 실제로는 순환이 이렇게 곧바로, 고르게 변하지 않습니다.">
+  <style>#s30 .ia-panel input[type=range]{width:900px} #s30 .ia-panel label{flex:1} #s30 .ia-panel .val{min-width:120px;text-align:right}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>해수의 순환과 기후 변화</div><h2>직접 해 보기 – 담수의 유입과 해수의 순환</h2></div>
+  <div class="ia-box" data-in="150" style="background:#f5f5f7"><svg id="s30-sv" viewBox="0 0 1680 600"></svg></div>
+  <div class="ia-panel"><label><span>담수의 유입</span><input type="range" id="s30-f" min="0" max="100" step="1" value="0"><span class="val" id="s30-v">없음</span></label><button class="ia-btn sub" id="s30-rs">처음으로</button></div>
+  <div class="fine">밀도는 계산한 값, 순환의 세기와 기온은 변화의 방향을 나타낸 모식 값</div>
+</section>
+
+<!-- ═══ s31 ═══ -->
+<section class="slide" id="s31" data-tile="light" data-title="스스로 확인하기" data-notes="교과서 25쪽 스스로 확인하기입니다. 문제 세 개를 먼저 모두 읽고, 누를 때마다 예시 답안이 하나씩 나옵니다. 답안은 교사용 교과서의 문장입니다.&#10;1번: 밀도 차가 생기는 까닭(수온이 낮고 염분이 높음)까지 말하면 더 좋습니다.&#10;2번: 이 수업의 처음에 나온 물음(해수의 순환과 기후 변화는 어떤 관련이 있을까?)의 답이기도 합니다.&#10;3번: 창의력 더하기 문제입니다. 빙하기의 회복에서 배운 흐름을 떠올리게 합니다.">
+  <style>
+  #s31 .sc-list{gap:22px}
+  #s31 .sc-q{grid-template-columns:60px 1fr;background:#f5f5f7;border-radius:22px;padding:20px 34px;font-size:38px;height:232px;align-content:start}
+  #s31 .sc-a{background:#fff;font-size:36px;margin-top:12px;line-height:1.4;letter-spacing:-.025em}
+  #s31 .tagc{display:inline-block;font-size:26px;font-weight:700;color:#5c5c61;margin-right:14px}
+  </style>
+  <div class="hd" data-in><div class="eb"><b>4</b>해수의 순환과 기후 변화</div><h2>스스로 확인하기</h2></div>
+  <div class="sc-list">
+    <div class="sc-q" data-in="150"><span class="no">1</span><span><b>심층 순환</b>의 발생 원리와 심층수가 형성되는 대표적인 해역을 설명해 보자.</span>
+      <div class="sc-a" data-step="1"><span class="h">예시 답안</span>해수의 밀도 차에 의해 발생한다. 대표적인 해역은 남극 대륙 주변의<br>웨델해와 로스해, 북대서양의 그린란드해 주변이다.</div></div>
+    <div class="sc-q" data-in="250"><span class="no">2</span><span><b>해수의 순환</b>이 전 세계 기후에 미치는 영향을 설명해 보자.</span>
+      <div class="sc-a" data-step="2"><span class="h">예시 답안</span>위도 간 에너지 불균형을 완화한다. 예를 들어 저위도의 따뜻한 표층 해류가<br>고위도로 이동해 고위도 지역의 기후를 온난하게 만들어 준다.</div></div>
+    <div class="sc-q" data-in="350"><span class="no">3</span><span><span class="tagc">창의력 더하기</span>심층 순환이 현재보다 더 강해진다면 어떤 현상이 발생할지 예상해 보자.</span>
+      <div class="sc-a" data-step="3"><span class="h">예시 답안</span>저위도에서 고위도로 이동하는 표층 순환이 강해져<br>북반구 고위도 지역의 기후는 더욱 온난해질 것이다.</div></div>
+  </div>
+</section>
+
+<!-- ═══ s32 ═══ -->
+<section class="slide" id="s32" data-tile="parchment" data-title="확인 문제 – 심층 순환의 발생 원리" data-notes="교과서 29쪽 6번입니다. 두 소금물의 온도가 같다는 조건을 먼저 짚습니다. 온도가 같으므로 밀도는 염분이 정합니다.&#10;ㄱ → ㄴ → ㄷ 차례로 옳은지 묻고 확인한 뒤 답을 고릅니다. 정답은 ⑤입니다.&#10;ㄷ: 앞의 직접 해 보기에서 두 물의 밀도 차를 크게 했을 때 빨라졌던 것을 떠올리게 합니다.">
+  <style>#s32 .pic{left:120px;top:330px;width:700px;height:446px} #s32 .exl{left:870px;top:330px;width:930px} #s32 .exr{padding:16px 0} #s32 .exr .ex{font-size:34px} #s32 .ok{color:#d70015;font-size:56px;font-weight:800;line-height:1;justify-self:center} #s32 .anx{position:absolute;left:120px;top:820px;width:700px;font-size:38px;font-weight:700;z-index:3}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>심층 순환의 발생</div><h2>확인 문제 – 심층 순환의 발생 원리</h2></div>
+  <div class="exq" style="left:120px;top:246px;width:1680px" data-in="150">그림의 실험 장치에 대한 설명으로 옳은 것만을 있는 대로 고른 것은? (단, 두 소금물의 온도는 같다.)</div>
+  <figure class="pic" data-in="250"><img src="img/I.1.02/p29_6_실험_장치.png" alt="교과서 29쪽 6번 실험 장치"></figure>
+  <div class="exl" data-in="350">
+    <div class="exr"><b>ㄱ</b><span>밀도는 A가 B보다 작다.<span class="ex ansg" data-step="1">온도가 같으면 염분이 낮은 물의 밀도가 작다.</span></span><span class="ok ansg" data-step="1">○</span></div>
+    <div class="exr"><b>ㄴ</b><span>칸막이를 반쯤 올리면 하층의 소금물은 B → A 방향으로 이동한다.<span class="ex ansg" data-step="2">밀도가 큰 B의 소금물이 아래로 파고든다.</span></span><span class="ok ansg" data-step="2">○</span></div>
+    <div class="exr"><b>ㄷ</b><span>30 psu 소금물 대신 10 psu 소금물로 바꾼 뒤 같은 실험을 하면 이동 속도는 빨라진다.<span class="ex ansg" data-step="3">밀도 차가 클수록 이동 속도가 빠르다.</span></span><span class="ok ansg" data-step="3">○</span></div>
+    <div class="exr" style="grid-template-columns:1fr"><span>① ㄱ &nbsp; ② ㄷ &nbsp; ③ ㄱ, ㄴ &nbsp; ④ ㄴ, ㄷ &nbsp; ⑤ ㄱ, ㄴ, ㄷ</span></div>
+  </div>
+  <div class="anx"><span data-step="4">정답 <b style="color:#d70015">⑤ ㄱ, ㄴ, ㄷ</b></span></div>
+</section>
+
+<!-- ═══ s33 ═══ -->
+<section class="slide" id="s33" data-tile="light" data-title="확인 문제 – 대서양의 심층 순환" data-notes="교과서 29쪽 7번입니다. 보기를 하나씩 옳은지 묻고 확인합니다. 정답은 ②입니다.&#10;틀린 보기는 바르게 고쳐 말하게 합니다. ③번은 대서양 단면에서 본 남북 방향의 흐름을 떠올리게 하고, ④번은 두 순환이 컨베이어 벨트처럼 이어져 있다는 점으로 설명합니다.">
+  <style>#s33 .r{position:absolute;left:120px;width:1680px;height:118px;border-radius:18px;background:#f5f5f7;display:grid;grid-template-columns:50px 830px 70px 1fr;gap:16px;align-items:center;padding:0 28px;font-size:36px;line-height:1.32;letter-spacing:-.03em;z-index:3} #s33 .r .m{font-size:52px;font-weight:800;color:#d70015;text-align:center;line-height:1} #s33 .r .w{font-weight:600;color:#0B55B8} html.print #s33 .r{outline:2px solid #c7c7cc}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>심층 순환의 분포</div><h2>확인 문제 – 대서양의 심층 순환</h2></div>
+  <div class="exq" style="left:120px;top:246px;width:1680px" data-in="150">대서양의 심층 순환에 대한 설명으로 옳은 것은?</div>
+  <div class="r" style="top:322px" data-in="200"><b>①</b><span>대기 대순환에 의해 발생한다.</span><span class="m ansg" data-step="1">×</span><span class="w ansg" data-step="1">해수의 밀도 차에 의해 발생한다.</span></div>
+  <div class="r" style="top:456px" data-in="260"><b>②</b><span>밀도가 가장 큰 수괴는 남극 저층수이다.</span><span class="m ansg" data-step="2">○</span><span class="w ansg" data-step="2">가장 깊은 곳에 분포한다.</span></div>
+  <div class="r" style="top:590px" data-in="320"><b>③</b><span>심층수는 주로 동 → 서 방향으로 이동한다.</span><span class="m ansg" data-step="3">×</span><span class="w ansg" data-step="3">주로 남북 방향으로 이동한다.</span></div>
+  <div class="r" style="top:724px" data-in="380"><b>④</b><span>심층 순환이 강해지면 표층 순환은 약해진다.</span><span class="m ansg" data-step="4">×</span><span class="w ansg" data-step="4">연결되어 있어 표층 순환도 강해진다.</span></div>
+  <div class="r" style="top:858px" data-in="440"><b>⑤</b><span>북대서양 심층수와 남극 저층수가 만나면<br>북대서양 심층수가 아래에 위치한다.</span><span class="m ansg" data-step="5">×</span><span class="w ansg" data-step="5">밀도가 큰 남극 저층수가 아래에 위치한다.</span></div>
+</section>
+
+<!-- ═══ s34 ═══ -->
+<section class="slide" id="s34" data-tile="parchment" data-title="확인 문제 – 해수의 순환과 기후" data-notes="왼쪽은 교과서 29쪽 5번, 오른쪽은 8번 서술형입니다.&#10;5번: 바람의 이름을 먼저, 해류의 이름을 나중에 답합니다. 1단계 A 무역풍, 2단계 B 편서풍, 3단계 ㉠ 쿠로시오 해류.&#10;8번: 화살표의 굵기가 해류의 세기라는 점을 먼저 짚습니다. 4단계에서 답 (나), 5단계에서 까닭이 나옵니다. 까닭에는 심층 순환, 표층 순환, 따뜻한 표층 해류의 북상이 모두 들어가야 합니다.">
+  <style>#s34 .bx{position:absolute;top:250px;width:820px;height:738px;border-radius:22px;background:#fff;z-index:1} #s34 .qx{position:absolute;top:268px;width:764px;font-size:36px;font-weight:600;line-height:1.38;letter-spacing:-.035em;z-index:3} #s34 .pic{box-shadow:none;border-radius:12px} #s34 .an{position:absolute;width:764px;font-size:36px;line-height:1.42;letter-spacing:-.03em;font-weight:600;z-index:3} #s34 .an b{color:#0B55B8} #s34 .ab{display:grid;grid-template-columns:150px 1fr;row-gap:14px} html.print #s34 .bx{outline:2px solid #c7c7cc}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>표층 순환과 심층 순환</div><h2>확인 문제 – 해수의 순환과 기후</h2></div>
+  <div class="bx" style="left:120px" data-in="150"></div><div class="bx" style="left:980px" data-in="150"></div>
+  <div class="qx" style="left:148px" data-in="200">그림은 북태평양의 바람과 아열대 순환이다. 바람 A, B와 해류 ㉠의 이름을 써 보자.</div>
+  <figure class="pic" style="left:170px;top:388px;width:720px;height:335px" data-in="250"><img src="img/I.1.02/p29_5_북태평양.png" alt="교과서 29쪽 5번 북태평양의 바람과 해류"></figure>
+  <div class="an ab" style="left:172px;top:752px" data-in="300"><span>바람 A</span><b class="ansg" data-step="1">무역풍</b><span>바람 B</span><b class="ansg" data-step="2">편서풍</b><span>해류 ㉠</span><b class="ansg" data-step="3">쿠로시오 해류</b></div>
+  <div class="qx" style="left:1008px" data-in="200">(가)와 (나) 중 북아메리카와 유럽의 기후가 더 한랭한 시기를 고르고, 그 까닭을 설명해 보자.</div>
+  <figure class="pic" style="left:1070px;top:388px;width:640px;height:348px" data-in="250"><img src="img/I.1.02/p29_8_북대서양.png" alt="교과서 29쪽 8번 북대서양의 표층 순환과 심층 순환"></figure>
+  <div class="an" style="left:1008px;top:750px"><span class="ansg" data-step="4"><b>(나)</b></span><span class="ansg" data-step="5"> 심층 순환이 약해져 표층 순환도 약해진 시기이다. 따뜻한 표층 해류의 북상이 약해져 기후가 더 한랭해진다.</span></div>
+</section>
+
+<!-- ═══ s35 ═══ -->
+<section class="slide" id="s35" data-tile="light" data-title="헷갈리는 개념 짚기" data-notes="학생이 자주 하는 오해 다섯 가지입니다. 왼쪽 문장을 먼저 읽고 맞는지 묻습니다. 누르면 줄이 그어지고 바른 설명이 나옵니다.&#10;1. 표층 순환의 원인(바람)과 심층 순환의 원인(밀도 차)을 바꾸어 말하는 경우가 많습니다.&#10;2. 심층 해수는 매우 느리지만 멈추어 있지 않습니다.&#10;3. 수온 염분도에서 지중해 유출수(약 9~14 ℃)와 남극 중층수(약 3~6 ℃)를 견주게 합니다.&#10;4. 컨베이어 벨트 그림을 떠올리게 합니다.&#10;5. 지구 전체의 평균 기온과 한 지역의 기온은 다르게 변할 수 있습니다. 가정한 경우의 설명이며 예보가 아닙니다.">
+  <style>
+  #s35 .mr{position:absolute;left:120px;width:1680px;height:132px;border-radius:20px;background:#f5f5f7;display:grid;grid-template-columns:760px 1fr;gap:28px;align-items:center;padding:0 32px;font-size:36px;line-height:1.34;letter-spacing:-.035em;z-index:3}
+  #s35 .mr .q{font-weight:600} #s35 .mr .a{font-weight:500;border-left:5px solid #0066cc;padding-left:26px} #s35 .mr .a b{font-weight:800;color:#0B55B8} #s35 .strk{color:#48484a} html.noans #s35 .strk i{visibility:hidden!important}
+  </style>
+  <div class="hd" data-in><div class="eb"><b>4</b>해수의 순환과 기후 변화</div><h2>헷갈리는 개념 짚기</h2></div>
+  <div class="mr" style="top:250px" data-in="150"><span class="q"><span class="strk">심층 순환은 바람 때문에 발생한다.<i data-step="1" data-fx="wipe"></i></span></span><span class="a ansg" data-step="1" data-delay="350">바람은 표층 순환을 일으킨다. 심층 순환은<br>해수의 <b>밀도 차</b> 때문에 발생한다.</span></div>
+  <div class="mr" style="top:398px" data-in="240"><span class="q"><span class="strk">깊은 바다의 물은 움직이지 않는다.<i data-step="2" data-fx="wipe"></i></span></span><span class="a ansg" data-step="2" data-delay="350">매우 느리지만 <b>계속 움직인다</b>. 표층과 심층을 거쳐<br>한 바퀴 도는 데 약 1000~1500년이 걸린다.</span></div>
+  <div class="mr" style="top:546px" data-in="330"><span class="q"><span class="strk">수온이 낮은 수괴가 언제나 더 아래에 있다.<i data-step="3" data-fx="wipe"></i></span></span><span class="a ansg" data-step="3" data-delay="350"><b>밀도</b>가 큰 수괴가 아래에 있다. 밀도는 수온과<br>염분이 함께 정한다.</span></div>
+  <div class="mr" style="top:694px" data-in="420"><span class="q"><span class="strk">표층 순환과 심층 순환은 따로 일어난다.<i data-step="4" data-fx="wipe"></i></span></span><span class="a ansg" data-step="4" data-delay="350">서로 <b>연결</b>되어 있다. 심층 순환이 약해지면<br>표층 순환도 약해진다.</span></div>
+  <div class="mr" style="top:842px" data-in="510"><span class="q"><span class="strk">빙하가 녹으면 모든 지역이 따뜻해진다.<i data-step="5" data-fx="wipe"></i></span></span><span class="a ansg" data-step="5" data-delay="350">담수가 들어와 심층 순환이 약해지면 북대서양<br>주변은 오히려 <b>한랭</b>해질 수 있다.</span></div>
+</section>
+
+<div id="kwbar-host"></div>
+</div></div>
+
+<!-- 하단 컨트롤 -->
+<div id="progress"><i></i></div>
+<div id="stepdots"></div>
+<script src="../engine/deck.js"></script>
+<script>/* 엔진 파일을 못 찾으면(수업 파일이나 engine 폴더를 옮겼을 때) 빈 화면 대신 안내 — 2026-11-05 */window.Deck||document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px;background:#f5f5f7;color:#1d1d1f;font:500 20px/1.6 -apple-system,BlinkMacSystemFont,Malgun Gothic,sans-serif;text-align:center;word-break:keep-all"><b style="font-size:30px">슬라이드 엔진 파일을 찾지 못했습니다</b><div>이 수업 파일은 저장소의 <b>engine</b> 폴더(deck.js · deck.css)와 함께 있어야 열립니다.<br>수업 파일을 다른 폴더로 옮겼다면 파일 안의 <b>../engine/</b> 경로를 고치거나, 저장소 폴더 안에서 또는 수업 사이트에서 열어 주세요.</div><div style="font-size:15px;color:#6e6e73">찾아본 곳: '+decodeURI((document.currentScript.previousElementSibling||{}).src||'../engine/deck.js')+'</div></div>')</script>
+<script>
+/* ═══ 장면: 지구과학 I.1.02 해수의 순환 ═══ */
+const {U}=Deck;
+window.KW={items:['심층 순환의 발생','심층 순환의 분포','표층 순환과 심층 순환','해수의 순환과 기후 변화'],
+  at:[-1,-1,3,0,0,0,0,0,0,1,1,1,1,1,1,1,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,0,1,2,3]};
+/* ═══ 공용 도구(이 수업의 모든 장이 함께 씀) ═══ */
+const $id=id=>document.getElementById(id);
+const TAU=Math.PI*2, D2R=Math.PI/180;
+const f1=v=>(+v).toFixed(1), f2=v=>(+v).toFixed(2), f4=v=>(+v).toFixed(4);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sm=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};   // 부드러운 0→1
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);            // t가 a→b를 지나는 동안 0→1
+const eOut=t=>1-Math.pow(1-clamp(t,0,1),3), eIO=t=>{t=clamp(t,0,1);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+const rnd=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v);};   // 늘 같은 값이 나오는 난수(배치용)
+const PRINT=document.documentElement.classList.contains('print');
+const STILL=()=>PRINT||Deck.STILL;   // 정지 화면(?still=1)·인쇄: 움직임 없이 마지막 모습만
+const svgEl=(tag,attrs,parent)=>U.el(tag,attrs,parent);
+const clearEl=g=>{while(g.firstChild)g.firstChild.remove();};
+function txt(parent,x,y,s,attrs={}){const t=U.el('text',Object.assign({x,y},attrs),parent);t.textContent=s;return t;}
+/* 글자 뒤 바탕색 테두리(선·그림 위에 놓인 이름표가 읽히게) */
+const halo=(bg='#fff',w=8)=>({stroke:bg,'stroke-width':w,'stroke-linejoin':'round','paint-order':'stroke'});
+const twid=(s,fs)=>[...String(s)].reduce((w,ch)=>w+(/[가-힣]/.test(ch)?1:.6),0)*fs;   // 글자 너비 어림
+const mixHex=(a,b,u)=>{const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),ch=s=>Math.round(lerp((A>>s)&255,(B>>s)&255,clamp(u,0,1)));return '#'+((1<<24)+(ch(16)<<16)+(ch(8)<<8)+ch(0)).toString(16).slice(1);};
+
+/* 색 약속(SVG·캔버스용, CSS 변수와 같은 약속). K = 밝은 색(넓은 면·굵은 선), KT = 진한 색(밝은 바탕 위 글자·가는 선), KD = 어두운 바탕 위 글자, KB = 연한 바탕
+   tp 수온 · sn 태양 복사 에너지 · wd 바람과 섞임 · sl 염분·염류 · dn 밀도·등밀도선 · fw 들고 나는 물(증발·강수·강물·얼음) · ox 산소 · cb 이산화 탄소 */
+const K={tp:'#FF8A1F',sn:'#FFC400',wd:'#2FB457',sl:'#8B59C9',dn:'#2B7DE0',fw:'#35B8E8',ox:'#FF5FA2',cb:'#5A5F68',wm:'#FF8A1F',gray:'#a1a1a6',ink:'#1d1d1f',sub:'#3a3a3c',white:'#f5f5f7'};
+const KT={tp:'#B24A00',sn:'#7D5A00',wd:'#1E7A34',sl:'#6B35B0',dn:'#0B55B8',fw:'#0B6C93',ox:'#C2185B',cb:'#3F444C',gray:'#6e6e73',ink:'#1d1d1f',sub:'#3a3a3c'};
+const KD={tp:'#FFB066',sn:'#FFE066',wd:'#7BE39A',sl:'#D3B5FF',dn:'#8EC5FF',fw:'#86DDF9',ox:'#FFA6CC',cb:'#D5DAE2',gray:'#a1a1a6'};
+const KB={tp:'#FFE7CF',sn:'#FFF0B8',wd:'#D9F4DF',sl:'#EBDFFA',dn:'#D8E8FC',fw:'#D3F0FB',ox:'#FFE0EC',cb:'#E4E6EA'};
+
+/* 점 목록 → 경로. lineD = 꺾은선, smoothD = 점들을 부드럽게 지나는 곡선(Catmull-Rom) */
+const lineD=P=>P.length?'M'+P.map(p=>f1(p[0])+' '+f1(p[1])).join(' L'):'';
+function smoothD(P,closed){
+  const n=P.length;if(n<3)return lineD(P)+(closed?'Z':'');
+  const g=i=>closed?P[(i+n)%n]:P[clamp(i,0,n-1)];let d='M'+f1(P[0][0])+' '+f1(P[0][1]);
+  for(let i=0;i<(closed?n:n-1);i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+    d+='C'+f1(p1[0]+(p2[0]-p0[0])/6)+' '+f1(p1[1]+(p2[1]-p0[1])/6)+' '+f1(p2[0]-(p3[0]-p1[0])/6)+' '+f1(p2[1]-(p3[1]-p1[1])/6)+' '+f1(p2[0])+' '+f1(p2[1]);}
+  return d+(closed?'Z':'');
+}
+/* 그러데이션: grad(defs,'id',[[0,'#fff'],[1,'#000',.5(투명도)]],{x1:0,y1:0,x2:0,y2:1}) / radial: {r:1,cx:.5,cy:.5} */
+function grad(defs,id,stops,o={}){
+  const rad=o.r!=null,g=svgEl(rad?'radialGradient':'linearGradient',Object.assign({id},rad?{cx:o.cx??.5,cy:o.cy??.5,r:o.r}:{x1:o.x1??0,y1:o.y1??0,x2:o.x2??0,y2:o.y2??1},o.user?{gradientUnits:'userSpaceOnUse'}:{}),defs);
+  stops.forEach(s=>svgEl('stop',Object.assign({offset:s[0],'stop-color':s[1]},s[2]!=null?{'stop-opacity':s[2]}:{}),g));return g;
+}
+
+/* 화살표 하나(선 + 머리) */
+function arrow(parent,x1,y1,x2,y2,color,w,attrs={}){
+  const g=U.el('g',attrs,parent);
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<3)return g;
+  const ux=dx/L,uy=dy/L,hl=Math.min(w*3.4,L*.6),hw=hl*.55;
+  const bx=x2-ux*hl,by=y2-uy*hl;
+  U.el('line',{x1:f1(x1),y1:f1(y1),x2:f1(bx+ux),y2:f1(by+uy),stroke:color,'stroke-width':w,'stroke-linecap':'round'},g);
+  U.el('polygon',{points:f1(x2)+','+f1(y2)+' '+f1(bx-uy*hw)+','+f1(by+ux*hw)+' '+f1(bx+uy*hw)+','+f1(by-ux*hw),fill:color},g);
+  return g;
+}
+/* 굵기가 에너지양을 나타내는 넓은 화살표(띠 + 머리) */
+function bandPts(x1,y1,x2,y2,w){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+  const hw=w/2+Math.max(8,w*.28),hl=Math.min(L*.45,Math.max(22,w*.55)),bx=x2-ux*hl,by=y2-uy*hl;
+  const P=[[x1+nx*w/2,y1+ny*w/2],[bx+nx*w/2,by+ny*w/2],[bx+nx*hw,by+ny*hw],[x2,y2],[bx-nx*hw,by-ny*hw],[bx-nx*w/2,by-ny*w/2],[x1-nx*w/2,y1-ny*w/2]];
+  return P.map(p=>f1(p[0])+','+f1(p[1])).join(' ');
+}
+function band(parent,x1,y1,x2,y2,w,color,attrs={}){return U.el('polygon',Object.assign({points:bandPts(x1,y1,x2,y2,w),fill:color},attrs),parent);}
+/* 복사를 나타내는 물결: (x1,y1)→(x2,y2) 위의 사인파. lam 파장, amp 진폭, ph 위상(움직임), a~b 보이는 구간(0~1).
+   태양 복사(단파)는 짧은 파장, 지구 복사(장파)는 긴 파장으로 그린다 */
+function wave(x1,y1,x2,y2,lam,amp,ph,a=0,b=1){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,p=[];
+  a=clamp(a,0,1);b=clamp(b,0,1);if(b<=a)return '';
+  for(let s=a*L;s<=b*L+.01;s+=3){const o=amp*Math.sin(TAU*(s/lam-ph));p.push(f1(x1+ux*s+nx*o)+' '+f1(y1+uy*s+ny*o));}
+  return 'M'+p.join(' L');
+}
+/* 물결 화살표(복사): ray = rayMake(부모,색,굵기) 한 번 만들고, 프레임마다 raySet(ray,x1,y1,x2,y2,파장,진폭,위상[,a,b])
+   끝(머리 쪽)은 진폭이 줄어 곧게 펴지며 화살촉으로 이어진다. a~b = 보이는 구간(0~1), 머리는 b 끝에 */
+function rayMake(par,col,w,attrs={}){const g=svgEl('g',attrs,par);g.__p=svgEl('path',{fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},g);g.__h=svgEl('polygon',{fill:col},g);g.__w=w;return g;}
+function raySet(g,x1,y1,x2,y2,lam,amp,ph,a=0,b=1){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy,ny=ux,w=g.__w,hl=Math.min(w*3.6,L*.4),p=[];
+  a=clamp(a,0,1);b=clamp(b,0,1);if(b-a<.02){g.__p.setAttribute('d','');g.__h.setAttribute('points','');return;}
+  const s0=a*L,s1=b*L-hl*.8;
+  for(let s=s0;s<=s1+.01;s+=3){const k=Math.min(1,(s1-s)/(lam*.6)),o=amp*k*Math.sin(TAU*(s/lam-ph));p.push(f1(x1+ux*s+nx*o)+' '+f1(y1+uy*s+ny*o));}
+  g.__p.setAttribute('d',p.length>1?'M'+p.join(' L'):'');
+  const tx=x1+ux*b*L,ty=y1+uy*b*L,bx=tx-ux*hl,by=ty-uy*hl,hw=hl*.52;
+  g.__h.setAttribute('points',f1(tx)+','+f1(ty)+' '+f1(bx+nx*hw)+','+f1(by+ny*hw)+' '+f1(bx-nx*hw)+','+f1(by-ny*hw));
+}
+/* 알약 이름표(SVG): pill(부모,x,y(가운데),글,{fs,bg,col,anchor:'middle',w}) */
+function pill(par,x,y,s,o={}){const fs=o.fs||26,an=o.anchor||'start',g=svgEl('g',{class:'pillg','data-pad':20,'data-an':an,'data-ax':f1(x)},par),w=twid(s,fs)+40,h=fs*1.5+8,x0=an==='middle'?x-w/2:an==='end'?x-w:x;
+  svgEl('rect',{x:f1(x0),y:f1(y-h/2),width:f1(w),height:f1(h),rx:f1(h/2),ry:f1(h/2),fill:o.bg||'rgba(29,29,31,.82)'},g);
+  txt(g,f1(an==='middle'?x:an==='end'?x-20:x+20),f1(y+fs*.36),s,{'font-size':fs,'font-weight':800,fill:o.col||'#fff','text-anchor':an});return g;}   // 2026-11-26: 폭은 그린 뒤 pillFit()이 실제 글자 폭 + 양쪽 20px로 맞춤(o.w는 쓰지 않음)
+/* pillFit(root): 알약(pill·s22pill)의 바탕 폭을 실제 글자 폭(getComputedTextLength) + 양쪽 같은 여백으로 맞춤 — twid 어림이 한글·띄어쓰기를 넓게 잡아 오른쪽이 남던 문제(2026-11-26 교사 지적). 보이지 않는 장(폭 0)은 건너뜀 */
+function pillFit(root){(root||document).querySelectorAll('g.pillg').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect');if(!t||!r)return;let tw=0;try{tw=t.getComputedTextLength();}catch(e){}if(!tw)return;
+  const pad=+g.dataset.pad,an=g.dataset.an,ax=+g.dataset.ax,w=tw+2*pad,x0=an==='middle'?ax-w/2:an==='end'?ax-w:ax;r.setAttribute('x',f1(x0));r.setAttribute('width',f1(w));if(g.dataset.mid)t.setAttribute('x',f1(x0+w/2));});}
+/* 뭉게구름: cloud(부모,x,y,크기배율,{fill,op}) — 원 여러 개를 겹친 묶음(가운데 아래가 (x,y)) */
+function cloud(par,x,y,s=1,o={}){const g=svgEl('g',{transform:'translate('+f1(x)+' '+f1(y)+') scale('+f2(s)+')',opacity:o.op??1},par),f=o.fill||'#fff';
+  [[-46,-8,30],[-14,-30,40],[26,-22,34],[56,-4,26],[4,-4,36]].forEach(q=>svgEl('circle',{cx:q[0],cy:q[1],r:q[2],fill:f},g));
+  svgEl('rect',{x:-74,y:-10,width:154,height:32,rx:16,fill:f},g);return g;}
+/* 별: stars(부모,개수,씨앗,너비,높이,{rmin,rmax}) — 원 요소 목록을 돌려줌(반짝임은 장면에서) */
+function stars(par,n,seed,W,H,o={}){const a=[];for(let i=0;i<n;i++){const r=lerp(o.rmin||.8,o.rmax||2.4,Math.pow(rnd(seed+i*3+2),3));
+  a.push(svgEl('circle',{cx:f1(rnd(seed+i*3)*W),cy:f1(rnd(seed+i*3+1)*H),r:f1(r),fill:'#fff','fill-opacity':f2(.35+.6*rnd(seed+i*7))},par));}return a;}
+/* 온도계: th = thermo(부모,x,y(구슬 중심),높이,{col,w}) → th.set(0~1) 로 높이를 바꿈 */
+function thermo(par,x,y,H,o={}){const w=o.w||22,r=w*.95,col=o.col||K.wm,g=svgEl('g',{},par);
+  svgEl('rect',{x:f1(x-w/2),y:f1(y-H),width:w,height:f1(H),rx:w/2,fill:o.bg||'#fff',stroke:o.line||'#c7c7cc','stroke-width':3},g);
+  svgEl('circle',{cx:x,cy:y,r:f1(r+3),fill:o.bg||'#fff',stroke:o.line||'#c7c7cc','stroke-width':3},g);
+  const col1=svgEl('rect',{x:f1(x-w/2+5),width:f1(w-10),rx:f1((w-10)/2),fill:col},g);svgEl('circle',{cx:x,cy:y,r:f1(r-2),fill:col},g);
+  const th={g,set(u){u=clamp(u,0,1);const h=(H-14)*u+r;col1.setAttribute('y',f1(y-h));col1.setAttribute('height',f1(h));},color(c){col1.setAttribute('fill',c);g.lastChild.setAttribute('fill',c);}};
+  th.set(o.v??.5);return th;}
+
+/* 인터랙티브 장의 조작 부품: 누르거나 끌어도 장이 넘어가지 않게(클릭·키·터치 밀기를 여기서 멈춤) */
+function iaIsolate(c){
+  c.$$('.ia-panel,.ia-ctl').forEach(p=>{
+    ['click','pointerdown','touchstart','touchend'].forEach(ev=>p.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+    p.querySelectorAll('input,button').forEach(el=>el.addEventListener('keydown',e=>e.stopPropagation()));
+  });
+}
+function svgP(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+/* 그림 속 끌기: dragOn(요소,svg,(점,'down'|'move'|'up')=>{}) — 끄는 동안 장이 넘어가지 않음. 값은 숨은 막대(input range)에 setRange로 넣어 발표자 창도 따라 하게 한다 */
+function dragOn(el,svg,fn){
+  el.style.cursor='grab';el.style.touchAction='none';
+  ['click','touchstart','touchend','touchmove'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(_){}fn(svgP(svg,e),'down');
+    const mv=ev=>{ev.stopPropagation();fn(svgP(svg,ev),'move');},up=ev=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);fn(svgP(svg,ev),'up');};
+    el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});
+}
+function setRange(inp,v){if(!inp)return;inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));}
+function redraw(holder,key,make){if(holder.__k===key)return;holder.__k=key;clearEl(holder);make(holder);}
+{let q=0;const run=()=>{q=0;pillFit(document.getElementById('stage'));};const ask=()=>{if(!q)q=requestAnimationFrame(run);};
+ new MutationObserver(ask).observe(document.getElementById('stage'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ if(document.fonts)document.fonts.ready.then(ask);ask();}
+/* 스스로 확인하기(s15): 정답 선택지(.opt.ok[data-ring=단계])에 손으로 그린 듯한 동그라미(II.1.1·II.1.2와 같은 방식). pathLength=1 필수 */
+function scRings(c){
+  c.$$('.opt.ok[data-ring]').forEach(o=>{const w=o.offsetWidth+8,h=o.offsetHeight+8,sv=svgEl('svg',{class:'ring',width:w,height:h,viewBox:'0 0 '+w+' '+h,'data-step':o.dataset.ring,'data-fx':'draw','data-dur':Math.round(520+w*2.2)},o);
+    svgEl('ellipse',{cx:f1(w/2),cy:f1(h/2),rx:f1(w/2-4),ry:f1(h/2-3),pathLength:1,transform:'rotate(-6 '+f1(w/2)+' '+f1(h/2)+')'},sv);});
+}
+function scDone(c,k){c.$$('.sc-q[data-q="'+k+'"]').forEach(q=>q.classList.add('done'));}
+
+/* 수식(KaTeX): <span class="tx" data-tex="LaTeX">대체 글</span>. 색은 \htmlClass{c-dn}{\rho}. tex(요소,'LaTeX') = 장면에서 바뀌는 식 */
+const TXO={throwOnError:false,strict:false,trust:true};
+function tex(el,s){if(!el||el.__tx===s)return;el.__tx=s;if(window.katex){try{katex.render(s,el,TXO);return;}catch(e){}}el.textContent=s;}
+function texAll(root){if(!window.katex)return;root.querySelectorAll('.tx[data-tex]').forEach(el=>{try{katex.render(el.dataset.tex,el,TXO);el.querySelectorAll(".vlist-s").forEach(v=>v.textContent="");}catch(e){}});}
+texAll(document);
+
+Object.assign(K,{sf:'#E8412F',dp:'#2F45C5',ab:'#EE5E99',nd:'#B58C79',ai:'#A9D160',md:'#2FB08F',cur:'#3E7FC1'});
+Object.assign(KT,{sf:'#C0281A',dp:'#2A3FB0',ab:'#B81458',nd:'#7A4A34',ai:'#476F0E',md:'#0A6A5B'});
+Object.assign(KD,{sf:'#FF9A8F',dp:'#B3BEFF',ab:'#FFA3C6',nd:'#E6C3B3',ai:'#CBEA94',md:'#7FE0C4'});
+/* 장면 틀: scn('s04',단계 수,build(q),draw(o,t,p,k),{ms:{단계:길이},T:정지 시각,linear:[단계]})
+   build는 요소를 만들어 o를 돌려주고, draw는 시각 t·단계 진행 p(n)(n단계가 아직이면 0, 지났으면 1, 지금 단계면 0→1)로 모습을 정한다 */
+function scn(id,steps,build,draw,opt={}){const T=opt.T??3,pf=(k,e)=>n=>k>n?1:k===n?e:0;
+  const mk=R=>build(s=>R.$?R.$(s):R.querySelector(s));
+  {const o=mk(document),k=opt.thumb??steps;draw(o,T,pf(k,1),k);}
+  Deck.scene(id,{steps,enter(c){const o=c.o=mk(c);c.k=0;c.e=1;draw(o,STILL()?T:0,pf(0,1),0);if(!STILL())c.lp=c.loop(t=>draw(o,t,pf(c.k,c.e),c.k));if(opt.enter)opt.enter(c,o);},
+    go(c,k){c.k=k;if(STILL()){c.e=1;draw(c.o,T,pf(k,1),k);return;}c.e=0;c.tween((opt.ms&&opt.ms[k])||1100,e=>{c.e=e;},{ease:opt.linear&&opt.linear.includes(k)?'linear':'inOut'});}});}
+const op=(el,v)=>{el.setAttribute('opacity',f2(v));};
+/* 흐름선: fl=flow(부모,점들,색,굵기,{head:true}) → fl.set(나타난 정도 0~1, 시각, 굵기 배율) — 흰 점선이 흐르는 방향으로 움직인다 */
+function flow(par,P,col,w,o={}){const g=svgEl('g',{},par),d=smoothD(P,o.closed),cs=svgEl('path',{d,fill:'none',stroke:o.edge||'#fff','stroke-width':w+6,'stroke-linecap':'round','stroke-opacity':o.edgeo??.55,pathLength:1,'stroke-dasharray':'1 1'},g),b=svgEl('path',{d,fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':'1 1'},g),m=svgEl('path',{d,fill:'none',stroke:'#fff','stroke-width':Math.max(2.5,w*.3),'stroke-linecap':'round','stroke-dasharray':'14 46'},g),h=o.head===false?null:svgEl('polygon',{fill:col},g);
+  const n=P.length,a=P[n-2],e=P[n-1];
+  return {g,b,set(r,t,k=1,sp=60){const v=r>.001?1:0;g.setAttribute('opacity',v);if(!v)return;const W=w*k;[cs,b].forEach(p=>p.setAttribute('stroke-dashoffset',f4(1-r)));b.setAttribute('stroke-width',f1(W));cs.setAttribute('stroke-width',f1(W+6));m.setAttribute('stroke-width',f1(Math.max(2,W*.3)));m.setAttribute('stroke-dashoffset',f1(-(t*sp)%60));m.setAttribute('opacity',f2(seg(r,.85,1)*.95));
+    if(h){const L=Math.hypot(e[0]-a[0],e[1]-a[1])||1,ux=(e[0]-a[0])/L,uy=(e[1]-a[1])/L,hl=8+W*2.1,hw=hl*.56,x=e[0]+ux*hl*.7,y=e[1]+uy*hl*.7;h.setAttribute('points',[[x,y],[x-ux*hl-uy*hw,y-uy*hl+ux*hw],[x-ux*hl+uy*hw,y-uy*hl-ux*hw]].map(q=>f1(q[0])+','+f1(q[1])).join(' '));h.setAttribute('opacity',f2(seg(r,.9,1)));}}};}
+/* 이름표(굵은 글자 + 테두리) */
+const lb=(g,x,y,s,fs,col,o={})=>txt(g,x,y,s,Object.assign({'font-size':fs,'font-weight':800,fill:col,'text-anchor':o.a||'middle','letter-spacing':'-.02em'},o.h===null?{}:halo(o.h||'#fff',o.hw||9),o.cls?{class:o.cls}:{}));
+
+/* ═══ 자료 ═══ */
+/* 해수의 밀도 g/cm³: 표층 압력의 해수 상태식(UNESCO 1980). rho(수온 ℃, 염분 psu). 교과서 16·28쪽 값과 맞음. 순수한 물은 rho(T,0) */
+function rho(T,S){const w=999.842594+T*(6.793952e-2+T*(-9.09529e-3+T*(1.001685e-4+T*(-1.120083e-6+T*6.536332e-9)))),A=.824493+T*(-4.0899e-3+T*(7.6438e-5+T*(-8.2467e-7+T*5.3875e-9))),B=-5.72466e-3+T*(1.0227e-4-T*1.6546e-6);return (w+A*S+B*Math.pow(Math.max(S,0),1.5)+4.8314e-4*S*S)/1000;}
+/* 등밀도선 위의 염분: 수온 T에서 밀도가 r이 되는 염분(이분법) */
+function salAt(T,r){let a=0,b=60;for(let i=0;i<40;i++){const m=(a+b)/2;rho(T,m)<r?a=m:b=m;}return (a+b)/2;}
+/* Natural Earth 1:110m 육지·카스피해(공개 자료) [경도,위도]. landPath(WORLD, X함수, Y함수) = SVG 경로 */
+const WORLD=[[[-67.8,-53.9],[-65,-54.7],[-69.2,-55.5],[-74.7,-52.8],[-71.1,-54.1],[-69.3,-52.5]],[[-58.5,-51.1],[-58,-51.9],[-61.2,-51.9]],[[145.4,-40.8],[148.3,-40.9],[147.9,-43.2],[146,-43.5],[144.7,-41.2]],[[173,-40.9],[174.2,-41.3],[172.7,-43.4],[173.1,-43.9],[171.5,-44.2],[169.3,-46.6],[166.7,-46.2],[167,-45.1]],[[174.6,-36.2],[176.8,-37.9],[178.5,-37.7],[178,-39.2],[177.2,-39.1],[175.2,-41.7],[174.7,-41.3],[174.9,-39.9],[173.8,-39.5],[174.7,-37.4],[172.6,-34.5],[174.3,-35.3]],[[167.1,-22.2],[165.5,-21.7],[164,-20.1]],[[50.1,-13.6],[50.4,-15.7],[49.7,-15.7],[47.1,-24.9],[45.4,-25.6],[44,-25],[43.3,-22.1],[44.4,-20.1],[44.4,-16.2],[47.7,-14.6],[49.2,-12]],[[143.6,-13.8],[145.4,-15],[146.4,-19],[148.8,-20.4],[149.7,-22.3],[150.7,-22.4],[153.1,-26.1],[153.6,-28.1],[152.9,-31.6],[150,-37.4],[146.3,-39],[145,-37.9],[143.6,-38.8],[140.6,-38],[139.6,-36.1],[138.1,-35.6],[138.2,-34.4],[136.8,-35.3],[137.8,-32.9],[136,-34.9],[134.3,-32.6],[131.3,-31.5],[126.1,-32.2],[123.7,-33.9],[119.9,-34],[118,-35.1],[115,-34.2],[115.7,-31.6],[113.3,-26.1],[113.8,-26.5],[113.4,-25.6],[114.2,-26.3],[113.4,-24.4],[114.1,-21.8],[114.2,-22.5],[116.7,-20.7],[120.9,-19.7],[123,-16.4],[123.9,-17.1],[123.5,-16.6],[125.7,-14.2],[127.1,-13.8],[129.6,-15],[130.6,-12.5],[132.6,-12.1],[131.8,-11.3],[132.4,-11.1],[135.3,-12.2],[136.5,-11.9],[137,-12.4],[135.5,-15],[140.2,-17.7],[141.3,-16.4],[142.5,-10.7]],[[120.7,-10.2],[119,-9.6],[119.9,-9.4]],[[124.4,-10.1],[123.5,-10.2],[125.1,-8.7],[127.3,-8.4]],[[117.9,-8.1],[118.9,-8.3],[119.1,-8.7],[116.7,-9]],[[122.9,-8.1],[122.8,-8.6],[119.9,-8.8],[119.9,-8.4],[120.7,-8.2],[121.3,-8.5]],[[108.6,-6.8],[110.8,-6.5],[115.7,-8.4],[114.6,-8.8],[105.4,-6.9],[106.1,-5.9]],[[134.7,-6.2],[134.2,-6.9],[134.5,-5.4]],[[152,-5.5],[150.2,-6.3],[148.3,-5.7],[150.1,-5],[150.8,-5.5],[151.5,-4.2],[152.3,-4.3]],[[127.2,-3.5],[126.9,-3.8],[126,-3.2],[127,-3.1]],[[130.5,-3.1],[130.8,-3.9],[130,-3.4],[127.9,-3.4],[128.1,-2.8]],[[134.1,-1.2],[134.4,-2.8],[135.5,-3.4],[138.3,-1.7],[144.6,-3.9],[147.6,-6.1],[147.2,-7.4],[150.7,-10.6],[147.9,-10.1],[144.7,-7.6],[142.6,-9.3],[139.1,-8.1],[137.6,-8.4],[138.7,-7.3],[137.9,-5.4],[133.7,-3.5],[133,-4.1],[132,-2.8],[133.7,-2.2],[132.2,-2.2],[130.5,-0.9],[132.4,-0.4]],[[125.2,1.4],[123.7,0.2],[120.2,0.2],[120.9,-1.4],[123.3,-0.6],[121.5,-1.9],[123.2,-5.3],[122.2,-5.3],[122.7,-4.5],[121.5,-4.6],[121,-2.6],[120.3,-2.9],[120.4,-5.5],[119.4,-5.4],[119.5,-3.5],[118.8,-2.8],[120,0.6],[120.9,1.3]],[[128.7,1.1],[128.1,-0.9],[127.4,1],[127.9,2.2]],[[105.8,-5.9],[104.7,-5.9],[102.6,-4.2],[95.3,5.5],[97.5,5.2],[103.8,0.1],[103.4,-0.7],[106.1,-3.1]],[[117.9,1.8],[119,0.9],[117.8,0.8],[116.1,-4],[110.2,-2.9],[109.1,-0.5],[109.7,2],[111.2,1.9],[111.4,2.7],[113,3.1],[116.7,6.9],[119.2,5.4],[117.3,3.2]],[[126.4,8.4],[126.5,7.2],[126.2,6.3],[125.8,7.3],[125.4,6.8],[125.4,5.6],[124.2,6.2],[123.6,7.8],[121.9,7.2],[123.5,8.7],[125.5,9],[125.4,9.8]],[[81.2,6.2],[80.3,6],[79.9,6.8],[80.1,9.8],[81.8,7.5]],[[124,10.3],[123,9],[122.4,9.7],[122.9,10.9],[123.5,10.9],[123.3,10.3],[124.1,11.2]],[[118.5,9.3],[117.2,8.4],[119.5,11.4],[119.7,10.6]],[[121.9,11.9],[123.1,11.6],[123.1,11.2],[122,10.4]],[[125.5,12.2],[125.8,11],[125,11.3],[125.3,10.4],[124.8,10.1],[124.3,11.5],[124.9,11.4],[124.9,11.8],[124.3,12.6],[125.2,12.5]],[[121.5,13.1],[121.3,12.2],[120.3,13.5]],[[121.3,18.5],[122.2,18.5],[122.5,17.1],[121.7,15.9],[121.7,14.3],[124,13.8],[124.1,12.5],[122.9,13.6],[120.6,13.9],[121,14.5],[120.1,15],[119.9,16.4],[120.3,16],[120.7,18.5]],[[-72.6,19.9],[-70,19.6],[-68.3,18.6],[-70.7,18.4],[-71.4,17.6],[-74.5,18.3],[-72.3,18.7],[-73.4,19.6]],[[110.3,18.7],[108.7,18.5],[108.6,19.4],[110.8,20.1]],[[-155.5,19.1],[-155.9,19.1],[-155.9,20.3],[-154.8,19.5]],[[-79.7,22.8],[-74.2,20.3],[-77.8,19.9],[-77.1,20.4],[-78.7,21.6],[-81.8,22.6],[-85,21.9],[-82.3,23.2]],[[121.2,22.8],[120.7,22],[120.1,23.6],[121.5,25.3]],[[134.6,34.1],[134.8,33.8],[134.2,33.2],[133.8,33.5],[133,32.7],[132.4,33],[132.9,34.1],[133.5,33.9],[133.9,34.4]],[[15.5,38.2],[15.1,36.6],[12.4,37.6]],[[9.2,41.2],[9.7,39.2],[8.8,38.9],[8.2,41]],[[141,37.1],[140.3,35.1],[137.2,34.6],[135.8,33.5],[135.1,34.6],[131,33.9],[132,33.1],[131.3,31.5],[130.2,31.4],[130.4,32.3],[129.4,33.3],[132.6,35.4],[135.7,35.5],[136.7,37.3],[137.4,36.8],[139.4,38.2],[139.9,40.6],[141.4,41.4],[141.9,39.2]],[[143.9,44.2],[145.3,44.4],[145.5,43.3],[143.2,42],[141.6,42.7],[141.1,41.6],[140,41.6],[139.8,42.6],[141.4,43.4],[142,45.6]],[[-123.5,48.5],[-125.7,48.8],[-128.4,50.8],[-125.8,50.3]],[[-56.1,50.7],[-56.8,49.8],[-53.5,49.2],[-53.8,48.5],[-53.1,48.7],[-52.6,47.5],[-53.1,46.7],[-54.2,46.8],[-54.2,47.8],[-55.4,46.9],[-56.3,47.6],[-59.3,47.6],[-57.4,50.7],[-55.4,51.6]],[[143.6,50.7],[144.7,49],[143.2,49.3],[142.6,47.9],[143.5,46.1],[142.7,46.7],[142.1,46],[142.2,51],[141.6,51.9],[141.7,53.3],[142.6,53.8],[142.2,54.2]],[[-6.8,52.3],[-10,51.8],[-9.2,52.9],[-9.7,53.9],[-6.7,55.2],[-5.7,54.6]],[[12.7,55.6],[12.1,54.8],[10.9,55.8],[12.4,56.1]],[[-3,58.6],[-4.1,57.6],[-2,57.7],[-3.1,56],[-2.1,55.9],[0.5,52.9],[1.7,52.7],[1.4,51.3],[-5.2,50],[-5.8,50.2],[-3.4,51.4],[-5.3,52],[-4.2,52.3],[-4.6,53.5],[-3.1,53.4],[-2.9,54],[-4.8,54.8],[-5,55.8],[-5.6,55.3],[-6.1,56.8],[-5,58.6]],[[-85.2,65.7],[-80.1,63.7],[-83.1,64.1],[-85.5,63.1],[-87.2,63.5],[-85.9,65.7]],[[-14.5,66.5],[-14.7,65.8],[-13.6,65.1],[-18.7,63.5],[-22.8,64],[-21.8,64.4],[-24,64.9],[-22.2,65.4],[-24.3,65.6],[-22.1,66.4],[-20.6,65.7]],[[-175,66.6],[-171.9,66.9],[-169.9,66],[-172.5,65.4],[-173,64.3],[-178.4,65.4],[-178.7,66.1],[-179.9,65.9],[-179.4,65.4],[-180,65],[-180,69],[-174.9,67.2]],[[-95.6,69.1],[-99.8,69.4],[-98.2,70.1]],[[-90.5,69.5],[-90.6,68.5],[-89.2,69.3],[-87.4,67.2],[-85.6,68.8],[-85.5,69.9],[-82.6,69.7],[-81.3,69.2],[-82,68.1],[-81.3,67.6],[-83.3,66.4],[-85.8,66.6],[-87.3,64.8],[-93.2,62],[-94.7,58.9],[-93.2,58.8],[-92.3,57.1],[-82.3,55.1],[-82.1,53.3],[-79.9,51.2],[-78.6,52.6],[-79.8,54.7],[-76.5,56.5],[-78.5,58.8],[-77.3,59.9],[-78.1,62.3],[-73.8,62.4],[-69.6,61.1],[-69.3,59],[-67.6,58.2],[-64.6,60.3],[-61.4,57],[-61.8,56.3],[-57.3,54.6],[-55.8,53.3],[-55.7,52.1],[-60,50.2],[-66.4,50.2],[-71.1,46.8],[-65.1,49.2],[-64.2,48.7],[-65.1,48.1],[-64.5,46.2],[-61.5,45.9],[-60.5,47],[-59.8,45.9],[-65.4,43.5],[-66.1,43.6],[-66.2,44.5],[-64.4,45.3],[-67.1,45.1],[-70.7,43],[-70,41.6],[-73.7,40.9],[-71.9,40.9],[-74,40.8],[-74.9,38.9],[-75.5,39.5],[-75.1,38.4],[-75.9,37.2],[-76.3,39.2],[-76.3,38.1],[-77,38.2],[-75.7,35.6],[-81.3,31.4],[-80.1,26.9],[-80.4,25.2],[-81.7,25.9],[-82.9,29.1],[-84.1,30.1],[-89.2,30.3],[-89.2,29.3],[-90.2,29.1],[-93.8,29.7],[-96.6,28.3],[-97.4,27.4],[-97.9,22.4],[-96.3,19.3],[-94.4,18.1],[-92,18.7],[-90.8,19.3],[-90.3,21],[-87.1,21.5],[-88.9,15.9],[-85,16],[-83.4,15.3],[-83.8,11.1],[-81.4,8.8],[-79.6,9.6],[-76.8,8.6],[-74.9,11.1],[-71.8,12.4],[-71.1,12.1],[-71.9,11.4],[-71.7,9.1],[-71,9.9],[-71.4,11],[-69.9,12.2],[-68.2,10.6],[-64.9,10.1],[-61.9,10.7],[-62.7,10.4],[-62.4,9.9],[-57.1,6],[-54,5.8],[-51.3,4.2],[-50,1.7],[-50.4,-0.1],[-48.6,-0.2],[-48.6,-1.2],[-47.8,-0.6],[-44.9,-1.6],[-44.6,-2.7],[-40,-2.9],[-35.6,-5.1],[-34.7,-7.3],[-35.1,-9],[-38.7,-13.1],[-39.3,-17.9],[-40.9,-21.9],[-42,-23],[-47.6,-24.9],[-48.9,-28.7],[-53.8,-34.4],[-56.2,-34.9],[-58.4,-33.9],[-56.8,-36.9],[-59.2,-38.7],[-62.3,-38.8],[-62.1,-40.7],[-62.7,-41],[-65.1,-41.1],[-65,-42.1],[-63.5,-42.6],[-65.2,-43.5],[-65.6,-45],[-67.3,-45.6],[-67.6,-46.3],[-65.6,-47.2],[-66,-48.1],[-69.1,-50.7],[-68.2,-52.3],[-70.8,-52.9],[-71,-53.8],[-74.9,-52.3],[-75.6,-48.7],[-74.1,-46.9],[-75.6,-46.6],[-74.4,-44.1],[-73.2,-44.5],[-72.7,-42.4],[-73.4,-42.1],[-73.7,-43.4],[-74.3,-43.2],[-73.2,-39.3],[-73.6,-37.2],[-71.4,-32.4],[-70.2,-19.8],[-71.5,-17.4],[-76,-14.6],[-79.8,-7.2],[-81.2,-6.1],[-81.4,-4.7],[-79.8,-2.7],[-81,-2.2],[-80.9,-1.1],[-77.1,3.8],[-78.2,8.3],[-79.6,8.9],[-80.9,7.2],[-85.7,9.9],[-85.7,11.1],[-87.5,13.3],[-91.2,13.9],[-94.7,16.2],[-96.6,15.7],[-103.5,18.3],[-105.5,19.9],[-106,22.8],[-112.2,29],[-113.1,31.2],[-114.8,31.8],[-114.7,30.2],[-109.4,23.2],[-110,22.8],[-112.2,24.7],[-112.3,26],[-115.1,27.7],[-114.2,28.6],[-115.5,29.6],[-117.3,33],[-120.6,34.6],[-124.4,40.3],[-123.9,45.5],[-124.7,48.2],[-123.1,48],[-122.6,47.1],[-122.8,49],[-127.4,50.8],[-127.9,52.3],[-129.1,52.8],[-134.1,58.1],[-147.1,60.9],[-148.2,60.7],[-148,60],[-151.7,59.2],[-150.6,61.3],[-154,59.4],[-153.3,58.9],[-154.2,58.1],[-158.4,56],[-164.8,54.4],[-157.7,57.6],[-157,58.9],[-162,58.7],[-161.9,59.6],[-163.8,59.8],[-166.1,61.5],[-164.6,63.1],[-160.8,63.8],[-161.5,64.4],[-160.8,64.8],[-165,64.4],[-168.1,65.7],[-164.5,66.6],[-161.7,66.1],[-166.8,68.4],[-161.9,70.3],[-156.6,71.4],[-136.5,68.9],[-129.1,69.8],[-128.1,70.5],[-125.8,69.5],[-124.4,70.2],[-124.3,69.4],[-121.5,69.8],[-113.9,68.4],[-115.3,67.9],[-109.9,68],[-108.9,67.4],[-107.8,67.9],[-108.8,68.3],[-108.2,68.7],[-106.2,68.8],[-101.5,67.6],[-98.4,67.8],[-98.6,68.4],[-97.7,68.6],[-96.1,68.2],[-96.1,67.3],[-94.2,69.1],[-96.5,70.1],[-96.4,71.2],[-95.2,71.9],[-91.5,70.2],[-92.4,69.7]],[[-114.2,73.1],[-114.7,72.7],[-109.9,73],[-108.2,71.7],[-107.7,72.1],[-108.4,73.1],[-106.5,73.1],[-105.4,72.7],[-104.5,71],[-101.1,69.6],[-102.7,69.5],[-102.4,68.8],[-113.3,68.5],[-117.3,70],[-112.4,70.4],[-117.9,70.5],[-118.4,70.9],[-116.1,71.3],[-119.4,71.6],[-117.9,72.7]],[[-76.3,73.1],[-79.5,72.7],[-80.9,73.3]],[[-86.6,73.2],[-85.8,72.5],[-82.3,73.8],[-80.6,72.7],[-80.7,72.1],[-77.8,72.7],[-74.1,71.3],[-72.2,71.6],[-67,69.2],[-68.8,68.7],[-61.9,66.9],[-63.9,65],[-66.7,66.4],[-68,66.3],[-68.1,65.7],[-64.7,63.4],[-65,62.7],[-68.8,63.7],[-66.2,61.9],[-71,62.9],[-74.8,64.7],[-77.7,64.2],[-78.6,64.6],[-77.9,65.3],[-74,65.5],[-72.9,67.7],[-79,70.2],[-84.9,70],[-89.9,71.2],[-90.2,72.2],[-89.4,73.1],[-85.8,73.8]],[[-100.4,73.8],[-97.4,73.8],[-98.1,73],[-96.5,72.6],[-96.7,71.7],[-99.3,71.4],[-102.5,72.5],[-100.4,72.7],[-101.5,73.4]],[[-93.2,72.8],[-95.4,72.1],[-96,73.4],[-94.5,74.1],[-90.5,73.9]],[[-120.5,71.4],[-123.1,70.9],[-125.9,71.9],[-123.9,73.7],[-124.9,74.3],[-117.6,74.2],[-115.5,73.5],[-119.2,72.5]],[[-93.6,75],[-96.8,74.9],[-94.9,75.6]],[[145.1,75.6],[144.3,74.8],[139,74.6],[137,75.3],[138.8,76.1]],[[-98.5,76.7],[-97.7,76.3],[-98.2,75],[-102.5,75.6],[-102.6,76.3]],[[-108.2,76.2],[-105.7,75.5],[-112.2,74.4],[-113.9,74.7],[-111.8,75.2],[-117.7,75.2],[-115.4,76.5],[-109.1,75.5],[-110.5,76.4]],[[57.5,70.7],[53.7,70.8],[51.5,72],[55.9,74.6],[55.6,75.1],[61.2,76.3],[68.9,76.5],[58.5,74.3],[55.4,72.4],[55.6,71.5]],[[-94.7,77.1],[-89.2,75.6],[-81.1,75.7],[-79.8,74.9],[-89.8,74.5],[-92.4,74.8],[-93.9,76.3],[-97.1,76.8]],[[-116.2,77.6],[-117.1,76.5],[-122.9,76.1],[-119.1,77.5]],[[107,77],[114.1,75.8],[109.4,74.2],[123.2,73],[123.3,73.7],[127,73.6],[128.6,73],[129.1,72.4],[128.5,72],[131.3,70.8],[132.3,71.8],[139.9,71.5],[139.1,72.4],[140.5,72.8],[149.5,72.2],[153,70.8],[159,70.9],[159.7,69.7],[160.9,69.4],[167.8,69.6],[169.6,68.7],[170.8,69],[170,69.7],[170.5,70.1],[175.7,69.9],[180,69],[180,65],[177.4,64.6],[179.4,63],[179.2,62.3],[173.7,61.7],[170.3,59.9],[168.9,60.6],[163.5,59.9],[162,58.2],[163.2,57.6],[163.1,56.2],[161.7,55.3],[162.1,54.9],[160.4,54.3],[160,53.2],[158.5,53],[156.8,51],[155.4,55.4],[155.9,56.8],[163.7,61.1],[164.5,62.6],[160.1,60.5],[159.3,61.8],[156.7,61.4],[154.2,59.8],[155,59.1],[151.3,58.8],[151.3,59.5],[149.8,59.7],[142.2,59],[135.1,54.7],[138.2,53.8],[139.9,54.2],[141.4,52.2],[140.1,48.4],[138.2,46.3],[134.9,43.4],[133.5,42.8],[132.3,43.3],[127.5,39.8],[129.5,36.8],[129.1,35.1],[126.5,34.4],[126.1,36.7],[126.9,36.9],[124.7,38.1],[125.3,39.6],[124.3,39.9],[121.1,38.9],[122.2,40.4],[121.6,40.9],[118,39.2],[117.5,38.7],[118.9,37.4],[122.4,37.5],[122.5,36.9],[119.2,34.9],[121.9,31.7],[121.3,30.7],[122.1,29.8],[121.7,28.2],[118.7,24.5],[115.9,22.8],[110.8,21.4],[110.4,20.3],[109.9,20.3],[109.9,21.4],[108.5,21.7],[105.9,19.8],[105.7,19.1],[108.9,15.3],[109.3,13.4],[109.2,11.7],[105.2,8.6],[105.1,9.9],[103.5,10.6],[102.6,12.2],[100.8,12.6],[101,13.4],[100.1,13.4],[99.2,9.2],[103,5.5],[104.2,1.3],[101.4,2.8],[100.1,6.5],[98.5,8.4],[98.3,7.8],[98.8,11.4],[97.2,16.9],[95.4,15.7],[94.2,16],[94.3,18.2],[91.4,22.8],[90.5,22.8],[90.3,21.8],[87,21.5],[86.5,20.2],[82.2,16.6],[80.3,15.9],[79.9,10.4],[77.5,8],[73.5,16],[72.6,21.4],[70.5,20.9],[66.4,25.4],[61.5,25.1],[57.4,25.7],[56.5,27.1],[54.7,26.5],[51.5,27.9],[50.1,30.1],[48,30],[50.8,24.8],[51,26],[51.6,25.8],[51.8,24],[54,24.1],[56.4,26.4],[56.8,24.2],[59.8,22.3],[57.8,20.2],[57.7,18.9],[55.3,17.2],[52.4,16.4],[52.2,15.6],[48.7,14],[43.5,12.6],[42.6,16.8],[39.1,21.3],[38.5,23.7],[34.6,28.1],[34.9,29.5],[33.9,27.6],[32.4,29.9],[35.5,23.1],[36.9,22],[37.5,18.6],[39.3,15.9],[43.3,12.4],[42.7,11.7],[44.6,10.4],[51.1,12],[51,10.6],[47.7,4.2],[40.3,-2.6],[39.2,-4.7],[38.8,-6.5],[40.5,-10.8],[40.8,-14.7],[39.5,-16.7],[34.8,-19.8],[35.6,-23.7],[32.6,-25.7],[32.2,-28.8],[28.2,-32.8],[25.8,-33.9],[22.6,-33.9],[19.6,-34.8],[18.4,-34.1],[18.2,-31.7],[15.2,-27.1],[14.3,-22.1],[11.8,-18.1],[11.8,-15.8],[13.7,-10.7],[11.9,-5],[8.8,-1.1],[9.4,3.7],[8.5,4.8],[5.9,4.3],[4.3,6.3],[-2,4.7],[-9,4.8],[-12.4,7.3],[-14.8,10.9],[-16.6,12.2],[-17.6,14.7],[-16.5,16.1],[-16.1,18.1],[-17,21.9],[-14.4,26.3],[-9.6,29.9],[-9.3,32.6],[-6.9,34.1],[-5.9,35.8],[-2.2,35.2],[1.5,36.6],[9.5,37.4],[11.1,36.9],[10.3,33.8],[19.1,30.3],[20.1,31],[20.1,32.2],[21.5,32.8],[28.9,30.9],[31,31.6],[33.8,31],[36,34.6],[36.2,36.7],[32.5,36.1],[27.6,36.7],[26.2,39.5],[29.2,41.2],[33.5,42],[38.3,40.9],[40.4,41],[41.7,42],[36.7,45.2],[39.1,47.3],[35,46.3],[36.3,45.1],[33.9,44.4],[32.5,45.3],[33.3,46.1],[30.7,46.6],[27.7,42.6],[28.8,41.1],[26.4,40.2],[24.9,40.9],[23.7,40.7],[24.4,40.1],[23.9,40],[22.6,40.3],[24,37.7],[23.1,37.9],[23.2,36.4],[22.5,36.4],[19.4,40.3],[19.5,41.7],[13.1,45.7],[12.3,45.4],[12.6,44.1],[18.5,40.2],[16.9,40.4],[17.1,38.9],[16.1,38],[15.4,40],[8.9,44.4],[6.5,43.1],[3.1,43.1],[3,41.9],[0.8,41],[-0.3,39.3],[0.1,38.7],[-2.1,36.7],[-5.4,35.9],[-6.5,36.9],[-8.9,36.9],[-9.4,43],[-8,43.7],[-1.9,43.4],[-1.4,44],[-1.2,46],[-4.5,48],[-4.6,48.7],[-1.6,48.6],[-1.9,49.8],[-1,49.3],[1.3,50.1],[1.6,50.9],[3.8,51.6],[4.7,53.1],[8.1,53.5],[8.8,54],[8.1,55.5],[8.5,57.1],[10.6,57.7],[10.3,56.9],[10.9,56.5],[9.7,55.5],[10.9,54],[12.5,54.5],[14.1,53.8],[17.6,54.9],[19.7,54.4],[21.3,55.2],[21.6,57.4],[24.1,57],[24.4,58.4],[23.3,59.2],[29.1,60],[28.1,60.5],[22.9,59.8],[21.3,60.7],[21.5,63.2],[25.4,65.1],[23.9,66],[22.2,65.7],[21.4,64.4],[17.8,62.7],[17.1,61.3],[18.8,60.1],[16.8,58.7],[15.9,56.1],[12.9,55.4],[10.4,59.5],[8.4,58.3],[5.7,58.6],[5,62],[10.5,64.5],[14.8,67.8],[19.2,69.8],[24.5,71],[28.2,71.2],[31.3,70.5],[30,70.2],[31.1,69.6],[36.5,69.1],[41.1,67.5],[41.1,66.8],[38.4,66],[33.2,66.6],[34.8,65.9],[34.9,64.4],[37,63.8],[36.5,64.8],[37.2,65.1],[39.6,64.5],[40.4,64.8],[39.8,65.5],[42.1,66.5],[43.9,66.1],[44.5,66.8],[43.5,68.6],[46.3,68.3],[46.8,67.7],[45.6,67],[46.3,66.7],[53.7,68.9],[54.5,68.8],[53.5,68.2],[58.8,68.9],[59.9,68.3],[61.1,68.9],[60,69.5],[60.6,69.9],[68.5,68.1],[69.2,68.6],[66.9,69.5],[66.7,71],[69.2,72.8],[72.6,72.8],[71.8,71.4],[72.8,70.4],[72.6,69],[73.7,68.4],[71.3,66.3],[72.4,66.2],[75.1,67.8],[74.5,68.3],[74.9,69],[73.6,69.6],[74.4,70.6],[73.1,71.4],[74.9,72.1],[74.7,72.8],[75.7,72.3],[75.3,71.3],[76.4,71.2],[75.9,71.9],[77.6,72.3],[81.5,71.8],[80.5,73.6],[86.8,73.9],[86,74.5],[87.2,75.1],[100.8,76.4],[104.4,77.7]],[[24.7,77.9],[20.7,77.7],[21.4,77.9],[20.8,78.3],[22.9,78.5]],[[-95.8,78.1],[-98.1,78.1],[-98.6,78.9]],[[-100.1,78.3],[-99.7,77.9],[-105.2,78.4],[-104.2,78.7],[-105.5,79.3]],[[105.1,78.3],[99.4,77.9],[102.1,79.3],[105.4,78.7]],[[18.3,79.7],[21.5,79],[19,78.6],[17.1,76.8],[15.9,76.8],[10.4,79.7]],[[25.4,80.4],[27.4,80.1],[23,79.4],[17.4,80.3]],[[51.1,80.5],[47.6,80],[44.8,80.6]],[[99.9,78.9],[95,79],[91.2,80.3],[95.9,81.3],[100.2,79.8]],[[-87,79.7],[-85.8,79.3],[-90.8,78.2],[-92.9,78.3],[-94,78.8],[-93.1,79.4],[-96.7,80.2],[-94.7,81.2],[-92.4,81.3]],[[-68.5,83.1],[-61.9,82.6],[-67.7,81.5],[-65.5,81.5],[-71.2,79.8],[-76.9,79.3],[-75.5,79.2],[-76.2,79],[-75.4,78.5],[-79.8,77.2],[-77.9,76.8],[-80.6,76.2],[-89.5,76.5],[-87.8,77.2],[-88.3,77.9],[-85,77.5],[-88,78.4],[-85.1,79.3],[-86.9,80.3],[-81.8,80.5],[-87.6,80.5],[-91.6,81.9],[-79.3,83.1]],[[-27.1,83.5],[-20.8,82.7],[-31.9,82.2],[-22.1,81.7],[-23.2,81.2],[-15.8,81.9],[-12.2,81.3],[-20,80.2],[-17.7,80.1],[-19.7,78.8],[-19.7,77.6],[-18.5,77],[-21.7,76.6],[-19.8,76.1],[-19.6,75.2],[-20.7,75.2],[-19.4,74.3],[-23.6,73.3],[-22.3,72.2],[-24.8,72.3],[-22.1,71.5],[-21.8,70.7],[-23.5,70.5],[-25.5,71.4],[-25.2,70.8],[-26.4,70.2],[-22.3,70.1],[-39.8,65.5],[-41.2,63.5],[-42.8,62.7],[-42.4,61.9],[-43.4,60.1],[-48.3,60.9],[-51.6,63.6],[-54,67.2],[-50.9,69.9],[-54.7,69.6],[-54.4,70.8],[-51.4,70.6],[-55.8,71.7],[-54.7,72.6],[-58.6,75.5],[-68.5,76.1],[-71.4,77],[-66.8,77.4],[-73.3,78],[-65.7,79.4],[-65.3,79.8],[-68,80.1],[-62.2,81.3],[-62.7,81.8],[-50.4,82.4],[-44.5,81.7],[-46.8,82.6],[-38.6,83.5]]];
+const LAKES=[[[49.1,41.3],[50.4,40.3],[49.6,40.2],[48.9,38.8],[49.2,37.6],[50.8,36.9],[53.8,37],[53.9,39],[53.1,39.3],[53.4,40],[52.7,40],[52.9,40.9],[54.7,41],[53.7,42.1],[52.9,41.9],[52.8,41.1],[52.5,42.8],[51.3,43.1],[50.3,44.6],[51.3,44.5],[51.3,45.2],[53,45.3],[53,46.9],[51.2,47],[49.1,46.4],[46.7,44.6],[47.6,43.7],[47.5,43]]];
+function landPath(rings,X,Y){return rings.map(r=>'M'+r.map(p=>f1(X(p[0]))+' '+f1(Y(p[1]))).join(' L')+'Z').join('');}
+/* 교과서 24쪽 (가) 그린란드의 기온 변화: PDF의 벡터 곡선에서 읽은 값 [천 년 전, ℃] */
+const GRN=[[14.48,-34.7],[14.36,-31.8],[14.22,-34.9],[14.15,-35.0],[13.87,-42.7],[13.83,-39.2],[13.76,-38.9],[13.69,-39.2],[13.59,-38.9],[13.54,-39.8],[13.51,-40.2],[13.47,-39.6],[13.43,-38.7],[13.37,-39.2],[13.3,-38.9],[13.05,-45.5],[12.94,-43.9],[12.92,-41.6],[12.87,-41.2],[12.77,-42.0],[12.69,-48.5],[12.59,-48.5],[12.51,-49.4],[12.38,-47.2],[12.26,-47.4],[12.14,-46.5],[12.02,-46.8],[11.97,-45.8],[11.87,-46.1],[11.83,-46.0],[11.8,-46.9],[11.74,-46.9],[11.69,-48.2],[11.65,-46.0],[11.58,-46.3],[11.45,-36.3],[11.3,-38.1],[11.27,-39.2],[11.18,-38.2],[11.16,-36.3],[11.12,-35.8],[10.97,-36.4],[10.84,-35.3],[10.78,-35.7],[10.51,-34.1],[10.21,-32.8],[9.99,-31.3],[9.84,-31.4],[9.59,-30.5],[9.49,-31.4],[9.25,-30.5],[9.11,-31.2],[8.96,-30.2],[8.86,-30.5],[8.78,-30.2],[8.67,-30.9],[8.58,-30.6],[8.48,-31.2],[8.38,-31.0],[8.28,-32.5],[8.11,-32.9],[8.04,-31.4],[7.92,-30.7],[7.92,-29.7],[7.81,-30.0],[7.74,-29.5],[7.59,-30.3],[7.55,-31.3],[7.42,-31.1],[7.36,-30.6],[7.21,-31.7],[7.13,-32.0],[7.02,-31.3],[6.92,-30.2],[6.87,-29.4],[6.71,-30.4],[6.61,-31.8],[6.55,-31.4],[6.5,-31.8],[6.39,-31.2],[6.22,-31.7],[5.93,-30.9],[5.77,-31.4],[5.55,-30.7],[5.36,-32.1],[5.17,-30.8],[4.99,-31.1],[4.94,-30.6],[4.71,-32.7],[4.63,-32.3],[4.56,-32.5],[4.5,-31.9],[4.41,-32.0],[4.18,-30.9],[3.9,-31.8],[3.71,-31.2],[3.6,-30.4],[3.47,-31.2],[3.35,-30.6],[3.26,-29.6],[3.04,-31.7],[2.85,-31.3],[2.77,-31.7],[2.69,-31.1],[2.57,-31.6],[2.48,-31.1],[2.39,-31.3],[2.33,-30.6],[2.26,-31.2],[1.99,-30.4],[1.82,-31.9],[1.56,-31.3],[1.25,-32.7],[1.08,-31.9],[0.98,-31.1],[0.74,-32.6],[0.63,-32.2],[0.55,-32.6],[0.25,-32.6],[0.18,-32.3],[-0.0,-32.3]];
+
+/* ═══ 바다 단면·연직 분포 그래프(여러 장이 함께 씀) ═══ */
+/* 바다 단면의 물 색 = 수온: seaCol(℃) — 따뜻하면 주황, 차가우면 남색 */
+const SEAP=[[-2,'#081539'],[0,'#0A1A45'],[4,'#123C7C'],[9,'#2F74B5'],[14,'#7DB4CE'],[18,'#EBD3A6'],[23,'#FDB366'],[28,'#F78324'],[31,'#EE6A12']];
+function seaCol(T){if(T<=SEAP[0][0])return SEAP[0][1];for(let i=1;i<SEAP.length;i++)if(T<=SEAP[i][0]){const a=SEAP[i-1],b=SEAP[i];return mixHex(a[1],b[1],(T-a[0])/(b[0]-a[0]));}return SEAP[SEAP.length-1][1];}
+/* 연직 수온 분포대로 칠한 물: seaFill(부모,defs,'sNN-g1',{x,y,w,h,C(곡선),d0,d1,n}) → {r(사각형),set(함수 T(수심))} — 층이 바뀌면 set으로 색만 다시 */
+function seaFill(par,defs,id,o){const n=o.n||28,d0=o.d0||0,d1=o.d1,g=svgEl('linearGradient',{id,x1:0,y1:0,x2:0,y2:1},defs),st=[];
+  for(let i=0;i<=n;i++)st.push(svgEl('stop',{offset:f4(Math.pow(i/n,1.6)),'stop-color':'#123C7C'},g));
+  const r=svgEl('rect',{x:o.x,y:o.y,width:o.w,height:o.h,fill:'url(#'+id+')'},par),set=fn=>st.forEach((s,i)=>s.setAttribute('stop-color',seaCol(fn(d0+(d1-d0)*Math.pow(i/n,1.6)))));
+  if(o.C)set(d=>dAt(o.C,d));return {r,set};}
+/* 출렁이는 해수면: waveD(x0,x1,y,시각,{a 진폭,l 파장,v 빠르기,b 아래 끝 y}) → 해수면 아래를 채우는 경로(b가 없으면 선만) */
+function waveD(x0,x1,y,t,o={}){const a=o.a??7,l=o.l||260,v=o.v||60,P=[];for(let i=0,n=Math.max(1,Math.ceil((x1-x0)/16));i<=n;i++){const x=Math.min(x1,x0+i*16);P.push([x,y+a*Math.sin(TAU*(x-v*t)/l)+a*.45*Math.sin(TAU*(x+v*.7*t)/(l*.53)+1.3)]);}return lineD(P)+(o.b!=null?' L'+f1(x1)+' '+f1(o.b)+' L'+f1(x0)+' '+f1(o.b)+'Z':'');}
+/* 수심 그래프 틀(위쪽이 해수면, 아래로 갈수록 깊음). depGraph(부모,{x,y,w,h,v0,v1,vt:[가로 눈금],d1(아래 끝 수심),dt:[세로 눈금],name:'수온(℃)',dname:'수심(m)',col,bg,ink,fs})
+   → {g,X(값),Y(수심),line(C,{col,w}) → {p,dot,to(수심) = 그 수심까지만 그림,at(수심)=[x,y]}}
+   눈금 숫자는 위쪽, 이름은 위 오른쪽(교과서 그림과 같은 배치). 아래 눈금이 하나 더 필요하면 bottom:{v0,v1,vt,name,col} → XB */
+function depGraph(par,o){const g=svgEl('g',{},par),{x,y,w,h}=o,fs=o.fs||26,ink=o.ink||'#3a3a3c',X=v=>x+w*(v-o.v0)/(o.v1-o.v0),Y=d=>y+h*d/o.d1;
+  svgEl('rect',{x,y,width:w,height:h,fill:o.bg||'#fff'},g);
+  if(o.grid!==false)o.dt.forEach(d=>d>0&&d<o.d1&&svgEl('line',{x1:x,x2:x+w,y1:f1(Y(d)),y2:f1(Y(d)),stroke:o.gridc||'#d9d9de','stroke-width':1.5,'stroke-dasharray':'4 7'},g));
+  o.vt.forEach(v=>{svgEl('line',{x1:f1(X(v)),x2:f1(X(v)),y1:y,y2:y+10,stroke:ink,'stroke-width':2.5},g);txt(g,f1(X(v)),y-14,o.vf?o.vf(v):String(v),{'font-size':fs,'font-weight':600,'text-anchor':'middle',fill:ink});});
+  o.dt.forEach(d=>{svgEl('line',{x1:x,x2:x+10,y1:f1(Y(d)),y2:f1(Y(d)),stroke:ink,'stroke-width':2.5},g);txt(g,x-14,f1(Y(d)+(d===0?4:fs*.35)),String(d),{'font-size':fs,'font-weight':600,'text-anchor':'end',fill:ink});});
+  svgEl('path',{d:`M${f1(x)} ${f1(y+h)} V${f1(y)} H${f1(x+w)}`,fill:'none',stroke:ink,'stroke-width':3.5,'stroke-linejoin':'round'},g);
+  if(o.name)txt(g,x+w,y-14-fs*1.35,o.name,{'font-size':fs+2,'font-weight':800,'text-anchor':'end',fill:o.col||ink});
+  if(o.dname!=='')txt(g,x-14,y-14-fs*1.35,o.dname||'수심(m)',{'font-size':fs+2,'font-weight':800,'text-anchor':'middle',fill:ink});
+  let XB=null;if(o.bottom){const b=o.bottom;XB=v=>x+w*(v-b.v0)/(b.v1-b.v0);svgEl('line',{x1:x,x2:x+w,y1:y+h,y2:y+h,stroke:ink,'stroke-width':3.5},g);
+    b.vt.forEach(v=>{svgEl('line',{x1:f1(XB(v)),x2:f1(XB(v)),y1:y+h-10,y2:y+h,stroke:ink,'stroke-width':2.5},g);txt(g,f1(XB(v)),y+h+fs+6,b.vf?b.vf(v):String(v),{'font-size':fs,'font-weight':600,'text-anchor':'middle',fill:ink});});
+    if(b.name)txt(g,x+w,y+h+fs*2.45,b.name,{'font-size':fs+2,'font-weight':800,'text-anchor':'end',fill:b.col||ink});}
+  const line=(C,q={})=>{const XX=q.X||X,lg=svgEl('g',{},g),p=svgEl('path',{fill:'none',stroke:q.col||K.tp,'stroke-width':q.w||7,'stroke-linejoin':'round','stroke-linecap':'round'},lg),dot=svgEl('circle',{r:q.r||12,fill:q.col||K.tp,stroke:'#fff','stroke-width':4,opacity:0},lg);
+    const at=d=>[XX(dAt(C,d)),Y(d)],to=(d,dd)=>{const P=C.filter(a=>a[1]<=d).map(a=>[XX(a[0]),Y(a[1])]);if(d>=C[0][1]&&P.length&&d<C[C.length-1][1])P.push(at(d));p.setAttribute('d',P.length>1?lineD(P):'');const a=at(Math.min(d,C[C.length-1][1]));dot.setAttribute('cx',f1(a[0]));dot.setAttribute('cy',f1(a[1]));dot.setAttribute('opacity',dd?1:0);return a;};
+    to(o.d1);return {g:lg,p,dot,to,at,X:XX};};
+  return {g,X,Y,XB,line,o};}
+/* 화살표(교과서 흐름 표시용 굽은 화살표): curveArrow(부모,[[x,y]…점들],색,굵기) — 점들을 부드럽게 지나고 끝에 머리 */
+function curveArrow(par,P,col,w,attrs={}){const g=svgEl('g',attrs,par),n=P.length,a=P[n-2],b=P[n-1],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L,hl=w*3.2,hw=hl*.55,e=[b[0]-ux*hl*.8,b[1]-uy*hl*.8];
+  svgEl('path',{d:smoothD([...P.slice(0,-1),e]),fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',class:'cap'},g);
+  svgEl('polygon',{points:[[b[0],b[1]],[b[0]-ux*hl-uy*hw,b[1]-uy*hl+ux*hw],[b[0]-ux*hl+uy*hw,b[1]-uy*hl-ux*hw]].map(p=>f1(p[0])+','+f1(p[1])).join(' '),fill:col},g);return g;}
+
+/* ═══ 수온 염분도(s02·s29~s32·s46·s48이 함께 씀) ═══ 등밀도선은 rho(T,S)로 계산
+   tsDiag(부모,{x,y,w,h, s0,s1,st:[염분 눈금], t0,t1,tt:[수온 눈금], iso:[1.025,…], isoSub:[1.0255,…](숫자 없는 가는 선), lab:{'1.025':[염분,수온]}(숫자를 놓을 자리), fmt:r=>'1.025', col, fs, grid, names:true})
+   → {g, gi(등밀도선 묶음), gl(숫자 묶음), X(염분), Y(수온), S(x), T(y), iso:{'1.025':path}, path(r)} */
+function tsDiag(par,o){const g=svgEl('g',{},par),{x,y,w,h}=o,fs=o.fs||26,ink=o.ink||'#3a3a3c',col=o.col||K.dn,X=s=>x+w*(s-o.s0)/(o.s1-o.s0),Y=t=>y+h*(o.t1-t)/(o.t1-o.t0),S=px=>o.s0+(px-x)/w*(o.s1-o.s0),T=py=>o.t1-(py-y)/h*(o.t1-o.t0);
+  svgEl('rect',{x,y,width:w,height:h,fill:o.bg||'#fff'},g);
+  if(o.grid){o.st.forEach(s=>svgEl('line',{x1:f1(X(s)),x2:f1(X(s)),y1:y,y2:y+h,stroke:'#dcdce1','stroke-width':1.5,'stroke-dasharray':'4 7'},g));o.tt.forEach(t=>svgEl('line',{x1:x,x2:x+w,y1:f1(Y(t)),y2:f1(Y(t)),stroke:'#dcdce1','stroke-width':1.5,'stroke-dasharray':'4 7'},g));}
+  const pts=r=>{const P=[];for(let i=0;i<=80;i++){const t=o.t0+(o.t1-o.t0)*i/80,s=salAt(t,r);if(s>=o.s0-1e-6&&s<=o.s1+1e-6)P.push([X(s),Y(t)]);else if(P.length&&s>o.s1){const a=S(P[P.length-1][0]),b=s,u=(o.s1-a)/(b-a),t0=T(P[P.length-1][1]);P.push([X(o.s1),Y(t0+(t-t0)*u)]);break;}
+      else if(!P.length&&s<o.s0){const t2=o.t0+(o.t1-o.t0)*(i+1)/80,s2=salAt(t2,r);if(s2>o.s0){const u=(o.s0-s)/(s2-s);P.push([X(o.s0),Y(t+(t2-t)*u)]);}}}return P;};
+  const gi=svgEl('g',{},g),gl=svgEl('g',{},g),iso={},fmt=o.fmt||(r=>r.toFixed(3));
+  (o.isoSub||[]).forEach(r=>{const P=pts(r);if(P.length>1)svgEl('path',{d:lineD(P),fill:'none',stroke:col,'stroke-width':o.wsub||2,'stroke-opacity':.55,'data-r':r},gi);});
+  (o.iso||[]).forEach(r=>{const P=pts(r);if(P.length<2)return;const k=fmt(r);iso[k]=svgEl('path',{d:lineD(P),fill:'none',stroke:col,'stroke-width':o.wiso||4,'data-r':r},gi);
+    let q=o.lab&&o.lab[k];if(q===null||o.lab===false)return;let i;if(q){const tx=X(q[0]),ty=Y(q[1]);i=P.reduce((m,p,j)=>Math.hypot(p[0]-tx,p[1]-ty)<Math.hypot(P[m][0]-tx,P[m][1]-ty)?j:m,0);}else i=Math.round((P.length-1)*.6);
+    const a=P[Math.max(0,i-2)],b=P[Math.min(P.length-1,i+2)],an=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI,tg=svgEl('g',{transform:`translate(${f1(P[i][0])} ${f1(P[i][1])}) rotate(${f1(an)})`,'data-r':r},gl);if(PRINT)svgEl('rect',{x:f1(-k.length*fs*.3),y:f1(-fs*.55),width:f1(k.length*fs*.6),height:f1(fs*1.1),fill:o.bg||'#fff'},tg);txt(tg,0,fs*.35,k,Object.assign({'font-size':fs,'font-weight':700,'text-anchor':'middle',fill:o.labc||KT.dn},halo(o.bg||'#fff',12)));});
+  o.st.forEach(s=>{svgEl('line',{x1:f1(X(s)),x2:f1(X(s)),y1:y+h-10,y2:y+h,stroke:ink,'stroke-width':2.5},g);txt(g,f1(X(s)),y+h+fs+8,o.sf?o.sf(s):String(s),{'font-size':fs,'font-weight':600,'text-anchor':'middle',fill:ink});});
+  o.tt.forEach(t=>{svgEl('line',{x1:x,x2:x+10,y1:f1(Y(t)),y2:f1(Y(t)),stroke:ink,'stroke-width':2.5},g);txt(g,x-14,f1(Y(t)+fs*.35),String(t),{'font-size':fs,'font-weight':600,'text-anchor':'end',fill:ink});});
+  svgEl('rect',{x,y,width:w,height:h,fill:'none',stroke:ink,'stroke-width':3.5},g);
+  if(o.names!==false){txt(g,x+w,y+h+fs*2.45,'염분(psu)',{'font-size':fs+2,'font-weight':800,'text-anchor':'end',fill:o.sc||KT.sl});txt(g,x-4,y-20,'수온(℃)',{'font-size':fs+2,'font-weight':800,'text-anchor':'middle',fill:o.tc||KT.tp});}
+  return {g,gi,gl,iso,X,Y,S,T,pts,path:r=>lineD(pts(r)),o};}
+
+/* ═══ 지도와 대서양 단면(여러 장이 함께 씀) ═══ */
+/* 네모 지도: wmap(부모,defs,id,{x,y,w,h,lon0,lon1,lat0,lat1,land,sea}) → {g,X(경도),Y(위도),P([[경도,위도]…])} */
+function wmap(par,defs,id,o){const {x,y,w,h}=o,X=l=>x+(l-o.lon0)/(o.lon1-o.lon0)*w,Y=a=>y+(o.lat1-a)/(o.lat1-o.lat0)*h,cp=svgEl('clipPath',{id},defs);svgEl('rect',{x,y,width:w,height:h,rx:o.r??22},cp);
+  const g=svgEl('g',{'clip-path':`url(#${id})`},par);svgEl('rect',{class:'msea',x,y,width:w,height:h,fill:o.sea||'#CFEAF7'},g);
+  [-360,0,360].forEach(s=>{if(s-180>o.lon1||s+180<o.lon0)return;svgEl('path',{class:'mland',d:landPath(WORLD,l=>X(l+s),Y),fill:o.land||'#C9C2B4',stroke:'#fff','stroke-width':1.2,'stroke-opacity':.7},g);svgEl('path',{d:landPath(LAKES,l=>X(l+s),Y),fill:o.sea||'#CFEAF7'},g);});
+  return {g,X,Y,P:a=>a.map(q=>[X(q[0]),Y(q[1])])};}
+/* 북대서양의 표층 순환과 심층 순환(교과서 그림 I-11의 흐름): natl(부모,defs,id,{x,y,w,h}) → {m, set(표층 세기, 심층 세기, 시각, 나타남), …} */
+const NA={gyre:[[-20,14],[-40,14],[-60,17],[-76,22],[-82,26],[-78,32],[-66,38],[-50,41],[-34,38],[-26,30],[-26,21],[-36,15.5],[-46,14.5]],
+  south:[[-14,2],[-28,8],[-44,13.5],[-58,16.5]],north:[[-62,39],[-46,42],[-32,48],[-20,55],[-10,62],[0,68]],west:[[-24,53],[-30,58],[-38,60]],
+  deep:[[-3,69],[-18,66],[-32,61],[-44,57],[-50,50],[-50,44],[-62,38],[-70,32],[-66,25],[-54,17],[-42,9],[-34,1]],deep2:[[-34,61.5],[-42,61],[-48,57]]};
+function natl(par,defs,id,o){const m=wmap(par,defs,id,Object.assign({lon0:-100,lon1:20,lat0:4,lat1:76},o)),s=o.s||1,D=flow(m.g,m.P(NA.deep),K.dp,13*s,{edgeo:.8}),A=[flow(m.g,m.P(NA.south),K.sf,17*s,{head:false}),flow(m.g,m.P(NA.gyre),K.sf,19*s,{head:false}),flow(m.g,m.P(NA.north),K.sf,17*s),flow(m.g,m.P(NA.west),K.sf,9*s)];
+  return {m,set(sf,dp,t,r=1,rd=r){A.forEach(a=>a.set(r,t,.24+.76*sf,26+60*sf));D.set(rd,t,.2+.8*dp,14+40*dp);}};}
+/* 대서양 단면(교과서 그림 I-7): 가로 = 위도(왼쪽 북, 오른쪽 남), 세로 = 수심. 점은 [북위(남위는 음수), 수심 m] */
+const ATB=[[63,0],[60,1200],[56,2800],[52,3950],[46,4000],[42,4900],[37,5600],[30,5950],[20,5600],[10,5100],[0,4700],[-7,5200],[-13,5500],[-22,5000],[-29,4600],[-36,5200],[-42,5650],[-48,4900],[-53,4700],[-59,5000],[-65,3700],[-69,2700],[-73,1300],[-76,500],[-78,0]];
+const ATM={ab:[[30,5950],[24,5250],[14,4650],[4,4150],[-6,4250],[-14,4500],[-24,4150],[-34,3950],[-44,4250],[-52,3800],[-58,3200],[-63,2200],[-67,1100],[-69,400],[-70,0]],
+  nd:[[63,0],[54,0],[50,600],[40,1500],[20,1600],[0,1600],[-20,1550],[-40,1500],[-52,1000],[-60,300],[-63,0],[-70,0]],
+  ai:[[-50,0],[-59,0],[-56,550],[-48,1150],[-35,1420],[-15,1420],[5,1320],[18,1080],[21,900],[10,740],[-10,640],[-30,540],[-42,340]],
+  md:[[49,1000],[43,720],[34,640],[26,800],[23,1000],[27,1250],[36,1420],[44,1300]],
+  sw:[[53,0],[47,300],[35,480],[20,520],[0,430],[-20,460],[-38,300],[-49,0]]};
+const ATF={ab:[[-74,500],[-71,1700],[-67,3000],[-61,4300],[-50,4350],[-42,4950],[-32,4400],[-22,4600],[-13,5000],[-4,4600],[8,4750],[17,5150],[25,5500]],
+  nd:[[60,250],[56,1900],[47,2900],[32,3350],[12,3350],[-8,3100],[-28,2900],[-45,2500],[-55,1450],[-61,450]],nd2:[[57,300],[51,1500],[40,2150],[22,2350],[2,2300],[-18,2200],[-34,2050]],
+  ai:[[-55,120],[-49,700],[-38,980],[-20,1040],[-2,1000],[14,930]],md:[[31,1000],[37,1010],[43,1010]]};
+function atl(par,defs,id,o){const {x,y,w,h}=o,X=a=>x+(65-a)/145*w,Y=d=>y+d/6300*h,Q=a=>a.map(q=>[X(q[0]),Y(q[1])]),g=svgEl('g',{},par),r={g,X,Y,ms:{},fl:{},lab:{}},fs=o.fs||28;
+  grad(defs,id+'-w',[[0,'#9FD3EE'],[.18,'#6DB3DE'],[1,'#2C6CA8']]);grad(defs,id+'-b',[[0,'#D8B98C'],[1,'#B08A5B']]);
+  svgEl('rect',{x,y:y-6,width:w,height:h+6,fill:`url(#${id}-b)`,rx:14},g);
+  const bed=Q(ATB),bd=lineD(bed);svgEl('path',{d:bd+'Z',fill:`url(#${id}-w)`},g);
+  const cb=svgEl('clipPath',{id:id+'-cb'},defs);svgEl('path',{d:bd+'Z'},cb);const gm=svgEl('g',{'clip-path':`url(#${id}-cb)`},g);
+  const shape={nd:lineD(Q(ATM.nd))+' L'+lineD(Q([[-80,6400],[66,6400]])).slice(1)+'Z',ab:smoothD(Q(ATM.ab))+' L'+lineD(Q([[-80,0],[-80,6400],[30,6400]])).slice(1)+'Z',sw:smoothD(Q(ATM.sw))+'Z',ai:smoothD(Q(ATM.ai),true),md:smoothD(Q(ATM.md),true)};
+  ['nd','ab','sw','ai','md'].forEach(k=>{const cp=svgEl('clipPath',{id:id+'-c'+k},defs),rc=svgEl('rect',{x,y:y-20,width:w,height:h+40},cp),q=svgEl('g',{'clip-path':`url(#${id}-c${k})`},gm);svgEl('path',{d:shape[k],fill:k==='sw'?'#D9F0FA':K[k],'fill-opacity':k==='sw'?.8:.94},q);r.ms[k]={q,rc};});
+  svgEl('path',{d:bd,fill:'none',stroke:'#7E5E38','stroke-width':4,'stroke-linejoin':'round'},g);
+  ['nd','nd2','ab','ai','md'].forEach(k=>r.fl[k]=flow(g,Q(ATF[k]),'#1d1d1f',o.fw||6,{edgeo:.0}));
+  svgEl('line',{x1:X(63),x2:X(-78),y1:Y(0),y2:Y(0),stroke:'#fff','stroke-width':4},g);
+  [0,1000,2000,3000,4000,5000,6000].forEach(d=>txt(g,x-14,f1(Y(d)+fs*.35),String(d),{'font-size':fs,'font-weight':600,'text-anchor':'end',fill:'#3a3a3c'}));txt(g,x-14,y-fs*1.1,'수심(m)',{'font-size':fs,'font-weight':800,'text-anchor':'end',fill:'#3a3a3c'});
+  [60,30,0,-30,-60].forEach(a=>txt(g,f1(X(a)),y+h+fs*1.25,a>0?a+'°N':a<0?-a+'°S':'0°',{'font-size':fs,'font-weight':600,'text-anchor':'middle',fill:'#3a3a3c'}));
+  txt(g,X(53),y-fs*.7,'그린란드',{'font-size':fs+2,'font-weight':800,'text-anchor':'middle',fill:'#3a3a3c'});txt(g,X(-75),y-fs*.7,'남극 대륙',{'font-size':fs+2,'font-weight':800,'text-anchor':'middle',fill:'#3a3a3c'});
+  /* reveal: 남쪽에서 온 것은 오른쪽부터, 북쪽에서 온 것은 왼쪽부터 */
+  r.show=(k,v,t)=>{const m=r.ms[k],W=w*sm(v);if(k==='ab'||k==='ai'){m.rc.setAttribute('x',f1(x+w-W));}else m.rc.setAttribute('x',x);m.rc.setAttribute('width',f1(W));if(k==='nd')r.fl.nd2.set(seg(v,.2,1),t,1,30);if(r.fl[k])r.fl[k].set(v,t,1,30);};
+  r.name=(k,la,d,s,col,f)=>r.lab[k]=lb(g,f1(X(la)),f1(Y(d)),s,f||fs+4,col||KT[k],{h:'#fff',hw:10});
+  return r;}
+
+/* ═══ 수조 실험(s05·s06·s07이 함께 씀) ═══ */
+/* 바닥(s=-1)이나 수면(s=+1)을 따라 x0에서 x1까지 퍼진 물의 모양 — 앞머리가 볼록하다 */
+function curD(x0,x1,yb,th,s,t){const n=30,L=Math.abs(x1-x0),P=[[x0,yb]];if(L<4)return '';for(let i=0;i<=n;i++){const u=i/n,hd=Math.exp(-Math.pow((u-.93)/.09,2))*.45,ec=u>.95?Math.sqrt(Math.max(0,1-Math.pow((u-.95)/.05,2))):1;P.push([lerp(x0,x1,u),yb+s*th*Math.min(1,L/120)*(.74+hd+.06*Math.sin(u*L/34-t*2.2))*ec]);}P.push([x1,yb]);return lineD(P)+'Z';}
+/* 종이컵 두 개를 단 수조: tk=tank(부모,defs,id,{x,y,w,h}) → tk.set({water 0~1, cups 0~1, fill 0~1, pin 0~1(1 = 꽂힘), cold 0~1, warm 0~1, t}) */
+function tank(par,defs,id,o){const {x,y,w,h}=o,g=svgEl('g',{},par),ws=y+h*.26,yb=y+h-8,cw=o.cw||150,cx=[x+cw*.5+34,x+w-cw*.5-34],ct=y-h*.1,cb=ws+h*.13,col=[o.c1||'#1F6FE0','#E8334E'],r={g,ws,yb,cx,cb};
+  grad(defs,id+'-w',[[0,'#E3F3FB'],[1,'#C4E1F1']]);r.w=svgEl('rect',{x:x+5,width:w-10,fill:`url(#${id}-w)`},g);
+  const cp=svgEl('clipPath',{id:id+'-c'},defs);svgEl('rect',{x:x+6,y:ws,width:w-12,height:yb-ws},cp);const gl=svgEl('g',{'clip-path':`url(#${id}-c)`},g);
+  r.cold=svgEl('path',{fill:col[0],'fill-opacity':.82},gl);r.warm=svgEl('path',{fill:col[1],'fill-opacity':.78},gl);r.pc=svgEl('path',{fill:col[0],'fill-opacity':.82},gl);r.pw=svgEl('path',{fill:col[1],'fill-opacity':.78},gl);
+  r.cups=svgEl('g',{},g);r.fl=[];r.pin=[];
+  cx.forEach((c,i)=>{const a=cw*.5,b=cw*.38,f=svgEl('path',{fill:col[i],'fill-opacity':.9},r.cups);r.fl.push(f);svgEl('path',{d:`M${c-a} ${ct} L${c-b} ${cb} H${c+b} L${c+a} ${ct}Z`,fill:'#fff','fill-opacity':.5,stroke:'#8b8f98','stroke-width':4,'stroke-linejoin':'round'},r.cups);
+    const p=svgEl('g',{},r.cups);svgEl('line',{x1:c,x2:c,y1:cb-14,y2:cb+16,stroke:'#55585f','stroke-width':5},p);svgEl('rect',{x:c-15,y:cb+12,width:30,height:12,rx:5,fill:'#FFC400',stroke:'#8a6a00','stroke-width':2},p);r.pin.push(p);});
+  svgEl('path',{d:`M${x} ${y} V${y+h} H${x+w} V${y}`,fill:'none',stroke:'#7d8594','stroke-width':9,'stroke-linejoin':'round','stroke-linecap':'round'},g);
+  r.set=s=>{const wt=lerp(yb,ws,s.water);r.w.setAttribute('y',f1(wt));r.w.setAttribute('height',f1(yb+4-wt));op(r.cups,s.cups);
+    r.fl.forEach((f,i)=>{const lv=lerp(cb,ct+18,s.fill),u=(cb-lv)/(cb-ct),hb=lerp(cw*.38,cw*.5,u);f.setAttribute('d',s.fill<.02?'':`M${cx[i]-cw*.38} ${cb} H${cx[i]+cw*.38} L${f1(cx[i]+hb)} ${f1(lv)} H${f1(cx[i]-hb)}Z`);});
+    r.pin.forEach(p=>{p.setAttribute('transform',`translate(0 ${f1((1-s.pin)*60)})`);op(p,s.pin);});
+    const th=o.th||h*.15,d=seg(s.cold,0,.16),q=seg(s.cold,.12,1),e=x+w-10,c0=cx[0],wv=Math.sin(s.t*3)*3;
+    r.pc.setAttribute('d',d>0?`M${c0-7} ${cb} L${f1(c0-13+wv)} ${f1(lerp(cb,yb,d*.5))} L${f1(c0-20)} ${f1(lerp(cb,yb,d))} H${f1(c0+22)} L${f1(c0+13+wv)} ${f1(lerp(cb,yb,d*.5))} L${c0+7} ${cb}Z`:'');
+    r.cold.setAttribute('d',q>0?curD(x+8,lerp(c0+20,e,q),yb,th,-1,s.t):'');
+    const c1=cx[1],d2=seg(s.warm,0,.16),q2=seg(s.warm,.12,1),k=cw*.38+16;
+    r.pw.setAttribute('d',d2>0?`M${c1-7} ${cb} C${c1-10} ${cb+h*.12} ${f1(c1-k-10)} ${cb+h*.12} ${f1(c1-k-10+wv)} ${f1(lerp(cb+h*.05,ws,d2))} H${f1(c1-k+16+wv)} C${f1(c1-k+14)} ${cb+h*.05} ${c1-4} ${cb+h*.06} ${c1+7} ${cb}Z`:'');
+    r.warm.setAttribute('d',q2>0?curD(e+2,lerp(c1-k,x+10,q2),ws,th*.8,1,s.t):'');};
+  return r;}
+
+
+/* ─── s01 ─── */
+/* s01 표지: 표층을 따라 고위도로 → 식어서 침강 → 깊은 곳을 따라 저위도로 → 천천히 상승. 한 바퀴의 자리 s01at(u, 옆자리 v) */
+const S01L=[[1560,.42],[640,.14],[1560,.37],[640,.07]];
+function s01at(u,v){let x,y,T;if(u<.36){const a=u/.36;x=lerp(60,1620,a);y=372+v*52+6*Math.sin(a*9);T=lerp(27,3,Math.pow(a,1.3));}else if(u<.5){const a=(u-.36)/.14;x=1620+90*Math.sin(a*Math.PI/2)-v*70;y=lerp(372+v*52,975-v*60,sm(a));T=lerp(3,1.5,a);}else if(u<.86){const a=(u-.5)/.36;x=lerp(1710-v*70,60,a);y=975-v*60+8*Math.sin(a*7);T=lerp(1.5,4,a);}else{const a=(u-.86)/.14;x=60-24*Math.sin(a*Math.PI)+v*24*Math.sin(a*Math.PI);y=lerp(975-v*60,372+v*52,sm(a));T=lerp(4,27,a*a);}return [x,y,T];}
+scn('s01',0,q=>{const sv=q('#s01-sv'),o={p:[]};clearEl(sv);const d=svgEl('defs',{},sv);
+  grad(d,'s01-sky',[[0,'#0B2748'],[1,'#5E8FB8']]);grad(d,'s01-sea',[[0,'#2D7DB0'],[.22,'#175487'],[.6,'#0B2F5C'],[1,'#051A38']]);grad(d,'s01-wm',[[0,'#FF9A3C',.75],[1,'#FF9A3C',0]],{r:.5});grad(d,'s01-ice',[[0,'#FFFFFF'],[1,'#A9D6EE']]);
+  svgEl('rect',{width:1920,height:330,fill:'url(#s01-sky)'},sv);svgEl('rect',{y:322,width:1920,height:760,fill:'url(#s01-sea)'},sv);svgEl('ellipse',{cx:220,cy:330,rx:900,ry:190,fill:'url(#s01-wm)'},svgEl('g',{'clip-path':'url(#s01-cl)'},sv));svgEl('rect',{x:0,y:322,width:1920,height:760},svgEl('clipPath',{id:'s01-cl'},d));
+  svgEl('circle',{cx:300,cy:150,r:54,fill:'#FFE9A8'},sv);
+  svgEl('path',{d:'M1450 322 L1475 268 L1560 250 L1610 206 L1700 214 L1750 170 L1840 180 L1920 140 V322Z',fill:'url(#s01-ice)'},sv);svgEl('path',{d:'M1450 322 L1500 392 L1600 410 L1690 372 L1800 430 L1920 440 V322Z',fill:'#BFE3F4','fill-opacity':.55},sv);
+  svgEl('path',{d:'M0 1040 Q300 1016 700 1040 T1400 1044 T1920 1024 V1080 H0Z',fill:'#1A2433'},sv);o.wv=svgEl('path',{fill:'none',stroke:'#DDF1FB','stroke-width':4},sv);
+  for(let i=0;i<260;i++)o.p.push(svgEl('circle',{r:f1(5+4*rnd(i*3+1))},sv));return o;},
+ (o,t)=>{o.wv.setAttribute('d',waveD(0,1450,322,t,{a:5}));o.p.forEach((e,i)=>{const a=s01at((i/260+t/46)%1,rnd(i*7+3));e.setAttribute('cx',f1(a[0]));e.setAttribute('cy',f1(a[1]));e.setAttribute('fill',a[2]>12?mixHex('#9CCBEA','#FFA94D',(a[2]-12)/12):mixHex('#5E8FE8','#9CCBEA',a[2]/12));e.setAttribute('fill-opacity',.9);});});
+
+/* ─── s02 ─── */
+scn('s02',0,q=>{const o={},a=[1,2,3,4].map(i=>{const s=q('#s02-k'+i);clearEl(s);return s;}),df=a.map(s=>svgEl('defs',{},s));
+  /* 1 얼음 옆에서 가라앉는 해수 */
+  {const s=a[0];grad(df[0],'s02-a',[[0,'#7FC0E6'],[1,'#1B4C8A']]);svgEl('rect',{width:800,height:300,fill:'#E8F3FA'},s);svgEl('rect',{y:80,width:800,height:220,fill:'url(#s02-a)'},s);svgEl('path',{d:'M470 80 L486 46 L600 34 L690 44 L800 26 V80Z',fill:'#fff',stroke:'#B6D7E8','stroke-width':3},s);svgEl('path',{d:'M480 82 H800 V104 L690 118 L560 108Z',fill:'#DFF1FA'},s);
+    o.a=flow(s,[[60,122],[260,120],[430,126],[520,160],[545,220],[500,262],[380,270],[200,268],[90,268]],K.dp,12);
+    lb(s,250,62,'수온이 낮아짐',30,KT.tp);lb(s,664,164,'염분이 높아짐',30,KT.sl);lb(s,664,232,'밀도가 커짐',30,KT.dn);}
+  /* 2 대서양의 수괴 */
+  {const s=a[1];svgEl('rect',{width:800,height:300,fill:'#F1E6D4'},s);const bed='M20 0 L40 120 Q70 210 150 268 L230 282 L330 236 L420 262 L520 232 L620 262 L690 200 L750 80 L780 0Z';const cp=svgEl('clipPath',{id:'s02-cb'},df[1]);svgEl('path',{d:bed},cp);const g=svgEl('g',{'clip-path':'url(#s02-cb)'},s);svgEl('rect',{width:800,height:300,fill:K.nd},g);svgEl('path',{d:'M0 0 H700 L560 60 Q330 90 100 74Z',fill:'#D9F0FA'},g);svgEl('path',{d:'M650 0 Q600 70 470 92 Q330 104 250 80 Q360 52 520 50 L600 0Z',fill:K.ai},g);svgEl('path',{d:'M730 0 L700 110 Q640 210 560 200 Q470 190 400 214 Q300 200 210 290 L800 300 V0Z',fill:K.ab},g);
+    lb(s,330,154,'북대서양 심층수',30,KT.nd);lb(s,470,78,'남극 중층수',28,KT.ai,{hw:8});lb(s,520,250,'남극 저층수',30,KT.ab);o.b1=flow(s,[[70,60],[120,130],[220,186],[330,186],[460,176]],'#1d1d1f',5,{edgeo:0});}
+  /* 3 두 순환의 연결 */
+  {const s=a[2];grad(df[2],'s02-c',[[0,'#8FCDEB'],[.3,'#4F9BCB'],[1,'#173F75']]);svgEl('rect',{width:800,height:300,fill:'#EAF5FB'},s);svgEl('rect',{y:70,width:800,height:230,fill:'url(#s02-c)'},s);
+    o.w=[0,1,2,3].map(i=>arrow(svgEl('g',{},s),0,0,74,0,K.wd,8));lb(s,664,52,'바람',30,KT.wd,{h:'#EAF5FB'});
+    o.c1=flow(s,[[110,240],[80,180],[96,122],[180,108],[400,106],[600,108],[676,122]],K.sf,13,{head:false});o.c2=flow(s,[[676,122],[722,160],[716,216],[650,248],[430,254],[230,254],[110,240]],K.dp,13);lb(s,390,152,'표층 순환',32,KT.sf);lb(s,410,224,'심층 순환',32,KT.dp);}
+  /* 4 담수와 기온 */
+  {const s=a[3];svgEl('rect',{width:800,height:300,fill:'#F2F6FA'},s);o.n=natl(s,df[3],'s02-m',{x:0,y:0,w:430,h:300,s:.5,r:0,lon0:-92,lon1:12,lat0:8,lat1:74});
+    lb(s,250,62,'담수',30,KT.fw);o.fw=arrow(svgEl('g',{},s),196,66,150+92,96,K.fw,9);
+    const X=v=>470+(14.4-v)/14.4*310,Y=v=>58+(-30-v)/20*180;svgEl('rect',{x:f1(X(12.9)),y:34,width:f1(X(11.7)-X(12.9)),height:226,fill:'#CFE8F6'},s);svgEl('path',{d:`M470 34 V260 H784`,fill:'none',stroke:'#3a3a3c','stroke-width':3},s);svgEl('path',{d:lineD(GRN.map(p=>[X(p[0]),Y(p[1])])),fill:'none',stroke:K.tp,'stroke-width':4,'stroke-linejoin':'round'},s);lb(s,566,250,'빙하기',30,'#0B55B8',{a:'start'});lb(s,700,120,'기온',30,KT.tp);}
+  return o;},
+ (o,t)=>{o.a.set(1,t);o.b1.set(1,t,1,30);o.c1.set(1,t);o.c2.set(1,t,1,30);o.w.forEach((g,i)=>{g.parentNode.setAttribute('transform',`translate(${f1(64+((i*120+t*50)%480))} 44)`);});const u=.55+.45*Math.cos(t*.6);o.n.set(u,u,t);});
+
+/* ─── s03 ─── */
+scn('s03',3,q=>{const sv=q('#s03-sv'),o={b:[],f:[]};clearEl(sv);const d=svgEl('defs',{},sv);grad(d,'s03-s1',[[0,'#7CC1EE'],[1,'#E3F3FB']]);grad(d,'s03-s2',[[0,'#A9B8C8'],[1,'#E9EEF3']]);
+  svgEl('rect',{width:1920,height:1080,fill:'url(#s03-s1)'},sv);o.s2=svgEl('rect',{width:1920,height:1080,fill:'url(#s03-s2)'},sv);svgEl('circle',{cx:1560,cy:260,r:60,fill:'#FFD95A'},sv);o.su=sv.lastChild;
+  svgEl('path',{d:'M900 560 Q1200 430 1500 520 T1920 470 V700 H900Z',fill:'#8FB88A'},sv);o.h2=svgEl('path',{d:'M900 560 Q1200 430 1500 520 T1920 470 V700 H900Z',fill:'#F4F9FC'},sv);
+  o.w=svgEl('path',{fill:'#2F86BD'},sv);o.ic=svgEl('g',{},sv);svgEl('path',{d:'M0 640 H700 L640 1080 H0Z',fill:'#DCEFF8'},o.ic);[[0,720,320,690],[320,690,520,760],[320,690,360,640],[120,900,320,820],[320,820,560,860],[320,820,320,690]].forEach(a=>svgEl('line',{x1:a[0],y1:a[1],x2:a[2],y2:a[3],stroke:'#9CC9E0','stroke-width':4},o.ic));
+  svgEl('path',{d:'M640 640 Q900 612 1920 620 V1080 H560Z',fill:'#7E9A6C'},sv);o.g2=svgEl('path',{d:'M640 640 Q900 612 1920 620 V1080 H560Z',fill:'#EEF5FA'},sv);
+  const B=[[760,96,210],[868,120,300],[1000,90,250],[1102,130,380],[1246,100,270],[1358,116,340],[1486,96,220],[1594,140,310],[1746,110,250]];
+  B.forEach((b,i)=>{const y=640-b[2],g=svgEl('g',{},sv);svgEl('rect',{x:b[0],y,width:b[1],height:b[2]+10,fill:['#5D7B99','#7591AC','#4E6A88'][i%3]},g);for(let r=0;r<Math.floor(b[2]/38)-1;r++)for(let c=0;c<Math.floor(b[1]/30);c++)svgEl('rect',{x:b[0]+12+c*28,y:y+22+r*38,width:14,height:20,fill:rnd(i*50+r*7+c)>.45?'#FFE9A8':'#C6D6E4'},g);
+    const s=svgEl('g',{},g);svgEl('path',{d:`M${b[0]-6} ${y+12} Q${b[0]+b[1]*.3} ${y-24} ${b[0]+b[1]+6} ${y+12} Z`,fill:'#fff'},s);for(let k=0;k<5;k++){const x=b[0]+8+k*(b[1]-16)/4,l=22+34*rnd(i*9+k);svgEl('path',{d:`M${f1(x-6)} ${y+10} L${f1(x)} ${f1(y+10+l)} L${f1(x+6)} ${y+10}Z`,fill:'#EAF6FC'},s);}o.b.push(s);});
+  for(let i=0;i<120;i++)o.f.push(svgEl('circle',{r:f1(3+4*rnd(i)),fill:'#fff'},sv));return o;},
+ (o,t,p)=>{const e=p(1);op(o.s2,e);op(o.su,1-e);op(o.h2,e);op(o.g2,e);op(o.ic,seg(e,.4,1));o.b.forEach((s,i)=>op(s,seg(e,.1+i*.06,.45+i*.06)));o.w.setAttribute('d',waveD(0,700,640,t*(1-e),{a:7*(1-e),b:1080}));
+  o.f.forEach((f,i)=>{const y=(rnd(i*3)*1080+t*(60+50*rnd(i*5)))%1080;f.setAttribute('cx',f1((rnd(i*7)*1960+18*Math.sin(t+i))));f.setAttribute('cy',f1(y));op(f,e*.95);});},{ms:{1:2600}});
+
+/* ─── s04 ─── */
+scn('s04',4,q=>{const sv=q('#s04-sv'),o={s:[],d:[]};clearEl(sv);const d=svgEl('defs',{},sv);grad(d,'s04-k',[[0,'#1B3E66'],[1,'#6E9CC2']]);grad(d,'s04-w',[[0,'#3E97C6'],[.16,'#1F659B'],[.45,'#0D3763'],[1,'#04142C']]);grad(d,'s04-l',[[0,'#FFF1B8',.42],[1,'#FFF1B8',0]]);
+  svgEl('rect',{width:1920,height:340,fill:'url(#s04-k)'},sv);svgEl('rect',{y:330,width:1920,height:750,fill:'url(#s04-w)'},sv);o.wv=svgEl('path',{fill:'none',stroke:'#E3F5FD','stroke-width':4},sv);
+  [180,420,660].forEach(x=>svgEl('path',{d:`M${x} 332 h70 l60 190 h-190Z`,fill:'url(#s04-l)'},sv));
+  o.w=[0,1,2,3,4].map(()=>arrow(svgEl('g',{},sv),0,0,120,0,K.wd,11));lb(sv,250,262,'바람',36,KD.wd,{h:'#1B3E66'});
+  for(let i=0;i<34;i++)o.s.push(svgEl('path',{stroke:KD.sf,'stroke-width':6,'stroke-linecap':'round',d:'M0 0h52'},sv));for(let i=0;i<46;i++)o.d.push(svgEl('path',{stroke:KD.dp,'stroke-width':6,'stroke-linecap':'round',d:'M0 0h26'},sv));
+  svgEl('path',{d:'M0 1032 Q500 1000 960 1030 T1920 1020 V1080 H0Z',fill:'#10161f'},sv);o.l=lb(sv,470,760,'심해',52,KD.dp,{h:'#0A2A4E',cls:'ansg'});return o;},
+ (o,t,p)=>{o.wv.setAttribute('d',waveD(0,1920,332,t,{a:8}));o.w.forEach((g,i)=>g.parentNode.setAttribute('transform',`translate(${f1((i*390+t*150)%2060-130)} 300)`));
+  o.s.forEach((e,i)=>e.setAttribute('transform',`translate(${f1((rnd(i*3)*2000+t*110)%2000-60)} ${f1(362+rnd(i*5)*62)})`));const v=p(1);o.d.forEach((e,i)=>{e.setAttribute('transform',`translate(${f1(1960-(rnd(i*3+9)*2000+t*20)%2000)} ${f1(600+rnd(i*5+2)*400)})`);op(e,v*.9);});op(o.l,v);});
+
+/* ─── s05 ─── */
+scn('s05',4,q=>{const sv=q('#s05-sv');clearEl(sv);const d=svgEl('defs',{},sv),o={};o.t=tank(sv,d,'s05-t',{x:70,y:190,w:860,h:420,cw:170});o.a=svgEl('g',{},sv);lb(o.a,189,128,'얼음물',36,'#1559B8',{h:'#f5f5f7'});lb(o.a,811,128,'따뜻한 물',36,'#C2203A',{h:'#f5f5f7'});o.b=lb(sv,500,362,'상온의 물',34,'#3a5a70',{h:'#DCEEF7'});return o;},
+ (o,t,p)=>{const c=p(4);o.t.set({water:p(3),cups:p(1),pin:p(1)*(1-seg(c,0,.06)),fill:p(2),cold:seg(c,.05,1),warm:seg(c,.05,1),t});op(o.a,p(2));op(o.b,p(3));},{ms:{4:9000},linear:[4]});
+
+/* ─── s06 ─── */
+scn('s06',5,q=>{const sv=q('#s06-sv');clearEl(sv);const d=svgEl('defs',{},sv),o={};o.A=svgEl('g',{},sv);o.t=tank(o.A,d,'s06-a',{x:50,y:180,w:740,h:400,cw:150});lb(o.A,159,120,'얼음물',34,'#1559B8');lb(o.A,681,120,'따뜻한 물',34,'#C2203A');
+  o.a1=svgEl('g',{class:'ansg'},o.A);arrow(o.a1,300,630,540,630,'#1559B8',10);lb(o.a1,420,682,'밀도가 큰 물',32,'#1559B8');o.a2=svgEl('g',{class:'ansg'},o.A);arrow(o.a2,540,232,300,232,'#C2203A',10);lb(o.a2,420,206,'밀도가 작은 물',32,'#C2203A');
+  o.B=svgEl('g',{},sv);o.t1=tank(o.B,d,'s06-b',{x:50,y:110,w:740,h:210,cw:110});o.t2=tank(o.B,d,'s06-c',{x:50,y:450,w:740,h:210,cw:110,c1:'#10347E'});lb(o.B,200,76,'얼음물',32,'#1559B8',{a:'start'});lb(o.B,200,416,'소금을 섞은 얼음물',32,'#10347E',{a:'start'});return o;},
+ (o,t,p,k)=>{const m=p(4),b=seg(m,0,.05);op(o.A,1-b);op(o.B,b);const f={water:1,cups:1,fill:1,pin:0,t};o.t.set({...f,cold:1,warm:1});op(o.a1,p(1));op(o.a2,p(2));o.t1.set({...f,cold:seg(m,.1,1)*.72,warm:0});o.t2.set({...f,cold:seg(m,.1,.95),warm:0});},{ms:{4:7000},linear:[4]});
+
+/* ─── s07 ─── */
+function s07build(q){const sv=q('#s07-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv),cp=svgEl('clipPath',{id:'s07-c'},d);svgEl('rect',{x:74,y:220,width:1532,height:320},cp);const g=svgEl('g',{'clip-path':'url(#s07-c)'},sv);o.R=svgEl('rect',{x:74,y:220,width:1532,height:320},g);o.L=svgEl('path',{},g);
+  svgEl('path',{d:'M70 170 V544 H1610 V170',fill:'none',stroke:'#7d8594','stroke-width':10,'stroke-linejoin':'round','stroke-linecap':'round'},sv);o.dv=svgEl('rect',{x:833,y:150,width:14,height:390,rx:4,fill:'#B08A45'},sv);
+  o.l1=lb(sv,430,80,'',36,'#1d1d1f',{h:'#f5f5f7'});o.l2=lb(sv,430,132,'',38,KT.dn,{h:'#f5f5f7'});o.r1=lb(sv,1250,80,'수온 20 ℃ · 염분 35 psu',36,'#1d1d1f',{h:'#f5f5f7'});o.r2=lb(sv,1250,132,'',38,KT.dn,{h:'#f5f5f7'});o.m=lb(sv,840,586,'',34,'#1d1d1f',{h:'#f5f5f7'});return o;}
+function s07draw(o,S,t){const r1=rho(S.T,S.S),r2=rho(20,35),D=(r1-r2)/r2,v=50*Math.sqrt(9.8*Math.abs(D)*.3),H=320,mid=840,y0=220,yb=540;o.v=v;
+  o.L.setAttribute('fill',seaCol(S.T));o.R.setAttribute('fill',seaCol(20));const x=Math.min(S.x,770);
+  let P;if(x<2||Math.abs(D)<2e-5)P=`M74 ${y0} H${mid} V${yb} H74Z`;else{const a=[],n=40,s=D>0?1:-1;for(let i=0;i<=n;i++){const u=i/n,X=mid-x+2*x*u,yy=D>0?lerp(y0+4,yb-6,.5-.46*Math.cos(u*Math.PI)*1)+5*Math.sin(X/40+t*2):lerp(yb-6,y0+4,.5-.46*Math.cos(u*Math.PI))+5*Math.sin(X/40+t*2);a.push([X,yy]);}
+    P=D>0?`M74 ${y0} H${f1(mid-x)} L${a.map(p=>f1(p[0])+' '+f1(p[1])).join(' L')} L${f1(mid+x)} ${yb} H74Z`:`M74 ${yb} H${f1(mid-x)} L${a.map(p=>f1(p[0])+' '+f1(p[1])).join(' L')} L${f1(mid+x)} ${y0} H74Z`;}
+  o.L.setAttribute('d',P);o.dv.setAttribute('transform',`translate(0 ${f1(-S.d*420)})`);op(o.dv,1-seg(S.d,.7,1));
+  o.l1.textContent=`수온 ${S.T} ℃ · 염분 ${S.S} psu`;o.l2.textContent='밀도 '+r1.toFixed(4)+' g/cm³';o.r2.textContent='밀도 '+r2.toFixed(4)+' g/cm³';
+  o.m.textContent=Math.abs(D)<2e-5?'두 물의 밀도가 같아 이동하지 않는다.':(D>0?'왼쪽 물이 아래로 이동한다. ':'오른쪽 물이 아래로 이동한다. ')+'이동 속도 약 '+v.toFixed(1)+' cm/s';}
+{const o=s07build(s=>document.querySelector(s));s07draw(o,{T:2,S:35,x:380,d:1},1);}
+Deck.scene('s07',{enter(c){iaIsolate(c);const o=s07build(s=>c.$(s)),S={T:2,S:35,x:0,d:0,run:false},t1=c.$('#s07-t1'),s1=c.$('#s07-s1');let last=0;
+  const rd=()=>{S.T=+t1.value;S.S=+s1.value;c.$('#s07-v1').textContent=S.T+' ℃';c.$('#s07-v2').textContent=S.S+' psu';S.x=0;S.d=0;S.run=false;s07draw(o,S,last);};
+  t1.addEventListener('input',rd);s1.addEventListener('input',rd);c.$('#s07-go').addEventListener('click',()=>{S.x=0;S.d=0;S.run=true;});c.$('#s07-rs').addEventListener('click',()=>{t1.value=2;s1.value=35;setRange(t1,2);setRange(s1,35);});
+  if(STILL()){S.x=380;S.d=1;s07draw(o,S,1);return;}s07draw(o,S,0);
+  c.loop(t=>{const dt=Math.min(.05,t-last);last=t;if(S.run){if(S.d<1)S.d=Math.min(1,S.d+dt*2);else S.x=Math.min(770,S.x+o.v*dt*28);}s07draw(o,S,t);});}});
+
+/* ─── s08 ─── */
+scn('s08',4,q=>{const sv=q('#s08-sv'),o={h:[],s:[],f:[]};clearEl(sv);const d=svgEl('defs',{},sv);grad(d,'s08-k',[[0,'#D7E8F3'],[1,'#F3F9FC']]);grad(d,'s08-w',[[0,'#5DA9D6'],[.3,'#2C73AE'],[1,'#0A2850']]);grad(d,'s08-c',[[0,'#1C4F92',.95],[1,'#0B2A5E',0]]);
+  svgEl('rect',{width:1920,height:470,fill:'url(#s08-k)'},sv);svgEl('path',{d:'M1180 440 L1330 330 L1420 372 L1560 270 L1700 340 L1800 300 L1920 330 V440Z',fill:'#fff',stroke:'#C8DDE9','stroke-width':4},sv);svgEl('rect',{y:430,width:1920,height:650,fill:'url(#s08-w)'},sv);o.c=svgEl('rect',{y:430,width:1920,height:330,fill:'url(#s08-c)'},sv);
+  o.wv=svgEl('path',{fill:'none',stroke:'#fff','stroke-width':4,'stroke-opacity':.8},sv);
+  o.pl=svgEl('path',{fill:'#0A2D63','fill-opacity':.55},sv);o.fa=flow(sv,[[430,560],[440,690],[420,820],[320,905],[110,935]],KD.dp,16,{edgeo:0});
+  o.ice=svgEl('path',{fill:'#F4FBFF',stroke:'#A8D3E8','stroke-width':4,'stroke-linejoin':'round'},sv);
+  for(let i=0;i<6;i++)o.h.push(rayMake(sv,'#FF8A1F',8));for(let i=0;i<60;i++)o.s.push(svgEl('circle',{r:8,fill:'#D3B5FF',stroke:'#6B35B0','stroke-width':2},sv));
+  o.l1=lb(sv,300,300,'대기로 빠져나가는 열',34,KT.tp,{h:'#EAF4F9'});o.l2=lb(sv,690,390,'결빙',36,KT.fw,{h:'#EEF6FA'});o.l3=lb(sv,690,640,'염류',34,KD.sl,{h:'#123B70'});o.l4=lb(sv,560,820,'침강',44,'#fff',{h:'#0A2850',cls:'ansg'});return o;},
+ (o,t,p)=>{const a=p(1),b=p(2),c=p(3),e=p(4);o.wv.setAttribute('d',waveD(0,1920,432,t,{a:5}));op(o.c,a);
+  o.h.forEach((r,i)=>{const x=90+i*84;raySet(r,x,424,x,318,34,7,-t*.9);op(r,Math.max(.0,a>.02?1-.45*b:0));});op(o.l1,a);
+  const th=lerp(0,54,b);o.ice.setAttribute('d',b>.02?`M560 ${f1(432-th*.4)} L620 ${f1(424-th*.5)} L860 ${f1(420-th*.5)} L1000 ${f1(428-th*.5)} L1960 ${f1(424-th*.5)} V${f1(432+th)} L900 ${f1(436+th*.9)} L640 ${f1(434+th)} Z`:'');op(o.l2,b);op(o.l3,b);
+  o.s.forEach((s,i)=>{const x0=40+rnd(i*3)*900,y0=470+rnd(i*5)*430,x1=320+rnd(i*3)*600,y1=510+rnd(i*5+1)*90,x2=360+rnd(i*7)*130,y2=(rnd(i*11)*400+t*34)%400;let x=lerp(x0,x1,b),y=lerp(y0,y1,b);x=lerp(x,x2,e);y=lerp(y,540+y2,e);s.setAttribute('cx',f1(x+3*Math.sin(t+i)));s.setAttribute('cy',f1(y));});
+  op(o.pl,c*.9);o.pl.setAttribute('d',`M290 470 C340 456 520 456 570 470 C${f1(lerp(600,560,e))} ${f1(lerp(560,640,e))} ${f1(lerp(540,520,e))} ${f1(lerp(610,800,e))} ${f1(lerp(430,440,e))} ${f1(lerp(620,880,e))} C${f1(lerp(320,350,e))} ${f1(lerp(610,800,e))} ${f1(lerp(260,320,e))} ${f1(lerp(560,640,e))} 290 470Z`);o.fa.set(e,t,1,40);op(o.l4,e);},{ms:{4:2200}});
+
+/* ─── s09 ─── */
+scn('s09',6,q=>{const sv=q('#s09-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv);grad(d,'s09-w',[[0,'#8CCBEB'],[.3,'#3F8CC4'],[1,'#123C74']]);grad(d,'s09-h',[[0,'#FF9A3C',0],[1,'#FF9A3C',.85]],{x1:0,y1:0,x2:1,y2:0});
+  svgEl('rect',{width:1680,height:504,rx:22,fill:'#E9F4FA'},sv);svgEl('path',{d:'M0 110 H1680 V482 Q1680 504 1658 504 H22 Q0 504 0 482Z',fill:'url(#s09-w)'},sv);svgEl('path',{d:'M500 110 H1680 V150 Q1100 178 500 116Z',fill:'url(#s09-h)'},sv);svgEl('path',{d:'M0 110 V60 L90 48 L190 66 L300 84 L340 110Z',fill:'#fff',stroke:'#BBD9E8','stroke-width':3},sv);
+  lb(sv,60,36,'극',34,'#1d1d1f',{h:'#E9F4FA'});lb(sv,1610,46,'적도',34,'#1d1d1f',{h:'#E9F4FA'});
+  o.a=flow(sv,[[240,190],[236,280],[250,370],[330,420]],K.dp,24);o.b=flow(sv,[[400,430],[700,440],[1000,438],[1330,430]],K.dp,20);o.c=[840,1000,1160,1320,1480].map((x,i)=>flow(sv,[[x,404-i*4],[x+8,330],[x,240]],K.dp,8));o.e=flow(sv,[[1560,140],[1200,142],[800,142],[400,146]],K.sf,18);
+  o.l1=lb(sv,120,300,'침강',38,KT.dp,{cls:'ansg'});o.l3=lb(sv,690,310,'천천히 상승',38,KT.dp,{cls:'ansg'});return o;},
+ (o,t,p)=>{o.a.set(p(1),t,1,50);op(o.l1,p(1));o.b.set(p(2),t,1,40);const c=Math.max(p(3)*.0,p(4));o.c.forEach((f,i)=>f.set(clamp(c*1.6-i*.12,0,1),t,1,18));op(o.l3,c);o.e.set(p(6),t,1,50);},{ms:{2:1600,4:1800,6:1600}});
+
+/* ─── s10 ─── */
+scn('s10',4,q=>{const sv=q('#s10-sv'),o={a:[],b:[]};clearEl(sv);const d=svgEl('defs',{},sv);grad(d,'s10-w',[[0,'#1C5488'],[1,'#071C3B']]);svgEl('rect',{width:1920,height:1080,fill:'url(#s10-w)'},sv);
+  o.L=svgEl('path',{fill:'#2A62B8','fill-opacity':.9},sv);o.R=svgEl('path',{fill:'#D98A4A','fill-opacity':.9},sv);
+  for(let i=0;i<46;i++){o.a.push(svgEl('circle',{r:7,fill:'#BFD6FF'},sv));o.b.push(svgEl('circle',{r:7,fill:'#FFE2C4'},sv));}
+  o.l=svgEl('g',{},sv);lb(o.l,0,-10,'수온이 낮은 수괴',36,'#fff',{h:'#1B4A92'});lb(o.l,0,40,'밀도가 크다',32,'#DCE8FF',{h:'#1B4A92'});o.r=svgEl('g',{},sv);lb(o.r,0,-10,'수온이 높은 수괴',36,'#fff',{h:'#A85D20'});lb(o.r,0,40,'밀도가 작다',32,'#FFE9D3',{h:'#A85D20'});return o;},
+ (o,t,p)=>{const a=p(1),m=p(2),el=(cx,cy,rx,ry,ph)=>{const P=[];for(let i=0;i<28;i++){const u=i/28*TAU;P.push([cx+rx*Math.cos(u)*(1+.03*Math.sin(3*u+ph)),cy+ry*Math.sin(u)*(1+.04*Math.sin(2*u+ph*1.3))]);}return smoothD(P,true);};
+  const L={x:lerp(470,850,m),y:lerp(400,486,m),rx:lerp(300,520,m),ry:lerp(130,74,m)},R={x:lerp(1450,1070,m),y:lerp(400,330,m),rx:lerp(300,520,m),ry:lerp(130,74,m)};
+  o.L.setAttribute('d',el(L.x,L.y,L.rx,L.ry,t*.6));o.R.setAttribute('d',el(R.x,R.y,R.rx,R.ry,t*.6+2));const v=.35+.65*a;op(o.L,v);op(o.R,v);
+  [[o.a,L,0],[o.b,R,100]].forEach(([A,B,s])=>A.forEach((e,i)=>{const r=.88*Math.sqrt(rnd(i*3+s)),u=rnd(i*5+s)*TAU+t*.12;e.setAttribute('cx',f1(B.x+B.rx*r*Math.cos(u)));e.setAttribute('cy',f1(B.y+B.ry*r*Math.sin(u)));op(e,.75*v);}));
+  o.l.setAttribute('transform',`translate(${f1(L.x)} ${f1(L.y)})`);o.r.setAttribute('transform',`translate(${f1(R.x)} ${f1(R.y)})`);op(o.l,a);op(o.r,a);},{ms:{2:3200}});
+
+/* ─── s11 ─── */
+/* 수괴의 수온 염분도(s11·s16) */
+const TSB={ab:[[34.64,-1],[34.82,-1],[34.82,.6],[34.64,.6]],nd:[[34.86,2.9],[35.07,2.9],[35.07,4.6],[34.86,4.6]],ai:[[34.11,3.4],[34.33,3.4],[34.33,6.1],[34.11,6.1]],md:[[35.6,8.6],[36.5,12.2],[36.5,14],[35.6,10.4]]};
+function wmTS(par,o){const D=tsDiag(par,Object.assign({s0:33.5,s1:36.5,st:[33.5,34,34.5,35,35.5,36,36.5],t0:-2,t1:21,tt:[0,5,10,15,20],iso:[1.025,1.026,1.027,1.028,1.029],isoSub:[1.0245,1.0255,1.0265,1.0275,1.0285],lab:{'1.025':[34,18.5],'1.026':[34.45,15.2],'1.027':[34.75,10.6],'1.028':[35.7,5.6],'1.029':[36.35,1.2]},wiso:3,wsub:1.5,sf:s=>s.toFixed(1)},o));D.b={};for(const k in TSB)D.b[k]=svgEl('path',{d:lineD(TSB[k].map(a=>[D.X(a[0]),D.Y(a[1])]))+'Z',fill:K[k],stroke:KT[k],'stroke-width':4,'stroke-linejoin':'round'},D.g);return D;}
+scn('s11',7,q=>{const sv=q('#s11-sv');clearEl(sv);const D=wmTS(sv,{x:80,y:60,w:724,h:620,fs:26}),L=(s,t,n,k)=>lb(sv,f1(D.X(s)),f1(D.Y(t)),n,30,KT[k]);
+  return {D,l:{ab:L(34.18,-.6,'남극 저층수','ab'),nd:L(35.5,2.9,'북대서양 심층수','nd'),md:L(35.72,14.2,'지중해 유출수','md'),ai:L(34.0,7.0,'남극 중층수','ai')}};},
+ (o,t,p,k)=>{['ab','nd','md','ai'].forEach((n,i)=>{const v=p(i+1);op(o.D.b[n],v);op(o.l[n],v);});o.D.b.ab.setAttribute('stroke-width',4+5*p(6)*(k===6?.5+.5*Math.sin(t*3):0));});
+
+/* ─── s12 ─── */
+scn('s12',4,q=>{const sv=q('#s12-sv');clearEl(sv);const d=svgEl('defs',{},sv),m=wmap(sv,d,'s12-c',{x:0,y:0,w:1680,h:486,lon0:-120,lon1:240,lat0:-85,lat1:82}),o={p:[]};
+  [[-42,-71,'웨델해',40,-12,'start'],[188,-73,'로스해',-42,-22,'end'],[-18,67,'그린란드 주변 해역(노르웨이해, 래브라도해)',60,-4,'start']].forEach(a=>{const g=svgEl('g',{},m.g),x=m.X(a[0]),y=m.Y(a[1]),r=[0,1,2].map(()=>svgEl('circle',{cx:f1(x),cy:f1(y),fill:'none',stroke:K.dp,'stroke-width':4},g));svgEl('circle',{cx:f1(x),cy:f1(y),r:14,fill:K.dp,stroke:'#fff','stroke-width':4},g);lb(g,f1(x+a[3]),f1(y+a[4]),a[2],36,KT.dp,{a:a[5],cls:'ansg'});o.p.push({g,r});});
+  o.a=flow(m.g,m.P([[-42,-62],[-36,-48],[-30,-36]]),K.dp,16);o.b=flow(m.g,m.P([[186,-64],[182,-50],[180,-38]]),K.dp,16);o.c=flow(m.g,m.P([[-34,56],[-46,46],[-56,34],[-56,24]]),K.dp,16);return o;},
+ (o,t,p)=>{o.p.forEach((q,i)=>{op(q.g,p(i+1));q.r.forEach((c,j)=>{const u=(t*.4+j/3)%1;c.setAttribute('r',f1(lerp(56,14,u)));op(c,.9*Math.sin(u*Math.PI));});});[o.a,o.b,o.c].forEach(f=>f.set(p(4),t,1,40));});
+
+/* ─── s13 ─── */
+/* s13~s15: 대서양 단면을 이어 쓴다 */
+function atlScene(id,steps,fn,opt){scn(id,steps,q=>{const sv=q('#'+id+'-sv');clearEl(sv);const d=svgEl('defs',{},sv),A=atl(sv,d,id+'-a',{x:130,y:58,w:1530,h:404,fs:26});A.name('nd',18,3000,'북대서양 심층수',null,36);A.name('ab',-24,4870,'남극 저층수',null,34);A.name('ai',-6,1180,'남극 중층수',null,34);A.name('md',36.5,1150,'지중해 유출수',null,30);A.name('sw',-8,330,'표층수','#0B6C93',30);return A;},fn,opt);}
+atlScene('s13',3,(A,t,p)=>{['nd','ai','md','sw'].forEach(k=>{A.show(k,0,t);op(A.lab[k],0);});A.show('ab',p(1)*.2+p(2)*.8,t);op(A.lab.ab,p(1));},{ms:{2:3200}});
+
+/* ─── s14 ─── */
+atlScene('s14',4,(A,t,p)=>{['ai','md','sw'].forEach(k=>{A.show(k,0,t);op(A.lab[k],0);});A.show('ab',1,t);op(A.lab.ab,1);A.show('nd',p(1)*.24+p(2)*.76,t);op(A.lab.nd,p(2));},{ms:{2:3200}});
+
+/* ─── s15 ─── */
+atlScene('s15',5,(A,t,p)=>{['ab','nd'].forEach(k=>{A.show(k,1,t);op(A.lab[k],1);});A.show('ai',p(1),t);op(A.lab.ai,seg(p(1),.6,1));A.show('md',p(2),t);op(A.lab.md,p(2));A.show('sw',p(4),t);op(A.lab.sw,p(4));},{ms:{1:2600}});
+
+/* ─── s16 ─── */
+const S16P=[[0,22,36.4],[200,17,35.75],[500,9,34.75],[800,5,34.3],[1000,4.4,34.32],[1300,4.0,34.6],[1700,4.0,34.88],[2200,3.7,34.95],[3000,3.2,34.93],[3700,2.4,34.88],[4300,1.0,34.77],[5000,.2,34.7]];
+function s16at(d){for(let i=1;i<S16P.length;i++)if(d<=S16P[i][0]){const a=S16P[i-1],b=S16P[i],u=(d-a[0])/(b[0]-a[0]);return [lerp(a[1],b[1],u),lerp(a[2],b[2],u)];}return S16P[S16P.length-1].slice(1);}
+const s16wm=d=>d<550?['표층수','#0B6C93']:d<1450?['남극 중층수',KT.ai]:d<4150?['북대서양 심층수',KT.nd]:['남극 저층수',KT.ab];
+function s16build(q){const sv=q('#s16-sv');clearEl(sv);const d=svgEl('defs',{},sv),o={};o.A=atl(sv,d,'s16-a',{x:130,y:80,w:760,h:440,fs:26,fw:4});['ab','nd','ai','md','sw'].forEach(k=>{o.A.show(k,1,1);if(o.A.fl[k])o.A.fl[k].g.remove();});o.A.fl.nd2.g.remove();
+  const x=o.A.X(-20);svgEl('path',{d:`M${f1(x-30)} 74 h60 l-10 18 h-40Z`,fill:'#1d1d1f'},sv);o.x=x;o.ln=svgEl('line',{x1:x,x2:x,y1:92,stroke:'#1d1d1f','stroke-width':4},sv);o.pr=svgEl('g',{},sv);svgEl('circle',{r:40,fill:'#fff','fill-opacity':.01},o.pr);svgEl('rect',{x:-15,y:-24,width:30,height:48,rx:8,fill:'#FFC400',stroke:'#1d1d1f','stroke-width':4},o.pr);
+  o.D=wmTS(sv,{x:1040,y:60,w:600,h:440,fs:24,st:[34,35,36],sf:s=>String(s),lab:{'1.025':[34,18.5],'1.026':[34.45,15.2],'1.027':[34.75,10.6],'1.028':[35.9,6.5],'1.029':[36.3,1]}});o.tr=svgEl('path',{fill:'none',stroke:'#1d1d1f','stroke-width':4,'stroke-linejoin':'round'},sv);o.dt=svgEl('circle',{r:13,fill:'#FFC400',stroke:'#1d1d1f','stroke-width':4},sv);
+  o.tx=lb(sv,1040,588,'',30,'#1d1d1f',{a:'start',h:'#f5f5f7'});o.nm=lb(sv,0,0,'',36,'#1d1d1f');return o;}
+function s16draw(o,d,nm){const a=s16at(d),y=o.A.Y(d);o.ln.setAttribute('y2',f1(y));o.pr.setAttribute('transform',`translate(${f1(o.x)} ${f1(y)})`);const P=[];for(let i=0;i<=d;i+=50){const b=s16at(i);if(b[1]<=36.5)P.push([o.D.X(b[1]),o.D.Y(Math.min(21,b[0]))]);}o.tr.setAttribute('d',lineD(P));o.dt.setAttribute('cx',f1(o.D.X(a[1])));o.dt.setAttribute('cy',f1(o.D.Y(Math.min(20.6,a[0]))));
+  o.tx.textContent=`수온 ${a[0].toFixed(1)} ℃ · 염분 ${a[1].toFixed(1)} psu`;const w=s16wm(d);o.nm.textContent=nm?w[0]:'';o.nm.setAttribute('fill',w[1]);o.nm.setAttribute('x',f1(o.x-150));o.nm.setAttribute('y',f1(clamp(y+12,120,500)));}
+s16draw(s16build(s=>document.querySelector(s)),2500,true);
+Deck.scene('s16',{enter(c){iaIsolate(c);const o=s16build(s=>c.$(s)),r=c.$('#s16-d'),b=c.$('#s16-n');let nm=false;const rd=()=>{c.$('#s16-v').textContent=r.value+' m';s16draw(o,+r.value,nm);};r.addEventListener('input',rd);b.addEventListener('click',()=>{nm=!nm;b.classList.toggle('on',nm);b.classList.toggle('sub',!nm);rd();});
+  dragOn(o.pr,c.$('#s16-sv'),p=>setRange(r,clamp(Math.round((p.y-80)/440*6300/50)*50,0,5000)));if(STILL()){r.value=2500;nm=true;}rd();}});
+
+/* ─── s17 ─── */
+/* 태평양 지도(s17·s18·s20) */
+function pacMap(sv,id,o){const d=svgEl('defs',{},sv),m=wmap(sv,d,id,o);[60,30,0,-30,-60].forEach(a=>{if(a>=o.lat1-7||a<=o.lat0)return;svgEl('line',{x1:o.x,x2:o.x+o.w,y1:f1(m.Y(a)),y2:f1(m.Y(a)),stroke:'#6E98AE','stroke-width':a?2:3,'stroke-dasharray':a?'8 8':'none'},m.g);lb(m.g,o.x+14,f1(m.Y(a)-10),a>0?a+'°N':a<0?-a+'°S':'0°',26,'#3a3a3c',{a:'start',h:'#E8F5FB',hw:6});});return m;}
+scn('s17',4,q=>{const sv=q('#s17-sv');clearEl(sv);const o={w:[],c:[]},m=pacMap(sv,'s17-c',{x:0,y:0,w:840,h:730,lon0:112,lon1:292,lat0:-68,lat1:68,r:22});
+  const W=(lat,dx,dy)=>[[150,lat],[185,lat],[220,lat],[250,lat]].forEach((a,i)=>{const g=svgEl('g',{},m.g),x=m.X(a[0]),y=m.Y(a[1]);arrow(g,x-dx/2,y-dy/2,x+dx/2,y+dy/2,K.wd,11);o.w.push({g,dx,dy,z:Math.abs(lat)>30?1:0,i});});
+  W(46,72,-56);W(17,-66,46);W(-17,-66,-46);W(-46,72,56);
+  o.l=[lb(m.g,m.X(168),m.Y(55),'편서풍',34,KT.wd),lb(m.g,m.X(168),m.Y(1.2),'무역풍',34,KT.wd),lb(m.g,m.X(168),m.Y(-57.5),'편서풍',34,KT.wd)];
+  o.a=[flow(m.g,m.P([[262,10],[215,10],[150,11]]),K.sf,15),flow(m.g,m.P([[266,-8],[215,-8],[158,-9]]),K.sf,15)];o.b=[flow(m.g,m.P([[152,38],[190,39],[228,38]]),K.sf,15),flow(m.g,m.P([[184,-37.5],[228,-38.5],[280,-37.5]]),K.sf,15)];return o;},
+ (o,t,p)=>{o.w.forEach(w=>{const u=((t*.35+w.i*.27)%1)-.5,f=Math.max(p(w.z?4:3),0);w.g.setAttribute('transform',`translate(${f1(u*w.dx*.6)} ${f1(u*w.dy*.6)})`);op(w.g,p(1)*(1-Math.abs(u)*1.2)*(1-.55*f));});o.l.forEach(l=>op(l,p(1)));o.a.forEach(f=>f.set(p(3),t));o.b.forEach(f=>f.set(p(4),t));});
+
+/* ─── s18 ─── */
+scn('s18',7,q=>{const sv=q('#s18-sv');clearEl(sv);const o={},m=pacMap(sv,'s18-c',{x:0,y:0,w:1060,h:720,lon0:105,lon1:258,lat0:-14,lat1:66,r:22});
+  o.a=flow(m.g,m.P([[236,13],[200,12],[165,13],[136,15]]),K.sf,18);o.k=flow(m.g,m.P([[125,17],[124,24],[131,31],[142,36]]),K.sf,18);o.s=flow(m.g,m.P([[128,11],[129,6],[134,3]]),K.sf,9);o.n=flow(m.g,m.P([[150,39],[175,42],[200,43],[222,42]]),K.sf,18);o.c=flow(m.g,m.P([[232,40],[237,32],[240,24],[243,18]]),K.cur,18);
+  o.l=[lb(m.g,m.X(187),m.Y(7),'북적도 해류',36,KT.sf),lb(m.g,m.X(150),m.Y(26),'쿠로시오 해류',36,KT.sf),lb(m.g,m.X(187),m.Y(47.5),'북태평양 해류',36,KT.sf),lb(m.g,m.X(219),m.Y(20),'캘리포니아 해류',36,'#1D5A96')];
+  o.z=svgEl('g',{},m.g);svgEl('path',{d:`M${m.X(121)} ${m.Y(24)} L${m.X(121)} ${m.Y(6)}`,stroke:'#1d1d1f','stroke-width':10,'stroke-linecap':'round','stroke-dasharray':'2 18'},o.z);o.r=lb(m.g,m.X(188),m.Y(26),'환류',60,KT.sf);return o;},
+ (o,t,p)=>{o.a.set(p(1),t);op(o.l[0],p(1));op(o.z,p(2));o.k.set(p(3),t);o.s.set(p(3),t);op(o.l[1],p(3));o.n.set(p(4),t);op(o.l[2],p(4));o.c.set(p(5),t);op(o.l[3],p(5));op(o.r,p(6));});
+
+/* ─── s20 ─── */
+scn('s20',7,q=>{const sv=q('#s20-sv');clearEl(sv);const o={},m=pacMap(sv,'s20-c',{x:0,y:0,w:740,h:730,lon0:108,lon1:294,lat0:-58,lat1:62,r:22});
+  o.r=[flow(m.g,m.P([[126,14],[125,24],[135,34],[150,38]]),K.sf,16),flow(m.g,m.P([[152,-16],[156,-26],[155,-36]]),K.sf,16)];o.b=[flow(m.g,m.P([[233,42],[238,32],[244,22]]),K.cur,16),flow(m.g,m.P([[284,-40],[282,-26],[277,-14]]),K.cur,16)];
+  o.g=[flow(m.g,m.P([[158,39],[190,41],[224,43]]),'#A9B7C0',8),flow(m.g,m.P([[238,14],[190,12],[136,13]]),'#A9B7C0',8),flow(m.g,m.P([[266,-10],[215,-9],[162,-12]]),'#A9B7C0',8),flow(m.g,m.P([[162,-44],[215,-46],[272,-44]]),'#A9B7C0',8)];
+  o.l1=[lb(m.g,m.X(156),m.Y(27),'쿠로시오 해류',32,KT.sf),lb(m.g,m.X(170),m.Y(-32),'동오스트레일리아 해류',28,KT.sf,{a:'start'})];o.l1[1].setAttribute('x',f1(m.X(160)));o.l2=[lb(m.g,m.X(214),m.Y(20),'캘리포니아 해류',32,'#1D5A96'),lb(m.g,m.X(256),m.Y(-24),'페루 해류',32,'#1D5A96')];return o;},
+ (o,t,p)=>{o.g.forEach(f=>f.set(1,t,1,24));const a=p(1);o.r.forEach(f=>f.set(a,t));o.b.forEach(f=>f.set(a,t));[...o.l1,...o.l2].forEach(l=>op(l,a));});
+
+/* ─── s22 ─── */
+scn('s22',5,q=>{const sv=q('#s22-sv'),o={w:[]};clearEl(sv);const d=svgEl('defs',{},sv);grad(d,'s22-w',[[0,'#7CC3E6'],[.25,'#3B86BD'],[1,'#0E2F63']]);svgEl('rect',{width:680,height:730,rx:22,fill:'#E7F3FA'},sv);
+  svgEl('path',{d:'M40 250 L160 130 H640 L560 250Z',fill:'#A8DAF0'},sv);svgEl('path',{d:'M40 250 H560 V700 H40Z',fill:'url(#s22-w)'},sv);svgEl('path',{d:'M560 250 L640 130 V590 L560 700Z',fill:'#123A72'},sv);svgEl('path',{d:'M470 250 L520 176 L640 130 L560 250Z',fill:'#fff',stroke:'#BFDCEA','stroke-width':3},sv);svgEl('path',{d:'M470 250 H560 V276 L500 270Z',fill:'#E6F4FB'},sv);
+  o.w=[0,1,2].map(()=>arrow(svgEl('g',{},sv),0,0,86,0,K.wd,10));lb(sv,120,56,'바람',34,KT.wd,{h:'#E7F3FA'});o.s=flow(sv,[[170,222],[240,160],[360,152],[440,172],[400,222],[280,234],[190,226]],K.sf,14);o.d=flow(sv,[[486,300],[492,420],[470,560],[380,628],[220,636],[100,630]],K.dp,20);lb(sv,300,204,'표층 순환',34,KT.sf);lb(sv,280,580,'심층 순환',36,KT.dp);lb(sv,410,340,'침강',32,KT.dp);return o;},
+ (o,t)=>{o.w.forEach((g,i)=>g.parentNode.setAttribute('transform',`translate(${f1(190+(i*130+t*90)%390)} 60)`));o.s.set(1,t,1,110);o.d.set(1,t,1,16);});
+
+/* ─── s23 ─── */
+const CB={d1:[[-6,69],[-24,65],[-38,59],[-48,53],[-50,46],[-62,39],[-68,31],[-56,21],[-42,10],[-31,1],[-29,-9],[-36,-21],[-46,-34],[-47,-45],[-38,-54]],d2:[[-38,-54],[-20,-59],[10,-61],[45,-60],[85,-58],[125,-57],[160,-55],[186,-49],[197,-38],[198,-24],[191,-9],[181,5],[174,16],[172,25]],d3:[[28,-60],[46,-52],[56,-40],[61,-28],[66,-18],[70,-9]],
+  s1:[[172,25],[174,36],[186,44],[202,42],[210,30],[203,18],[188,12],[165,9],[146,5],[130,-1],[118,-8],[104,-12],[84,-15],[64,-21],[48,-30],[34,-37],[18,-39],[5,-33],[-8,-20],[-22,-6],[-38,6],[-56,15],[-74,22],[-79,28],[-71,36],[-54,42],[-36,50],[-20,57],[-8,64],[-4,69]],s2:[[70,-9],[76,-3],[85,-5],[86,-14]]};
+scn('s23',7,q=>{const sv=q('#s23-sv');clearEl(sv);const d=svgEl('defs',{},sv),m=wmap(sv,d,'s23-c',{x:0,y:0,w:1680,h:566,lon0:-105,lon1:255,lat0:-84,lat1:82}),o={};
+  o.pw=[[-42,-71],[188,-73],[-14,67]].map(a=>svgEl('circle',{cx:f1(m.X(a[0])),cy:f1(m.Y(a[1])),r:40,fill:'#fff','fill-opacity':.55,stroke:K.dp,'stroke-width':4,'stroke-dasharray':'9 8'},m.g));
+  o.d1=flow(m.g,m.P(CB.d1),K.dp,14,{edgeo:.8});o.d2=flow(m.g,m.P(CB.d2),K.dp,14,{edgeo:.8});o.d3=flow(m.g,m.P(CB.d3),K.dp,12,{edgeo:.8});o.w1=flow(m.g,m.P([[-40,-74],[-46,-67],[-34,-62],[-20,-60]]),K.dp,10);o.w2=flow(m.g,m.P([[190,-76],[196,-68],[182,-62],[172,-56]]),K.dp,10);
+  o.s1=flow(m.g,m.P(CB.s1),K.sf,14,{edgeo:.8});o.s2=flow(m.g,m.P(CB.s2),K.sf,12,{edgeo:.8});
+  lb(m.g,m.X(12),m.Y(72),'침강 해역: 그린란드 주변(노르웨이해, 래브라도해)',30,'#1d1d1f',{a:'start'});lb(m.g,m.X(-54),m.Y(-76),'침강 해역(웨델해)',30,'#1d1d1f',{a:'end'});lb(m.g,m.X(176),m.Y(-77),'침강 해역(로스해)',30,'#1d1d1f',{a:'end'});
+  o.l1=lb(m.g,m.X(-20),m.Y(28),'심층 순환',34,KT.dp,{a:'start'});o.l2=lb(m.g,m.X(222),m.Y(4),'표층 순환',34,KT.sf);o.l3=[lb(m.g,m.X(214),m.Y(-12),'상승',34,KT.dp,{cls:'ansg'}),lb(m.g,m.X(82),m.Y(-30),'상승',34,KT.dp,{cls:'ansg'})];o.y=svgEl('g',{},m.g);lb(o.y,m.X(108),m.Y(-48)+10,'한 바퀴 도는 데 약 1000~1500년',40,'#1d1d1f',{hw:12});return o;},
+ (o,t,p)=>{op(o.l1,p(1));o.d1.set(p(1),t,1,40);const a=p(2);o.d2.set(a,t,1,40);o.d3.set(seg(a,.3,1),t,1,40);o.w1.set(seg(a,.1,.6),t,1,40);o.w2.set(seg(a,.5,1),t,1,40);o.l3.forEach(l=>op(l,p(4)));o.s2.set(seg(p(5),.3,.6),t);o.s1.set(p(5),t,1,50);op(o.l2,p(5));op(o.y,p(7));},{ms:{1:2600,2:3400,5:4600}});
+
+/* ─── s24 ─── */
+scn('s24',5,q=>{const sv=q('#s24-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv),X=a=>90+a/90*880,Y=v=>330-(v-40)/300*290,ab=a=>{const x=Math.pow(Math.sin(a*D2R),2);return 310-240*x-78*(x*x-6/7*x+3/35);},em=a=>255-75*Math.pow(Math.sin(a*D2R),2);
+  const A=[],E=[];for(let a=0;a<=90;a+=2){A.push([X(a),Y(ab(a))]);E.push([X(a),Y(em(a))]);}let c=0;while(ab(c)>em(c))c+=.5;const nA=A.filter(p=>p[0]<=X(c)),nE=E.filter(p=>p[0]<=X(c)),bA=A.filter(p=>p[0]>=X(c)),bE=E.filter(p=>p[0]>=X(c));
+  o.p=svgEl('path',{d:lineD([...nA,...nE.reverse()])+'Z',fill:'#FFD9A0'},sv);o.m=svgEl('path',{d:lineD([...bA,...bE.reverse()])+'Z',fill:'#BFD4EE'},sv);svgEl('path',{d:lineD(A),fill:'none',stroke:'#E0A800','stroke-width':7},sv);svgEl('path',{d:lineD(E),fill:'none',stroke:'#6e6e73','stroke-width':7},sv);
+  svgEl('path',{d:'M90 44 V330 H976',fill:'none',stroke:'#3a3a3c','stroke-width':4},sv);txt(sv,90,28,'에너지양',{'font-size':28,'font-weight':800,'text-anchor':'middle',fill:'#3a3a3c'});svgEl('line',{x1:X(c),x2:X(c),y1:Y(ab(c)),y2:330,stroke:'#3a3a3c','stroke-width':3,'stroke-dasharray':'7 7'},sv);
+  [[0,'적도'],[c,'약 38°'],[60,'60°'],[90,'극']].forEach(a=>txt(sv,f1(X(a[0])),364,a[1],{'font-size':28,'font-weight':700,'text-anchor':'middle',fill:'#3a3a3c'}));
+  lb(sv,280,54,'흡수하는 태양 복사 에너지',30,KT.sn,{a:'start'});lb(sv,700,132,'방출하는 지구 복사 에너지',30,'#5c5c61');o.l1=lb(sv,210,112,'남음',36,'#A34A00',{h:'#FFD9A0',cls:'ansg'});o.l2=lb(sv,800,232,'부족',36,'#1D4C86',{h:'#BFD4EE',cls:'ansg'});
+  grad(d,'s24-w',[[0,'#8CCBEB'],[.35,'#3F8CC4'],[1,'#123C74']]);grad(d,'s24-h',[[0,'#FF9A3C',.9],[1,'#FF9A3C',0]],{x1:0,y1:0,x2:1,y2:0});svgEl('rect',{x:90,y:420,width:880,height:310,rx:14,fill:'url(#s24-w)'},sv);svgEl('rect',{x:90,y:420,width:620,height:62,fill:'url(#s24-h)'},sv);svgEl('path',{d:'M840 420 L862 392 L920 398 L970 384 V436 L900 440Z',fill:'#fff',stroke:'#BBD9E8','stroke-width':3},sv);
+  o.s=flow(sv,[[140,456],[400,452],[640,454],[800,462]],K.sf,20);o.k=flow(sv,[[868,490],[886,560],[866,630],[780,664]],K.dp,14);o.b=flow(sv,[[700,676],[460,684],[170,680]],K.dp,20);o.a=lb(sv,440,530,'표층 순환: 따뜻한 해수',34,KT.sf);o.c=lb(sv,430,632,'심층 순환: 차가운 해수',34,KT.dp,{cls:'ansg'});return o;},
+ (o,t,p)=>{op(o.p,.15+.85*p(1));op(o.l1,p(1));op(o.m,.15+.85*p(2));op(o.l2,p(2));o.s.set(p(3),t,1,60);op(o.a,p(3));o.k.set(seg(p(4),0,.4),t,1,30);o.b.set(seg(p(4),.4,1),t,1,30);op(o.c,p(4));},{ms:{3:1600,4:2200}});
+
+/* ─── s25 ─── */
+scn('s25',3,q=>{const sv=q('#s25-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv),m=wmap(sv,d,'s25-c',{x:0,y:0,w:1020,h:720,lon0:-96,lon1:14,lat0:14,lat1:74});[40,65].forEach(a=>{svgEl('line',{x1:0,x2:1020,y1:f1(m.Y(a)),y2:f1(m.Y(a)),stroke:'#6E98AE','stroke-width':2.5,'stroke-dasharray':'9 9'},m.g);lb(m.g,1004,f1(m.Y(a)-12),'약 '+a+'°N',28,'#3a3a3c',{a:'end',h:'#E8F5FB'});});
+  o.g=flow(m.g,m.P([[-84,23],[-79.5,27],[-76,33],[-66,38],[-50,42],[-36,48],[-24,55],[-15,61],[-6,65]]),K.sf,24);o.j=flow(m.g,m.P([[-28,52.6],[-18,52],[-11.5,51]]),K.sf,12);o.gl=lb(m.g,m.X(-52),m.Y(36.5),'멕시코 만류',36,KT.sf);
+  o.p=[[-21.9,64.1,'레이캬비크','0 ℃',-24,-30],[-74,40.7,'뉴욕','−2 ℃',-16,-26]].map((a,i)=>{const by=i?-190:22;const x=m.X(a[0]),y=m.Y(a[1]);svgEl('circle',{cx:f1(x),cy:f1(y),r:13,fill:'#1d1d1f',stroke:'#fff','stroke-width':4},m.g);lb(m.g,f1(x+a[4]),f1(y+a[5]),a[2],36,'#1d1d1f',{a:'end'});const g=svgEl('g',{},m.g);svgEl('rect',{x:f1(Math.max(8,x-262)),y:f1(y+by),width:270,height:104,rx:16,fill:'#fff',stroke:'#c7c7cc','stroke-width':3},g);txt(g,f1(Math.max(143,x-127)),f1(y+by+34),'1월 평균 기온',{'font-size':28,'font-weight':600,'text-anchor':'middle',fill:'#5c5c61'});txt(g,f1(Math.max(143,x-127)),f1(y+by+86),'약 '+a[3],{'font-size':46,'font-weight':800,'text-anchor':'middle',fill:KT.tp});return g;});return o;},
+ (o,t,p)=>{o.p.forEach(g=>op(g,p(1)));const a=p(2);o.g.set(a,t,1,80);o.j.set(seg(a,.75,1),t);op(o.gl,a);},{ms:{2:2600}});
+
+/* ─── s26 ─── */
+scn('s26',3,q=>{const sv=q('#s26-sv'),o={};clearEl(sv);const X=v=>90+(14.5-v)/14.5*1040,Y=v=>40+(-28-v)/22*310;svgEl('rect',{x:90,y:40,width:1040,height:310,fill:'#fafafc'},sv);o.b=svgEl('rect',{x:f1(X(12.7)),y:40,width:f1(X(11.6)-X(12.7)),height:310,fill:'#DCE4F2'},sv);o.f=svgEl('rect',{x:f1(X(12.87)),y:40,width:f1(X(12.57)-X(12.87)),height:310,fill:K.fw},sv);
+  [-30,-40,-50].forEach(v=>{svgEl('line',{x1:90,x2:1130,y1:f1(Y(v)),y2:f1(Y(v)),stroke:'#d9d9de','stroke-width':2,'stroke-dasharray':v>-50?'5 8':'none'},sv);txt(sv,78,f1(Y(v)+9),'−'+(-v),{'font-size':26,'font-weight':600,'text-anchor':'end',fill:'#3a3a3c'});});
+  [14,12,10,8,6,4,2,0].forEach(v=>txt(sv,f1(X(v)),384,String(v),{'font-size':26,'font-weight':600,'text-anchor':'middle',fill:'#3a3a3c'}));txt(sv,1059,384,'(천 년 전)',{'font-size':26,'font-weight':700,'text-anchor':'middle',fill:'#3a3a3c'});txt(sv,78,26,'기온(℃)',{'font-size':28,'font-weight':800,'text-anchor':'middle',fill:KT.tp});
+  svgEl('path',{d:'M90 40 V350 H1130',fill:'none',stroke:'#3a3a3c','stroke-width':3.5},sv);svgEl('path',{d:lineD(GRN.map(p=>[X(p[0]),Y(p[1])])),fill:'none',stroke:K.tp,'stroke-width':5.5,'stroke-linejoin':'round'},sv);
+  o.l=svgEl('g',{},sv);lb(o.l,f1(X(12.4)),82,'담수 유입',32,KT.fw,{a:'start'});lb(o.l,f1(X(11.4)),318,'빙하기',34,'#2A4C86',{a:'start'});return o;},
+ (o,t,p)=>{op(o.b,p(1));op(o.f,p(1));op(o.l,p(1));});
+
+/* ─── s27 ─── */
+scn('s27',9,q=>{const sv=q('#s27-sv'),o={f:[]};clearEl(sv);const d=svgEl('defs',{},sv);o.n=natl(sv,d,'s27-c',{x:0,y:0,w:840,h:740,lon0:-104,lon1:12,lat0:6,lat1:76});const g=o.n.m.g,P=o.n.m.P;
+  o.cd=svgEl('path',{d:smoothD(P([[-50,76],[-52,58],[-40,50],[-16,48],[12,50],[20,80],[-20,84]]),true),fill:'#FFFFFF','fill-opacity':.62},g);
+  o.ic=svgEl('g',{},g);svgEl('path',{d:smoothD(P([[-110,72],[-110,52],[-98,47],[-84,47],[-72,49],[-64,54],[-66,60],[-76,64],[-84,72]]),true),fill:'#fff',stroke:'#9CC9E0','stroke-width':5},o.ic);lb(g,f1(o.n.m.X(-88)),f1(o.n.m.Y(57)),'빙하',36,KT.fw);
+  o.fw=[flow(g,P([[-68,50],[-60,48],[-50,47],[-40,49]]),K.fw,18),flow(g,P([[-66,61],[-56,60],[-46,56],[-36,54]]),K.fw,18)];o.l=lb(g,f1(o.n.m.X(-40)),f1(o.n.m.Y(44.6)),'담수',36,KT.fw);o.a=lb(g,f1(o.n.m.X(-22)),f1(o.n.m.Y(72)),'한랭',44,'#1D4C86');o.s=lb(g,f1(o.n.m.X(-36)),f1(o.n.m.Y(24)),'표층 순환',32,KT.sf);o.t=lb(g,f1(o.n.m.X(-70)),f1(o.n.m.Y(12)),'심층 순환',32,KT.dp);svgEl('path',{d:`M${f1(o.n.m.X(-58))} ${f1(o.n.m.Y(13))} L${f1(o.n.m.X(-50.5))} ${f1(o.n.m.Y(14.5))}`,stroke:KT.dp,'stroke-width':4},g);return o;},
+ (o,t,p)=>{o.n.set(1-p(8),1-p(7),t);const f=p(1);o.fw.forEach(a=>a.set(f,t,1,60));op(o.l,f);op(o.cd,p(9));op(o.a,p(9));},{ms:{1:1600,7:1800,8:1800}});
+
+/* ─── s28 ─── */
+scn('s28',10,q=>{const a=q('#s28-a'),b=q('#s28-b'),o={r:[],u:[]};clearEl(a);clearEl(b);const d=svgEl('defs',{},a),e=svgEl('defs',{},b);grad(d,'s28-s',[[0,'#CFE6F5'],[1,'#EEF7FC']]);
+  svgEl('rect',{width:820,height:270,fill:'url(#s28-s)'},a);svgEl('rect',{y:190,width:820,height:80,fill:'#6E8F5E'},a);svgEl('path',{d:'M430 190 H820 V270 H400Z',fill:'#2F86BD'},a);o.i=svgEl('path',{fill:'#fff',stroke:'#A8D3E8','stroke-width':4},a);svgEl('circle',{cx:90,cy:56,r:34,fill:'#FFC400'},a);for(let i=0;i<3;i++){o.r.push(rayMake(a,'#F0B400',7));o.u.push(rayMake(a,'#F0B400',7));}lb(a,26,136,'태양 복사 에너지',30,KT.sn,{h:'#DCECF7',a:'start'});o.l=lb(a,768,74,'반사',34,KT.sn,{h:'#DCECF7',cls:'ansg'});
+  grad(e,'s28-w',[[0,'#7FC0E6'],[1,'#143E77']]);svgEl('rect',{width:820,height:270,fill:'#E3F1F9'},b);svgEl('rect',{y:50,width:820,height:220,fill:'url(#s28-w)'},b);svgEl('path',{d:'M690 50 L704 26 L820 14 V66 L740 70Z',fill:'#fff',stroke:'#B6D7E8','stroke-width':3},b);o.wm=svgEl('rect',{x:0,y:50,width:560,height:44,fill:K.tp,'fill-opacity':.8},b);
+  o.s=flow(b,[[60,86],[300,84],[560,90]],K.sf,20);o.d=flow(b,[[628,96],[650,160],[606,202],[480,214],[80,214]],K.dp,20);lb(b,300,140,'표층 순환',32,KT.sf);lb(b,300,186,'심층 순환',32,KT.dp);return o;},
+ (o,t,p)=>{const i=p(1),x=lerp(560,110,i);o.i.setAttribute('d',`M${f1(x)} 192 Q${f1(x+60)} ${f1(168-30*i)} ${f1(x+200)} ${f1(160-34*i)} T820 ${f1(150-40*i)} V200 H${f1(x)}Z`);const r=p(3);
+  o.r.forEach((a,k)=>{const xx=390+k*110;raySet(a,xx-110,20,xx,150,26,6,-t*1.2);const hit=xx>x+40;raySet(o.u[k],xx+14,140,xx+110,14,26,6,-t*1.2);op(o.u[k],hit?.25+.75*r:.12);});op(o.l,r);
+  const s=.25+.75*p(8);o.s.set(1,t,s,20+60*s);o.d.set(1,t,s,12+36*s);op(o.wm,.15+.75*p(9));});
+
+/* ─── s29 ─── */
+scn('s29',4,q=>{const o={};['a','b'].forEach(k=>{const sv=q('#s29-'+k);clearEl(sv);o[k]=natl(sv,svgEl('defs',{},sv),'s29-c'+k,{x:0,y:0,w:820,h:440,lon0:-122,lon1:34,lat0:4,lat1:76,s:.85});const m=o[k].m,X=l=>f1(m.X(l)),Y=l=>f1(m.Y(l));lb(m.g,X(6),Y(28),'표층 순환',30,KT.sf);lb(m.g,X(-62),Y(8),'심층 순환',30,KT.dp,{a:'end'});if(k==='b'){o.cd=svgEl('ellipse',{cx:X(-14),cy:Y(66),rx:210,ry:84,fill:'#fff','fill-opacity':.55},m.g);m.g.insertBefore(o.cd,m.g.children[8]||null);o.f=lb(m.g,X(-34),Y(70),'담수',32,KT.fw);}});return o;},
+ (o,t,p)=>{o.a.set(1,1,t);const w=1-p(3);o.b.set(w,w,t);op(o.f,p(2));op(o.cd,p(4));},{ms:{3:2000}});
+
+/* ─── s30 ─── */
+function s30build(q){const sv=q('#s30-sv'),o={b:[]};clearEl(sv);const d=svgEl('defs',{},sv);o.n=natl(sv,d,'s30-c',{x:0,y:0,w:900,h:600,lon0:-106,lon1:26,lat0:4,lat1:76,r:0});const m=o.n.m;o.cd=svgEl('ellipse',{cx:f1(m.X(-12)),cy:f1(m.Y(64)),rx:230,ry:116,fill:'#fff','fill-opacity':.6},m.g);o.fw=[flow(m.g,m.P([[-68,50],[-58,48],[-48,48],[-38,50]]),K.fw,20),flow(m.g,m.P([[-52,72],[-46,64],[-40,58]]),K.fw,20)];lb(m.g,f1(m.X(-9)),f1(m.Y(24)),'표층 순환',32,KT.sf);lb(m.g,f1(m.X(-58)),f1(m.Y(9)),'심층 순환',32,KT.dp,{a:'end'});
+  [['표층 염분',K.sl,KT.sl],['표층 밀도',K.dn,KT.dn],['심층 순환의 세기',K.dp,KT.dp],['표층 순환의 세기',K.sf,KT.sf],['북대서양 주변의 기온',K.tp,KT.tp]].forEach((a,i)=>{const y=28+i*114;txt(sv,950,y+28,a[0],{'font-size':34,'font-weight':800,fill:a[2]});const v=txt(sv,1636,y+28,'',{'font-size':34,'font-weight':700,'text-anchor':'end',fill:'#1d1d1f'});svgEl('rect',{x:950,y:y+44,width:686,height:32,rx:10,fill:'#e2e2e7'},sv);const r=svgEl('rect',{x:950,y:y+44,height:32,rx:10,fill:a[1]},sv);o.b.push({r,v});});return o;}
+function s30draw(o,u,t){const S=35-1.5*u,r=rho(3,S),r0=rho(3,35),r1=rho(3,33.5),k=(r-r1)/(r0-r1),dp=k,sf=.12+.88*k;o.n.set(sf,dp,t);o.fw.forEach(f=>{f.set(u>.01?1:0,t,.25+.9*u,60);});op(o.cd,1-k);
+  [[.25+.75*k,S.toFixed(1)+' psu'],[.25+.75*k,r.toFixed(4)+' g/cm³'],[.03+.97*k,k>.85?'강함':k>.45?'약해짐':k>.05?'매우 약함':'멈춤'],[.12+.88*k,k>.85?'강함':k>.45?'약해짐':'매우 약함'],[.2+.8*k,k>.85?'온난함':k>.45?'낮아짐':'한랭함']].forEach((a,i)=>{o.b[i].r.setAttribute('width',f1(686*a[0]));o.b[i].v.textContent=a[1];});}
+s30draw(s30build(s=>document.querySelector(s)),.5,1);
+Deck.scene('s30',{enter(c){iaIsolate(c);const o=s30build(s=>c.$(s)),r=c.$('#s30-f');if(STILL())r.value=50;let u=+r.value/100;const rd=()=>{const v=+r.value;c.$('#s30-v').textContent=v===0?'없음':v<35?'적음':v<70?'많음':'매우 많음';};r.addEventListener('input',rd);c.$('#s30-rs').addEventListener('click',()=>setRange(r,0));rd();s30draw(o,u,1);if(!STILL())c.loop(t=>{u+=(+r.value/100-u)*.12;s30draw(o,u,t);});}});
+
+Deck.start();
+</script>
+</body>
+</html>
