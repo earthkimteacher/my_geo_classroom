@@ -145,6 +145,8 @@ html.print .scq .sc-q{outline:2px solid #c7c7cc}
 .scq .sc-div{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;color:var(--t2)} .scq .sc-div::after{content:'';flex:1;height:2px;background:var(--hl)}
 .scq .bl{display:inline-block;min-width:4em;text-align:center;border-bottom:4px solid #c7c7cc;line-height:1.25} .scq .bl .a{display:inline-block;font-weight:800;color:#d70015}
 html.noans .ansg{visibility:hidden!important}
+/* 유도 식 속에 되풀이되는 빈칸 답: 학생용에서는 밑줄만 남김 */
+html.noans .katex .hid{border-bottom:3px solid #8e8e93;display:inline-block;min-width:1.3em} html.noans .katex .hid,html.noans .katex .hid *,html.noans .katex .hid0,html.noans .katex .hid0 *{color:transparent!important}
 html.noans .scq .ring,html.noans .scq .bl .a{visibility:hidden!important} html.noans .scq .sc-q.done .opt{color:inherit!important;font-weight:inherit!important}
 /* 글자 둘레 흰 띠는 학생용 인쇄에서 뺀다(pdf.js에서 덩어리로 그려짐) */
 html.print text[paint-order="stroke"]{stroke:none}
@@ -204,15 +206,16 @@ html.print .vo.past{filter:none}
 .scrim.r{right:0;top:0;bottom:0;width:980px;background:linear-gradient(270deg,rgba(3,7,18,.84) 0,rgba(3,7,18,.6) 50%,rgba(3,7,18,0) 100%)}
 html.print .scrim{display:none}
 html.print .slide .vo{color:#1d1d1f!important;text-shadow:none!important}
+.vo .katex [style*="color:transparent"]{text-shadow:none!important}
 html.print .slide .vo .sm{color:#48484a!important}
 /* 확인 문제(교과서 75쪽) */
 .qx .stem{position:absolute;left:120px;right:120px;top:226px;font-size:36px;font-weight:600;line-height:1.45;letter-spacing:-.025em}
 .qx .bos{position:absolute;z-index:3;display:flex;flex-direction:column;gap:14px}
-.qx .bo{height:160px;border-radius:18px;background:#f5f5f7;padding:14px 26px;box-sizing:border-box}
+.qx .bo{height:174px;border-radius:18px;background:#f5f5f7;padding:12px 26px;box-sizing:border-box}
 .qx .b1{display:flex;align-items:center;gap:16px;font-size:36px;font-weight:700;line-height:1.3;letter-spacing:-.025em}
 .qx .b1>i{font-style:normal;color:var(--act);font-weight:800} .qx .b1>em{margin-left:auto;font-style:normal;font-size:40px;font-weight:800;line-height:1} .qx .b1>em.ok{color:#0066cc} .qx .b1>em.no{color:#d70015}
-.qx .b2{font-size:30px;font-weight:500;line-height:1.35;color:#3a3a3c;margin:6px 0 0 46px;letter-spacing:-.02em}
-.qx .chs{position:absolute;left:120px;top:890px;width:1680px;height:84px;display:flex!important;justify-content:space-between;align-items:center;background:none!important;padding:0 40px!important;font-size:38px!important;font-weight:700;z-index:3;box-sizing:border-box}
+.qx .b2{font-size:36px;font-weight:500;line-height:1.32;color:#3a3a3c;margin:4px 0 0 46px;letter-spacing:-.03em}
+.qx .chs{position:absolute;left:120px;top:906px;width:1680px;height:80px;display:flex!important;justify-content:space-between;align-items:center;background:none!important;padding:0 40px!important;font-size:38px!important;font-weight:700;z-index:3;box-sizing:border-box}
 html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print .qx .bo{outline:2px solid #c7c7cc}
 
 </style>
@@ -244,7 +247,7 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   #s02 .kk{position:absolute;top:760px;width:400px;z-index:4;display:grid;grid-template-columns:46px 1fr;column-gap:12px}
   #s02 .no{width:46px;height:46px;border-radius:50%;background:#2997ff;color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
   #s02 .nm{font-size:38px;font-weight:800;line-height:46px;letter-spacing:-.045em;color:#fff;white-space:nowrap}
-  #s02 .rg{grid-column:2;font-size:32px;font-weight:600;color:#d5def2;line-height:1.45;letter-spacing:-.025em;margin-top:14px;white-space:nowrap}
+  #s02 .rg{grid-column:2;font-size:36px;font-weight:600;color:#d5def2;line-height:1.4;letter-spacing:-.04em;margin-top:14px;white-space:nowrap}
   #s02 .chev{position:absolute;top:760px;width:30px;text-align:center;font-size:54px;line-height:42px;font-weight:300;color:#8fa3d6;z-index:4}
   html.print #s02 .nm{color:#1d1d1f} html.print #s02 .rg{color:#48484a}
   </style>
@@ -330,7 +333,7 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <svg class="xov" id="s05-ov" viewBox="0 0 1920 1080"></svg>
   <div class="xerr"><span>입체 그림을 불러오지 못했습니다.<br>사이트(earth.esbest.net)에서 열면 보입니다.</span></div>
   <div class="hd" data-in><div class="eb"><b>1</b>연주시차</div><h2>시차의 크기</h2></div>
-  <div class="vo" style="left:120px;top:206px" data-in="250">두 자리에서 물체를 바라본 두 방향 사이의 각으로 <b class="c-px">시차의 크기</b>를 나타낸다.</div>
+  <div class="vo" style="left:120px;top:206px" data-in="1300">두 자리에서 물체를 바라본 두 방향 사이의 각으로 <b class="c-px">시차의 크기</b>를 나타낸다.</div>
   <div class="vo" style="left:120px;top:756px" data-step="1">물체가 가까울수록 시차가 <span class="bk"><span class="n">1</span><span class="a" data-step="1">크다</span></span>.</div>
   <div class="vo" style="left:940px;top:756px" data-step="2">보는 두 자리의 간격을 넓히면 시차가 커진다.</div>
   <div class="vo" style="left:120px;top:822px" data-step="3">따라서 멀리 있는 물체의 시차를 재려면 보는 두 자리가 서로 <span class="bk"><span class="n">2</span><span class="a" data-step="3">멀리 떨어져</span></span> 있어야 한다.</div>
@@ -472,9 +475,9 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <div class="vo rw" id="s12-r1" style="top:404px;height:80px" data-step="2"><span class="l tx" data-tex="\htmlClass{q1 c-px}{p''}:\htmlClass{q2 c-sn}{1\,\mathrm{AU}}">p″ : 1 AU</span><span class="e">=</span><span class="r"><span class="tx" data-tex="\htmlClass{q3 c-px}{360^\circ}:">360° :</span><span class="bk" style="margin-left:52px"><span class="n">1</span><span class="a" data-step="2"><span class="tx" data-tex="2\pi d">2πd</span></span></span></span></div>
   <div class="vo ln" style="left:976px;top:512px;font-size:36px;line-height:50px" data-step="3">360°를 ″로 바꾸면</div>
   <div class="vo rw" id="s12-r2" style="top:562px;height:76px" data-step="3"><span class="l tx" data-tex="\htmlClass{c-px}{360^\circ}">360°</span><span class="e">=</span><span class="r"><span class="tx" data-tex="(">(</span><span class="bk"><span class="n">2</span><span class="a" data-step="3"><span class="tx" data-tex="360\times60\times60">360 × 60 × 60</span></span></span><span class="tx" data-tex=")''">)″</span></span></div>
-  <div class="vo rw" id="s12-r3" style="top:668px;height:76px" data-step="4" data-delay="1500"><span class="l tx" data-tex="\htmlClass{c-sn}{2\pi}\htmlClass{c-dm}{d}\times\htmlClass{c-px}{p}">2πd × p</span><span class="e">=</span><span class="r tx" data-tex="\htmlClass{c-px}{(360\times60\times60)}\times\htmlClass{c-sn}{1\,\mathrm{AU}}">(360 × 60 × 60) × 1 AU</span></div>
+  <div class="vo rw" id="s12-r3" style="top:668px;height:76px" data-step="4" data-delay="1500"><span class="l tx" data-tex="\htmlClass{hid}{\htmlClass{c-sn}{2\pi}\htmlClass{c-dm}{d}}\times\htmlClass{c-px}{p}">2πd × p</span><span class="e">=</span><span class="r tx" data-tex="\htmlClass{c-px}{(\htmlClass{hid}{360\times60\times60})}\times\htmlClass{c-sn}{1\,\mathrm{AU}}">(360 × 60 × 60) × 1 AU</span></div>
   <div class="vo ln" style="left:976px;top:746px;font-size:30px;line-height:44px" data-step="4">비례식에서 바깥쪽 두 항의 곱과 안쪽 두 항의 곱은 같다.</div>
-  <div class="vo rw fin" id="s12-r4" style="top:824px;height:148px" data-step="5"><span class="l tx" data-tex="\htmlClass{c-dm}{d}">d</span><span class="e">=</span><span class="r tx" data-tex="\dfrac{360\times60\times60}{2\pi}\times\dfrac{1}{\htmlClass{c-px}{p}}\ (\mathrm{AU})">(360 × 60 × 60 ÷ 2π) × (1 ÷ p) (AU)</span></div>
+  <div class="vo rw fin" id="s12-r4" style="top:824px;height:148px" data-step="5"><span class="l tx" data-tex="\htmlClass{c-dm}{d}">d</span><span class="e">=</span><span class="r tx" data-tex="\dfrac{\htmlClass{hid0}{360\times60\times60}}{2\pi}\times\dfrac{1}{\htmlClass{c-px}{p}}\ (\mathrm{AU})">(360 × 60 × 60 ÷ 2π) × (1 ÷ p) (AU)</span></div>
   <div class="fine">연주시차의 각은 크게 그림</div>
 </section>
 
@@ -530,7 +533,7 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 </section>
 
 <!-- ═══ s15 ═══ -->
-<section class="slide" id="s15" data-tile="black" data-title="연주시차와 거리의 관계" data-notes="가까운 별과 먼 별을 함께 보며 연주시차와 거리의 관계를 정리합니다. (처음) 지구가 도는 동안 별 A와 별 B를 함께 봅니다. 두 별의 거리의 비는 1 : 2.4입니다. 먼 별들 위에서 A는 크게, B는 작게 왔다 갔다 하는 것처럼 보입니다. (1단계) 지구가 1월의 자리(궤도의 끝)까지 가서 멈추고, 두 별의 연주시차를 분홍색 각으로 나타냅니다. A의 연주시차가 p, B의 연주시차가 p′입니다. ‘어느 쪽 각이 더 작나요?’라고 묻고 빈칸을 채웁니다. (2단계) 바로 위에서 내려다본 모습과 그래프가 나란히 놓입니다. 별이 1 pc, 2 pc, 4 pc로 멀어지는 동안 별 쪽의 각이 작아지고, 같은 높이에서 그래프의 점이 함께 움직입니다. 그래프의 세로 눈금과 왼쪽 그림의 별까지의 거리는 같은 길이로 맞추었습니다. 0.01″이면 100 pc인데, 이 그래프에 나타내려면 세로축이 지금보다 25배쯤 길어야 합니다. (3단계) 거리와 연주시차의 관계를 묻고 빈칸을 채우면 식이 나타납니다. 거리의 단위가 pc, 연주시차의 단위가 ″일 때만 성립하는 간단한 식입니다. (4단계) 태양 다음으로 가까운 별은 프록시마이고, 그래프 위에 점을 찍어 두었습니다. 1″보다 연주시차가 큰 별은 없습니다. 학생 질문 ‘왜 각이 딱 반이 아니라 조금 다르게 보이나요?’ → 그림에서는 별까지의 거리를 크게 줄여서 각이 커졌기 때문입니다. 실제로는 각이 아주 작아서 정확히 반비례합니다. 모식: 별까지의 거리는 크게 줄였습니다. 출처: 교과서 54쪽 그림 Ⅱ-7과 본문.">
+<section class="slide" id="s15" data-qr="s16" data-tile="black" data-title="연주시차와 거리의 관계" data-notes="가까운 별과 먼 별을 함께 보며 연주시차와 거리의 관계를 정리합니다. (처음) 지구가 도는 동안 별 A와 별 B를 함께 봅니다. 두 별의 거리의 비는 1 : 2.4입니다. 먼 별들 위에서 A는 크게, B는 작게 왔다 갔다 하는 것처럼 보입니다. (1단계) 지구가 1월의 자리(궤도의 끝)까지 가서 멈추고, 두 별의 연주시차를 분홍색 각으로 나타냅니다. A의 연주시차가 p, B의 연주시차가 p′입니다. ‘어느 쪽 각이 더 작나요?’라고 묻고 빈칸을 채웁니다. (2단계) 바로 위에서 내려다본 모습과 그래프가 나란히 놓입니다. 별이 1 pc, 2 pc, 4 pc로 멀어지는 동안 별 쪽의 각이 작아지고, 같은 높이에서 그래프의 점이 함께 움직입니다. 그래프의 세로 눈금과 왼쪽 그림의 별까지의 거리는 같은 길이로 맞추었습니다. 0.01″이면 100 pc인데, 이 그래프에 나타내려면 세로축이 지금보다 25배쯤 길어야 합니다. (3단계) 거리와 연주시차의 관계를 묻고 빈칸을 채우면 식이 나타납니다. 거리의 단위가 pc, 연주시차의 단위가 ″일 때만 성립하는 간단한 식입니다. (4단계) 태양 다음으로 가까운 별은 프록시마이고, 그래프 위에 점을 찍어 두었습니다. 1″보다 연주시차가 큰 별은 없습니다. 학생 질문 ‘왜 각이 딱 반이 아니라 조금 다르게 보이나요?’ → 그림에서는 별까지의 거리를 크게 줄여서 각이 커졌기 때문입니다. 실제로는 각이 아주 작아서 정확히 반비례합니다. 모식: 별까지의 거리는 크게 줄였습니다. 출처: 교과서 54쪽 그림 Ⅱ-7과 본문.">
   <style>
   #s15 .xbg{background:radial-gradient(ellipse 1500px 900px at 66% 44%,#121d40 0,#070d20 56%,#02040b 100%)}
   #s15 .vo{left:120px;font-size:38px;line-height:1.42;white-space:nowrap}
@@ -786,7 +789,7 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
     #s26 .vo{font-size:38px;line-height:1.42}
     #s26 .vo .t{display:inline-block;font-size:48px;font-weight:800;line-height:1.3;margin-right:26px}
     #s26 .t+.tx{font-size:46px}
-    #s26 .b3{font-size:35px;line-height:1.42}
+    #s26 .b3{font-size:36px;line-height:1.4}
     #s26 .b3 .e{display:block;font-size:38px;line-height:1.3;margin-top:6px}
     html.print #s26 .xbg{background:#fff}
   </style>
@@ -814,7 +817,7 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
     #s27 .bk{min-width:3em;text-align:center;margin-left:58px} #s27 .bk.s{min-width:1.7em;margin-right:12px}
     #s27 .bk .a .tx{color:inherit}
     #s27 .scrim.b{height:600px}
-    html.print #s27 .xbg{background:#fff}
+    html.print #s27 .xbg{background:#fff} html.noans #s27 .hid5{color:transparent!important;border-bottom:3px solid #8e8e93;padding:0 12px}
   </style>
   <div class="scene xbg"></div>
   <div class="xv" id="s27-v"><img class="xps" src="img/II.02/s27_입체.jpg" loading="lazy" alt=""></div>
@@ -824,15 +827,15 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <div class="hd" data-in><div class="eb"><b>2</b>거리지수</div><h2>거리지수의 식</h2></div>
   <div class="vo" style="left:120px;top:204px" data-in="250">같은 별을 거리가 10 pc인 곳과 <span class="tx" data-tex="\htmlClass{c-dm}{d}">d</span>(pc)인 곳에 놓고 비교한다.</div>
   <div class="vo rw" style="top:530px" data-step="1"><span>별의 밝기는 거리의 제곱에 반비례한다.</span><span class="eq"><span class="tx" data-tex="\dfrac{l_{10}}{l}=">l₁₀/l =</span><span class="bk"><span class="n">1</span><span class="a" data-step="1"><span class="tx" data-tex="\left(\dfrac{d}{10}\right)^2">(d/10)²</span></span></span></span></div>
-  <div class="vo rw" style="top:643px" data-step="2"><span>두 밝기를 포그슨 공식에 넣는다.</span><span class="eq"><span class="tx" data-tex="\htmlClass{c-ap}{m}-\htmlClass{c-ab}{M}=2.5\log\dfrac{l_{10}}{l}=2.5\log\left(\dfrac{\htmlClass{c-dm}{d}}{10}\right)^2">m − M = 2.5 log(l₁₀/l) = 2.5 log(d/10)²</span></span></div>
+  <div class="vo rw" style="top:643px" data-step="2"><span>두 밝기를 포그슨 공식에 넣는다.</span><span class="eq"><span class="tx" data-tex="\htmlClass{c-ap}{m}-\htmlClass{c-ab}{M}=2.5\log\dfrac{l_{10}}{l}=2.5\log\htmlClass{hid}{\left(\dfrac{\htmlClass{c-dm}{d}}{10}\right)^2}">m − M = 2.5 log(l₁₀/l) = 2.5 log(d/10)²</span></span></div>
   <div class="vo rw" style="top:745px" data-step="3"><span>제곱한 수의 로그는 2배가 된다.</span><span class="eq"><span class="tx" data-tex="\htmlClass{c-ap}{m}-\htmlClass{c-ab}{M}=">m − M =</span><span class="bk s"><span class="n">2</span><span class="a" data-step="3">5</span></span><span class="tx" data-tex="\log\dfrac{\htmlClass{c-dm}{d}}{10}">log(d/10)</span></span></div>
-  <div class="vo rw fin" style="top:832px" data-step="4"><span>나눈 수의 로그는 빼진다.</span><span class="eq"><span class="tx" data-tex="\htmlClass{c-ap}{m}-\htmlClass{c-ab}{M}=5\,(\log\htmlClass{c-dm}{d}-\log 10)=5\log\htmlClass{c-dm}{d}-5">m − M = 5(log d − log 10) = 5 log d − 5</span></span></div>
-  <div class="vo" style="left:120px;top:920px" data-step="5">거리가 10배가 될 때마다 거리지수는 5씩 커진다.</div>
+  <div class="vo rw fin" style="top:832px" data-step="4"><span>나눈 수의 로그는 빼진다.</span><span class="eq"><span class="tx" data-tex="\htmlClass{c-ap}{m}-\htmlClass{c-ab}{M}=\htmlClass{hid}{5}\,(\log\htmlClass{c-dm}{d}-\log 10)=\htmlClass{hid}{5}\log\htmlClass{c-dm}{d}-\htmlClass{hid}{5}">m − M = 5(log d − log 10) = 5 log d − 5</span></span></div>
+  <div class="vo" style="left:120px;top:920px" data-step="5">거리가 10배가 될 때마다 거리지수는 <span class="hid5">5</span>씩 커진다.</div>
   <div class="fine">원의 크기는 밝기 · 마지막 단계의 줄자는 한 칸마다 거리가 10배</div>
 </section>
 
 <!-- ═══ s28 ═══ -->
-<section class="slide" id="s28" data-tile="black" data-title="북극성까지의 거리" data-notes="교과서 물음을 앞 장의 식으로 풉니다. [처음] 지구에서 본 북쪽 하늘입니다(작은곰자리와 북극성). 북극성의 겉보기 등급은 2.1, 절대 등급은 −3.7입니다. ▶ [1] 거리지수 m − M = 5.8. 0보다 크므로 10 pc보다 먼 별입니다. ▶ [2] 5.8 = 5 log d − 5에서 5를 옮기고 5로 나누면 log d = 2.16입니다. ▶ [3] 로그의 뜻으로 되돌리면 d = 10의 2.16제곱입니다. 지구에서 북극성 쪽으로 난 길에 10, 100, 1000 pc의 문이 있고 문 하나를 지날 때마다 거리가 10배입니다. 북극성은 100과 1000 사이, 100에 가까운 곳에 있습니다. ▶ [4] 10 pc와 100 pc의 문을 지나 북극성에 도착합니다. 약 145 pc입니다. ▶ [5] 이 별의 연주시차 1 ÷ 145는 약 0.007″로 지상 망원경의 한계인 0.01″(100 pc)보다 작습니다. 연주시차를 재기 어려운 별도 두 등급을 알면 거리를 구할 수 있습니다. ‖ 학생 질문 ‘절대 등급은 어떻게 알아요?’ → 뒤에서 배우는 방법으로 알아냅니다. ‖ 교사 참고: 인공위성으로 잰 연주시차로 구한 북극성까지의 거리는 약 133 pc로, 교과서의 등급으로 구한 값과 조금 다릅니다. ‖ 모식: 길의 눈금은 한 칸마다 10배이고, 지구와 별의 크기는 실제와 다릅니다. ‖ 출처: 교과서 55쪽 물음.">
+<section class="slide" id="s28" data-qr="s29" data-tile="black" data-title="북극성까지의 거리" data-notes="교과서 물음을 앞 장의 식으로 풉니다. [처음] 지구에서 본 북쪽 하늘입니다(작은곰자리와 북극성). 북극성의 겉보기 등급은 2.1, 절대 등급은 −3.7입니다. ▶ [1] 거리지수 m − M = 5.8. 0보다 크므로 10 pc보다 먼 별입니다. ▶ [2] 5.8 = 5 log d − 5에서 5를 옮기고 5로 나누면 log d = 2.16입니다. ▶ [3] 로그의 뜻으로 되돌리면 d = 10의 2.16제곱입니다. 지구에서 북극성 쪽으로 난 길에 10, 100, 1000 pc의 문이 있고 문 하나를 지날 때마다 거리가 10배입니다. 북극성은 100과 1000 사이, 100에 가까운 곳에 있습니다. ▶ [4] 10 pc와 100 pc의 문을 지나 북극성에 도착합니다. 약 145 pc입니다. ▶ [5] 이 별의 연주시차 1 ÷ 145는 약 0.007″로 지상 망원경의 한계인 0.01″(100 pc)보다 작습니다. 연주시차를 재기 어려운 별도 두 등급을 알면 거리를 구할 수 있습니다. ‖ 학생 질문 ‘절대 등급은 어떻게 알아요?’ → 뒤에서 배우는 방법으로 알아냅니다. ‖ 교사 참고: 인공위성으로 잰 연주시차로 구한 북극성까지의 거리는 약 133 pc로, 교과서의 등급으로 구한 값과 조금 다릅니다. ‖ 모식: 길의 눈금은 한 칸마다 10배이고, 지구와 별의 크기는 실제와 다릅니다. ‖ 출처: 교과서 55쪽 물음.">
   <style>
     #s28 .vo{font-size:36px;line-height:1.42}
     #s28 .q0{font-size:42px}
@@ -943,33 +946,33 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 <!-- ═══ s33 ═══ -->
 <section class="slide" id="s33" data-tile="light" data-title="해 보기 – 별 A와 별 B까지의 거리" data-notes="교과서 56쪽 해 보기 ‘별의 거리를 측정하는 방법 비교하기’의 1번입니다. 그림 (가)와 (나)는 교과서 그림 그대로입니다. 먼저 학생이 스스로 구해 보게 하고 누르면 풀이가 하나씩 나옵니다. (1단계) 그림 (가)의 A와 A′은 6개월 간격으로 본 별 A의 자리입니다. 두 자리 사이의 각 1″가 시차이고, 연주시차는 그 절반인 0.5″입니다. 1″를 그대로 연주시차로 쓰는 실수가 많습니다. (2단계) d = 1 ÷ 0.5 = 2 pc. (3단계) 그림 (나)에서 별 B가 주계열과 만나는 곳의 세로축을 읽으면 절대 등급은 0입니다. 겉보기 등급은 +5이므로 거리지수는 5입니다. (4단계) 5 = 5 log d − 5에서 log d = 2이므로 d는 100 pc입니다. 거리지수가 5이면 10 pc보다 10배 먼 곳이라는 앞의 규칙으로도 바로 알 수 있습니다. 주의: 별의 이름 B와 가로축의 분광형 B0은 같은 글자이지만 뜻이 다릅니다. 답: 2 pc, 100 pc(교과서 56쪽).">
   <style>
-  #s33 .stem{position:absolute;left:120px;right:120px;top:226px;font-size:34px;font-weight:600;line-height:1.42;letter-spacing:-.03em}
-  #s33 .fig{position:absolute;top:346px;height:400px}
+  #s33 .stem{position:absolute;left:120px;right:120px;top:222px;font-size:36px;font-weight:600;line-height:1.4;letter-spacing:-.03em}
+  #s33 .fig{position:absolute;top:388px;height:400px}
   #s33 .fig img{display:block;height:400px;border-radius:14px}
   #s33 .fig svg{position:absolute;left:0;top:0;pointer-events:none}
-  #s33 .cp{position:absolute;top:346px;font-size:32px;font-weight:800;color:#1d1d1f}
+  #s33 .cp{position:absolute;top:388px;font-size:32px;font-weight:800;color:#1d1d1f}
   #s33 .rd{position:absolute;font-size:30px;font-weight:700;line-height:1.2;color:#48484a;white-space:nowrap}
   #s33 .rd b{display:block;font-size:60px;font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  #s33 .ln{position:absolute;top:776px;font-size:40px;font-weight:700;white-space:nowrap;display:flex;align-items:center;height:96px}
-  #s33 .as{position:absolute;top:900px;font-size:42px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+  #s33 .ln{position:absolute;top:800px;font-size:40px;font-weight:700;white-space:nowrap;display:flex;align-items:center;height:96px}
+  #s33 .as{position:absolute;top:910px;font-size:42px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
   #s33 .as b{font-weight:800}
-  #s33 .dv{position:absolute;left:959px;top:346px;width:2px;height:612px;background:#e0e0e0}
+  #s33 .dv{position:absolute;left:959px;top:388px;width:2px;height:586px;background:#e0e0e0}
   html.noans #s33 .an{visibility:hidden!important}
   </style>
   <div class="hd" data-in><div class="eb"><b>3</b>분광형과 별의 거리</div><h2>해 보기 – 별 A와 별 B까지의 거리</h2></div>
-  <div class="stem" data-in="150">그림 (가)는 별 A를 6개월 간격으로 관측해 위치를 나타낸 것이고, (나)는 주계열성 B를 H-R도에 나타낸 것이다.<br>지구에서 별 A, B까지의 거리를 각각 구해 보자. (단, B의 겉보기 등급은 +5이다.)</div>
+  <div class="stem" data-in="150">그림 (가)는 별 A를 6개월 간격으로 관측해 위치를 나타낸 것이고,<br>(나)는 주계열성 B를 H-R도에 나타낸 것이다. 지구에서 별 A, B까지의 거리를 각각 구해 보자.<br>(단, B의 겉보기 등급은 +5이다.)</div>
   <div class="fig" style="left:120px;width:522px" data-in="250"><img src="img/II.02/p56_별A_6개월_간격.png" alt="교과서 56쪽 해 보기 그림 (가)"><svg id="s33-a" viewBox="0 0 522 400" width="522" height="400"></svg></div>
   <div class="cp" style="left:674px" data-in="250">(가)</div>
-  <div class="rd an" style="left:674px;top:414px" data-step="1">6개월 간격의 시차<b>1″</b></div>
-  <div class="rd an" style="left:674px;top:566px" data-step="1" data-delay="900"><span class="c-px">연주시차 p</span><b class="c-px">0.5″</b></div>
+  <div class="rd an" style="left:674px;top:456px" data-step="1">6개월 간격의 시차<b>1″</b></div>
+  <div class="rd an" style="left:674px;top:608px" data-step="1" data-delay="900"><span class="c-px">연주시차 p</span><b class="c-px">0.5″</b></div>
   <div class="ln an" style="left:120px" data-step="2"><span class="tx" data-tex="\htmlClass{c-dm}{d}=\dfrac{1}{\htmlClass{c-px}{p}}=\dfrac{1}{0.5}=2\ (\mathrm{pc})">d = 1/p = 1/0.5 = 2 (pc)</span></div>
   <div class="as an" style="left:120px" data-step="2" data-delay="700">별 A까지의 거리는 <b class="c-dm">2 pc</b>이다.</div>
   <div class="dv" data-in="250"></div>
   <div class="fig" style="left:1000px;width:476px" data-in="350"><img src="img/II.02/p56_별B_HR도.png" alt="교과서 56쪽 해 보기 그림 (나)"><svg id="s33-b" viewBox="0 0 476 400" width="476" height="400"></svg></div>
   <div class="cp" style="left:1508px" data-in="350">(나)</div>
-  <div class="rd an" style="left:1508px;top:404px" data-step="3"><span class="c-ab">절대 등급 M</span><b class="c-ab">0</b></div>
-  <div class="rd an" style="left:1508px;top:520px" data-step="3" data-delay="700"><span class="c-ap">겉보기 등급 m</span><b class="c-ap">+5</b></div>
-  <div class="rd an" style="left:1508px;top:636px" data-step="3" data-delay="1400"><span class="c-dm">거리지수 m − M</span><b class="c-dm">5</b></div>
+  <div class="rd an" style="left:1508px;top:446px" data-step="3"><span class="c-ab">절대 등급 M</span><b class="c-ab">0</b></div>
+  <div class="rd an" style="left:1508px;top:562px" data-step="3" data-delay="700"><span class="c-ap">겉보기 등급 m</span><b class="c-ap">+5</b></div>
+  <div class="rd an" style="left:1508px;top:678px" data-step="3" data-delay="1400"><span class="c-dm">거리지수 m − M</span><b class="c-dm">5</b></div>
   <div class="ln an" style="left:1000px" data-step="4"><span class="tx" data-tex="5=5\log\htmlClass{c-dm}{d}-5,\quad \log\htmlClass{c-dm}{d}=2">5 = 5 log d − 5, log d = 2</span></div>
   <div class="as an" style="left:1000px" data-step="4" data-delay="700">별 B까지의 거리는 <b class="c-dm">100 pc</b>이다.</div>
   <div class="fine">교과서 56쪽 · ‘별 B’의 B는 별의 이름으로, 분광형 B0의 B와 다르다</div>
@@ -1118,8 +1121,8 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 <section class="slide scq qx" id="s41" data-tile="light" data-title="확인 문제 – 두 별의 연주시차와 겉보기 운동" data-notes="교과서 75쪽 3번 문제입니다. 그림은 교과서 그림 그대로입니다. 누를 때마다 ㄱ, ㄴ, ㄷ의 옳고 그름과 까닭이 나오고 마지막에 정답이 나옵니다. ㄱ: 별 A의 연주시차는 1 ÷ 10 = 0.1″, 별 B의 연주시차는 1 ÷ 5 = 0.2″입니다. 멀리 있는 별의 연주시차가 더 작습니다. 그림 (나)에서 ㉠과 ㉡의 크기만 보고 판단하지 않게 합니다. ㄴ: 겉보기 등급이 같으면 지구에서 똑같은 밝기로 보입니다. 더 멀리 있는데도 같은 밝기로 보이므로 실제로는 A가 더 밝습니다(거리가 2배이므로 4배 밝습니다). ㄷ: A는 지구의 공전 궤도에 수직인 위치에 있어 원(㉡), B는 나란한 위치에 있어 직선(㉠)입니다. 정답 ④.">
   <div class="hd" data-in><div class="eb"><b>1</b>연주시차</div><h2>확인 문제 – 두 별의 연주시차와 겉보기 운동</h2></div>
   <div class="stem" data-in="150">그림 (가)는 겉보기 등급이 같은 두 별 A, B와 태양, 지구의 위치 관계를, (나)는 별 A와 B가 1년 동안 천구상을 움직인<br>궤적을 ㉠과 ㉡으로 순서 없이 나타낸 것이다. 이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?</div>
-  <figure class="pic" style="left:120px;top:356px;width:760px;height:508px" data-in="250"><img src="img/II.02/p75_문제3_두_별의_위치와_궤적.png" alt="교과서 75쪽 3번 문제의 그림"></figure>
-  <div class="bos" style="left:920px;top:356px;width:880px" data-in="350">
+  <figure class="pic" style="left:120px;top:346px;width:760px;height:550px" data-in="250"><img src="img/II.02/p75_문제3_두_별의_위치와_궤적.png" alt="교과서 75쪽 3번 문제의 그림"></figure>
+  <div class="bos" style="left:920px;top:346px;width:880px" data-in="350">
     <div class="bo"><div class="b1"><i>ㄱ</i><span>별 A의 연주시차는 별 B보다 크다.</span><em class="no" data-step="1" data-fx="pop">✕</em></div><div class="b2" data-step="1">별 A는 <b class="c-px">0.1″</b>, 별 B는 <b class="c-px">0.2″</b>이다.<br>멀리 있는 별 A의 연주시차가 더 작다.</div></div>
     <div class="bo"><div class="b1"><i>ㄴ</i><span>실제 밝기는 별 A가 B보다 밝다.</span><em class="ok" data-step="2" data-fx="pop">◯</em></div><div class="b2" data-step="2">겉보기 등급이 같은데 별 A가 더 멀리 있으므로,<br>실제로는 별 A가 더 밝다.</div></div>
     <div class="bo"><div class="b1"><i>ㄷ</i><span>별 A의 궤적은 ㉡이다.</span><em class="ok" data-step="3" data-fx="pop">◯</em></div><div class="b2" data-step="3">별 A는 지구의 공전 궤도에 수직인 위치에 있어<br>원을 그리는 것처럼 보인다.</div></div>
@@ -1131,16 +1134,16 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 <!-- ═══ s42 ═══ -->
 <section class="slide scq qx" id="s42" data-tile="parchment" data-title="확인 문제 – 거리와 등급" data-notes="교과서 75쪽 4번 문제입니다. 표는 교과서 그대로이고, 아래 그래프는 풀이를 돕기 위해 새로 그린 것입니다. 파란 점이 표에 주어진 절대 등급이고, 누를 때마다 주황 점(겉보기 등급)이 계산한 자리로 내려가거나 올라갑니다. 초록 화살표의 길이가 거리지수입니다. 등급은 위로 갈수록 작고 밝습니다. ㄱ: 별 A는 10 pc보다 가까워 더 밝게 보이므로 겉보기 등급(약 −1.5)이 절대 등급(0)보다 작습니다. 거리지수는 5 log 5 − 5 ≈ −1.5입니다. ㄴ: 별 B는 절대 등급을 정하는 거리인 10 pc에 있습니다. ㄷ: 별 C는 10 pc보다 10배 멀어 밝기가 1/100배로 보이고, 겉보기 등급은 6 + 5 = 11입니다. 정답 ⑤. 교과서 해설의 ‘겉보기 등급은 0보다 작다’는 별 A의 절대 등급이 0이어서 맞는 말이고, 일반적으로는 ‘겉보기 등급이 절대 등급보다 작다’로 설명해야 합니다.">
   <style>
-  #s42 table{table-layout:fixed;position:absolute;left:120px;top:352px;width:760px;border-collapse:collapse;font-size:34px;font-weight:600;text-align:center;background:#fff;border-radius:16px;overflow:hidden;z-index:2}
+  #s42 table{table-layout:fixed;position:absolute;left:120px;top:346px;width:760px;border-collapse:collapse;font-size:34px;font-weight:600;text-align:center;background:#fff;border-radius:16px;overflow:hidden;z-index:2}
   #s42 th{background:#e3e9f3;font-weight:700;width:220px;height:52px} #s42 td{height:52px;border-top:2px solid #e8e8ed;font-variant-numeric:tabular-nums} #s42 tr+tr th{border-top:2px solid #d3dbe9} #s42 tr:first-child td{font-weight:800;border-top:0;background:#f0f3f9}
-  #s42-sv{position:absolute;left:120px;top:524px;width:760px;height:346px;z-index:2}
+  #s42-sv{position:absolute;left:120px;top:550px;width:760px;height:346px;z-index:2}
   #s42 .bo{background:#fff}
   </style>
   <div class="hd" data-in><div class="eb"><b>2</b>거리지수</div><h2>확인 문제 – 거리와 등급</h2></div>
   <div class="stem" data-in="150">표는 별 A, B, C의 거리와 절대 등급을 나타낸 것이다.<br>이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?</div>
   <table data-in="250"><tr><th>별</th><td>A</td><td>B</td><td>C</td></tr><tr><th>거리(pc)</th><td>5</td><td>10</td><td>100</td></tr><tr><th>절대 등급</th><td class="c-ab">0</td><td class="c-ab">3</td><td class="c-ab">6</td></tr></table>
   <svg id="s42-sv" viewBox="0 0 760 346" data-in="300"></svg>
-  <div class="bos" style="left:920px;top:352px;width:880px" data-in="350">
+  <div class="bos" style="left:920px;top:346px;width:880px" data-in="350">
     <div class="bo"><div class="b1"><i>ㄱ</i><span>A의 거리지수는 0보다 작다.</span><em class="ok" data-step="1" data-fx="pop">◯</em></div><div class="b2" data-step="1">10 pc보다 가까이 있어 <b class="c-ap">겉보기 등급</b>이<br><b class="c-ab">절대 등급</b>보다 작다.</div></div>
     <div class="bo"><div class="b1"><i>ㄴ</i><span>B는 겉보기 등급과 절대 등급이 같다.</span><em class="ok" data-step="2" data-fx="pop">◯</em></div><div class="b2" data-step="2">절대 등급을 정하는 거리인 10 pc에 있다.</div></div>
     <div class="bo"><div class="b1"><i>ㄷ</i><span>겉보기 등급은 B보다 C가 크다.</span><em class="ok" data-step="3" data-fx="pop">◯</em></div><div class="b2" data-step="3">C는 10 pc보다 10배 멀어 겉보기 등급이<br>절대 등급보다 5 크다. B는 3, C는 11이다.</div></div>
@@ -1155,9 +1158,9 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   #s43 .g{position:absolute;left:120px;top:236px;width:1680px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:236px;gap:20px 48px}
   #s43 .c{position:relative;border-top:3px solid #1d1d1f;padding-top:18px;display:grid;grid-template-columns:300px 1fr;gap:30px}
   #s43 svg.m{width:300px;height:200px;border-radius:16px;display:block}
-  #s43 .w{font-size:33px;font-weight:700;line-height:1.36;letter-spacing:-.03em;word-break:keep-all}
+  #s43 .w{font-size:36px;font-weight:700;line-height:1.32;letter-spacing:-.03em;word-break:keep-all}
   #s43 .w em{font-style:normal;color:#d70015;font-weight:800;margin-right:8px}
-  #s43 .r{margin-top:16px;font-size:33px;font-weight:600;line-height:1.4;letter-spacing:-.03em;word-break:keep-all;color:#1d1d1f}
+  #s43 .r{margin-top:10px;font-size:36px;font-weight:600;line-height:1.32;letter-spacing:-.03em;word-break:keep-all;color:#1d1d1f}
   #s43 .r b{font-weight:800}
   #s43 .strk{display:inline;color:#1d1d1f} #s43 .strk span{background:linear-gradient(#d70015,#d70015) left 54%/0 4px no-repeat;transition:background-size .7s} #s43 .c.ok .strk span{background-size:100% 4px;color:#6e6e73}
   html.still #s43 .strk span{transition:none} html.noans #s43 .r,html.noans #s43 svg.m{visibility:hidden!important} html.noans #s43 .strk span{background:none!important;color:inherit!important}
@@ -1165,11 +1168,11 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <div class="hd" data-in><div class="eb"><b>4</b>거리 측정 방법의 비교</div><h2>헷갈리는 개념 짚기</h2></div>
   <div class="g">
     <div class="c" data-in="200"><svg class="m" id="s43-m1" viewBox="0 0 300 200" data-step="1"></svg><div><div class="w"><em>✕</em><span class="strk"><span>연주시차는 6개월 동안 생긴<br>시차 전체이다.</span></span></div><div class="r" data-step="1">6개월 간격으로 측정한 시차의<br><b class="c-px">절반</b>이다.</div></div></div>
-    <div class="c" data-in="270"><svg class="m" id="s43-m2" viewBox="0 0 300 200" data-step="2"></svg><div><div class="w"><em>✕</em><span class="strk"><span>연주시차가 큰 별이 더 멀리 있다.</span></span></div><div class="r" data-step="2">연주시차가 클수록 <b class="c-dm">가까운</b> 별이다.</div></div></div>
+    <div class="c" data-in="270"><svg class="m" id="s43-m2" viewBox="0 0 300 200" data-step="2"></svg><div><div class="w"><em>✕</em><span class="strk"><span>연주시차가 큰 별이<br>더 멀리 있다.</span></span></div><div class="r" data-step="2">연주시차가 클수록<br><b class="c-dm">가까운</b> 별이다.</div></div></div>
     <div class="c" data-in="340"><svg class="m" id="s43-m3" viewBox="0 0 300 200" data-step="3"></svg><div><div class="w"><em>✕</em><span class="strk"><span>별이 움직여서 시차가 생긴다.</span></span></div><div class="r" data-step="3"><b>지구가 공전</b>하여 별을 보는 방향이<br>달라지기 때문에 생긴다.</div></div></div>
-    <div class="c" data-in="410"><svg class="m" id="s43-m4" viewBox="0 0 300 200" data-step="4"></svg><div><div class="w"><em>✕</em><span class="strk"><span>등급의 숫자가 큰 별이 더 밝다.</span></span></div><div class="r" data-step="4">등급의 숫자가 <b>작을수록</b> 밝은 별이다.</div></div></div>
-    <div class="c" data-in="480"><svg class="m" id="s43-m5" viewBox="0 0 300 200" data-step="5"></svg><div><div class="w"><em>✕</em><span class="strk"><span>별이 멀어지면 절대 등급이 커진다.</span></span></div><div class="r" data-step="5"><b class="c-ab">절대 등급</b>은 변하지 않고<br><b class="c-ap">겉보기 등급</b>이 커진다.</div></div></div>
-    <div class="c" data-in="550"><svg class="m" id="s43-m6" viewBox="0 0 300 200" data-step="6"></svg><div><div class="w"><em>✕</em><span class="strk"><span>거리지수가 0이면 거리도 0이다.</span></span></div><div class="r" data-step="6">거리지수가 0인 별까지의 거리는<br><b class="c-dm">10 pc</b>이다.</div></div></div>
+    <div class="c" data-in="410"><svg class="m" id="s43-m4" viewBox="0 0 300 200" data-step="4"></svg><div><div class="w"><em>✕</em><span class="strk"><span>등급의 숫자가 큰 별이<br>더 밝다.</span></span></div><div class="r" data-step="4">등급의 숫자가 <b>작을수록</b><br>밝은 별이다.</div></div></div>
+    <div class="c" data-in="480"><svg class="m" id="s43-m5" viewBox="0 0 300 200" data-step="5"></svg><div><div class="w"><em>✕</em><span class="strk"><span>별이 멀어지면<br>절대 등급이 커진다.</span></span></div><div class="r" data-step="5"><b class="c-ab">절대 등급</b>은 변하지 않고<br><b class="c-ap">겉보기 등급</b>이 커진다.</div></div></div>
+    <div class="c" data-in="550"><svg class="m" id="s43-m6" viewBox="0 0 300 200" data-step="6"></svg><div><div class="w"><em>✕</em><span class="strk"><span>거리지수가 0이면<br>거리도 0이다.</span></span></div><div class="r" data-step="6">거리지수가 0인 별까지의 거리는<br><b class="c-dm">10 pc</b>이다.</div></div></div>
   </div>
   <div class="fine">모식 그림</div>
 </section>
@@ -1867,7 +1870,7 @@ Deck.scene('s05',xScene('s05',{grp:'eye',
     it.ag=s04T(sv,{s:()=>s05ang(c.v5.gap,c.v5.D).toFixed(1)+'°',at:P,dx:52,dy:0,fs:64,col,an:'start',bg:'#f3f6fa',hw:12});it.ag.t.setAttribute('style','font-variant-numeric:tabular-nums');
     /* 바닥의 거리(초록): 눈에서 연필까지 */
     const dim=(D,x,cl,w=5,m=()=>.5)=>{const g=svgEl('g',{},sv),L=[0,1,2].map(()=>svgEl('line',{stroke:cl,'stroke-width':w,'stroke-linecap':'round'},g)),t=txt(g,0,0,'',{'font-size':34,'font-weight':800,fill:cl,'text-anchor':'middle',...halo('#f4ecdf',10)});
-      return {g,L,t,draw(){const d=D(),a=W.pj([x,0,0]),b=W.pj([x,0,-d/10]);s04ln(L[0],a,b);[a,b].forEach((p,i)=>s04ln(L[i+1],[p[0],p[1]-13],[p[0],p[1]+13]));const v=s05m(d);if(t.textContent!==v)t.textContent=v;t.setAttribute('x',f1(lerp(a[0],b[0],m())));t.setAttribute('y',f1(a[1]+(PRINT?-14:12)));}};};
+      return {g,L,t,draw(){const d=D(),a=W.pj([x,0,0]),b=W.pj([x,0,-d/10]);s04ln(L[0],a,b);[a,b].forEach((p,i)=>s04ln(L[i+1],[p[0],p[1]-13],[p[0],p[1]+13]));const v=s05m(d);if(t.textContent!==v)t.textContent=v;t.setAttribute('x',f1(lerp(a[0],b[0],m())));t.setAttribute('y',f1(a[1]-14));}};};
     it.dd=dim(()=>c.k<1?c.u.pz*10:c.v5.D,3.7,KT.dm,5,()=>c.k<2?.5:lerp(.5,.7,c.v5.cm));
     /* 3 m 자리에 남는 흐린 연필과 그때의 값 */
     {const g=svgEl('g',{},sv),t=txt(g,0,0,'1.2°',{'font-size':64,'font-weight':800,fill:col,...halo('#f3f6fa',12)}),d=dim(()=>300,4.9,KT.dm);g.append(d.g);const f=svgEl('path',{fill:PRINT?KT.px:K.px,'fill-opacity':.5,stroke:PRINT?KT.px:K.px,'stroke-width':3},g),l=[0,1].map(()=>svgEl('line',{stroke:'#6e6e73','stroke-width':3,'stroke-dasharray':'3 11','stroke-linecap':'round'},g));
@@ -1911,7 +1914,7 @@ Deck.scene('s06',xScene('s06',{t0:1.2,
       return {g,draw(){a.g.style.opacity=two()?1:0;b.g.style.opacity=na?0:f2(c.k>1?1:jul()?fillOf(c,1):0);a.draw(W);b.draw(W);}};})();
     /* 두 자리 사이의 거리 */
     {const g=svgEl('g',{},sv),L=[0,1,2].map(()=>svgEl('line',{stroke:ink,'stroke-width':5,'stroke-linecap':'round'},g)),t=txt(g,0,0,'2 AU',{'font-size':38,'font-weight':800,fill:ink,'text-anchor':'middle',...halo(bg,12)});
-      it.au={g,draw(){const a=W.pj(eP(Math.PI)),b=W.pj(eP(0)),y=W.pj([0,0,1])[1]+(PRINT?44:26),u=eIO(c.q4||0),m=(a[0]+b[0])/2,d=(b[0]-a[0])/2*u;s04ln(L[0],[m-d,y],[m+d,y]);[m-d,m+d].forEach((x,i)=>s04ln(L[i+1],[x,y-14],[x,y+14]));t.setAttribute('x',f1(m));t.setAttribute('y',f1(y+(PRINT?-9:13)));t.style.opacity=f2(seg(c.q4||0,.4,.9));}};}
+      it.au={g,draw(){const a=W.pj(eP(Math.PI)),b=W.pj(eP(0)),y=W.pj([0,0,1])[1]+44,u=eIO(c.q4||0),m=(a[0]+b[0])/2,d=(b[0]-a[0])/2*u;s04ln(L[0],[m-d,y],[m+d,y]);[m-d,m+d].forEach((x,i)=>s04ln(L[i+1],[x,y-14],[x,y+14]));t.setAttribute('x',f1(m));t.setAttribute('y',f1(y-10));t.style.opacity=f2(seg(c.q4||0,.4,.9));}};}
     /* 지구에서 본 하늘(먼 별들은 3D의 바로 그 별들) */
     {const [x,y,w,h]=S06W,g=svgEl('g',{},sv);txt(g,x,y-20,'지구에서 본 하늘',{'font-size':32,'font-weight':800,fill:ink});
       const q=skyWin(g,'s06-sk',{x,y,w,h,k:S06K,n:0,seed:6});S06F.forEach(p=>{const m=q.at(...s06uv(p));if(m[0]<x-8||m[0]>x+w+8||m[1]<y-8||m[1]>y+h+8)return;svgEl('circle',{cx:f1(m[0]),cy:f1(m[1]),r:f1(2.6+3.6*p[2]),fill:PRINT?'#6e6e73':mixHex(bvHex(p[3]),'#ffffff',.3),opacity:f2(.7+.3*p[2])},q.p);});
@@ -2053,7 +2056,8 @@ Deck.scene('s09',xScene('s09',{t0:.6,
     /* 1~3단계: 지금 보는 별 하나 */
     it.see=(()=>{const g=svgEl('g',{},sv),f=sight(g,4),t=s08tx(g,'별',34),h=s08tx(g,'지구에서 보이는 별의 자리',32,px),e=s08tx(g,'지구',30);
       return {g,draw(){const j=[1,0,2,1][c.k]??1;f(j);const p=W.pj(S09S[j]),q=W.pj(S.E),h0=W.pj(S.H[j]);let y=1e9;for(let i=0;i<24;i++)y=Math.min(y,W.pj(s09hit(eP(i/24*TAU),j))[1]);const m=W.pj(S09N[j].map(v=>v*S09B));const L=Math.hypot(q[0]-p[0],q[1]-p[1])||1;s08at(t,p[0]-(q[1]-p[1])/L*42,p[1]+(q[0]-p[0])/L*42+12);s08at(h,m[0],y-34);s08at(e,q[0]+(q[0]>1370?58:-58)*clamp(Math.abs(q[0]-1370)/120,0,1),q[1]+(j===2?56:Math.abs(q[0]-1370)<120?56:12));}};})();
-    it.ea=xLb(sv,{s:'지구',at:()=>S.E,dx:()=>{const d=W.pj(S.E)[0]-1360;return Math.sign(d)*60*seg(Math.abs(d),40,130);},dy:()=>lerp(-44,4,seg(Math.abs(W.pj(S.E)[0]-1360),40,130)),fs:28,...nb});
+    const eo=()=>{const o=W.pj([0,0,0]),e=W.pj(S.E);let R=1;for(let i=0;i<8;i++)R=Math.max(R,Math.abs(W.pj(eP(i/8*TAU))[0]-o[0]));const t=clamp((e[0]-o[0])/R,-1,1),s=e[1]-o[1]>12?1:-1;return [64*t,s*46*Math.sqrt(1-t*t)+4*Math.abs(t)];};
+    it.ea=xLb(sv,{s:'지구',at:()=>S.E,dx:()=>eo()[0],dy:()=>eo()[1],fs:28,...nb});
     /* 4단계: 세 별의 자취(분홍)와, 그 별에서 본 궤도의 모양(파랑) */
     it.win=(()=>{const g=svgEl('g',{},sv),R=[],OB=PRINT?'#3557b0':'#9DB6F5',ttl=s08tx(g,'별의 자리에서 바라본 지구의 공전 궤도',30,OB);s08at(ttl,1360,146);
       [0,1,2].forEach(j=>{const x=920+j*300,q=skyWin(g,'s09-w'+j,{x,y:572,w:280,h:236,k:62,seed:j+3,n:12}),P=[],O=[];for(let i=0;i<=96;i++){const a=parAt(i/96*TAU,1,S09L[j],90);P.push(a);O.push(q.at(a[0]*1.6,a[1]*1.6));}
@@ -2412,7 +2416,7 @@ Deck.scene('s15',xScene('s15',{t0:.9,
       s08at(s08tx(g,'거리(pc)',30,dm,{'text-anchor':'end'}),X(0)-20,Y(4.72));s08at(s08tx(g,'연주시차(″)',30,px,{'text-anchor':'end'}),X(1.17),Y(0)+92);
       const cv=svgEl('path',{fill:'none',stroke:ax,'stroke-width':6,'stroke-linejoin':'round','stroke-linecap':'round'},g),gd=s08L(g,{'stroke-dasharray':'2 10','stroke-width':3,opacity:.8}),pt=svgEl('circle',{r:11,fill:'#ffffff',stroke:K.px,'stroke-width':5},g),
         N=[[1,'1″ → 1 pc'],[2,'0.5″ → 2 pc'],[4,'0.25″ → 4 pc']].map(v=>({d:v[0],c:svgEl('circle',{cx:f1(X(1/v[0])),cy:f1(Y(v[0])),r:8,fill:ax},g),t:(()=>{const t=s08tx(g,v[1],32,null,{'text-anchor':'start'});s08at(t,X(1/v[0])+(v[0]===1?-74:24),Y(v[0])+(v[0]===1?52:v[0]===4?36:-18));return t;})()})),
-        nx=svgEl('g',{},g),PR=svgEl('g',{},g);arrow(nx,X(1/4.42),Y(4.46),X(1/4.95),Y(4.95),ax,6);const n1=s08tx(nx,'0.01″ → 100 pc',32,null,{'text-anchor':'start'});s08at(n1,X(.27),Y(4.66));
+        nx=svgEl('g',{},g),PR=svgEl('g',{},g);arrow(nx,X(1/4.42),Y(4.46),X(1/4.95),Y(4.95),ax,6);const n1=s08tx(nx,'0.01″ → 100 pc',32,null,{'text-anchor':'start'});s08at(n1,X(.27),Y(4.66)+(PRINT?42:0));/* 인쇄: QR 상자 아래로 */
       svgEl('circle',{cx:f1(X(.767)),cy:f1(Y(1/.767)),r:11,fill:K.px,stroke:'#fff','stroke-width':3},PR);const n2=s08tx(PR,'프록시마',30,px,{'text-anchor':'start'});s08at(n2,X(.767)+22,Y(1/.767)-14);
       return {g,draw(){const ms=c.q15.p2*S15T,d=s15d(ms),on=seg(ms,2400,2900),P=[];for(let i=0;i<=60;i++){const v=lerp(.92,Math.max(.92,ms>7300?4.35:d),i/60);P.push([X(1/v),Y(v)]);}cv.setAttribute('d',lineD(P));cv.style.opacity=on;const p=[X(1/d),Y(d)],s=W.pj(S.sp);gd.setAttribute('x1',f1(s[0]+22));gd.setAttribute('x2',f1(p[0]-14));gd.setAttribute('y1',f1(s[1]));gd.setAttribute('y2',f1(p[1]));gd.style.opacity=.8*on;pt.setAttribute('cx',f1(p[0]));pt.setAttribute('cy',f1(p[1]));pt.style.opacity=on;
         N.forEach((n,i)=>{const a=seg(ms,[2600,4900,7200][i],[3000,5300,7600][i]);n.c.style.opacity=n.t.style.opacity=a;});nx.style.opacity=seg(ms,8100,8600);PR.style.opacity=sm(seg(c.q15.p4,.1,.7));}};})();
@@ -3044,7 +3048,7 @@ Deck.scene('s28',xScene('s28',{
       {},{},
       {cam:{at:s28P(1.5),az:S28.az+60,el:S28.el+32,w:5,sx:1420,sy:528},star:.8,on:'nE g1 g2 g3 q ql',u:{con:0,way:1}},
       {cam:{at:s28P(S28.r),az:S28.az+22,el:S28.el-11,w:.10,sx:1330,sy:535},on:'nP2 dP',u:{near:1},ms:4600},
-      {cam:{at:s28P(1.92),az:S28.az+5,el:S28.el+80,w:5.3,sx:1500,sy:530},on:'g1 g2 g3 lim nP2 pP',u:{near:0,lim:1},ms:3000}],
+      {cam:{at:s28P(1.92),az:S28.az+5,el:S28.el+80,w:5.3,sx:PRINT?1240:1500,sy:530},on:'g1 g2 g3 lim nP2 pP',u:{near:0,lim:1},ms:3000}],
   build(W,g){const S={e:W.earth(g),p:W.star({T:6000,into:g})},cir=(r,R,col,w,op)=>{const P=[],c=s28P(r);for(let i=0;i<=120;i++){const t=i/120*TAU;P.push(c.map((v,k)=>v+R*(Math.cos(t)*S28.e1[k]+Math.sin(t)*S28.e2[k])));}return W.curve(P,{col,w,closed:true,into:g,op});},G=PRINT?KT.dm:'#5BE08E';
     S.g=[1,2,3].map(r=>cir(r,S28R,G,7,0));S.red=cir(2,S28R,PRINT?KT.er:'#FF6A5E',9,0);S.t=[];for(let n=0;n<3;n++)for(let k=2;k<10;k++)S.t.push(cir(n+Math.log10(k),S28R*.16,G,2.4,0));
     const L=[];for(let i=0;i<=80;i++)L.push(s28P(3.25*i/80));S.ax=W.curve(L,{col:PRINT?'#6e6e73':'#c9d6f5',w:2.6,into:g,op:0});
@@ -3201,8 +3205,8 @@ function s31build(R){const s=R.querySelector('#s31-sv'),o={};clearEl(s);const d=
   return o;}
 function s31draw(o,v){const q=o.q,A=(e,a)=>{e.setAttribute('opacity',f2(clamp(a,0,1)));},s=v.s??S31A0,x=q.X(s),y=q.Y(hrM(s)),r=v.r,L=q.o.x,z=eIO(v.z);
   o.a.setAttribute('transform','translate('+f1(lerp(486,o.cx,z))+' '+f1(lerp(630,o.cy,z))+') scale('+f4(lerp(2.35,1,z))+')');o.f.setAttribute('transform','translate('+f1(lerp(950,S31F[0],z))+' '+f1(lerp(664,S31F[1],z))+') scale('+f4(lerp(1.72,1,z))+')');A(o.lb,1-seg(z,0,.3));
-  A(o.b,v.b>0?1:0);o.fan.setAttribute('points',o.fanP(eOut(seg(v.b,0,.35))));o.cr.setAttribute('width',f1(410*eIO(seg(v.b,.25,.85))));A(o.an,seg(v.b,.85,1));A(o.m,v.m);A(o.h,v.h);
-  o.r1.setAttribute('stroke-dashoffset',f4(1-eIO(seg(r,0,.36))));A(o.r1,(r>0?1:0)*(1-.8*v.w));const u=eIO(seg(r,.36,.68)),l=eIO(seg(r,.72,1));arSet(o.up,x,o.yl-(v.w>0?14:0),x,lerp(o.yl,y+14,u));A(o.up,u>0?1:0);arSet(o.lf,x-13,y,lerp(x-13,L+3,l),y);A(o.lf,l>0?1:0);A(o.dt,u>=1?1:0);o.dt.setAttribute('cx',f1(x));o.dt.setAttribute('cy',f1(y));
+  A(o.b,v.b>0?1-.7*v.w:0);o.fan.setAttribute('points',o.fanP(eOut(seg(v.b,0,.35))));o.cr.setAttribute('width',f1(410*eIO(seg(v.b,.25,.85))));A(o.an,seg(v.b,.85,1)*(1-.7*v.w));A(o.m,v.m);A(o.h,v.h);
+  o.r1.setAttribute('stroke-dashoffset',f4(1-eIO(seg(r,0,.36))));A(o.r1,(r>0?1:0)*(1-v.w));const u=eIO(seg(r,.36,.68)),l=eIO(seg(r,.72,1));arSet(o.up,x,o.yl-(v.w>0?14:0),x,lerp(o.yl,y+14,u));A(o.up,u>0?1:0);arSet(o.lf,x-13,y,lerp(x-13,L+3,l),y);A(o.lf,l>0?1:0);A(o.dt,u>=1?1:0);o.dt.setAttribute('cx',f1(x));o.dt.setAttribute('cy',f1(y));
   A(o.M,v.M);o.M.setAttribute('transform','translate('+f1(L-112)+' '+f1(y+20)+')');
   const e=v.e,k0=1-seg(z,0,.25);[[o.tm,0,o.fm,o.bm],[o.tM,1,o.fM,o.bM]].forEach(k=>{const p=eIO(seg(e,.34*k[1],.66+.34*k[1])),a=o.from[k[1]],b=o.to[k[1]];k[0].setAttribute('x',f1(lerp(a[0],b[0],p)));k[0].setAttribute('y',f1(lerp(a[1],b[1],p)-70*Math.sin(Math.PI*p)));A(k[0],p>0&&p<1?1:0);A(k[2],p>=1?1:k0);A(k[3],k[1]?1-seg(p,.9,1):Math.min(1-k0,1-seg(p,.9,1)));});
   A(o.d,v.d>0?1:0);arSet(o.dl,o.dx[0],o.dx[2],lerp(o.dx[0],o.dx[1],eIO(seg(v.d,.1,.8))),o.dx[2]);A(o.ds,seg(v.d,.0,.25));A(o.dt2,seg(v.d,.6,1));}
@@ -3262,7 +3266,7 @@ function s32X(sv,i){const g=svgEl('g',{},sv),a=arMake(g,PRINT?'#8e8e93':'#c4d2f8
 /* 해 보기: 교과서 그림 위에 얹는 읽는 선. (가) 939×719 → 522×400(배율 .556), (나) 855×719 → 476×400(.557) */
 (function(){const a=$id('s33-a'),k=.5561,A=229*k,B=673*k,y=431*k,g=svgEl('g',{class:'an','data-step':1},a);
   const h=svgEl('g',{class:'an','data-step':1,'data-delay':900},a),m=(A+B)/2,y2=y+88;
-  dimL(g,A,y,B,y,'#ffffff',5,{tick:0});[[A,m]].forEach(p=>{const q=svgEl('g',{},h);svgEl('line',{x1:f1(m),x2:f1(m),y1:f1(y+50),y2:f1(y2+14),stroke:'#FFA6CC','stroke-width':3,'stroke-dasharray':'4 7'},q);dimL(q,p[0],y2,p[1],y2,'#FF8FBE',7,{tick:12});txt(q,f1((p[0]+p[1])/2),f1(y2+40),'0.5″',Object.assign({'font-size':30,'font-weight':800,fill:'#FFA6CC','text-anchor':'middle'},halo('#2b4f82',7)));});
+  dimL(g,A,y,B,y,'#ffffff',5,{tick:0});[[A,m]].forEach(p=>{const q=svgEl('g',{},h);svgEl('line',{x1:f1(m),x2:f1(m),y1:f1(y+50),y2:f1(y2+14),stroke:'#FFA6CC','stroke-width':3,'stroke-dasharray':'4 7'},q);dimL(q,p[0],y2,p[1],y2,'#FF8FBE',7,{tick:12});txt(q,f1((p[0]+p[1])/2-14),f1(y2+40),'0.5″',Object.assign({'font-size':30,'font-weight':800,fill:'#FFA6CC','text-anchor':'middle'},halo('#2b4f82',7)));});
   const b=$id('s33-b'),q=.5563,X=318*q,Y=197*q,x0=197*q,G=svgEl('g',{class:'an','data-step':3},b),ar=arMake(G,K.ab,7,{bg:'#fff'});arSet(ar,X-4,Y,x0+4,Y);svgEl('circle',{cx:f1(X),cy:f1(Y),r:11,fill:K.ab,stroke:'#fff','stroke-width':4},G);svgEl('rect',{x:f1(146*q),y:f1(172*q),width:44,height:30,rx:8,fill:'none',stroke:K.ab,'stroke-width':5},G);
 })();
 Deck.scene('s33',{steps:4});

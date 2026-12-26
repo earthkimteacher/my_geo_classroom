@@ -155,7 +155,7 @@ html.print #s01 .hd{background:none}
 .eqc{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:18px;z-index:3;font-size:60px}   /* 식을 크게 놓는 상자 */
 .slide[data-tile="light"] .eqc{background:#f5f5f7}.slide[data-tile="parchment"] .eqc{background:#fff}
 html.print .eqc{outline:2px solid #c7c7cc}
-/* 머리의 표시: 기초(중학교 내용·처음 쓰는 말을 짚는 장) · 심화 */
+/* 머리의 표시: 기초(중학교 내용·처음 쓰는 말을 짚는 장) · 복습(앞 단원 II.02에서 배운 내용) · 심화 */
 .hd .eb .bs{display:inline-flex;align-items:center;height:38px;padding:0 16px;margin-left:16px;border-radius:9999px;font-size:24px;font-weight:700;letter-spacing:-.01em;background:#1d1d1f;color:#fff;vertical-align:3px}
 .hd .eb .bs.dp{background:#7B2FB8}
 .slide:is([data-tile="black"],[data-tile="dark"],[data-tile="graphite"]) .hd .eb .bs{background:#f5f5f7;color:#1d1d1f}
@@ -285,7 +285,7 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 </section>
 
 <!-- ═══ s04 ═══ -->
-<section class="slide" id="s04" data-tile="black" data-title="거리의 단위 pc" data-notes="중학교에서 배운 연주시차를 떠올리고 pc(파섹)이 얼마나 먼 거리인지 익히는 기초 장입니다. 교과서 57쪽(앞 단원 ‘별의 거리 측정’). (처음) 지구가 태양 둘레를 등속으로 돕니다. 지구에서 별을 잇는 선이 멀리 있는 별들 위에 닿는 자리(고리 표시)가 지금 지구에서 보이는 별의 자리입니다. 지구가 오른쪽에 있으면 별은 왼쪽에, 왼쪽에 있으면 오른쪽에 있는 것처럼 보입니다. 눈앞에 손가락을 세우고 왼쪽 눈과 오른쪽 눈으로 번갈아 보면 손가락이 벽을 배경으로 자리를 옮기는 것과 같습니다(직접 해 보게 해도 좋습니다). (1단계) 6개월 간격으로 별을 본 두 방향 사이의 각이 시차이고, 그 절반이 연주시차입니다. 연주시차는 태양, 별, 지구가 이루는 삼각형에서 별 쪽의 각과 같습니다. (2단계) 연주시차가 1″인 별까지의 거리가 1 pc입니다. 1″는 매우 작은 각이라 실제 삼각형은 그림보다 훨씬 길고 가늡니다(밑변이 1 cm이면 길이가 약 2 km). (3단계) 빛이 태양에서 별까지 가는 모습입니다. 약 3.26년을 몇 초로 줄였습니다. 이어서 1 kpc가 화면에 들어올 때까지 물러납니다. 1 kpc는 1 pc의 1000배입니다. (4단계) 별이 2배, 5배로 멀어지면 연주시차는 1/2, 1/5로 작아집니다. 연주시차가 너무 작으면 잴 수 없으므로 수천 pc 이내의 가까운 별에만 쓸 수 있습니다. 관계식은 d(pc) = 1/p(″)입니다. 학생 질문 ‘태양에서 가장 가까운 별은 몇 pc인가요?’ → 약 1.3 pc로, 1 pc보다 가까운 별은 태양 말고는 없습니다. 그래서 연주시차가 1″보다 큰 별은 없습니다. 모식: 별까지의 거리는 크게 줄였고, 천체의 크기는 키웠습니다. 출처: 교과서 57쪽, 3.26광년은 참고서(완자) 90쪽 값입니다.">
+<section class="slide" id="s04" data-tile="black" data-title="거리의 단위 pc" data-notes="중학교에서 배운 연주시차를 떠올리고 pc(파섹)이 얼마나 먼 거리인지 다시 확인하는 복습 장입니다. 교과서 57쪽(앞 단원 ‘별의 거리 측정’). (처음) 지구가 태양 둘레를 등속으로 돕니다. 지구에서 별을 잇는 선이 멀리 있는 별들 위에 닿는 자리(고리 표시)가 지금 지구에서 보이는 별의 자리입니다. 지구가 오른쪽에 있으면 별은 왼쪽에, 왼쪽에 있으면 오른쪽에 있는 것처럼 보입니다. 눈앞에 손가락을 세우고 왼쪽 눈과 오른쪽 눈으로 번갈아 보면 손가락이 벽을 배경으로 자리를 옮기는 것과 같습니다(직접 해 보게 해도 좋습니다). (1단계) 6개월 간격으로 별을 본 두 방향 사이의 각이 시차이고, 그 절반이 연주시차입니다. 연주시차는 태양, 별, 지구가 이루는 삼각형에서 별 쪽의 각과 같습니다. (2단계) 연주시차가 1″인 별까지의 거리가 1 pc입니다. 1″는 매우 작은 각이라 실제 삼각형은 그림보다 훨씬 길고 가늡니다(밑변이 1 cm이면 길이가 약 2 km). (3단계) 빛이 태양에서 별까지 가는 모습입니다. 약 3.26년을 몇 초로 줄였습니다. 이어서 1 kpc가 화면에 들어올 때까지 물러납니다. 1 kpc는 1 pc의 1000배입니다. (4단계) 별이 2배, 5배로 멀어지면 연주시차는 1/2, 1/5로 작아집니다. 연주시차가 너무 작으면 잴 수 없으므로 수천 pc 이내의 가까운 별에만 쓸 수 있습니다. 관계식은 d(pc) = 1/p(″)입니다. 학생 질문 ‘태양에서 가장 가까운 별은 몇 pc인가요?’ → 약 1.3 pc로, 1 pc보다 가까운 별은 태양 말고는 없습니다. 그래서 연주시차가 1″보다 큰 별은 없습니다. 모식: 별까지의 거리는 크게 줄였고, 천체의 크기는 키웠습니다. 출처: 교과서 57쪽, 3.26광년은 참고서(완자) 90쪽 값입니다.">
   <style>
   #s04 .xbg{background:radial-gradient(ellipse 1200px 900px at 50% 60%,#0f1a36 0,#070d1f 55%,#02040b 100%)}
   #s04 .vo{font-size:38px;line-height:1.42}
@@ -298,7 +298,7 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <div class="xv" id="s04-v"><img class="xps" src="img/III.01/s04_입체.jpg" loading="lazy" alt=""></div>
   <svg class="xov" id="s04-ov" viewBox="0 0 1920 1080"></svg>
   <div class="xerr"><span>입체 그림을 불러오지 못했습니다.<br>사이트(earth.esbest.net)에서 열면 보입니다.</span></div>
-  <div class="hd" data-in><div class="eb"><b>1</b>거리지수<span class="bs">기초</span></div><h2>거리의 단위 pc</h2></div>
+  <div class="hd" data-in><div class="eb"><b>1</b>거리지수<span class="bs">복습</span></div><h2>거리의 단위 pc</h2></div>
   <div class="vo" style="left:120px;top:262px" data-in="500">지구가 공전하면<br><b>가까운 별</b>은 멀리 있는<br>별들을 배경으로<br>자리가 달라져 보인다.</div>
   <div class="vo" style="left:120px;top:524px" data-step="1"><span class="t tm c-dm">연주시차</span>6개월 간격으로 측정한<br>별의 시차의 <span class="bk"><span class="n">1</span><span class="a" data-step="1" data-delay="1500">절반</span></span></div>
   <div class="vo" style="left:120px;top:734px" data-step="2">연주시차가 <span class="bk"><span class="n">2</span><span class="a" data-step="2" data-delay="900">1″</span></span>인<br>별까지의 거리를<br><b class="c-dm">1 pc</b>(파섹)이라고 한다.<span class="sm">1″는 1°를 3600으로 나눈<br>아주 작은 각이다.</span></div>
@@ -309,7 +309,7 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 </section>
 
 <!-- ═══ s05 ═══ -->
-<section class="slide" id="s05" data-tile="black" data-title="별의 밝기와 거리" data-notes="별이 멀수록 어둡게 보이는 까닭을 짚는 기초 장입니다(교과서 55쪽 그림 Ⅱ-8). 뒤의 거리지수에서 ‘거리가 10배이면 밝기는 1/100’을 다시 씁니다. (처음) 별에서 나온 빛알갱이가 사방으로 같은 빠르기로 퍼집니다. 그 가운데 한 묶음(36개)만 따라갑니다. 거리 d에 있는 면 한 칸에 36개가 모두 닿습니다. (1단계) 같은 묶음이 거리 2d에서는 가로로 2배, 세로로 2배 벌어져 네 칸에 나뉘어 닿습니다. 한 칸의 크기는 모든 면에서 같습니다. (2단계) 한 칸에 닿는 빛알갱이가 36개에서 9개로 줄어 밝기가 1/4이 됩니다. 칸의 색은 실제 밝기의 비(1 : 1/4)로 칠했습니다. (3단계) 거리 3d에서는 아홉 칸에 4개씩 닿아 밝기가 1/9이 됩니다. 2배이면 1/4, 3배이면 1/9이므로 별의 밝기는 거리의 제곱에 반비례합니다. (4단계) 10d까지 물러나면 100칸입니다. 거리가 10배이면 밝기는 1/100입니다. 어두워서 칸이 거의 검게 보입니다. 학생 질문 ‘빛이 가면서 약해지는 건가요?’ → 빛이 사라지는 것이 아니라 같은 빛이 더 넓은 면적으로 퍼지는 것입니다(여기서는 성간 물질에 의한 흡수를 생각하지 않습니다). 모식: 빛알갱이의 수와 빠르기는 실제와 다르고, 면 아래의 밝기는 거리 d에 있는 한 칸의 밝기를 1로 한 값입니다. 끌면 돌려 볼 수 있습니다. 출처: 교과서 55쪽.">
+<section class="slide" id="s05" data-tile="black" data-title="별의 밝기와 거리" data-notes="별이 멀수록 어둡게 보이는 까닭을 다시 짚는 복습 장입니다(교과서 55쪽 그림 Ⅱ-8). 뒤의 거리지수에서 ‘거리가 10배이면 밝기는 1/100’을 다시 씁니다. (처음) 별에서 나온 빛알갱이가 사방으로 같은 빠르기로 퍼집니다. 그 가운데 한 묶음(36개)만 따라갑니다. 거리 d에 있는 면 한 칸에 36개가 모두 닿습니다. (1단계) 같은 묶음이 거리 2d에서는 가로로 2배, 세로로 2배 벌어져 네 칸에 나뉘어 닿습니다. 한 칸의 크기는 모든 면에서 같습니다. (2단계) 한 칸에 닿는 빛알갱이가 36개에서 9개로 줄어 밝기가 1/4이 됩니다. 칸의 색은 실제 밝기의 비(1 : 1/4)로 칠했습니다. (3단계) 거리 3d에서는 아홉 칸에 4개씩 닿아 밝기가 1/9이 됩니다. 2배이면 1/4, 3배이면 1/9이므로 별의 밝기는 거리의 제곱에 반비례합니다. (4단계) 10d까지 물러나면 100칸입니다. 거리가 10배이면 밝기는 1/100입니다. 어두워서 칸이 거의 검게 보입니다. 학생 질문 ‘빛이 가면서 약해지는 건가요?’ → 빛이 사라지는 것이 아니라 같은 빛이 더 넓은 면적으로 퍼지는 것입니다(여기서는 성간 물질에 의한 흡수를 생각하지 않습니다). 모식: 빛알갱이의 수와 빠르기는 실제와 다르고, 면 아래의 밝기는 거리 d에 있는 한 칸의 밝기를 1로 한 값입니다. 끌면 돌려 볼 수 있습니다. 출처: 교과서 55쪽.">
   <style>
   #s05 .xbg{background:radial-gradient(ellipse 1100px 760px at 34% 40%,#1b1a2c 0,#0a0e1f 55%,#03050c 100%)}
   #s05 .vo{font-size:41px;line-height:1.44}
@@ -322,7 +322,7 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <div class="scrim b"></div>
   <svg class="xov" id="s05-ov" viewBox="0 0 1920 1080"></svg>
   <div class="xerr"><span>입체 그림을 불러오지 못했습니다.<br>사이트(earth.esbest.net)에서 열면 보입니다.</span></div>
-  <div class="hd" data-in><div class="eb"><b>1</b>거리지수<span class="bs">기초</span></div><h2>별의 밝기와 거리</h2></div>
+  <div class="hd" data-in><div class="eb"><b>1</b>거리지수<span class="bs">복습</span></div><h2>별의 밝기와 거리</h2></div>
   <div class="vo" style="left:120px;top:696px" data-in="500">별빛은 <b>사방으로</b> 퍼져 나간다.</div>
   <div class="vo" style="left:120px;top:766px" data-step="1">거리가 2배가 되면 같은 빛이<br><span class="bk"><span class="n">1</span><span class="a" data-step="1" data-delay="2300">4</span></span>배 넓은 면적으로 퍼진다.</div>
   <div class="vo" style="left:120px;top:900px" data-step="2">한 칸에 닿는 빛은 <span class="bk"><span class="n">2</span><span class="a" data-step="2" data-delay="800"><span class="wfr"><i>1</i><i>4</i></span></span></span>로 줄어든다.</div>
@@ -332,14 +332,14 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 </section>
 
 <!-- ═══ s06 ═══ -->
-<section class="slide" id="s06" data-tile="dark" data-title="별의 등급" data-notes="중학교에서 배운 별의 등급을 떠올리는 기초 장입니다. 뒤의 겉보기 등급, 절대 등급, 거리지수에 모두 쓰입니다. (처음) 해가 지고 하늘이 어두워지면 밝은 별부터 보이기 시작합니다. 왼쪽부터 1등급, 오른쪽 끝이 6등급입니다. 맨눈으로 겨우 보이는 별이 6등급입니다. (1단계) 숫자가 작을수록 밝습니다. 달리기 등수처럼 1등이 가장 앞선 것으로 기억하게 해도 좋습니다. (2단계) 6등급인 별 100개를 한곳에 모으면 1등급인 별 하나의 밝기와 같습니다. 그림에서 별을 나타내는 원의 넓이는 밝기에 비례하므로, 6등급 별의 작은 원 100개의 넓이가 1등급 별의 원 하나의 넓이와 같습니다. (3단계) 5등급 차이가 100배이므로 1등급 차이는 약 2.5배입니다. 2.5를 다섯 번 곱하면 약 100이 됩니다(더 정확한 값은 2.512). (4단계) 학생이 자주 하는 오해는 숫자가 클수록 밝다는 것, 등급에는 0이나 음수가 없다는 것입니다. 1등급보다 2.5배 밝은 별이 0등급, 0등급보다 2.5배 밝은 별이 −1등급입니다. 밤하늘에서 가장 밝게 보이는 별인 시리우스가 약 −1.5등급입니다. 태양(−26.8등급)은 화면 왼쪽 밖에 있어 빛만 보입니다. 같은 방법으로 원을 그리면 태양을 나타내는 원의 지름은 이 화면 너비의 1만 배가 넘습니다. 모식: 실제 별은 크기가 보이지 않는 점으로, 밝기를 원의 넓이로 바꾸어 나타낸 그림입니다. 출처: 교과서 55쪽(태양의 겉보기 등급).">
+<section class="slide" id="s06" data-tile="dark" data-title="별의 등급" data-notes="중학교에서 배운 별의 등급을 떠올리는 복습 장입니다. 뒤의 겉보기 등급, 절대 등급, 거리지수에 모두 쓰입니다. (처음) 해가 지고 하늘이 어두워지면 밝은 별부터 보이기 시작합니다. 왼쪽부터 1등급, 오른쪽 끝이 6등급입니다. 맨눈으로 겨우 보이는 별이 6등급입니다. (1단계) 숫자가 작을수록 밝습니다. 달리기 등수처럼 1등이 가장 앞선 것으로 기억하게 해도 좋습니다. (2단계) 6등급인 별 100개를 한곳에 모으면 1등급인 별 하나의 밝기와 같습니다. 그림에서 별을 나타내는 원의 넓이는 밝기에 비례하므로, 6등급 별의 작은 원 100개의 넓이가 1등급 별의 원 하나의 넓이와 같습니다. (3단계) 5등급 차이가 100배이므로 1등급 차이는 약 2.5배입니다. 2.5를 다섯 번 곱하면 약 100이 됩니다(더 정확한 값은 2.512). (4단계) 학생이 자주 하는 오해는 숫자가 클수록 밝다는 것, 등급에는 0이나 음수가 없다는 것입니다. 1등급보다 2.5배 밝은 별이 0등급, 0등급보다 2.5배 밝은 별이 −1등급입니다. 밤하늘에서 가장 밝게 보이는 별인 시리우스가 약 −1.5등급입니다. 태양(−26.8등급)은 화면 왼쪽 밖에 있어 빛만 보입니다. 같은 방법으로 원을 그리면 태양을 나타내는 원의 지름은 이 화면 너비의 1만 배가 넘습니다. 모식: 실제 별은 크기가 보이지 않는 점으로, 밝기를 원의 넓이로 바꾸어 나타낸 그림입니다. 출처: 교과서 55쪽(태양의 겉보기 등급).">
   <style>
   #s06 .vo{font-size:40px;line-height:1.4}
   html.print #s06{background:#fff}
   html.noans #s06 .vo .sm{visibility:hidden}
   </style>
   <div class="scene"><svg id="s06-sv" viewBox="0 0 1920 1080"></svg></div>
-  <div class="hd" data-in><div class="eb"><b>1</b>거리지수<span class="bs">기초</span></div><h2>별의 등급</h2></div>
+  <div class="hd" data-in><div class="eb"><b>1</b>거리지수<span class="bs">복습</span></div><h2>별의 등급</h2></div>
   <div class="vo" style="left:120px;top:704px" data-in="600">별의 밝기는 <b>등급</b>으로 나타낸다.</div>
   <div class="vo" style="left:120px;top:764px" data-step="1">등급의 숫자가 작을수록 <span class="bk"><span class="n">1</span><span class="a" data-step="1" data-delay="1100">밝은</span></span> 별이다.</div>
   <div class="vo" style="left:120px;top:824px" data-step="2">1등급인 별은 6등급인 별보다 <span class="bk"><span class="n">2</span><span class="a" data-step="2" data-delay="3100">100</span></span>배 밝다.</div>
