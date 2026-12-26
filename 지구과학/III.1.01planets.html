@@ -204,9 +204,6 @@ html.print .slide .vo{color:#1d1d1f!important;text-shadow:none!important}
 html.print .slide .vo .sm{color:#48484a!important}
 html.print .slide *{text-shadow:none!important}   /* 어두운 면의 글자 그림자가 흰 종이에서 번져 보이지 않게 */
 /* 선생님의 시뮬레이터를 새 탭으로 여는 단추 */
-.simb{position:absolute;z-index:5;display:inline-flex;align-items:center;height:64px;padding:0 28px;border-radius:14px;background:#0066cc;color:#fff;font-size:30px;font-weight:700;letter-spacing:-.01em;text-decoration:none;text-shadow:none}
-.simb i{font-style:normal;font-size:26px;font-weight:600;color:#dcebff;margin-left:14px}
-html.print .simb{display:none}
 /* 확인 문제(교과서 158·188쪽) */
 .qx .stem{position:absolute;left:120px;right:120px;top:226px;font-size:36px;font-weight:600;line-height:1.45;letter-spacing:-.025em}
 .qx .bos{position:absolute;z-index:3;display:flex;flex-direction:column;gap:14px}
@@ -838,12 +835,11 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 </section>
 
 <!-- ═══ s30 ═══ -->
-<section class="slide" id="s30" data-tile="black" data-title="내행성의 위상과 크기" data-notes="지구를 아래쪽 한자리에 두고 지구에서 본 금성의 위치가 바뀌는 모습을 보여 주는 그림입니다. (처음) 금성이 외합 부근에 있습니다. 왼쪽은 그때 망원경으로 본 모습입니다. (1단계) ‘가까워지면 어떻게 보일까?’를 묻고 답을 채우면 금성이 한 바퀴 돌며 지나는 자리마다 그때의 모습이 남습니다. 다섯 모습의 크기의 비는 실제와 같습니다(시지름 외합 부근 약 10″, 최대 이각 약 25″, 내합 가까이 약 49″). (2~5단계) 자리마다 밝은 쪽을 보고 달의 어느 모양과 같은지 묻습니다. 태양의 동쪽에 있을 때는 오른쪽(태양 쪽)이, 서쪽에 있을 때는 왼쪽이 밝습니다. 내합 바로 그때는 태양 빛을 받는 쪽이 지구의 반대쪽을 향해 밝은 면이 보이지 않습니다. 수성도 같은 순서로 바뀝니다. 시뮬레이터 단추를 누르면 새 탭에서 열리고, 첫 화면이 내행성 위치 관계 탭입니다. ″(초)는 1°를 3600으로 나눈 각입니다.">
+<section class="slide" id="s30" data-tile="black" data-title="내행성의 위상과 크기" data-notes="지구를 아래쪽 한자리에 두고 지구에서 본 금성의 위치가 바뀌는 모습을 보여 주는 그림입니다. (처음) 금성이 외합 부근에 있습니다. 왼쪽은 그때 망원경으로 본 모습입니다. (1단계) ‘가까워지면 어떻게 보일까?’를 묻고 답을 채우면 금성이 한 바퀴 돌며 지나는 자리마다 그때의 모습이 남습니다. 다섯 모습의 크기의 비는 실제와 같습니다(시지름 외합 부근 약 10″, 최대 이각 약 25″, 내합 가까이 약 49″). (2~5단계) 자리마다 밝은 쪽을 보고 달의 어느 모양과 같은지 묻습니다. 태양의 동쪽에 있을 때는 오른쪽(태양 쪽)이, 서쪽에 있을 때는 왼쪽이 밝습니다. 내합 바로 그때는 태양 빛을 받는 쪽이 지구의 반대쪽을 향해 밝은 면이 보이지 않습니다. 수성도 같은 순서로 바뀝니다. 뒤의 직접 해 보기에서 금성과 수성을 움직이며 다시 확인합니다. ″(초)는 1°를 3600으로 나눈 각입니다.">
   <style>
   #s30 .xbg{background:radial-gradient(ellipse 1100px 900px at 69% 48%,#121f3f 0,#070d20 58%,#02040a 100%)}
   #s30 .vo{left:120px}
   #s30 .tel{position:absolute;z-index:3;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
-  #s30 .simb{left:120px;top:900px}
   html.print #s30 .xbg{background:#fff}
   </style>
   <div class="scene xbg"></div>
@@ -857,7 +853,6 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <div class="vo" style="top:490px" data-step="3">동방 최대 이각~내합: <span class="bk"><span class="n">3</span><span class="a" data-step="3">초승달</span></span> 모양</div>
   <div class="vo" style="top:572px" data-step="4">내합~서방 최대 이각: <span class="bk"><span class="n">4</span><span class="a" data-step="4">그믐달</span></span> 모양</div>
   <div class="vo" style="top:654px" data-step="5">서방 최대 이각: <span class="bk"><span class="n">5</span><span class="a" data-step="5">하현달</span></span> 모양</div>
-  <div class="ia-ctl" data-in="500"><a class="simb" href="행성의%20역행과%20순행%20시뮬레이터.html" target="_blank" rel="noopener">시뮬레이터 열기<i>내행성 위치 관계 탭</i></a></div>
   <div class="fine">망원경으로 본 모습의 크기의 비는 실제와 같음 · 궤도 그림의 천체 크기는 실제 비율과 다름</div>
 </section>
 
@@ -901,12 +896,11 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 </section>
 
 <!-- ═══ s33 ═══ -->
-<section class="slide" id="s33" data-tile="black" data-title="외행성의 위상과 크기" data-notes="[처음] 지구를 아래쪽 한자리에 두고, 지구에서 본 화성의 위치가 바뀌는 모습을 보여 주는 그림이다. 지금은 화성이 합에 있고 망원경으로 보면 아주 작다.&#10;[1단계] 화성의 위치가 합 → 서구 → 충으로 바뀐다. 지나는 위치마다 그때 망원경으로 본 모습이 오른쪽에 남는다. 세 모습의 크기의 비는 실제와 같다(시지름 합 약 4″, 구 약 8″, 충 약 18″). ‘어디에서 가장 크게 보일까?’를 묻고 답을 채운다. 충일 때 지구와 가장 가깝다(약 0.52 AU, 합일 때는 약 2.52 AU). ″(초)는 1°를 3600으로 나눈 각이다.&#10;[2단계] 점선은 보름달 모양의 둘레이다. 가장 많이 이지러져 보이는 구 부근에서도 약 88 %가 밝게 보인다. 내행성처럼 초승달이나 반달 모양으로는 보이지 않는다.&#10;[3단계] 화성에서 본 태양과 지구 사이의 각이 커 봐야 약 41°이다. 태양 빛을 받는 쪽과 지구를 마주 보는 쪽이 거의 겹친다. 목성은 이 각이 최대 약 11°, 토성은 약 6°라서 거의 보름달 모양으로만 보인다.&#10;[학생 질문] ‘외행성이 삭처럼 안 보일 때는 없나요?’ → 외행성은 지구와 태양 사이에 들어올 수 없으므로 어두운 쪽을 우리에게 보이는 때가 없다. 합일 때는 태양과 같은 방향에 있어 관측하기 어렵다.&#10;[시뮬레이터] 단추를 누르면 새 탭에서 열린다. ‘외행성 위치 관계’ 탭을 누른다.&#10;[모형] 두 궤도를 원으로 보고 계산하였다. 궤도 그림의 천체 크기는 실제 비율과 다르다. 실제 화성의 궤도는 이심률이 커서 충일 때의 크기가 약 14″~25″로 달라진다. 출처: 교과서 139~140쪽, 지도서">
+<section class="slide" id="s33" data-tile="black" data-title="외행성의 위상과 크기" data-notes="[처음] 지구를 아래쪽 한자리에 두고, 지구에서 본 화성의 위치가 바뀌는 모습을 보여 주는 그림이다. 지금은 화성이 합에 있고 망원경으로 보면 아주 작다.&#10;[1단계] 화성의 위치가 합 → 서구 → 충으로 바뀐다. 지나는 위치마다 그때 망원경으로 본 모습이 오른쪽에 남는다. 세 모습의 크기의 비는 실제와 같다(시지름 합 약 4″, 구 약 8″, 충 약 18″). ‘어디에서 가장 크게 보일까?’를 묻고 답을 채운다. 충일 때 지구와 가장 가깝다(약 0.52 AU, 합일 때는 약 2.52 AU). ″(초)는 1°를 3600으로 나눈 각이다.&#10;[2단계] 점선은 보름달 모양의 둘레이다. 가장 많이 이지러져 보이는 구 부근에서도 약 88 %가 밝게 보인다. 내행성처럼 초승달이나 반달 모양으로는 보이지 않는다.&#10;[3단계] 화성에서 본 태양과 지구 사이의 각이 커 봐야 약 41°이다. 태양 빛을 받는 쪽과 지구를 마주 보는 쪽이 거의 겹친다. 목성은 이 각이 최대 약 11°, 토성은 약 6°라서 거의 보름달 모양으로만 보인다.&#10;[학생 질문] ‘외행성이 삭처럼 안 보일 때는 없나요?’ → 외행성은 지구와 태양 사이에 들어올 수 없으므로 어두운 쪽을 우리에게 보이는 때가 없다. 합일 때는 태양과 같은 방향에 있어 관측하기 어렵다.&#10;다음 장의 직접 해 보기에서 화성을 움직이며 다시 확인한다.&#10;[모형] 두 궤도를 원으로 보고 계산하였다. 궤도 그림의 천체 크기는 실제 비율과 다르다. 실제 화성의 궤도는 이심률이 커서 충일 때의 크기가 약 14″~25″로 달라진다. 출처: 교과서 139~140쪽, 지도서">
   <style>
   #s33 .xbg{background:radial-gradient(ellipse 1300px 900px at 72% 44%,#101c3a 0,#070d20 56%,#02040a 100%)}
   #s33 .vo{left:120px}
   #s33 .tel{position:absolute;z-index:3;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
-  #s33 .simb{left:1140px;top:904px}
   html.print #s33 .xbg{background:#fff}
   </style>
   <div class="scene xbg"></div>
@@ -918,8 +912,38 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <div class="vo" style="top:268px" data-step="1">외행성은 <span class="bk"><span class="n">1</span><span class="a" data-step="1">충</span></span>에서 가장 크게 보인다.</div>
   <div class="vo" style="top:350px" data-step="2">항상 <span class="bk"><span class="n">2</span><span class="a" data-step="2">보름달</span></span>에 가까운 모양으로 보인다.</div>
   <div class="vo" style="top:520px" data-step="3"><span class="y">왜?</span>지구가 외행성보다<br>태양 가까이에 있어,<br>태양 빛을 받는 쪽을<br>거의 마주 보기 때문이다.</div>
-  <div class="ia-ctl" data-in="500"><a class="simb" href="행성의%20역행과%20순행%20시뮬레이터.html" target="_blank" rel="noopener">시뮬레이터 열기<i>외행성 위치 관계 탭을 누른다</i></a></div>
   <div class="fine">망원경으로 본 세 모습의 크기의 비는 실제와 같음 · 궤도 그림의 천체 크기는 실제 비율과 다름 · 1″(초) = 1°의 3600분의 1</div>
+</section>
+
+<!-- ═══ s33b ═══ -->
+<section class="slide" id="s33b" data-tile="black" data-title="직접 해 보기 – 행성의 위치와 모습" data-notes="앞에서 배운 위치 관계와 위상·크기를 직접 움직이며 확인하는 장이다. 교사의 ‘행성의 역행과 순행 시뮬레이터’에 있던 위치 관계 탭 두 개를 옮겨 왔다.&#10;[조작] ① 수성·금성·화성을 고른다. ② 위치 단추를 누르면 그 위치까지 실제로 바뀌는 순서대로 움직인다(내행성: 외합 → 동방 최대 이각 → 내합 → 서방 최대 이각, 외행성: 합 → 서구 → 충 → 동구). ③ 재생을 누르면 지구도 함께 공전한다(1초 = 약 20일). ④ 위치 막대나 그림 속 행성을 끌어 조금씩 옮긴다.&#10;[해 볼 것] 금성을 외합에서 내합까지 옮기며 ‘크기와 밝은 부분은 어떻게 달라질까?’를 묻는다. 커지면서 밝은 부분은 줄어든다. 동방 최대 이각과 서방 최대 이각을 번갈아 눌러 밝은 쪽이 태양 쪽임을 짚는다. 화성으로 바꾸면 크기는 달라져도 늘 보름달에 가까운 모양이고, 충에서 가장 크다.&#10;[참고] 망원경 그림의 점선은 그 행성이 가장 크게 보일 때의 크기이다. 행성마다 배율이 달라 행성끼리 크기를 견주지는 않는다. 궤도는 원으로 두고 최대 이각이 교과서 값(수성 약 28°, 금성 약 48°)이 되게 반지름을 맞추었다. 거리는 지구와 태양 사이의 거리를 1로 본 값이다.">
+  <style>
+  #s33b .scene{background:radial-gradient(circle at 27% 50%,#122452 0,#0a1431 46%,#050a1c 100%)}
+  #s33b-in{position:absolute;left:100px;top:200px;width:800px;height:680px;z-index:5}
+  #s33b-cv{position:absolute;z-index:3}
+  #s33b .rw{position:absolute;left:960px;top:654px;width:840px;z-index:4;display:grid;grid-template-columns:222px 1fr;row-gap:3px;color:#fff;font-size:36px;font-weight:700;letter-spacing:-.025em;line-height:1.42;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #s33b .rw i{font-style:normal;color:#b9c6e4;font-weight:600}
+  #s33b .rw b{font-weight:800;color:#FFB266}
+  #s33b .ia-panel{top:884px;gap:20px;padding:0 22px}
+  #s33b .bt{display:flex;gap:8px}
+  #s33b .ia-btn{padding:0 20px}
+  #s33b-pl{min-width:112px}
+  #s33b .ia-panel label{flex:1;min-width:0}
+  #s33b .ia-panel input[type=range]{flex:1;width:60px;min-width:40px}
+  html.print #s33b .scene{background:#fff} html.print #s33b .rw{color:#1d1d1f} html.print #s33b .rw i{color:#48484a} html.print #s33b .rw b{color:#A34A00}
+  </style>
+  <div class="scene"><svg id="s33b-sv" viewBox="0 0 1920 1080"></svg></div>
+  <canvas id="s33b-cv"></canvas>
+  <div class="hd" data-in><div class="eb"><b>4</b>행성의 위치 관계</div><h2>직접 해 보기 – 행성의 위치와 모습</h2></div>
+  <svg class="ia-ctl" id="s33b-in" viewBox="100 200 800 680"></svg>
+  <div class="rw"><i>위치</i><b id="s33b-s"></b><i>이각</i><span id="s33b-a"></span><i>지구와의 거리</i><span id="s33b-d"></span><i>관측할 때</i><span id="s33b-w"></span></div>
+  <div class="ia-panel" data-in="300">
+    <div class="bt"><button class="ia-btn sub" data-n="mercury">수성</button><button class="ia-btn sub on" data-n="venus">금성</button><button class="ia-btn sub" data-n="mars">화성</button></div>
+    <div class="bt"><button class="ia-btn sub" data-q="0">외합</button><button class="ia-btn sub" data-q="1">동방 최대 이각</button><button class="ia-btn sub" data-q="2">내합</button><button class="ia-btn sub" data-q="3">서방 최대 이각</button></div>
+    <button class="ia-btn" id="s33b-pl">재생</button>
+    <label><span>위치</span><input type="range" id="s33b-p" min="0" max="360" step="1" value="138"></label>
+  </div>
+  <div class="fine">망원경으로 본 크기의 비는 실제와 같음(행성마다 배율은 다름) · 궤도 그림의 천체 크기는 실제와 다름 · 1초 = 약 20일</div>
 </section>
 
 <!-- ═══ s34 ═══ -->
@@ -1016,12 +1040,17 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 </section>
 
 <!-- ═══ s38 ═══ -->
-<section class="slide" id="s38" data-tile="black" data-title="내행성의 겉보기 운동" data-notes="교과서 140쪽 그림 III-9(내행성의 겉보기 운동)를 입체로 옮긴 장입니다. 지구와 금성의 자리는 2026년 9월 4일부터 12월 13일까지 100일 동안의 실제 위치를 계산한 것이고(10월 24일 내합), 지구에서 금성을 지나는 선을 먼 별자리까지 늘여 닿는 곳에 1′~7′를 찍었습니다. 점을 따로 옮기거나 키우지 않았습니다. / 1단계: 7개의 시선이 차례로 그려집니다. 지구·금성의 같은 번호와 하늘의 번호를 짚어 주세요. 2단계: 하늘의 점을 차례로 이으면 가운데에서 되돌아가는 길이 나옵니다. 3단계: 위에서 본 모습 — 같은 100일 동안 공전한 길이를 비교합니다. 4~5단계: 내합 앞뒤만 되풀이됩니다. 금성이 지구와 태양 사이를 앞질러 지나갈 때 시선이 왼쪽(동쪽)에서 오른쪽(서쪽)으로 돌아갑니다. P를 눌러 멈추고 시선을 짚어 주면 좋습니다. 5단계의 두 화살표는 공전 속도(길이는 속도에 비례)입니다. / 금성의 공전 속도는 약 35 km/s, 지구는 약 30 km/s입니다. / 실제와 다른 점: 천체의 크기, 별자리까지의 거리(그림은 20천문단위). 금성은 지구보다 궤도가 조금 기울어 있어 자취가 한 줄로 겹치지 않고 위아래로 벌어집니다.">
+<section class="slide" id="s38" data-tile="black" data-title="내행성의 겉보기 운동" data-notes="교과서 140쪽 그림 III-9(내행성의 겉보기 운동)를 입체로 옮긴 장입니다. 지구와 금성의 자리는 2026년 9월 4일부터 12월 13일까지 100일 동안의 실제 위치를 계산한 것이고(10월 24일 내합), 지구에서 금성을 지나는 선을 먼 별자리까지 늘여 닿는 곳에 1′~7′를 찍었습니다. 점을 따로 옮기거나 키우지 않았습니다. / 1단계: 7개의 시선이 차례로 그려집니다. 지구·금성의 같은 번호와 하늘의 번호를 짚어 주세요. 2단계: 하늘의 점을 차례로 이으면 가운데에서 되돌아가는 길이 나옵니다. 3단계: 위에서 본 모습 — 같은 100일 동안 공전한 길이를 비교합니다. 4~5단계: 내합 앞뒤만 되풀이됩니다. 금성이 지구와 태양 사이를 앞질러 지나갈 때 시선이 왼쪽(동쪽)에서 오른쪽(서쪽)으로 돌아갑니다. P를 눌러 멈추고 시선을 짚어 주면 좋습니다. 5단계의 두 화살표는 공전 속도(길이는 속도에 비례)입니다. / 금성의 공전 속도는 약 35 km/s, 지구는 약 30 km/s입니다. / 실제와 다른 점: 천체의 크기, 별자리까지의 거리(그림은 20천문단위). 금성은 지구보다 궤도가 조금 기울어 있어 자취가 한 줄로 겹치지 않고 위아래로 벌어집니다. / [번호 누르기] 마지막 단계에서 하늘의 번호 1′~7′를 누르면 그 순간에 멈추고 날짜와 순행·유·역행이 나옵니다. 차례로 누르며 시선이 어느 쪽으로 도는지 짚고, 같은 번호를 다시 누르면 이어집니다.">
   <style>
   #s38 .xbg{background:radial-gradient(ellipse 1500px 760px at 56% 78%,#0d1730 0,#060b19 58%,#02040a 100%)}
   #s38 .vo{left:120px;font-size:40px;line-height:1.46;letter-spacing:-.024em}
   #s38 #s38-c{font-size:38px;font-weight:600;color:#d5def2} #s38 #s38-c.off{filter:opacity(0)}
   html.print #s38 .xbg{background:#fff}
+  #s38 .nbs{position:absolute;left:0;top:0;width:0;height:0;z-index:5;opacity:0;visibility:hidden}
+  #s38 .nbs.show{opacity:1;visibility:visible;transition:opacity .5s 1.1s}
+  #s38 .nbt{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;padding:0;border-radius:50%;border:3px solid rgba(255,255,255,.62);background:transparent;cursor:pointer}
+  #s38 .nbt:hover{border-color:#fff} #s38 .nbt.on{border-color:#FFD84D;border-width:5px}
+  html.print #s38 .nbs{display:none}
   </style>
   <div class="scene xbg"></div>
   <div class="xv" id="s38-v"><img class="xps" src="img/III.1.01/s38_입체.jpg" loading="lazy" alt=""></div>
@@ -1033,16 +1062,22 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <div class="vo" style="top:560px" data-step="4"><span class="bk"><span class="n">2</span><span class="a" data-step="4">내합</span></span> 부근에서 <b class="c-rt">역행</b>한다.</div>
   <div class="vo" style="top:644px" data-step="5"><span class="y">왜?</span>지구보다 빠른 내행성이<br>지구와 태양 사이를 지나며 앞지르면,<br>별자리를 기준으로 동쪽에서 서쪽으로<br>움직이는 것처럼 보이기 때문이다.</div>
   <div class="vo" style="top:900px" data-step="6">그 외의 위치에서는 <span class="bk"><span class="n">3</span><span class="a" data-step="6">순행</span></span>한다.</div>
+  <div class="nbs ia-ctl"><button class="nbt" aria-label="1′에서 멈추기"></button><button class="nbt" aria-label="2′에서 멈추기"></button><button class="nbt" aria-label="3′에서 멈추기"></button><button class="nbt" aria-label="4′에서 멈추기"></button><button class="nbt" aria-label="5′에서 멈추기"></button><button class="nbt" aria-label="6′에서 멈추기"></button><button class="nbt" aria-label="7′에서 멈추기"></button></div>
   <div class="fine">천체의 크기와 별자리까지의 거리는 실제 비율과 다름 · 1초 = 약 11일</div>
 </section>
 
 <!-- ═══ s39 ═══ -->
-<section class="slide" id="s39" data-tile="black" data-title="외행성의 겉보기 운동" data-notes="교과서 141쪽 그림 III-11(외행성의 겉보기 운동)을 입체로 옮긴 장입니다. 지구와 화성의 자리는 2027년 2월 19일 충 앞뒤 100일의 실제 위치를 계산한 것이고, 지구에서 화성을 지나는 선을 먼 별자리까지 늘여 닿는 곳에 1′~5′를 찍었습니다. 점을 따로 옮기거나 키우지 않았습니다. / 1단계: 5개의 시선이 차례로 그려집니다. 지구가 2, 3, 4를 지날 때 시선이 왼쪽(동쪽)에서 오른쪽(서쪽)으로 돌아가는 것을 짚어 주세요. 2단계: 지구에서 본 하늘로 다가가 자취를 크게 그립니다. 3단계: 위에서 본 모습 — 같은 200일 동안 공전한 길이를 비교합니다. 4~5단계: 충 앞뒤만 되풀이됩니다. 지구가 화성을 앞지르는 동안 시선이 거꾸로 돕니다. P를 눌러 멈추고 시선을 짚어 주면 좋습니다. 5단계의 두 화살표는 공전 속도(길이는 속도에 비례)입니다. / 지구의 공전 속도는 약 30 km/s, 화성은 이 무렵 약 22 km/s입니다. / 비유: 빠른 자동차가 옆 차로의 느린 자동차를 앞지르면, 앞으로 가고 있는 느린 자동차가 먼 산을 배경으로 뒤로 가는 것처럼 보입니다. / 하늘에 그려지는 자취의 모양은 해마다 다릅니다. 2027년에는 교과서 그림보다 납작한 고리 모양이지만, 되돌아가는 방향과 순서는 같습니다. / 실제와 다른 점: 천체의 크기, 별자리까지의 거리(그림은 20천문단위).">
+<section class="slide" id="s39" data-tile="black" data-title="외행성의 겉보기 운동" data-notes="교과서 141쪽 그림 III-11(외행성의 겉보기 운동)을 입체로 옮긴 장입니다. 지구와 화성의 자리는 2027년 2월 19일 충 앞뒤 100일의 실제 위치를 계산한 것이고, 지구에서 화성을 지나는 선을 먼 별자리까지 늘여 닿는 곳에 1′~5′를 찍었습니다. 점을 따로 옮기거나 키우지 않았습니다. / 1단계: 5개의 시선이 차례로 그려집니다. 지구가 2, 3, 4를 지날 때 시선이 왼쪽(동쪽)에서 오른쪽(서쪽)으로 돌아가는 것을 짚어 주세요. 2단계: 지구에서 본 하늘로 다가가 자취를 크게 그립니다. 3단계: 위에서 본 모습 — 같은 200일 동안 공전한 길이를 비교합니다. 4~5단계: 충 앞뒤만 되풀이됩니다. 지구가 화성을 앞지르는 동안 시선이 거꾸로 돕니다. P를 눌러 멈추고 시선을 짚어 주면 좋습니다. 5단계의 두 화살표는 공전 속도(길이는 속도에 비례)입니다. / 지구의 공전 속도는 약 30 km/s, 화성은 이 무렵 약 22 km/s입니다. / 비유: 빠른 자동차가 옆 차로의 느린 자동차를 앞지르면, 앞으로 가고 있는 느린 자동차가 먼 산을 배경으로 뒤로 가는 것처럼 보입니다. / 하늘에 그려지는 자취의 모양은 해마다 다릅니다. 2027년에는 교과서 그림보다 납작한 고리 모양이지만, 되돌아가는 방향과 순서는 같습니다. / 실제와 다른 점: 천체의 크기, 별자리까지의 거리(그림은 20천문단위). / [번호 누르기] 마지막 단계에서 하늘의 번호 1′~5′를 누르면 그 순간에 멈추고 날짜와 순행·유·역행이 나옵니다. 차례로 누르며 시선이 어느 쪽으로 도는지 짚고, 같은 번호를 다시 누르면 이어집니다.">
   <style>
   #s39 .xbg{background:radial-gradient(ellipse 1500px 760px at 34% 80%,#0d1730 0,#060b19 58%,#02040a 100%)}
   #s39 .vo{left:1230px;font-size:40px;line-height:1.46;letter-spacing:-.024em}
   #s39 #s39-c,#s39 #s39-d{font-size:38px;font-weight:600;color:#d5def2} #s39 #s39-d{left:120px} #s39 .vo.off{filter:opacity(0)}
   html.print #s39 .xbg{background:#fff} html.print #s39 #s39-c,html.print #s39 #s39-d{color:#1d1d1f}
+  #s39 .nbs{position:absolute;left:0;top:0;width:0;height:0;z-index:5;opacity:0;visibility:hidden}
+  #s39 .nbs.show{opacity:1;visibility:visible;transition:opacity .5s 1.1s}
+  #s39 .nbt{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;padding:0;border-radius:50%;border:3px solid rgba(255,255,255,.62);background:transparent;cursor:pointer}
+  #s39 .nbt:hover{border-color:#fff} #s39 .nbt.on{border-color:#FFD84D;border-width:5px}
+  html.print #s39 .nbs{display:none}
   </style>
   <div class="scene xbg"></div>
   <div class="xv" id="s39-v"><img class="xps" src="img/III.1.01/s39_입체.jpg" loading="lazy" alt=""></div>
@@ -1055,11 +1090,12 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <div class="vo" style="top:480px" data-step="4"><span class="bk"><span class="n">2</span><span class="a" data-step="4">충</span></span> 부근에서 <b class="c-rt">역행</b>한다.</div>
   <div class="vo" style="top:566px" data-step="5"><span class="y">왜?</span>지구가 느린 외행성을<br>앞지르면, 별자리를 기준으로<br>동쪽에서 서쪽으로<br>움직이는 것처럼 보이기 때문이다.<span class="sm nt">외행성이 거꾸로 공전하는 것은 아니다.</span></div>
   <div class="vo" style="top:884px" data-step="6">그 외의 위치에서는 <span class="bk"><span class="n">3</span><span class="a" data-step="6">순행</span></span>한다.</div>
+  <div class="nbs ia-ctl"><button class="nbt" aria-label="1′에서 멈추기"></button><button class="nbt" aria-label="2′에서 멈추기"></button><button class="nbt" aria-label="3′에서 멈추기"></button><button class="nbt" aria-label="4′에서 멈추기"></button><button class="nbt" aria-label="5′에서 멈추기"></button></div>
   <div class="fine">천체의 크기와 별자리까지의 거리는 실제 비율과 다름 · 1초 = 약 22일</div>
 </section>
 
 <!-- ═══ s40 ═══ -->
-<section class="slide" id="s40" data-tile="black" data-title="직접 해 보기 – 행성의 겉보기 운동" data-notes="[건너뛸 수 있는 장] 앞의 두 장(내행성과 외행성의 겉보기 운동)을 다섯 행성으로 넓혀 확인하는 장입니다. / [조작] ① 단추로 수성·금성·화성·목성·토성을 고릅니다. ② 재생을 누르거나 날짜 막대를 끌면(2026년 7월 ~ 2028년 6월) 왼쪽 그림의 지구와 행성이 공전하고, 지구에서 행성을 바라본 선의 방향대로 오른쪽 하늘에 자취가 그려집니다(순행 초록, 역행 빨강). ③ ‘다음 역행’을 누르면 다음 역행이 시작되기 조금 전으로 옮겨 가 재생합니다. ④ 역행을 한 번 본 행성은 오른쪽 위 ‘역행 기간’에 막대가 채워집니다. / [해 볼 것] 다섯 행성을 차례로 눌러 역행의 한가운데에서 지구와 행성이 어떤 위치 관계인지(수성·금성은 내합, 화성·목성·토성은 충) 왼쪽 그림에서 확인하고, 역행 기간을 비교합니다. / [값] 이 기간의 역행: 수성 약 20~24일, 금성 2026년 10월 3일 ~ 11월 14일(약 42일. 교과서 그림은 약 45일)과 2028년 5~6월, 화성 2027년 1월 10일 ~ 4월 1일(약 81일), 목성 약 121~123일, 토성 약 136~137일. 케플러 방정식으로 계산한 값이라 하루쯤 차이가 날 수 있습니다. / 위에서 본 궤도의 크기는 실제 비율이고(행성을 바꾸면 전체 배율이 달라짐), 천체의 크기만 키웠습니다. 하늘의 별과 별자리는 실제 자리입니다. / 시뮬레이터 단추를 누르면 새 탭에 ‘행성의 역행과 순행 시뮬레이터’가 열립니다. 위쪽의 겉보기 운동 탭을 누릅니다.">
+<section class="slide" id="s40" data-tile="black" data-title="직접 해 보기 – 행성의 겉보기 운동" data-notes="[건너뛸 수 있는 장] 앞의 두 장(내행성과 외행성의 겉보기 운동)을 다섯 행성으로 넓혀 확인하는 장입니다. / [조작] ① 단추로 수성·금성·화성·목성·토성을 고릅니다. ② 재생을 누르거나 날짜 막대를 끌면(2026년 7월 ~ 2028년 6월) 왼쪽 그림의 지구와 행성이 공전하고, 지구에서 행성을 바라본 선의 방향대로 오른쪽 하늘에 자취가 그려집니다(순행 초록, 역행 빨강). ③ ‘다음 역행’을 누르면 다음 역행이 시작되기 조금 전으로 옮겨 가 재생합니다. ④ 역행을 한 번 본 행성은 오른쪽 위 ‘역행 기간’에 막대가 채워집니다. / [해 볼 것] 다섯 행성을 차례로 눌러 역행의 한가운데에서 지구와 행성이 어떤 위치 관계인지(수성·금성은 내합, 화성·목성·토성은 충) 왼쪽 그림에서 확인하고, 역행 기간을 비교합니다. / [값] 이 기간의 역행: 수성 약 20~24일, 금성 2026년 10월 3일 ~ 11월 14일(약 42일. 교과서 그림은 약 45일)과 2028년 5~6월, 화성 2027년 1월 10일 ~ 4월 1일(약 81일), 목성 약 121~123일, 토성 약 136~137일. 케플러 방정식으로 계산한 값이라 하루쯤 차이가 날 수 있습니다. / 위에서 본 궤도의 크기는 실제 비율이고(행성을 바꾸면 전체 배율이 달라짐), 천체의 크기만 키웠습니다. 하늘의 별과 별자리는 실제 자리입니다. / [유(역행 시작)]·[역행의 한가운데]·[유(역행 끝)] 단추는 지금 날짜에서 가장 가까운 다음 역행의 그 순간으로 가서 멈춥니다. 세 단추를 차례로 누르며 순행 → 유 → 역행 → 유 → 순행을 짚습니다. [빠르기]는 누를 때마다 1배 → 2배 → 4배 → 0.5배로 바뀝니다.">
   <style>
   #s40{background:#050b1d}
   #s40-cv{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
@@ -1072,6 +1108,8 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   #s40-i .p em{font-style:normal;color:#fff}
   #s40 .ia-panel{top:884px;gap:22px;padding:0 22px}
   #s40 .bt{display:flex;gap:8px}
+  #s40-go{position:absolute;z-index:5;right:120px;top:796px;display:flex;gap:12px} #s40-go .ia-btn{height:66px;font-size:30px;padding:0 20px} #s40-sp{min-width:182px;margin-left:12px;background:#33415f}
+  html.print #s40-go{display:none}
   #s40 .ia-btn{padding:0 18px}
   #s40-pl{min-width:112px}
   #s40 .ia-panel label{flex:1;min-width:0}
@@ -1085,14 +1123,14 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
   <div class="hd" data-in><div class="eb"><b>5</b>행성의 겉보기 운동</div><h2>직접 해 보기 – 행성의 겉보기 운동</h2></div>
   <div class="vo" style="left:120px;top:222px;font-size:36px;line-height:1.42;letter-spacing:-.024em" data-in="150">행성을 바꾸며 역행이 일어나는 때의<br>위치 관계와 역행 기간을 비교한다.</div>
   <div id="s40-i"><div><b id="s40-m"></b><span class="d" id="s40-d"></span></div><div class="p" id="s40-p"></div></div>
-  <div class="ia-ctl"><a class="simb" style="right:120px;top:796px" href="행성의%20역행과%20순행%20시뮬레이터.html" target="_blank" rel="noopener">시뮬레이터 열기<i>겉보기 운동 탭을 누른다</i></a></div>
+  <div class="ia-ctl" id="s40-go"><button class="ia-btn sub" data-g="a">유(역행 시작)</button><button class="ia-btn sub" data-g="m">역행의 한가운데</button><button class="ia-btn sub" data-g="b">유(역행 끝)</button><button class="ia-btn" id="s40-sp">빠르기 1배</button></div>
   <div class="ia-panel" data-in="300">
     <div class="bt"><button class="ia-btn sub" data-n="mercury">수성</button><button class="ia-btn sub" data-n="venus">금성</button><button class="ia-btn sub on" data-n="mars">화성</button><button class="ia-btn sub" data-n="jupiter">목성</button><button class="ia-btn sub" data-n="saturn">토성</button></div>
     <button class="ia-btn" id="s40-pl">재생</button>
     <button class="ia-btn" id="s40-nx">다음 역행</button>
     <label><span>날짜</span><input type="range" id="s40-r" min="0" max="730" step="1" value="150"><span class="val" id="s40-rv"></span></label>
   </div>
-  <div class="fine">궤도의 크기는 실제 비율, 천체의 크기는 실제 비율과 다름 · 역행 기간은 계산값으로 교과서 값과 1~3일 다름 · 재생할 때 1초 = 약 12일</div>
+  <div class="fine">천체의 크기는 실제 비율과 다름 · 역행 기간은 계산값으로 교과서 값과 1~3일 다름 · 빠르기 1배 = 1초에 약 12일</div>
 </section>
 
 <!-- ═══ s41 ═══ -->
@@ -1313,7 +1351,7 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 /* ═══ 장면: 지구과학 III.1.01 태양계 천체의 운동 ═══ */
 const {U}=Deck;
 window.KW={items:['일식','월식','공전 궤도면과 식 현상','행성의 위치 관계','행성의 겉보기 운동'],
-  at:[-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,0,1,4,4,4,0,1,3,3,3]};
+  at:[-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,0,1,4,4,4,0,1,3,3,3]};
 /* ═══ 공용 도구(이 수업의 모든 장이 함께 씀) ═══ */
 const $id=id=>document.getElementById(id);
 const TAU=Math.PI*2, D2R=Math.PI/180;
@@ -1386,6 +1424,7 @@ function pillFit(root){(root||document).querySelectorAll('g.pillg').forEach(g=>{
 function iaIsolate(c){
   c.$$('.ia-panel,.ia-ctl').forEach(p=>{
     ['click','pointerdown','touchstart','touchend'].forEach(ev=>p.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+    p.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.blur();});   // 누른 단추에 초점이 남으면 방향키로 장이 넘어가지 않는다
     p.querySelectorAll('input,button').forEach(el=>el.addEventListener('keydown',e=>e.stopPropagation()));
   });
 }
@@ -3177,16 +3216,65 @@ Deck.scene('s33',plScene('s33',{p:'mars',
     o.t3=(()=>{const g=svgEl('g',{},sv);txt(g,1690,484,'지구에서 본 모습',{'font-size':32,'font-weight':800,fill:W1,'text-anchor':'middle',...halo(bg,8)});return {g,draw(){}};})();
     return o;}}));
 
-/* ─── s34 ─── */
-/* ═══ s34 직접 해 보기: 행성의 위치 × 하루의 시각 → 하늘에서의 자리(skyPan) ═══
-   위치 p(0~360): 합(외합)에서 시작해 실제로 위치가 바뀌는 순서대로 — 내행성은 시계 반대, 외행성은 시계 방향(지구를 아래에 두고 북쪽에서 내려다본 그림).
-   이각은 두 원 궤도에서 계산(동쪽 +). 반지름은 최대 이각이 교과서 값(28°·48°)이 되게 맞춤 */
+/* ─── s33b ─── */
+/* ═══ s33b 직접 해 보기: 행성의 위치 → 망원경으로 본 모습 · 이각 · 거리 · 관측할 때 (S34B · s34geo는 다음 장 s34도 쓴다 → 이 장이 앞에 있어야 함) ═══
+   위치 p(0~360)의 뜻은 s34와 같다: 합(외합)에서 시작해 실제로 위치가 바뀌는 순서. E = 지구가 아래쪽에서부터 공전한 각(북쪽에서 내려다보아 시계 반대) */
 const S34B={mercury:{s:'수성',r:.469,col:'#EFE3D4',R:9},venus:{s:'금성',r:.743,col:'#FFF0BE',R:13},mars:{s:'화성',r:1.524,col:'#FF9A66',R:11}};
 function s34geo(n,p){const b=S34B[n],a=(90+(b.r<1?p:-p))*D2R,x=b.r*Math.cos(a),y=b.r*Math.sin(a),el=-Math.atan2(x,y+1)/D2R;   // 지구 (0,-1), 태양 쪽 = 위. 왼쪽 = 동쪽(+)
   const q=((p%360)+360)%360,D=v=>Math.abs(d180(q-v)),m=b.r<1?Math.acos(b.r)/D2R:Math.acos(1/b.r)/D2R;let s;
   if(b.r<1)s=D(0)<=5?'외합':D(180)<=4?'내합':D(180-m)<=6?'동방 최대 이각':D(180+m)<=6?'서방 최대 이각':el>0?'동방 이각':'서방 이각';
   else s=D(0)<=4?'합':D(180)<=4?'충':D(180-m)<=4?'서구':D(180+m)<=4?'동구':el>0?'동방 이각':'서방 이각';
   return {x,y,el,s};}
+const S3BB={mercury:116,venus:584,mars:780},S3BX=500,S3BY=536,S3BT=[1420,430];   // 회합 주기(일) · 궤도의 가운데 · 망원경 그림의 가운데
+const s33bq=n=>{const r=S34B[n].r,m=Math.acos(r<1?r:1/r)/D2R;return [0,180-m,180,180+m];},S3BQ=[['외합','동방 최대 이각','내합','서방 최대 이각'],['합','서구','충','동구']];
+/* 언제 관측할 수 있는가: 이각이 작으면 태양과 함께 뜨고 진다 */
+const s33bw=(n,el)=>{const a=Math.abs(el),E=el>0;if(a<10)return '태양과 같은 방향이라 관측하기 어렵다';if(S34B[n].r<1)return E?'해가 진 뒤 초저녁, 서쪽 하늘':'해가 뜨기 전 새벽, 동쪽 하늘';
+  if(a>165)return '초저녁부터 새벽까지';if(a>84&&a<96)return E?'초저녁에 남쪽 하늘, 밤 12시 무렵에 짐':'밤 12시 무렵에 떠서 새벽에 남쪽 하늘';return a<90?(E?'초저녁, 서쪽 하늘':'새벽, 동쪽 하늘'):E?'초저녁부터 밤늦게까지':'밤부터 새벽까지';};
+/* 밝은 부분의 모양 */
+const s33bsh=(n,f,el)=>S34B[n].r>1?(Math.abs(el)>172||Math.abs(el)<6?['보름달 모양']:['보름달에','가까운 모양']):f<.03?['밝은 쪽이','보이지 않음']:f>.97?['보름달 모양']:f>.6?['보름달에','가까운 모양']:f>.4?[el>0?'상현달 모양':'하현달 모양']:[el>0?'초승달 모양':'그믐달 모양'];
+function s33bbuild(R){const q=s=>R.$?R.$(s):R.querySelector(s),sv=q('#s33b-sv'),iv=q('#s33b-in'),o={q},P=PRINT,H=halo(P?'#fff':'rgba(4,8,18,.9)',8);clearEl(sv);clearEl(iv);
+  const T=(p,x,y,s,fs,col,a='middle')=>txt(p,x,y,s,{'font-size':fs,'font-weight':800,fill:col,'text-anchor':a,...H});
+  if(!P)for(let i=0;i<170;i++)svgEl('circle',{cx:f1(rnd(i*3+1)*1920),cy:f1(rnd(i*3+2)*870),r:f1(.8+rnd(i*3+3)*1.2),fill:'#dfe8ff',opacity:f2(.25+.4*rnd(i*3+4))},sv);
+  o.oE=svgEl('circle',{cx:S3BX,cy:S3BY,fill:'none',stroke:P?'#0B55B8':'#5FA0FF','stroke-width':4},iv);o.oP=svgEl('circle',{cx:S3BX,cy:S3BY,fill:'none',stroke:P?'#C46200':'#FF9A3C','stroke-width':4},iv);
+  o.wd=svgEl('path',{fill:K.el,opacity:.6},iv);o.l1=svgEl('line',{stroke:P?'#7A5900':'#FFD84D','stroke-width':4},iv);o.l2=svgEl('line',{stroke:P?'#0B6E6A':'#6FE3DC','stroke-width':5},iv);
+  sun2(iv,'s33b-sun',S3BX,S3BY,30,{glow:.8});o.e=planet2(iv,'s33b-er',22,{col:K.er});o.p={};for(const n in S34B)o.p[n]=planet2(iv,'s33b-'+n,18,{col:n==='mars'?'#F0793F':n==='venus'?'#F0C76A':'#B9ADA0'});
+  o.rg=svgEl('circle',{r:30,fill:'none',stroke:P?'#1d1d1f':'#ffffff','stroke-width':3,'stroke-dasharray':'7 7'},iv);
+  T(iv,S3BX,S3BY-46,'태양',32,P?KT.sn:KD.sn);o.lE=T(iv,0,0,'지구',34,P?KT.er:KD.er);o.lP=T(iv,0,0,'',34,P?KT.pl:KD.pl);o.lA=T(iv,0,0,'',34,P?KT.el:KD.el);
+  o.hit=svgEl('circle',{r:52,fill:'#fff','fill-opacity':0},iv);
+  const [x,y]=S3BT;svgEl('circle',{cx:x,cy:y,r:198,fill:'#02040c',stroke:'#8fa6da','stroke-width':5},sv);svgEl('circle',{cx:x,cy:y,r:182,fill:'none',stroke:'#6FE3DC','stroke-width':2.5,'stroke-dasharray':'6 9',opacity:.85},sv);
+  o.lT=T(sv,x,y-216,'',34,P?KT.vw:KD.vw);svgEl('line',{x1:x+180,y1:y-22,x2:x+236,y2:y-34,stroke:P?'#48484a':'#9fb0d6','stroke-width':2.5},sv);['가장 클','때의 크기'].forEach((s,i)=>txt(sv,x+244,y-34+i*38,s,{'font-size':28,'font-weight':700,fill:P?'#48484a':'#b9c6e4',...H}));
+  o.sh=[0,1].map(()=>T(sv,x-216,0,'',38,P?KT.pl:KD.pl,'end'));return o;}
+function s33bdraw(o,n,p,E){const b=S34B[n],G=s34geo(n,p),U=262/Math.max(1,b.r),a=E*D2R,ca=Math.cos(a),sa=Math.sin(a),rt=(x,y)=>[x*ca-y*sa,x*sa+y*ca],px=v=>[S3BX+v[0]*U,S3BY-v[1]*U],e=rt(0,-1),v=rt(G.x,G.y),Q=px(v),W=px(e),el=Math.abs(G.el),L=(l,A,B)=>{l.setAttribute('x1',f1(A[0]));l.setAttribute('y1',f1(A[1]));l.setAttribute('x2',f1(B[0]));l.setAttribute('y2',f1(B[1]));},put=(t,x,y)=>{t.setAttribute('x',f1(x));t.setAttribute('y',f1(y+12));};
+  o.oE.setAttribute('r',f1(U));o.oP.setAttribute('r',f1(b.r*U));L(o.l1,W,[S3BX,S3BY]);L(o.l2,W,Q);
+  /* 이각: 지구에서 태양 쪽과 행성 쪽 사이 */
+  const r=b.r<1?84:64,d1=rt(0,1),t=G.el*D2R,d2=rt(-Math.sin(t),Math.cos(t)),S=G.el>0?1:-1;o.wd.setAttribute('d',el<1?'':'M'+f1(W[0])+' '+f1(W[1])+'L'+f1(W[0]+d1[0]*r)+' '+f1(W[1]-d1[1]*r)+'A'+r+' '+r+' 0 0 '+(G.el>0?0:1)+' '+f1(W[0]+d2[0]*r)+' '+f1(W[1]-d2[1]*r)+'Z');
+  const s=rt(S,0),h=b.r<1?92:66;o.lA.textContent='이각 '+Math.round(el)+'°';put(o.lA,W[0]+d1[0]*h+s[0]*112,W[1]-d1[1]*h-s[1]*(112-66*Math.abs(s[1])));
+  o.e.set(W[0],W[1],S3BX,S3BY);for(const k in o.p)o.p[k].g.style.display=k===n?'':'none';o.p[n].set(Q[0],Q[1],S3BX,S3BY);[o.hit,o.rg].forEach(c=>{c.setAttribute('cx',f1(Q[0]));c.setAttribute('cy',f1(Q[1]));});
+  o.lP.textContent=b.s;const m=Math.hypot(...v),k=n==='venus'?-50:52,kE=b.r<1?46:-44;put(o.lP,Q[0]+v[0]/m*k*1.25,Q[1]-v[1]/m*k);put(o.lE,W[0]+e[0]*kE*1.25,W[1]-e[1]*kE);
+  /* 망원경: 반지름은 실제 각지름에 비례(가장 가까울 때 = 180 px) */
+  const d=Math.hypot(G.x,G.y+1),i=Math.acos(clamp((d*d+b.r*b.r-1)/(2*d*b.r),-1,1))/D2R,Rr=180*Math.abs(1-b.r)/d,cv=o.q('#s33b-cv'),z=Math.ceil(Rr+4),g=cv&&cv.getContext&&cv.getContext('2d');
+  if(g){cv.width=cv.height=Math.round(3*z);cv.style.width=cv.style.height=2*z+'px';cv.style.left=S3BT[0]-z+'px';cv.style.top=S3BT[1]-z+'px';g.scale(1.5,1.5);plTele(g,z,z,Rr,n,i,G.el>0?'w':'e');}
+  o.lT.textContent='망원경으로 본 '+b.s;const Z=s33bsh(n,(1+Math.cos(i*D2R))/2,G.el);o.sh.forEach((t,j)=>{t.textContent=Z[j]||'';t.setAttribute('y',S3BT[1]+14+(Z.length>1?(j?24:-24):0));});
+  o.q('#s33b-s').textContent=G.s;o.q('#s33b-a').textContent=el<1?'0°':el>179?'180°':(G.el>0?'동방 ':'서방 ')+Math.round(el)+'°';o.q('#s33b-d').textContent='지구와 태양 사이 거리의 약 '+d.toFixed(1)+'배';o.q('#s33b-w').textContent=s33bw(n,G.el);return G.s;}
+s33bdraw(s33bbuild(document),'venus',138,0);
+Deck.scene('s33b',{steps:0,
+  enter(c){iaIsolate(c);const o=c.o=s33bbuild(c),P=c.$('#s33b-p'),bs=c.$$('.ia-btn[data-n]'),qs=c.$$('.ia-btn[data-q]'),pl=c.$('#s33b-pl');c.n='venus';c.p=s33bq('venus')[1];c.E=0;c.play=0;c.go=null;
+    const show=()=>{const s=s33bdraw(o,c.n,c.p,c.E),L=S3BQ[S34B[c.n].r<1?0:1];qs.forEach((b,i)=>{b.textContent=L[i];b.classList.toggle('on',L[i]===s);});P.value=Math.round(((c.p%360)+360)%360);},stop=()=>{c.play=0;pl.textContent='재생';};
+    P.addEventListener('input',()=>{stop();c.go=null;c.p=+P.value;show();});
+    bs.forEach(b=>b.addEventListener('click',()=>{c.go=null;const L=s33bq(c.n),i=L.findIndex(v=>Math.abs(d180(v-c.p))<.6);c.n=b.dataset.n;bs.forEach(e=>e.classList.toggle('on',e===b));if(!c.play)c.p=s33bq(c.n)[i<0?1:i];show();}));   // 행성을 바꾸어도 이름이 있는 위치에서 시작
+    /* 위치 단추: 실제로 바뀌는 순서(앞으로)로 그 위치까지 가고, 지구는 아래쪽으로 돌아온다 */
+    qs.forEach((b,i)=>b.addEventListener('click',()=>{stop();let z=s33bq(c.n)[i];const p0=((c.p%360)+360)%360;if(z<p0-.6)z+=360;c.go={p0,z,E:d180(c.E),t:0};if(STILL()){c.p=z;c.E=0;c.go=null;show();}}));
+    pl.addEventListener('click',()=>{if(c.play)return stop();c.go=null;c.play=1;pl.textContent='멈춤';});
+    dragOn(o.hit,c.$('#s33b-in'),q=>{stop();c.go=null;const a=Math.atan2(S3BY-q.y,q.x-S3BX)/D2R-c.E,r=S34B[c.n].r;c.p=((r<1?a-90:90-a)%360+720)%360;setRange(P,Math.round(c.p)%360);});
+    show();if(!STILL())c.loop((t,dt)=>{dt=dt||0;if(c.go){const g=c.go;g.t=Math.min(1,g.t+dt/(.7+Math.abs(g.z-g.p0)/240));const u=eIO(g.t);c.p=lerp(g.p0,g.z,u);c.E=g.E*(1-u);if(g.t>=1){c.p=g.z%360;c.E=0;c.go=null;}show();}
+      else if(c.play){c.p=(c.p+360/S3BB[c.n]*20*dt)%360;c.E=(c.E+360/365.25*20*dt)%360;show();}});},
+  go(){}});
+
+/* ─── s34 ─── */
+/* ═══ s34 직접 해 보기: 행성의 위치 × 하루의 시각 → 하늘에서의 자리(skyPan) ═══
+   위치 p(0~360): 합(외합)에서 시작해 실제로 위치가 바뀌는 순서대로 — 내행성은 시계 반대, 외행성은 시계 방향(지구를 아래에 두고 북쪽에서 내려다본 그림).
+   이각은 두 원 궤도에서 계산(동쪽 +). 반지름은 최대 이각이 교과서 값(28°·48°)이 되게 맞춤 */
+/* S34B(행성)와 s34geo(위치 → 이각·이름)는 앞 장 s33b.js에 있다 */
 const s34time=h=>{const H=h%24,q=Math.floor(H),w=q===0?'밤 12시':q<6?'새벽 '+q+'시':q<12?'오전 '+q+'시':q===12?'낮 12시':q<18?'오후 '+(q-12)+'시':q<21?'저녁 '+(q-12)+'시':'밤 '+(q-12)+'시';return w+(H%1?' 30분':'');};
 function s34build(R){const q=s=>R.$?R.$(s):R.querySelector(s),sv=q('#s34-sv'),iv=q('#s34-in'),o={q};clearEl(sv);clearEl(iv);
   svgEl('rect',{y:860,width:1920,height:220,fill:'#121a2c'},sv);o.sk=skyPan(sv,'s34-sky',{x:0,y:0,w:1920,h:880,hz:.855,ky:7.9,sr:30,fs:34,stars:190});
@@ -3417,7 +3505,7 @@ function s38def(id,o){const K0=o.kit,n=K0.n,D=o.ds,[ta,tb]=K0.turn,[p0,p1]=o.pat
       const pc=(a,b,col)=>{const P=[],U=[],N=Math.max(24,Math.round((b-a)*2));for(let i=0;i<=N;i++){const d=lerp(a,b,i/N),h=K0.at(d);P.push(h.H.map((v,j)=>j===1?v:v*.997));U.push(pr0(d));}const c=W.curve(P,{col,w:9,par:U,into:g,order:2});c.material.depthTest=false;return c;};
       x.path=[pc(p0,ta,K.pr),pc(ta,tb,K.rt),pc(tb,p1,K.pr)];
       const ar=(k,col)=>{const P=[],U=[];for(let i=0;i<=80;i++){const h=K0.at(lerp(D[0],D[D.length-1],i/80));P.push(h[k]);U.push(i/80);}return W.curve(P,{col,w:15,par:U,into:g,order:1});};x.aE=ar('E','#2B7DE9');x.aQ=ar('Q','#FF8A1C');return x;},
-    pl(c){const s=o.day(c);c.d=s.d;c.mv=s.mv??1;c.now=c.now;const h=c.h=K0.at(clamp(s.d,-130,130));return {le:Math.atan2(-h.E[2],h.E[0])/D2R,lp:Math.atan2(-h.Q[2],h.Q[0])/D2R,oP:0};},
+    pl(c){const s=c.k===6&&c.fz!=null?{d:D[c.fz],mv:1}:o.day(c);c.d=s.d;c.mv=s.mv??1;c.now=c.now;const h=c.h=K0.at(clamp(s.d,-130,130));return {le:Math.atan2(-h.E[2],h.E[0])/D2R,lp:Math.atan2(-h.Q[2],h.Q[0])/D2R,oP:0};},
     pre(c,W,dt){const x=c.x,h=c.h,u=c.u,a=c.mv;c.lt=(c.lt||0)+(dt||0);W.B.earth.fix=h.E;W.B[n].fix=h.Q;W.B.earth.a*=a;W.B[n].a*=a;x.wall.cn=u.cn??1;x.wall.set(u.wl??1);const bk=W.pj(h.E)[2]?1:0;const vis=(q,v)=>{q.visible=v>.004;q.material.uniforms.a.value=v;};vis(x.orb,.85);
       const o1=c.seen=D.map(d=>c.k===0?0:c.k===1&&!STILL()&&!c.back?seg(c.d-d,-.01,1.6):1);D.forEach((d,i)=>{const s=K0.at(d);x.old[i].put(s.E,s.H,o1[i]*(u.old??.5)*bk*(o.od?o.od(c,i):1));});
       x.now.put(h.E,h.H,(u.now??1)*a*bk);W.B.earth.amb=W.B[n].amb=.62;const hi=o.prog(c);x.path.forEach((q,i)=>{const v=(u.pth??0)*(o.pa?o.pa(c,i):1);vis(q,v);q.material.uniforms.hi.value=hi;q.material.uniforms.lo.value=pr0(u.lo??D[0]);});c.hi=hi;
@@ -3427,13 +3515,19 @@ function s38def(id,o){const K0=o.kit,n=K0.n,D=o.ds,[ta,tb]=K0.turn,[p0,p1]=o.pat
 function s38nums(sv,c,o){const D=o.ds,K0=o.kit,g=svgEl('g',{},sv),H=halo(PRINT?'#fff':'rgba(4,8,18,.92)',8),mk=(i,key,col,r,s,fs)=>{const e=svgEl('g',{},g),q=svgEl('circle',{r,fill:col,stroke:PRINT?'#fff':'#0a1228','stroke-width':2.5},e),of=o.off[key][i],t=txt(e,of[0],of[1]+fs*.35,s,{'font-size':fs,'font-weight':800,fill:PRINT?'#1d1d1f':key==='H'?'#ffffff':key==='E'?KD.er:KD.pl,'text-anchor':'middle',...H});if(PRINT)t.setAttribute('fill',key==='E'?KT.er:key==='Q'?KT.pl:'#1d1d1f');return {e,i,key};};
   const L=[];D.forEach((d,i)=>{L.push(mk(i,'E',K.er,8,''+(i+1),28),mk(i,'Q',K.pl,8,''+(i+1),28),mk(i,'H',o.hc||'#FFE9C9',10,(i+1)+'′',32));});
   return {g,draw(W){L.forEach(q=>{const a=(c.seen?c.seen[q.i]:0)*(q.key==='H'?1:c.u.nq??1);q.e.style.display=a>.004?'':'none';if(a<=.004)return;q.e.style.opacity=a.toFixed(3);const p=W.pj(K0.at(D[q.i])[q.key]);if(p[1]<30||!p[2]){q.e.style.display='none';return;}q.e.setAttribute('transform','translate('+f1(p[0])+' '+f1(p[1])+')');});}};}
+/* 마지막 단계의 번호 단추(.nbs 안의 .nbt, 하늘의 번호 자리에 놓인다): 누르면 그 순간에 멈추고 날짜와 순행·유·역행을 보인다. 같은 번호를 다시 누르면 이어진다 */
+function s38nb(c,k){const g=c.$('.nbs');if(k===0&&!c.nb){iaIsolate(c);c.nb=c.$$('.nbt');c.nb.forEach((b,i)=>b.addEventListener('click',()=>{c.fz=c.fz===i?null:i;c.lt=0;c.nb.forEach((e,j)=>e.classList.toggle('on',j===c.fz));}));}
+  c.fz=null;c.nb.forEach(e=>e.classList.remove('on'));g.classList.toggle('show',k===6&&!STILL());}
+function s38fz(sv,c,o,w){const K0=o.kit,g=svgEl('g',{},sv),H=halo(PRINT?'#fff':'rgba(4,8,18,.9)',8),t=txt(g,o.fx[0],o.fx[1],'',{'text-anchor':o.fx[2],...H}),A=svgEl('tspan',{'font-size':34,'font-weight':700,fill:'#d5def2'},t),B=svgEl('tspan',{'font-size':44,'font-weight':800,dx:22},t);
+  return {g,draw(W){if(STILL()){g.style.display='none';return;}o.ds.forEach((d,i)=>{const p=W.pj(K0.at(d).H),f=o.off.H[i],e=c.nb[i].style;e.left=f1(p[0]+f[0])+'px';e.top=f1(p[1]+f[1])+'px';});
+    if(c.fz==null){A.textContent='하늘의 번호를 누르면 그 순간에 멈춘다';B.textContent='';return;}const d=o.ds[c.fz],[ta,tb]=K0.turn,u=Math.min(Math.abs(d-ta),Math.abs(d-tb))<=w?'유':d>ta&&d<tb?'역행':'순행';A.textContent=Tdate(o.t+d/365.25).s;B.textContent=u;B.setAttribute('fill',u==='유'?'#ffffff':u==='역행'?KD.rt:KD.pr);}};}
 /* 자취 위의 진행 방향 화살촉: L = [[날,'pr'|'rt'],…] — 자취의 끝이 그 날을 지난 뒤에 나타난다 */
 function s38chev(sv,c,o){const K0=o.kit,g=svgEl('g',{},sv),L=o.chev.map(v=>{const e=svgEl('g',{},g),D='M-13 -16L13 0L-13 16';svgEl('path',{d:D,fill:'none',stroke:PRINT?'#fff':'#0b1838','stroke-width':14,'stroke-linecap':'round','stroke-linejoin':'round'},e);svgEl('path',{d:D,fill:'none',stroke:v[1]==='pr'?(PRINT?KT.pr:'#8CF0B0'):(PRINT?KT.rt:'#FFB0A8'),'stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round'},e);return [v[0],e,v[1]];});
   return {g,draw(W){L.forEach(q=>{const t=lerp(o.path[0],o.path[1],c.hi||0),a=c.hi==null?0:seg(t-q[0],.5,3);q[1].style.display=a>.004?'':'none';if(a<=.004)return;q[1].style.opacity=a;const A=W.pj(K0.at(q[0]-.8).H),B=W.pj(K0.at(q[0]+.8).H),P=W.pj(K0.at(q[0]).H);q[1].setAttribute('transform','translate('+f1(P[0])+' '+f1(P[1])+') rotate('+f1(Math.atan2(B[1]-A[1],B[0]-A[0])/D2R)+')');});}};}
 /* 공전 속도 화살표(길이 ∝ 실제 속도): key 'E' 지구 | 'Q' 행성 */
 function s38vel(sv,c,o,key){const K0=o.kit,q=arMake(sv,key==='E'?K.er:K.pl,11,{bg:PRINT?'#fff':'rgba(4,8,18,.8)'});return {g:q,draw(W){const a=K0.at(c.d)[key],b=K0.at(c.d+.5)[key],e=K0.at(c.d-.5)[key],k=o.vk||18,p=W.pj(a),r=W.pj(a.map((v,i)=>v+(b[i]-e[i])*k));arSet(q,p[0],p[1],r[0],r[1]);}};}
 const S38T=yT(2026,10,24,5),S38L=(()=>geo('venus',S38T).lon)(),S38K=s38kit('venus',S38T,S38L,20);S38K.L0=S38L;
-const S38O={kit:S38K,ds:[-50,-21,-15,0,15,21,50],path:[-60,60],
+const S38O={kit:S38K,t:S38T,fx:[120,286,'start'],ds:[-50,-21,-15,0,15,21,50],path:[-60,60],
   wall:{A:14.5,b0:-10,b1:4.5,con:['처녀자리'],band:true,dim:260},
   off:{E:[[-28,24],[-20,34],[-8,38],[0,40],[8,38],[20,34],[28,24]],Q:[[-26,-22],[-32,2],[25,-13],[24,-18],[-25,-13],[32,2],[26,-22]],H:[[6,-36],[-36,4],[8,40],[0,42],[14,42],[38,0],[0,-38]]},
   chev:[[-36,'pr'],[-8,'rt'],[8,'rt'],[36,'pr']]};
@@ -3449,12 +3543,12 @@ S38O.def={st:[
     {cam:{el:52,w:4.5,sx:1290,sy:610},on:'sn oE oV num vE vV',u:{arc:1,old:0,now:0,lb:1}},
     {cam:{el:16,w:4.4,sx:1290,sy:828},on:'sn con ew num ih ch tr',u:{arc:0,al:1,old:0,now:1,nq:0}},
     {cam:{at:[0,0,.3],el:15,w:3.1,sx:1300,sy:838},on:'sn con num ch tr er vn vE vV',u:{al:0,nq:0}},
-    {cam:{at:[0,0,0],el:16,w:4.4,sx:1290,sy:828},on:'sn con ew num ch tp tr',u:{lo:-60,nq:1}}],
-  onk(c,k){c.k=k;c.lt=0;c.back=!!c.instant;voNow(c,k,k===6);c.$('#s38-c').classList.toggle('off',k>2);},
+    {cam:{at:[0,0,0],el:16,w:4.4,sx:1290,sy:828},on:'sn con ew num ch tp tr fz',u:{lo:-60,nq:1}}],
+  onk(c,k){c.k=k;c.lt=0;s38nb(c,k);c.back=!!c.instant;voNow(c,k,k===6);c.$('#s38-c').classList.toggle('off',k>2);},
   make(c,W,sv){const Kt=S38K,o={},W1=PRINT?'#1d1d1f':'#ffffff',at=(l,b)=>()=>Kt.wall(l,b),HP=d=>()=>Kt.at(d).H;
     o.con=xLb(sv,{s:'처녀자리',at:at(-10.6,-5.6),fs:28,col:PRINT?'#48484a':'#b9caf2',lead:false});
     o.ew=(()=>{const a=[xLb(sv,{s:'동쪽',at:at(12.6,-8.8),fs:34,col:W1,lead:false}),xLb(sv,{s:'서쪽',at:at(-12.6,-8.8),fs:34,col:W1,lead:false})],g=svgEl('g',{},sv);a.forEach(q=>g.append(q.g));return {g,draw(W1,v){a.forEach(q=>q.draw(W1,v));}};})();
-    o.num=s38nums(sv,c,S38O);o.ch=s38chev(sv,c,S38O);
+    o.fz=s38fz(sv,c,S38O,3);o.num=s38nums(sv,c,S38O);o.ch=s38chev(sv,c,S38O);
     o.sn=xLb(sv,{s:'태양',at:'sun',dx:0,dy:-58,col:PRINT?KT.sn:KD.sn,fs:30,lead:false});o.er=xLb(sv,{s:'지구',at:'earth',dx:()=>c.k===5?-56:0,dy:()=>c.k===5?14:46,col:PRINT?KT.er:KD.er,fs:32,lead:false});o.vn=xLb(sv,{s:'금성',at:'venus',dx:0,dy:-46,col:PRINT?KT.pl:KD.pl,fs:32,lead:false});
     o.oE=xLb(sv,{s:'지구의 공전 궤도',at:()=>plAt(1,lerp(8,50,c.u.lb)),dx:()=>lerp(12,120,c.u.lb),dy:()=>lerp(-62,-66,c.u.lb),col:PRINT?KT.er:KD.er,fs:28});o.oV=xLb(sv,{s:'금성의 공전 궤도',at:()=>plAt(.722,lerp(150,132,c.u.lb)),dx:()=>lerp(-196,-230,c.u.lb),dy:()=>lerp(-30,-96,c.u.lb),col:PRINT?KT.pl:KD.pl,fs:28});
     o.tp=xLb(sv,{s:'순행',at:HP(-37),dx:-14,dy:-52,col:PRINT?KT.pr:KD.pr,fs:36,lead:false});{const b=xLb(sv,{s:'순행',at:HP(33),dx:64,dy:-26,col:PRINT?KT.pr:KD.pr,fs:36,lead:false}),d=o.tp.draw,g=svgEl('g',{},sv);g.append(o.tp.g,b.g);const a0=o.tp.g;o.tp={g,draw(W,a){d(W,a);b.draw(W,a);const t=lerp(-60,60,c.hi||0);const f=c.k===6?fillOf(c,6):1;a0.style.opacity=seg(t,-36,-32)*f;b.g.style.opacity=seg(t,30,34)*f;}};}
@@ -3469,7 +3563,7 @@ Deck.scene('s38',plScene('s38',s38def('s38',S38O)));
 /* ═══ s39 외행성의 겉보기 운동 — s38의 s38kit·s38def·s38nums·s38chev·s38vel을 쓴다(s38이 앞에 있어야 함) ═══
    2027년 2월 19일 충(서울 기준) 앞뒤 100일의 실제 지구·화성. 1단계는 시선 하나씩(궤도와 하늘을 함께), 2단계는 지구에서 본 하늘로 다가가 자취를 크게 그린다 */
 const S39T=yT(2027,2,19,16),S39L=(()=>geo('mars',S39T).lon)(),S39K=s38kit('mars',S39T,S39L,20);S39K.L0=S39L;
-const S39O={kit:S39K,ds:[-100,-36,0,36,100],path:[-114,114],
+const S39O={kit:S39K,t:S39T,fx:[1800,1000,'end'],ds:[-100,-36,0,36,100],path:[-114,114],
   wall:{A:27,b0:-9,b1:15.5,con:['사자자리'],band:false,dim:620},
   off:{E:[[30,16],[26,24],[27,16],[-26,24],[-30,16]],Q:[[32,2],[32,-6],[28,-16],[-32,-6],[-32,2]],H:[[16,-34],[-44,-2],[0,-40],[44,-8],[-4,-34]]},
   chev:[[-66,'pr'],[-17,'rt'],[17,'rt'],[66,'pr']],
@@ -3486,13 +3580,13 @@ S39O.def={st:[
     {cam:{at:[0,0,0],el:56,w:6.6,sx:640,sy:625},show:'sun earth mars',star:.5,on:'sn oE oM num vE vM',u:{arc:1,nq:1,lb:1,sk:0,cn:.45}},
     {cam:S39C,on:'sn con ew num op ch tr',u:{arc:0,al:1,now:1,nq:0}},
     {cam:{at:[0,0,0],el:12.8,w:5.3,sx:610,sy:847},on:'sn con num ch tr er ms vE vM',u:{al:0,old:.3,pe:25,px:20}},
-    {cam:S39C,on:'sn con ew num ch tp tr',u:{lo:-114,nq:1,old:0,pe:20,px:17}}],
-  onk(c,k){c.k=k;c.lt=0;c.back=!!c.instant;voNow(c,k,k===6);c.$('#s39-c').classList.toggle('off',k>1);c.$('#s39-d').classList.toggle('off',k>2);},
+    {cam:S39C,on:'sn con ew num ch tp tr fz',u:{lo:-114,nq:1,old:0,pe:20,px:17}}],
+  onk(c,k){c.k=k;c.lt=0;s38nb(c,k);c.back=!!c.instant;voNow(c,k,k===6);c.$('#s39-c').classList.toggle('off',k>1);c.$('#s39-d').classList.toggle('off',k>2);},
   make(c,W,sv){const Kt=S39K,o={},W1=PRINT?'#1d1d1f':'#ffffff',at=(a,b)=>()=>Kt.wall(lerp(a[0],b[0],c.u.sk),lerp(a[1],b[1],c.u.sk)),HP=d=>()=>Kt.at(d).H,PR=PRINT?KT.pr:KD.pr,RT=PRINT?KT.rt:KD.rt;
     const two=(L,al)=>{const g=svgEl('g',{},sv);L.forEach(q=>g.append(q.g));return {g,draw(W,v){L.forEach((q,i)=>{q.draw(W,v);if(al)q.g.style.opacity=al(i);});}};};
     o.con=xLb(sv,{s:'사자자리',at:at([-9.5,8.4],[-7.6,8.6]),fs:28,col:PRINT?'#48484a':'#b9caf2',lead:false});
     o.ew=two([xLb(sv,{s:'동쪽',at:at([13.6,-1],[11.4,3.6]),fs:34,col:W1,lead:false}),xLb(sv,{s:'서쪽',at:at([-13.6,-1],[-12.2,3.6]),fs:34,col:W1,lead:false})]);
-    o.num=s38nums(sv,c,S39O);o.ch=s38chev(sv,c,S39O);
+    o.fz=s38fz(sv,c,S39O,6);o.num=s38nums(sv,c,S39O);o.ch=s38chev(sv,c,S39O);
     o.sn=xLb(sv,{s:'태양',at:'sun',dx:0,dy:60,col:PRINT?KT.sn:KD.sn,fs:30,lead:false});
     o.er=xLb(sv,{s:'지구',at:'earth',dx:()=>c.k===5?60:0,dy:()=>c.k===5?24:46,col:PRINT?KT.er:KD.er,fs:32,lead:false});o.ms=xLb(sv,{s:'화성',at:'mars',dx:62,dy:()=>c.k===5?6:-4,col:PRINT?KT.pl:KD.pl,fs:32,lead:false});
     o.oE=xLb(sv,{s:'지구의 공전 궤도',at:()=>plAt(1,lerp(188,266,c.u.lb)),dx:()=>lerp(152,0,c.u.lb),dy:()=>lerp(-6,46,c.u.lb),col:PRINT?KT.er:KD.er,fs:28});
@@ -3592,7 +3686,10 @@ Deck.scene('s40',{steps:0,
     pl.addEventListener('click',()=>{if(c.play)return stop();if(c.d>=S40N)c.d=0;run(S40N);});
     /* 다음 역행이 시작되기 조금 전으로 가서, 역행이 끝나고 조금 뒤까지 재생한다. 기간 안에 더 없으면 첫 역행으로 */
     c.$('#s40-nx').addEventListener('click',()=>{const R=s40trk(c.n).R,m=S40V[c.n].bk*.2,e=R.find(e=>e.a>c.d+1&&e.b<S40N)||R.find(e=>e.a>0);c.d=Math.max(0,e.a-m);run(Math.min(S40N,e.b+m));});
-    show();if(!STILL())c.loop((t,dt)=>{if(!c.play)return;c.d=Math.min(c.end,c.d+12*(dt||0));P.value=Math.round(c.d);show();if(c.d>=c.end)stop();});},
+    /* 이번(없으면 다음) 역행의 시작·한가운데·끝으로 가서 멈춘다 */
+    c.$$('#s40-go [data-g]').forEach(b=>b.addEventListener('click',()=>{const R=s40trk(c.n).R,e=R.find(e=>e.b>=c.d-1&&e.a>0&&e.b<S40N)||R.find(e=>e.a>0);c.play=0;pl.textContent='재생';c.d=e[b.dataset.g];P.value=Math.round(c.d);show();}));
+    c.sp=1;const sp=c.$('#s40-sp');sp.addEventListener('click',()=>{c.sp=c.sp===.5?1:c.sp===1?2:c.sp===2?4:.5;sp.textContent='빠르기 '+c.sp+'배';});
+    show();if(!STILL())c.loop((t,dt)=>{if(!c.play)return;c.d=Math.min(c.end,c.d+12*c.sp*(dt||0));P.value=Math.round(c.d);show();if(c.d>=c.end)stop();});},
   go(){}});
 
 /* ─── s41 ─── */
