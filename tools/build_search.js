@@ -74,7 +74,7 @@ const defs=(raw,V,prev,ans)=>{const out=[],named=w=>V.has(key(w)),both=w=>{const
     /* …을(를) ○○(이)라고 한다 */
     for(const q of x.matchAll(/(.{2,}?)\s*(?:\(이\)|이)?라고(?:도)?\s*(?:한다|하고|하며|부른다|부르고|부르며|불린다)/g)){const pre=q[1].replace(/^[,\s]+/,'').replace(/\s또는\s/g,'／');
       const w0=pre.split(/(?<=[가-힣](?:을|를|은|는|에는|에서는)|이를|[.,:;])\s+/);if(w0.length<2)continue;
-      w0.pop().split('／').forEach(w=>{w=label(w.replace(/^따서\s+/,''));if(w&&w.length<=20&&okLabel(w)&&!/(것|있다|없다|했다|한다|는)$/.test(w))out.push([w,/^이(를|것을)\s/.test(x)?fix((i?A[i-1]:prev||'')+' '+x):x]);});}   // '이를 …라고 한다'는 앞 문장까지 있어야 뜻이 됨
+      w0.pop().split('／').forEach(w=>{w=label(w.replace(/^따서\s+/,''));if(w&&w.length<=20&&okLabel(w)&&!/(것|있다|없다|했다|한다|는)$/.test(w))out.push([w,/^(이(를|것을)|이러한 [가-힣]+을)\s/.test(x)?fix((i?A[i-1]:prev||'')+' '+x):x]);});}   // '이를 …라고 한다'는 앞 문장까지 있어야 뜻이 됨
     /* ○○(이)란 … */
     if((m=/^(.{2,20}?)(?:이란|란)\??\s+(.{8,})$/.exec(x))&&named(m[1]))out.push([label(m[1]),m[2]]);
     /* ○○은(는) …하는 것이다 / …(으)로 이루어져 있다 — 문장이 그 낱말로 시작할 때만 */
@@ -156,7 +156,7 @@ const seen=()=>{const b=st(),sec=Deck.list[Deck.i],w=document.createTreeWalker(s
   const r=document.createRange();r.selectNodeContents(n);const q=r.getBoundingClientRect();if(ok&&op>.3&&q.width>=1&&q.right>b.left&&q.left<b.right&&q.bottom>b.top&&q.top<b.bottom)o+=n.data;}return N(o);};
 const out=[];for(const [i,E] of L){const W=E.map(([w,d])=>[N(w.replace(/ \\([^)]*\\)$/,'')),d.replace(/ …$/,'').split(/\\s+/).filter(x=>/[가-힣]/.test(x)&&!/[=√∝÷]/.test(x)).map(N).filter(x=>x.length>1)]);
   const miss=()=>{const v=seen();return W.map(([w,D])=>{const m=D.filter(x=>!v.includes(x)).length;return m<=(D.length<7?0:Math.max(1,D.length*.12))?m+(v.includes(w)?0:.5):99;});};
-  const at=async k=>{Deck.go(i,k,{instant:true});await sl(120);let m=miss();if(m.some(x=>x>0)){await sl(1300);m=miss();}return m;};
+  const at=async k=>{Deck.go(i,k,{instant:true});await sl(k===99?1200:400);let m=miss();if(m.some(x=>x>0)){await sl(1300);m=miss();}return m;};
   const last=await at(99),n=Deck.list[Deck.i].__steps||0,best=last.map(m=>[m,99]);bad=last.map(m=>m>=99||m%1>0);if(!bad.some(x=>x))continue;   // m%1: 이름표 글자가 안 보임
   for(let k=n-1;k>=0&&best.some((b,j)=>bad[j]&&(b[0]>=99||b[0]%1>0));k--)(await at(k)).forEach((m,j)=>{if(bad[j]&&m<best[j][0])best[j]=[m,k];});
   E.forEach(([w],j)=>{if(best[j][0]>=99)out.push([i,w,-1]);else if(best[j][1]<99)out.push([i,w,best[j][1]]);});}

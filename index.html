@@ -417,6 +417,7 @@ const SUBJECTS=[
   {name:'행성우주과학',short:'행성우주',grade:'고3',parts:{I:'우주 탐사와 행성계',II:'태양과 별의 관측',III:'은하와 우주'},items:[
     {unit:'I.03',type:'슬라이드',title:'케플러 법칙',note:'태양의 중력 · 타원 궤도 법칙 · 이심률 · 근일점과 원일점 · 면적 속도 일정 법칙 · 각운동량 보존 · 조화 법칙 · 회합 주기',href:'행성우주과학/I.03kepler.html',dev:true},
     {unit:'III.01',type:'슬라이드',title:'천체의 거리와 우리은하의 구조',note:'연주시차 · 거리지수 · 색지수 · 산개 성단과 구상 성단 · C-M도 · 전향점 · 주계열 맞추기 · 세페이드 변광성 · 주기 광도 관계 · 우리은하의 구조',href:'행성우주과학/III.01distance.html',dev:true},
+    {unit:'III.02',type:'슬라이드',title:'성간 물질',note:'성간 기체와 성간 티끌 · H Ⅱ 영역 · 분자운 · 성간 소광 · 암흑 성운 · 성간 적색화 · 반사 성운 · 색초과 · 성간 소광의 보정',href:'행성우주과학/III.02interstellar.html',dev:true},
   ]},
 ];
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
@@ -439,6 +440,7 @@ const ICO={
   'II.1.3change'(g){L(g,'M9 8v31h31');L(g,'M12 34c8-1 15-5 19-12s5-9 8-13','hot',2.8);L(g,'M39 9l-6 1m6-1l1 6','hot',2.8);},   // 오르는 기온
   'I.03kepler'(g){['M12 24L11 11.9A20 16 0 0 0 11 36.1z','M12 24L43.4 20A20 16 0 0 1 43.4 28z'].forEach(d=>SV('path',{d,fill:V('warm'),opacity:.45},g));SV('ellipse',{cx:24,cy:24,rx:20,ry:16,fill:'none',stroke:'currentColor','stroke-width':2.4},g);DOT(g,12,24,4,'warm');DOT(g,43.4,20,3.4,'sea');},   // 이심률 0.6인 타원 궤도, 초점에 있는 태양, 같은 시간 동안 쓸고 지나간 두 면적(넓이가 같음)
   'III.01distance'(g){L(g,'M24 24c5-7 14-3 13 5c-1 8-11 12-20 9M24 24c-5 7-14 3-13-5c1-8 11-12 20-9','sea',2.8);SV('ellipse',{cx:24,cy:24,rx:6.5,ry:3.6,fill:'currentColor',transform:'rotate(-38 24 24)'},g);[[7,10],[41,8],[43,37],[6,38],[24,5],[25,43]].forEach(([x,y])=>DOT(g,x,y,2,'violet'));DOT(g,37,29,3.6,'warm');},   // 위에서 본 우리은하(막대와 나선팔), 둘레의 구상 성단, 나선팔에 있는 태양
+  'III.02interstellar'(g){DOT(g,7,24,4.6,'warm');L(g,'M14 21h5M14 27h5','sea',2.2);L(g,'M19 33c-6 0-7-7-2.500-9c-1-7 6-10 9.500-6c5-3 10 2 7.500 6.500c4 2 2 8.500-3 8.500z');L(g,'M36 25h3','hot',2.2);DOT(g,43,25,3,'hot');},   // 별빛이 성간 티끌을 지나며 약해지고 붉어짐
   '역행'(g){L(g,'M6 30C14 20 26 12 32 17c4 4-3 9-7 5c-4-5 5-10 17-8','hot');DOT(g,42,14,3.2,'hot');[[9,10],[38,34],[18,38]].forEach(([x,y])=>DOT(g,x,y,1.3));},   // 순행 → 역행 → 순행
   '밀란코비치'(g){SV('ellipse',{cx:24,cy:25,rx:19,ry:11,fill:'none',stroke:'currentColor','stroke-width':2.2},g);DOT(g,17,25,4.5,'warm');DOT(g,43,25,3.6,'sea');L(g,'M40.6 17.5l4.8 15','',1.8);},   // 타원 궤도와 기울어진 자전축
   'II.04surge'(g){L(g,'M4 30c7 0 9-14 20-14c8 0 11 6 9 10c-2-3-7-3-8 1c-1 4 5 7 12 5','sea',2.8);L(g,'M4 39h28l12-9');},   // 해안으로 밀려와 높아지는 물결
