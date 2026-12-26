@@ -337,7 +337,7 @@ html.noans .anx>*{visibility:hidden!important}
     <div class="ws-row"><span>같은 위도대라도 <span class="bk"><span class="n">1</span><span class="a" data-step="2">지형 분포</span></span>, 바람과 <span class="bk"><span class="n">2</span><span class="a" data-step="3">해류</span></span> 등 다양한 요인으로 표층 수온 분포가 달라질 수 있다.</span></div>
     <div class="ws-row r2" data-step="4"><span>북태평양에서 <b class="wm">난류</b>가 흐르는 서쪽 해역은 <b class="cm">한류</b>가 흐르는 동쪽 해역보다 표층 수온이 높다.</span></div>
   </div>
-  <div class="fine"><span class="p">1991년~2020년 평균(출처: 미국해양대기청) · 교과서 그림 I-1</span><span class="p" data-step="3" data-fx="fade">해류의 자리는 모식</span></div>
+  <div class="fine"><span class="p">1991년~2020년 평균(출처: 미국해양대기청) · 교과서 그림 I-1</span><span class="p ansg" data-step="3" data-fx="fade">해류의 자리는 모식</span></div>
 </section>
 
 <!-- ═══ s08 ═══ -->
@@ -2092,7 +2092,7 @@ function s07build(R){const q=s=>R.$?R.$(s):R.querySelector(s),sv=q('#s07-sv'),o=
   [[w,'약 20 ℃',142],[e,'약 15 ℃',-58-214]].forEach(a=>{const [x,y]=a[0],x0=x+a[2];svgEl('path',{d:`M${f1(x)} ${f1(y)}L${f1(x0+(a[2]>0?16:194))} ${f1(y+(a[2]>0?54:64))}`,stroke:'#231F20','stroke-width':5},o.np);
     svgEl('rect',{x:f1(x0),y:f1(y+44),width:214,height:76,rx:18,fill:'#fff',stroke:'#231F20','stroke-width':4},o.np);txt(o.np,f1(x0+107),f1(y+97),a[1],{'font-size':44,'font-weight':800,'text-anchor':'middle',fill:KT.tp});
     svgEl('circle',{cx:f1(x),cy:f1(y),r:15,fill:K.tp,stroke:'#fff','stroke-width':6},o.np);svgEl('circle',{cx:f1(x),cy:f1(y),r:19,fill:'none',stroke:'#231F20','stroke-width':3},o.np);});
-  txt(o.np,284,752,'쿠로시오 해류',Object.assign({'font-size':38,'font-weight':800,fill:'#B00D22'},halo('#fff',10)));txt(o.np,1690,752,'캘리포니아 해류',Object.assign({'font-size':38,'font-weight':800,fill:S.COLD,'text-anchor':'end'},halo('#fff',10)));
+  txt(o.np,284,752,'쿠로시오 해류',Object.assign({class:'ansg','font-size':38,'font-weight':800,fill:'#B00D22'},halo('#fff',10)));txt(o.np,1690,752,'캘리포니아 해류',Object.assign({class:'ansg','font-size':38,'font-weight':800,fill:S.COLD,'text-anchor':'end'},halo('#fff',10)));
   /* 머리 띠 */
   grad(d,'s07-sh',[[0,'#000',.32],[1,'#000',0]]);svgEl('rect',{x:0,y:212,width:1920,height:16,fill:'url(#s07-sh)'},sv);svgEl('rect',{x:0,y:0,width:1920,height:212,fill:'#f5f5f7'},sv);
   return o;}
