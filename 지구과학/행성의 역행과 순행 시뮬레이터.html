@@ -845,22 +845,22 @@
     function updateDynamicSteps() {
       const conjAng = getNearestAlignmentAngle();
       INNER_STEPS = [
-        { step: 1, eAngle: conjAng - 27 * Math.PI/180, pAngle: conjAng - 74.25 * Math.PI/180, label: "1 (순행)" },
-        { step: 2, eAngle: conjAng - 18 * Math.PI/180, pAngle: conjAng - 49.5 * Math.PI/180, label: "2 (순행)" },
-        { step: 3, eAngle: conjAng - 9 * Math.PI/180, pAngle: conjAng - 24.75 * Math.PI/180, label: "3 (유)" },
+        { step: 1, eAngle: conjAng - 47.16 * Math.PI/180, pAngle: conjAng - 129.69 * Math.PI/180, label: "1 (순행)" },
+        { step: 2, eAngle: conjAng - 31.44 * Math.PI/180, pAngle: conjAng - 86.46 * Math.PI/180, label: "2 (순행)" },
+        { step: 3, eAngle: conjAng - 15.72 * Math.PI/180, pAngle: conjAng - 43.23 * Math.PI/180, label: "3 (유)" },
         { step: 4, eAngle: conjAng, pAngle: conjAng, label: "4 (역행/내합)" },
-        { step: 5, eAngle: conjAng + 9 * Math.PI/180, pAngle: conjAng + 24.75 * Math.PI/180, label: "5 (유)" },
-        { step: 6, eAngle: conjAng + 18 * Math.PI/180, pAngle: conjAng + 49.5 * Math.PI/180, label: "6 (순행)" },
-        { step: 7, eAngle: conjAng + 27 * Math.PI/180, pAngle: conjAng + 74.25 * Math.PI/180, label: "7 (순행)" }
+        { step: 5, eAngle: conjAng + 15.72 * Math.PI/180, pAngle: conjAng + 43.23 * Math.PI/180, label: "5 (유)" },
+        { step: 6, eAngle: conjAng + 31.44 * Math.PI/180, pAngle: conjAng + 86.46 * Math.PI/180, label: "6 (순행)" },
+        { step: 7, eAngle: conjAng + 47.16 * Math.PI/180, pAngle: conjAng + 129.69 * Math.PI/180, label: "7 (순행)" }
       ];
       OUTER_STEPS = [
-        { step: 1, eAngle: conjAng - 54 * Math.PI/180, pAngle: conjAng - 22.5 * Math.PI/180, label: "1 (순행)" },
-        { step: 2, eAngle: conjAng - 36 * Math.PI/180, pAngle: conjAng - 15 * Math.PI/180, label: "2 (순행)" },
-        { step: 3, eAngle: conjAng - 18 * Math.PI/180, pAngle: conjAng - 7.5 * Math.PI/180, label: "3 (유)" },
+        { step: 1, eAngle: conjAng - 114.99 * Math.PI/180, pAngle: conjAng - 47.91 * Math.PI/180, label: "1 (순행)" },
+        { step: 2, eAngle: conjAng - 76.66 * Math.PI/180, pAngle: conjAng - 31.94 * Math.PI/180, label: "2 (순행)" },
+        { step: 3, eAngle: conjAng - 38.33 * Math.PI/180, pAngle: conjAng - 15.97 * Math.PI/180, label: "3 (유)" },
         { step: 4, eAngle: conjAng, pAngle: conjAng, label: "4 (역행/충)" },
-        { step: 5, eAngle: conjAng + 18 * Math.PI/180, pAngle: conjAng + 7.5 * Math.PI/180, label: "5 (유)" },
-        { step: 6, eAngle: conjAng + 36 * Math.PI/180, pAngle: conjAng + 15 * Math.PI/180, label: "6 (순행)" },
-        { step: 7, eAngle: conjAng + 54 * Math.PI/180, pAngle: conjAng + 22.5 * Math.PI/180, label: "7 (순행)" }
+        { step: 5, eAngle: conjAng + 38.33 * Math.PI/180, pAngle: conjAng + 15.97 * Math.PI/180, label: "5 (유)" },
+        { step: 6, eAngle: conjAng + 76.66 * Math.PI/180, pAngle: conjAng + 31.94 * Math.PI/180, label: "6 (순행)" },
+        { step: 7, eAngle: conjAng + 114.99 * Math.PI/180, pAngle: conjAng + 47.91 * Math.PI/180, label: "7 (순행)" }
       ];
     }
 
@@ -1335,8 +1335,8 @@
       } else {
         const diffFromConjunction = Math.abs(angleDiff - Math.PI);
         const diffFromOpposition = Math.abs(angleDiff);
-        const diffFromEastQuad = Math.abs(angleDiff - QUAD_ANGLE_MARS);
-        const diffFromWestQuad = Math.abs(angleDiff - (Math.PI*2 - QUAD_ANGLE_MARS));
+        const diffFromEastQuad = Math.abs(angleDiff - (Math.PI*2 - QUAD_ANGLE_MARS));
+        const diffFromWestQuad = Math.abs(angleDiff - QUAD_ANGLE_MARS);
 
         if (diffFromOpposition < 0.1 || diffFromOpposition > Math.PI*2 - 0.1) {
           return "충";
@@ -1468,13 +1468,13 @@
       let phaseName = "";
       if (isInner) {
         if (elong.deg < 8) {
-          phaseName = (anglePlanet > angleEarth) ? "내합(삭) 부근" : "외합(망) 부근";
+          phaseName = (dist < 1.0) ? "내합(삭) 부근" : "외합(망) 부근";
         } else if (Math.abs(elong.deg - ELONG_MAX_VENUS * 180 / Math.PI) < 3) {
           phaseName = elong.isEastern ? "동방최대이각(반달)" : "서방최대이각(반달)";
         } else if (dist < 1.0) {
           phaseName = "초승달/그믐달형";
         } else {
-          phaseName = "볼록한 달(현월)형";
+          phaseName = "보름달에 가까운 모양";
         }
       } else {
         if (elong.deg < 15) phaseName = "합 부근 (보름달)";
@@ -1538,8 +1538,8 @@
         const angleDiff = normalizeAngle(anglePlanet - angleEarth);
         const diffFromConjunction = Math.abs(angleDiff - Math.PI); // opposite to Earth is Conjunction
         const diffFromOpposition = Math.abs(angleDiff); // aligned with Earth is Opposition
-        const diffFromEastQuad = Math.abs(angleDiff - QUAD_ANGLE_MARS); // East Quad
-        const diffFromWestQuad = Math.abs(angleDiff - (Math.PI*2 - QUAD_ANGLE_MARS)); // West Quad
+        const diffFromEastQuad = Math.abs(angleDiff - (Math.PI*2 - QUAD_ANGLE_MARS)); // East Quad
+        const diffFromWestQuad = Math.abs(angleDiff - QUAD_ANGLE_MARS); // West Quad
 
         if (diffFromOpposition < 0.1 || diffFromOpposition > Math.PI*2 - 0.1) {
           statusTitle = "충 (Opposition)";
@@ -1563,15 +1563,17 @@
           obsIcon = "🌗";
         } else {
           // General positions
-          if (angleDiff > 0 && angleDiff < Math.PI) {
-            statusTitle = "동구 부근 (태양 동편)";
-            statusDesc = "외행성이 태양의 동쪽에 위치해 있습니다. 남중 시각은 낮과 초저녁 사이입니다. 보름달에 거의 가깝게 둥글게 보입니다.";
-            obsTime = "초저녁부터 자정 사이 남서쪽 하늘";
+          if (angleDiff > Math.PI) {
+            const beyondQuad = elong.deg > 90;
+            statusTitle = beyondQuad ? "충과 동구 사이 (태양 동편)" : "동구와 합 사이 (태양 동편)";
+            statusDesc = "외행성이 태양의 동쪽에 위치해 있습니다. 남중 시각은 " + (beyondQuad ? "초저녁과 자정" : "낮과 초저녁") + " 사이입니다. 보름달에 거의 가깝게 둥글게 보입니다.";
+            obsTime = beyondQuad ? "초저녁 남동쪽 하늘 ~ 새벽 서쪽 하늘" : "초저녁부터 자정 사이 남서쪽 하늘";
             obsIcon = "🌓";
           } else {
-            statusTitle = "서구 부근 (태양 서편)";
-            statusDesc = "외행성이 태양의 서쪽에 위치해 있습니다. 남중 시각은 새벽과 정오 사이입니다.";
-            obsTime = "자정부터 아침 사이 남동쪽 하늘";
+            const beyondQuad = elong.deg > 90;
+            statusTitle = beyondQuad ? "서구와 충 사이 (태양 서편)" : "합과 서구 사이 (태양 서편)";
+            statusDesc = "외행성이 태양의 서쪽에 위치해 있습니다. 남중 시각은 " + (beyondQuad ? "자정과 새벽" : "새벽과 정오") + " 사이입니다.";
+            obsTime = beyondQuad ? "한밤중 동쪽 하늘 ~ 새벽 남서쪽 하늘" : "자정부터 아침 사이 남동쪽 하늘";
             obsIcon = "🌗";
           }
         }
