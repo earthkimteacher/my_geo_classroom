@@ -30,8 +30,8 @@
   - 과목 안 items: 단원 번호 순(I.01 → I.06 → II.01 …). 단원 번호가 없는 시뮬레이터는 unit을 비웁니다.
   - 학생용 PDF가 있으면 pdf에 경로를 적습니다(과목폴더/PDF/파일.pdf). 단추에 '학생용 PDF' 내려받기가 생깁니다.
   - 아직 다듬는 중인 자료는 dev:true를 적습니다. 단추 오른쪽에 '개발중' 표시가 붙습니다.
-  - 과목의 바깥 자료실(노션 등)은 links에 적습니다: {type,title,href,embed}. 그 과목 상자 아래에 따로 놓는 넓은 상자로
-    embed(노션은 https://워크스페이스.notion.site/ebd/페이지ID)를 늘 펼쳐 보여 줍니다(제목 줄 오른쪽에 '새 탭으로 열기').
+  - 과목의 바깥 자료실(노션 등)은 links에 적습니다: {type,title,href,embed}. 모든 과목 상자 뒤에 따로 놓는 넓은 상자로
+    embed(노션은 https://워크스페이스.notion.site/ebd/페이지ID)를 늘 펼쳐 보여 줍니다(제목 줄 오른쪽에 '새 탭으로 열기'). hide:true를 적으면 숨깁니다.
   - 단추 앞의 작은 그림은 ICO에 자료 파일 이름(href의 일부)으로 적습니다. 그림이 없는 자료는 지구 모양 기본 그림이 나옵니다.
   ★ 수업을 올리거나 고친 뒤에는 저장소 폴더에서  node tools/build_search.js  를 한 번 돌립니다(1초. 찾기 · 이어서 수업의 장 제목 · QR의 짧은 주소에 쓰는 home/search.js).
   - home/search.js(장 제목 · 카드 제목 · 용어의 설명)와 home/stars.js(별)는 목록이 나온 뒤에 불러오며, 못 불러와도 목록과 링크는 그대로 동작합니다.
@@ -170,7 +170,7 @@ footer a:focus-visible{outline-color:var(--on-scene)}
 @keyframes tipFloat{from{transform:translateY(-2.5px) rotate(-2deg)}to{transform:translateY(2.5px) rotate(-1deg)}}
 @media (prefers-reduced-motion:reduce){#skyTip.on,#skyTip span{animation:none}}
 /* 과목 바로가기와 찾기: 한 줄 띠가 스크롤하면 위에 붙음 */
-.dock{position:sticky;top:12px;z-index:4;display:flex;align-items:stretch;gap:6px;margin:0 0 22px;padding:0 8px 0 10px;border-radius:16px;background:var(--surface);box-shadow:0 10px 30px var(--shadow)}
+.dock{position:sticky;top:12px;z-index:4;display:flex;align-items:stretch;gap:6px;margin:0 0 44px;padding:0 8px 0 10px;border-radius:16px;background:var(--surface);box-shadow:0 10px 30px var(--shadow)}
 .dock .subs{display:flex}
 .dock button.sj{position:relative;font:700 16px var(--font);letter-spacing:-.01em;color:var(--muted);background:none;border:0;padding:16px 12px 15px;cursor:pointer;white-space:nowrap}
 .dock button.sj:hover{color:var(--ink)}
@@ -199,11 +199,12 @@ footer a:focus-visible{outline-color:var(--on-scene)}
 .hits a>span.ld{color:var(--muted)}
 .hits mark{background:none;color:var(--accent);font-weight:800}
 .hits p{padding:16px 12px;color:var(--muted);font-size:15px}
-#list>section,.tips{scroll-margin-top:88px}
+#list>section,.tips{scroll-margin-top:106px}
+@media (max-width:760px){#list>section,.tips{scroll-margin-top:86px}}
 /* 이어서 수업(이 브라우저에 저장된 책갈피). 책갈피가 없으면 자리도 없음 */
 .resume:empty{display:none}
 .dock:has(.subs:empty){visibility:hidden}   /* 스크립트가 과목 이름을 채우기 전에는 빈 흰 띠를 보이지 않게(자리는 그대로) */
-.resume{margin:0 0 14px;padding:16px 18px 14px;border-radius:18px;background:var(--panel);box-shadow:0 10px 30px var(--shadow);color:var(--ink)}
+.resume{margin:0 0 28px;padding:16px 18px 14px;border-radius:18px;background:var(--panel);box-shadow:0 10px 30px var(--shadow);color:var(--ink)}
 .resume .t{white-space:nowrap;display:flex;align-items:baseline;gap:10px;margin-bottom:10px;font-size:18px;font-weight:800}
 .resume .t small{font-size:14px;font-weight:500;color:var(--muted)}
 .resume .t button{margin-left:auto;font:600 14px var(--font);color:var(--accent);background:none;border:0;cursor:pointer;padding:4px}
@@ -291,7 +292,7 @@ dialog::backdrop{background:rgba(4,12,24,.62)}
   .resume ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dock button.sj{padding-inline:9px;font-size:15px}}
 @media (max-width:760px){
-  .dock{top:8px;margin-bottom:14px;gap:0;padding:0 4px 0 6px;border-radius:14px}
+  .dock{top:8px;margin-bottom:28px;gap:0;padding:0 4px 0 6px;border-radius:14px}
   .dock .subs{display:flex;flex:1;min-width:0;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
   .dock button.sj{font-size:14px;padding:14px 5px 13px;letter-spacing:-.03em}.dock button.sj[aria-current="true"]::after{left:5px;right:5px;bottom:7px}
   .dock button.sj .l{display:none}.dock button.sj .s{display:inline}
@@ -411,7 +412,7 @@ const SUBJECTS=[
     {unit:'III.03',type:'슬라이드',title:'대기 안정도와 강수',note:'단열 변화 · 상승 응결 고도 · 대기 안정도 · 구름과 안개 · 강수 과정',href:'지구시스템과학/III.03stability.html',pdf:'지구시스템과학/PDF/III.03stability_학생용.pdf'},
     {unit:'III.04~05',type:'슬라이드',title:'기압의 연직 분포와 대기를 움직이는 힘 · 여러 가지 바람',note:'정역학 평형 · 대기를 움직이는 힘 · 상층의 바람 · 지상의 바람 · 일기도',href:'지구시스템과학/III.04-05wind.html',pdf:'지구시스템과학/PDF/III.04-05wind_학생용.pdf'},
   ],links:[
-    {type:'노션',title:'학생용 수업 자료 PDF',href:'https://esbest.notion.site/2-32d4a95fb28280e198bfd571eef92fec',embed:'https://esbest.notion.site/ebd/32d4a95fb28280e198bfd571eef92fec'},
+    {type:'노션',hide:true,title:'학생용 수업 자료 PDF',href:'https://esbest.notion.site/2-32d4a95fb28280e198bfd571eef92fec',embed:'https://esbest.notion.site/ebd/32d4a95fb28280e198bfd571eef92fec'},
   ]},
   {name:'행성우주과학',short:'행성우주',grade:'고3',parts:{I:'우주 탐사와 행성계',II:'태양과 별의 관측',III:'은하와 우주'},items:[
     {unit:'I.03',type:'슬라이드',title:'케플러 법칙',note:'태양의 중력 · 타원 궤도 법칙 · 이심률 · 근일점과 원일점 · 면적 속도 일정 법칙 · 각운동량 보존 · 조화 법칙 · 회합 주기',href:'행성우주과학/I.03kepler.html',dev:true},
@@ -472,7 +473,10 @@ SUBJECTS.forEach(s=>{
     sec.appendChild(box);
   }else{const ul=el('ul','rows');s.items.forEach(it=>ul.appendChild(row(it)));sec.appendChild(ul);}
   s.sec=sec;list.appendChild(sec);
-  (s.links||[]).forEach(K=>{   // 바깥 자료실(노션 등): 과목 상자 바로 아래에 따로 놓는 넓은 상자
+});
+/* 바깥 자료실(노션 등) 상자는 항상 모든 과목 뒤에 모아 놓습니다. hide:true면 보이지 않습니다. */
+SUBJECTS.forEach(s=>{
+  (s.links||[]).filter(K=>!K.hide).forEach(K=>{   // 바깥 자료실(노션 등): 과목 상자들 뒤에 따로 놓는 넓은 상자
     const w=el('section','ext wide'),hd=el('div','hd');
     hd.appendChild(el('span',null,K.title));hd.appendChild(el('span','kind',s.name+' · '+K.type));
     const out=el('a','out');out.append('새 탭으로 열기');out.insertAdjacentHTML('beforeend',ICON.out);out.href=K.href;out.target='_blank';out.rel='noopener';hd.appendChild(out);w.appendChild(hd);
