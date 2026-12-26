@@ -74,7 +74,7 @@ const defs=(raw,V,prev,ans)=>{const out=[],named=w=>V.has(key(w)),both=w=>{const
     /* …을(를) ○○(이)라고 한다 */
     for(const q of x.matchAll(/(.{2,}?)\s*(?:\(이\)|이)?라고(?:도)?\s*(?:한다|하고|하며|부른다|부르고|부르며|불린다)/g)){const pre=q[1].replace(/^[,\s]+/,'').replace(/\s또는\s/g,'／');
       const w0=pre.split(/(?<=[가-힣](?:을|를|은|는|에는|에서는)|이를|[.,:;])\s+/);if(w0.length<2)continue;
-      w0.pop().split('／').forEach(w=>{w=label(w);if(w&&w.length<=20&&okLabel(w)&&!/(것|있다|없다|했다|한다|는)$/.test(w))out.push([w,/^이(를|것을)\s/.test(x)?fix((i?A[i-1]:prev||'')+' '+x):x]);});}   // '이를 …라고 한다'는 앞 문장까지 있어야 뜻이 됨
+      w0.pop().split('／').forEach(w=>{w=label(w.replace(/^따서\s+/,''));if(w&&w.length<=20&&okLabel(w)&&!/(것|있다|없다|했다|한다|는)$/.test(w))out.push([w,/^이(를|것을)\s/.test(x)?fix((i?A[i-1]:prev||'')+' '+x):x]);});}   // '이를 …라고 한다'는 앞 문장까지 있어야 뜻이 됨
     /* ○○(이)란 … */
     if((m=/^(.{2,20}?)(?:이란|란)\??\s+(.{8,})$/.exec(x))&&named(m[1]))out.push([label(m[1]),m[2]]);
     /* ○○은(는) …하는 것이다 / …(으)로 이루어져 있다 — 문장이 그 낱말로 시작할 때만 */
