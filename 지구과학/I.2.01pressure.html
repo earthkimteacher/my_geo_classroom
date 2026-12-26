@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="qr-unit" content="w">
+<title>지구과학 - I.2.01. 기압과 날씨 변화 - 진광고등학교 교사 김덕영</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!--
+═══════════════════════════════════════════════════════════════════
+ 수업 슬라이드 — 엔진은 공용 파일 ../engine/deck.css · ../engine/deck.js, 이 파일에는 이 수업의 장·스타일·장면만 (본문 글꼴만 CDN, 수식 KaTeX는 ../engine/vendor)
+ 지구과학 I.2.01 기압과 날씨 변화(미래엔 교과서 31~37쪽, 48쪽) — 2026-12-26 교과서·지도서·참고서로 만든 수업(PPT 없음)
+
+ [슬라이드 추가 방법]
+ 1) <section class="slide" id="s17" data-tile="dark" data-title="제목" data-notes="발표자 노트"> ... </section> 를 추가
+    data-tile : black | dark | graphite (어두운 면)  /  light | parchment (밝은 면)
+ 2) 등장 효과는 HTML 속성으로:
+    data-in="300"            장면에 들어올 때 저절로 (값 = 지연 ms)
+    data-step="2"            2번째 클릭에서 나타남
+    data-fx="rise|fade|pop|left|up|scale|draw|wipe"   등장 모양 (draw = SVG 선 그리기)
+    data-delay / data-dur    지연·길이(ms)
+ 3) 더 복잡한 움직임은 하단 <script>에서 Deck.scene('s17', { enter(c){}, go(c,k){} }) 로 작성
+    c.reveal / c.a / c.tween / c.count / c.loop / c.wait 사용 (장면을 떠나면 자동 정리)
+ 4) 오른쪽 위 키워드 표시는 window.KW 의 items(이름), at(슬라이드별 키워드 번호, 없으면 -1)
+
+ [단축키]  → Space 다음 · ← 이전 · Shift+←/→·휠·아래 ◀ ▶ 버튼 장 넘기기(단계 건너뜀) · N 노트 · O 목차 · P 일시정지 · L 레이저 포인터 · B/W 검은/흰 화면 · F 전체 화면 · V 발표자 보기 · ? 도움말
+ [주소 옵션] ?s=1 학생 모드(노트 숨김) · ?still=1 컨트롤 숨김 정지 화면 · ?screen=1 프로젝터 창(발표자 창을 따라감) · #3 3번 슬라이드 · &k=2 2단계 상태
+═══════════════════════════════════════════════════════════════════
+-->
+<link rel="stylesheet" href="../engine/deck.css">
+<link rel="stylesheet" href="../engine/vendor/katex@0.16.11/katex.min.css">
+<script src="../engine/vendor/katex@0.16.11/katex.min.js"></script>
+<script type="importmap">{"imports":{"three":"../engine/vendor/three@0.160.0/build/three.module.min.js","three/addons/":"../engine/vendor/three@0.160.0/examples/jsm/"}}</script>
+<style>
+/* ── 기압과 날씨 변화 수업 전용 스타일(해수의 순환 수업의 스타일을 이어 씀) ──
+   격자(모든 장 공통): 좌우 여백 120px → 내용 x 120~1800(폭 1680), 머리(.hd) 아래 내용 시작 y 250,
+   단·개체 사이 40px, 카드 안쪽 여백 좌우 36px, 내용 아래 끝 y 990 이내. 글자는 무대 기준 24px 이상 */
+
+/* 색 약속(2026-12-26 구성안): hi 고기압·하강 기류 · lo 저기압·상승 기류 · cd 찬 공기·한랭 전선 · wm 따뜻한 공기·온난 전선 · oc 폐색 전선 · wd 바람 · fw 비·강수 입자 · sn 가시광선 · ir 적외선 · rd 레이더 전파. 교과서 일기도의 색은 그대로.
+   --x = 글자·가는 선(면의 밝기에 맞춰 자동으로 진하게/밝게), --xF = 넓은 면·굵은 선 */
+.slide{--hiF:#2B7DE0;--loF:#E8412F;--cdF:#3D4FD0;--wmF:#FF8A1F;--ocF:#8B59C9;--wdF:#2FB457;--fwF:#35B8E8;--snF:#FFC400;--irF:#E0559A;--rdF:#1FA594;--grayF:#a1a1a6}
+.slide[data-tile="black"],.slide[data-tile="dark"],.slide[data-tile="graphite"]{--hi:#8EC5FF;--lo:#FF9A8F;--cd:#B3BEFF;--wm:#FFB066;--oc:#D3B5FF;--wd:#7BE39A;--fw:#86DDF9;--sn:#FFE066;--ir:#FFA3C6;--rd:#7FE0C4;--gray:#a1a1a6}
+.slide[data-tile="light"],.slide[data-tile="parchment"],.slide .gl{--hi:#0B55B8;--lo:#C0281A;--cd:#2A3FB0;--wm:#B24A00;--oc:#6B35B0;--wd:#1E7A34;--fw:#0B6C93;--sn:#7D5A00;--ir:#B81458;--rd:#0A6A5B;--gray:#6e6e73}
+.c-hi,.ws-row .tm.term.c-hi{color:var(--hi)} .c-lo,.ws-row .tm.term.c-lo{color:var(--lo)} .c-cd,.ws-row .tm.term.c-cd{color:var(--cd)} .c-wm,.ws-row .tm.term.c-wm{color:var(--wm)} .c-oc,.ws-row .tm.term.c-oc{color:var(--oc)} .c-wd,.ws-row .tm.term.c-wd{color:var(--wd)} .c-fw,.ws-row .tm.term.c-fw{color:var(--fw)} .c-sn,.ws-row .tm.term.c-sn{color:var(--sn)} .c-ir,.ws-row .tm.term.c-ir{color:var(--ir)} .c-rd,.ws-row .tm.term.c-rd{color:var(--rd)} .c-gray{color:var(--gray)}
+.ws-card.one .ws-row{grid-template-columns:1fr}
+/* 단계마다 한 줄씩 이어지는 원인과 결과: .chain > .ln(글) + .dn(아래 화살표) */
+.chain{position:absolute;display:flex;flex-direction:column;z-index:3} .chain .ln{font-size:36px;font-weight:600;line-height:1.35;letter-spacing:-.02em;background:#fff;border-radius:16px;padding:12px 26px;color:#1d1d1f} .slide[data-tile="light"] .chain .ln{background:#f5f5f7} .chain .dn{height:34px;display:flex;align-items:center;justify-content:center;color:#8e8e93;font-size:30px;line-height:1}
+html.print .chain .ln{outline:2px solid #c7c7cc}
+.mapbox{position:absolute;z-index:1;border-radius:22px;overflow:hidden} .mapbox svg{display:block}
+
+/* 화면 가득 장면(배경 그림·캔버스): 머리·카드 아래에 깔린다 */
+.scene{position:absolute;inset:0;z-index:0;overflow:hidden}
+.scene>svg,.scene>canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+/* 유리 카드: 어떤 면(어두운 장면 위 포함)에서도 흰 카드 + 진한 글자 — 교실 프로젝터에서 글자 대비를 지킨다 */
+.slide[data-tile] .gl{--t2:#6e6e73;--t3:#6e6e73;--hl:#e0e0e0;--act:#0066cc;color:#1d1d1f;background:rgba(255,255,255,.96);border:0;box-shadow:0 2px 6px rgba(0,0,0,.10),0 22px 60px rgba(0,0,0,.26)}
+.slide .gl .bk{border-bottom-color:#c7c7cc}
+.slide .gl .tm:not(.term){color:#5c5c61}
+.glass{position:absolute;border-radius:22px;padding:26px 36px;z-index:3}
+/* 장면 안 이름표(HTML): 어두운 알약 / 밝은 알약 */
+.lab{position:absolute;display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:9999px;background:rgba(18,18,20,.78);color:#fff;font-size:28px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;z-index:3}
+.lab.w{background:rgba(255,255,255,.94);color:#1d1d1f;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+/* 큰 숫자 */
+.big-n{font-size:120px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.big-u{font-size:44px;font-weight:700;letter-spacing:-.01em}
+
+/* 머리 아래 첫 줄 */
+.lead{position:absolute;left:120px;right:120px;top:250px;font-size:40px;font-weight:600;line-height:1.4;letter-spacing:-.015em;z-index:3}
+.lead.mu{font-weight:500;color:var(--t2)}
+/* 그림 상자 .pic(누르면 크게 보기)는 엔진에 있음. 그림 위 이름표만 여기서 */
+.pic .tag{position:absolute;left:20px;top:20px;display:inline-flex;align-items:center;height:56px;padding:0 24px;border-radius:9999px;background:rgba(29,29,31,.8);color:#fff;font-size:30px;font-weight:700;letter-spacing:-.01em}
+/* 학습지 카드: 줄 글자 36px, 용어는 1.1배 굵게(엔진 .tm.term), 항목 이름(.tm)은 설명의 약 0.9배 진한 회색 */
+.ws-card{padding:26px 36px}
+.ws-card .ws-row{font-size:36px;line-height:1.5;padding:14px 0}
+.ws-card .ws-row .tm{font-size:max(26px,.89em)}
+.ws-card .ws-row .tm.term{font-size:1.1em}
+.ws-card.st .ws-row{grid-template-columns:1fr;gap:2px}
+.ws-card.side .ws-row{grid-template-columns:180px 1fr;gap:24px}
+.ws-card .ws-row .mu{color:var(--t2);font-size:30px}
+.ws-card.num .ws-row{grid-template-columns:44px 1fr;gap:18px;align-items:start}
+.ws-card.num .no{font-size:36px;font-weight:700;line-height:1.5}
+.ws-card .ws-row{transition:background .45s}
+.ws-card .ws-row.cur{background:rgba(0,102,204,.08);border-radius:12px}
+.ws-card .ws-row[data-r]{padding-left:16px;padding-right:16px}
+.ws-row b,.lead b,.sc-q b,.sc-a b{font-weight:800}
+.cap{position:absolute;font-size:30px;font-weight:700;color:var(--t2);z-index:3}
+/* 흐름 칩(원인 → 결과) */
+.ws-card.flow{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.flow .fr-row{display:flex;align-items:center;gap:16px;flex-wrap:nowrap}
+.flow .ld{flex:none;width:72px;text-align:center}
+.flow .ch{display:inline-flex;align-items:center;height:62px;padding:0 28px;border-radius:9999px;background:#f5f5f7;font-size:34px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+.flow .ar{font-size:34px;font-weight:700;color:var(--t2)}
+/* 인터랙티브 장('직접 해 보기'): 장면 상자(x 120~1800, y 250~850) + 아래 조작 막대(y 874~962) */
+.ia-box{position:absolute;left:120px;top:250px;width:1680px;height:600px;border-radius:22px;overflow:hidden;z-index:1}
+.ia-box svg,.ia-box canvas{position:absolute;left:0;top:0;display:block;width:1680px;height:600px}
+.ia-panel{position:absolute;left:120px;width:1680px;top:874px;height:88px;display:flex;align-items:center;gap:28px;padding:0 32px;border-radius:18px;background:#f5f5f7;font-size:32px;font-weight:600;color:#1d1d1f;--act:#0066cc;--t2:#6e6e73;z-index:5}
+.slide[data-tile="parchment"] .ia-panel,.slide[data-tile="black"] .ia-panel,.slide[data-tile="dark"] .ia-panel{background:#fff}
+.ia-panel label{display:flex;align-items:center;gap:16px;white-space:nowrap}
+.ia-panel input[type=range]{width:340px;height:40px;accent-color:var(--act);cursor:pointer}
+.ia-panel .val{min-width:140px;font-variant-numeric:tabular-nums;color:var(--act);font-weight:700}
+.ia-btn{border:0;border-radius:12px;height:62px;padding:0 24px;font:inherit;font-size:32px;font-weight:700;color:#fff;background:#1d1d1f;cursor:pointer;white-space:nowrap}
+.ia-btn.sub{background:#d1d1d6;color:#1d1d1f}
+.ia-btn.on{background:#0066cc;color:#fff}
+.ia-chk{display:flex;align-items:center;gap:12px;cursor:pointer}
+.ia-chk input{width:30px;height:30px;accent-color:var(--act);cursor:pointer}
+.ia-stat{margin-left:auto;display:flex;align-items:center;gap:32px}
+.ia-stat .st{display:flex;flex-direction:column;line-height:1.12;white-space:nowrap}
+.ia-stat .st i{font-style:normal;font-size:26px;font-weight:600;color:var(--t2)}
+.ia-stat .st b{font-size:36px;font-weight:800;color:var(--act);font-variant-numeric:tabular-nums}
+html.print .ia-panel{display:none}
+.dim{filter:opacity(.35);transition:filter .5s}
+html.print .dim{filter:none}
+/* 표 */
+.tbl{position:absolute;border-collapse:separate;border-spacing:0;font-size:32px;line-height:1.4;z-index:3}
+.tbl th,.tbl td{padding:14px 20px;border-top:1px solid var(--hl);text-align:center;vertical-align:middle}
+.tbl thead th{border-top:0;font-size:28px;font-weight:700;color:var(--t2)}
+.tbl tbody th{font-weight:800;text-align:left}
+.tbl tr.cur td,.tbl tr.cur th{background:rgba(0,102,204,.08)}
+html.print .tbl tr.cur td,html.print .tbl tr.cur th,html.print .ws-card .ws-row.cur{background:none}
+.note-box{position:absolute;border-radius:18px;padding:22px 30px;font-size:30px;line-height:1.5;z-index:3}
+.slide[data-tile="light"] .note-box{background:#f5f5f7}
+.slide[data-tile="parchment"] .note-box{background:#fff}
+/* 오개념 문장: 단계가 오면 줄이 그어진다 */
+.strk{position:relative;display:inline-block;color:var(--t2)}
+.strk i{position:absolute;left:-6px;right:-6px;top:50%;height:5px;margin-top:-2px;border-radius:3px;background:#d70015;transform-origin:left center}
+/* '왜?' 줄: 개념(교과서 문장) 바로 아래에 놓는 까닭 한 줄. <div class="ws-row why" data-step="3"><i>왜?</i><span>…</span></div> */
+.ws-card .ws-row.why{grid-template-columns:60px 1fr;gap:16px;align-items:start;background:#f0f0f3;border-radius:14px;border-top:0;margin:2px 0 10px;padding:12px 18px;font-size:32px;line-height:1.42}
+.slide[data-tile="light"] .ws-card:not(.gl) .ws-row.why{background:#e9e9ee}
+.ws-row.why>i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:60px;height:42px;margin-top:2px;border-radius:11px;background:#1d1d1f;color:#fff;font-size:24px;font-weight:800;line-height:1}
+.ws-card .ws-row.why.cur{background:rgba(0,102,204,.12)}
+.ws-row.why+.ws-row{border-top:0}
+/* 한자 풀이 */
+.hj{display:inline-block;font-size:32px;font-weight:600;color:#5c5c61;letter-spacing:-.02em;white-space:nowrap}
+.hj b{font-size:36px;font-weight:700;color:#1d1d1f;margin-right:8px}
+/* 값 막대(스크러버)를 어두운 면의 흰 조작 줄에서도 보이게 */
+html.scrub .slide .ia-panel label.scrub{background:rgba(29,29,31,.07)}
+/* 낱말 분수: <span class="wfr"><i>질량</i><i>부피</i></span> */
+.wfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 .15em}.wfr i{font-style:normal;padding:0 .3em}.wfr i:first-child{border-bottom:3px solid currentColor}
+/* 용어 옆 영어 이름 */
+.en{font-size:26px;font-weight:600;color:var(--t2);margin-left:10px;letter-spacing:0}
+/* 스스로 확인하기 공통 */
+.scq .sc-list{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:350px;gap:40px}
+.scq .sc-q{grid-template-columns:220px 1fr;gap:34px;align-items:start;background:#f5f5f7;border-radius:24px;padding:32px;font-size:36px;line-height:1.36}
+.scq .sc-q .sp{display:block;width:220px;height:286px;border-radius:16px} .scq .sc-q p.no{margin:0 0 4px;font-size:32px;line-height:1.2} .scq .sc-q p.no i{font-style:normal;font-size:26px;font-weight:700;color:#5c5c61;margin-left:12px}
+@keyframes sqflow{to{stroke-dashoffset:-48}} .scq .flow{animation:sqflow 1.6s linear infinite} html.still .scq .flow,html.print .scq .flow{animation:none}
+html.print .scq .sc-q{outline:2px solid #c7c7cc}
+.scq .opt{position:relative;display:inline-block;padding:0 .34em;transition:color .5s}
+.scq .opt .ring{position:absolute;left:-4px;top:-4px;overflow:visible;pointer-events:none}
+.scq .opt .ring ellipse{fill:none;stroke:#d70015;stroke-width:5;stroke-linecap:round}
+.scq .sc-q.done .opt.ok{color:#d70015;font-weight:800} .scq .sc-q.done .opt:not(.ok){color:#8e8e93}
+.scq .sc-div{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;color:var(--t2)} .scq .sc-div::after{content:'';flex:1;height:2px;background:var(--hl)}
+.scq .bl{display:inline-block;min-width:4em;text-align:center;border-bottom:4px solid #c7c7cc;line-height:1.25} .scq .bl .a{display:inline-block;font-weight:800;color:#d70015}
+html.noans .ansg{visibility:hidden!important}
+html.noans .scq .ring,html.noans .scq .bl .a{visibility:hidden!important} html.noans .scq .sc-q.done .opt{color:inherit!important;font-weight:inherit!important}
+/* 글자 둘레 흰 띠는 학생용 인쇄에서 뺀다(pdf.js에서 덩어리로 그려짐) */
+html.print text[paint-order="stroke"]{stroke:none}
+html.print .slide:has(.scene) .hd{background:rgba(255,255,255,.93);border-radius:18px;padding:10px 24px;margin:-10px -24px;right:auto;width:max-content} html.print .slide:has(.scene) .hd h2{color:#1d1d1f!important;text-shadow:none} html.print .slide:has(.scene) .hd .eb{color:#48484a!important;text-shadow:none!important} html.print .slide:has(.scene)>.fine{background:rgba(255,255,255,.93)!important;color:#48484a!important;text-shadow:none;border-radius:12px;padding:2px 14px;margin-left:-14px}
+html.print #s01 .hd{background:none}
+/* 기초 표시: <div class="eb"><b>1</b>수온<span class="bs">기초</span></div> */
+.hd .eb .bs{display:inline-flex;align-items:center;height:38px;padding:0 16px;margin-left:16px;border-radius:9999px;font-size:24px;font-weight:700;letter-spacing:-.01em;background:#1d1d1f;color:#fff;vertical-align:3px}
+.slide:is([data-tile="black"],[data-tile="dark"],[data-tile="graphite"]) .hd .eb .bs{background:#f5f5f7;color:#1d1d1f}
+/* 수식(KaTeX): <span class="tx" data-tex="\rho=\dfrac{m}{V}">대체 글</span> — Deck.start() 전에 texAll()이 그림. 색은 \htmlClass{c-dn}{…} */
+.tx{display:inline-block} .tx .katex{font-size:1.15em}
+html.noans .ansg{visibility:hidden!important}
+/* 확인 문제(50~53장): 왼쪽 그림 .pic, 오른쪽 물음 .exq + 보기 줄 .exr(기호 · 문장과 풀이 · ○×) + 고르기 .exo */
+.exq{position:absolute;font-size:36px;font-weight:600;line-height:1.42;letter-spacing:-.02em;z-index:3}
+.exl{position:absolute;display:flex;flex-direction:column;z-index:3}
+.exr{display:grid;grid-template-columns:48px 1fr 72px;gap:14px;align-items:start;border-top:1px solid var(--hl);padding:13px 0;font-size:36px;line-height:1.36;letter-spacing:-.02em;font-weight:500}
+.exr>b{font-weight:800} .exr .ex{display:block;font-size:32px;font-weight:600;color:#0B55B8;margin-top:4px} .exr .ox{width:60px;height:60px;justify-self:end}
+.exo{position:absolute;display:flex;align-items:center;gap:40px;font-size:36px;font-weight:600;letter-spacing:-.01em;z-index:3} .exo span{position:relative;white-space:nowrap}
+.ringx{position:absolute;left:-16px;top:-9px;right:-16px;bottom:-9px;border:5px solid #d70015;border-radius:50%}
+/* 화면 가득 장면 위 카드(유리 카드)의 줄 사이 선을 조금 진하게 */
+.gl .ws-row{border-color:#dedee3}
+/* 답을 고르는 문제(50~53장)·스스로 확인하기의 예시 답안 상자 */
+.anx{font-size:32px;line-height:1.45;border-radius:16px;padding:16px 26px;background:#f0f0f3;color:#1d1d1f} .slide[data-tile="parchment"] .anx{background:#fff}
+html.noans .anx>*{visibility:hidden!important}
+/* 화면 가득 장면 위의 각주는 흰 알약 */
+.slide:has(.scene):not(#s01)>.fine{background:rgba(255,255,255,.9);color:#48484a;border-radius:10px;padding:2px 14px;margin-left:-14px}
+.slide.night .hd h2{color:#fff}.slide.night .hd .eb{color:#d5dbe6}
+</style>
+</head>
+<body>
+
+<div id="viewport"><div id="stage">
+
+<!-- ═══ s01 ═══ -->
+<section class="slide" id="s01" data-tile="black" data-title="표지" data-notes="지구과학 Ⅰ. 대기와 해양의 상호작용 – 2. 날씨 변화와 악기상 – 1. 기압과 날씨 변화(교과서 31~37쪽). 들어오기 전에 띄워 두는 화면입니다.&#10;표지 장면: 전선을 동반한 저기압과 뒤따르는 고기압이 서쪽에서 동쪽으로 우리나라를 지나갑니다. 가는 선은 등압선입니다.&#10;수업을 시작하며 물어볼 만한 것: ‘어제와 오늘의 날씨는 왜 다를까요?’, ‘내일 날씨는 무엇을 보고 알 수 있을까요?’ 답은 말하지 않고 넘어갑니다.&#10;모식: 실제로는 하루 이틀에 걸쳐 지나가는 모습을 몇십 초로 줄였습니다.">
+  <style>
+  #s01{background:#071A2E}
+  #s01 .cv-top{position:absolute;right:120px;top:84px;font-size:28px;font-weight:600;color:#fff;letter-spacing:.01em;z-index:3;text-shadow:0 1px 10px rgba(4,34,76,.75)}
+  #s01 .cv-eb{position:absolute;left:120px;top:710px;font-size:34px;font-weight:600;color:#dbe8f6;letter-spacing:.01em;z-index:3;text-shadow:0 1px 14px rgba(1,8,20,.8)}
+  #s01 .cv-t{position:absolute;left:110px;top:762px;margin:0;font-size:150px;font-weight:700;line-height:1.14;letter-spacing:-.045em;white-space:nowrap;color:#fff;z-index:3;text-shadow:0 4px 40px rgba(1,8,20,.7),0 0 12px rgba(1,8,20,.45)}
+  html.print #s01{background:#fff} html.print #s01 .scene{opacity:.35}
+  html.print #s01 .cv-t,html.print #s01 .cv-eb,html.print #s01 .cv-top{color:#1d1d1f;text-shadow:none}
+  </style>
+  <div class="scene"><svg id="s01-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="cv-top" data-in="400" data-fx="fade">2026 진광고등학교 교사 김덕영</div>
+  <div class="cv-eb" data-in="500">지구과학 · Ⅰ. 대기와 해양의 상호작용 · 2. 날씨 변화와 악기상</div>
+  <h1 class="cv-t" data-in="700">1. 기압과 날씨 변화</h1>
+</section>
+
+<!-- ═══ s02 ═══ -->
+<section class="slide" id="s02" data-tile="light" data-title="오늘의 키워드" data-notes="이 단원에서 배울 개념이 이어지는 흐름입니다. 칸은 1부터 차례로 나타나고 그림은 천천히 움직입니다.&#10;① 일기도와 날씨 영상: 날씨를 알아보는 세 가지 자료입니다. 일기도, 위성 영상, 레이더 영상.&#10;② 고기압과 날씨: 하강 기류가 있어 맑습니다. 한곳에 머무르는 정체성 고기압과 이동하는 이동성 고기압으로 나뉩니다.&#10;③ 저기압과 날씨: 상승 기류가 있어 구름과 비가 생깁니다. 전선을 동반한 중위도 저기압이 중심입니다.&#10;④ 날씨의 분석과 예측: 고기압과 저기압이 서쪽에서 동쪽으로 지나가는 것을 이용해 내일 날씨를 예측합니다.&#10;파랑은 고기압, 빨강은 저기압, 남색은 찬 공기, 주황은 따뜻한 공기로 수업 끝까지 같은 색입니다. 여기서는 자세히 설명하지 않고 흐름만 짚습니다.">
+  <style>
+  #s02 .kb{position:absolute;z-index:3;width:800px}
+  #s02 .kh{display:flex;align-items:center;height:56px;margin-bottom:10px;white-space:nowrap}
+  #s02 .kh .no{flex:none;width:50px;height:50px;border-radius:50%;background:var(--act);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  #s02 .kh .nm{margin-left:14px;font-size:40px;font-weight:800;letter-spacing:-.03em}
+  #s02 .kh .rg{margin:6px 0 0 16px;font-size:26px;font-weight:600;color:#5c5c61;letter-spacing:-.02em}
+  #s02 .kb svg{display:block;border-radius:20px}
+  #s02 .chev{position:absolute;left:920px;width:80px;height:72px;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:300;line-height:1;color:#8e8e93;z-index:3}
+  </style>
+  <div class="hd" data-in><div class="eb">학습 안내</div><h2>오늘의 키워드</h2></div>
+  <div class="kb" style="left:120px;top:236px" data-in="150"><div class="kh"><span class="no">1</span><span class="nm">일기도와 날씨 영상</span><span class="rg">날씨를 알아보는 자료</span></div><svg id="s02-k1" viewBox="0 0 800 300" width="800" height="300"></svg></div>
+  <div class="chev" style="top:416px" data-in="450" data-fx="fade">›</div>
+  <div class="kb" style="left:1000px;top:236px" data-in="550"><div class="kh"><span class="no">2</span><span class="nm">고기압과 날씨</span><span class="rg">맑은 날씨</span></div><svg id="s02-k2" viewBox="0 0 800 300" width="800" height="300"></svg></div>
+  <div class="kb" style="left:120px;top:626px" data-in="950"><div class="kh"><span class="no">3</span><span class="nm">저기압과 날씨</span><span class="rg">흐리거나 비가 내리는 날씨</span></div><svg id="s02-k3" viewBox="0 0 800 300" width="800" height="300"></svg></div>
+  <div class="chev" style="top:806px" data-in="1250" data-fx="fade">›</div>
+  <div class="kb" style="left:1000px;top:626px" data-in="1350"><div class="kh"><span class="no">4</span><span class="nm">날씨의 분석과 예측</span><span class="rg">내일의 날씨</span></div><svg id="s02-k4" viewBox="0 0 800 300" width="800" height="300"></svg></div>
+  <div class="fine">모식 그림 · 파랑(고기압)과 빨강(저기압)은 이 수업 끝까지 같은 색</div>
+</section>
+
+<!-- ═══ s03 ═══ -->
+<section class="slide" id="s03" data-tile="light" data-title="날갯짓 없이 날아오르는 콘도르" data-notes="교과서 31쪽 도입 질문입니다. 고산 지대에 사는 거대한 새인 콘도르는 날갯짓을 하지 않고도 날아오를 수 있습니다.&#10;먼저 까닭을 물어보고(1~2분) 누릅니다.&#10;1단계: 햇빛에 데워진 산비탈에서 공기가 올라가는 모습(상승 기류)이 나타납니다.&#10;2단계: 교과서 예시 답안입니다.&#10;연결: 공기가 위로 올라가거나 아래로 내려오는 것은 새가 나는 데에만 쓰이는 것이 아니라 날씨도 바꿉니다. 이 수업의 고기압과 저기압에서 다시 만납니다.">
+  <div class="hd" data-in><div class="eb"><b>1</b>일기도와 날씨 영상</div><h2>날갯짓 없이 날아오르는 콘도르</h2></div>
+  <div class="scene"><svg id="s03-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="ws-card gl one" style="left:120px;top:250px;width:760px" data-in="300">
+    <div class="ws-row"><span>콘도르는 <b>날갯짓을 하지 않고도</b><br>어떻게 하늘 높이 날아오를 수 있을까?</span></div>
+  </div>
+  <div class="ws-card gl one" style="left:120px;top:742px;width:1140px" data-step="2"><div class="ws-row"><span class="ansg">지표가 가열되어 생긴 <b class="c-lo">상승 기류</b>나 낮 동안 산 아래에서 위쪽으로<br>부는 바람을 이용한다. 높이 올라간 다음에는 날개를 편 채 내려오고,<br>다시 상승 기류를 타고 날아오른다.</span></div></div>
+  <div class="fine">모식 그림 · 상승 기류의 폭과 새의 크기는 실제와 다름</div>
+</section>
+
+<!-- ═══ s04 ═══ -->
+<section class="slide" id="s04" data-tile="parchment" data-title="일기도" data-notes="교과서 31쪽 그림 I-12의 일기도입니다. 그림을 누르면 크게 볼 수 있습니다.&#10;1단계 ①기압: 등압선이 굵게 그려집니다. 한 선 위의 지점은 모두 기압이 같습니다.&#10;2단계 ②고기압: 파란 고리가 고기압, 빨간 고리가 저기압의 중심입니다. 바람은 고기압에서 저기압 쪽으로 붑니다.&#10;3단계 ③좁을수록: 등압선이 촘촘한 곳이 표시됩니다.&#10;4단계: 까닭입니다. 같은 거리에서 기압 차가 클수록 공기를 미는 힘이 큽니다.&#10;등압선은 보통 4 hPa마다 그립니다(완자 42쪽). hPa(헥토파스칼)은 기압의 단위이고, 1기압은 약 1013 hPa입니다(지도서 99쪽).&#10;일기도에는 기온, 구름의 양, 풍향, 풍속도 기호로 표시됩니다. 다음 장에서 읽는 법을 봅니다.">
+  <style>#s04 .ws-card .ws-row.why{grid-template-columns:60px 1fr;gap:16px}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>일기도와 날씨 영상</div><h2>일기도</h2></div>
+  <figure class="pic" style="left:120px;top:250px;width:900px;height:705px" data-in="200"><img src="img/I.2.01/p31_일기도.png" alt="교과서 그림 I-12 일기도"></figure>
+  <svg id="s04-ov" viewBox="-214 -10 1685 1320" style="position:absolute;left:120px;top:250px;width:900px;height:705px;pointer-events:none;z-index:2"></svg>
+  <div class="ws-card st" style="left:1060px;top:250px;width:740px;height:705px;background:#fff" data-in="300">
+    <div class="ws-row"><span class="tm term">일기도</span><span>어떤 지역의 일정한 시각의<br>일기 상태를 나타낸 지도</span></div>
+    <div class="ws-row"><span class="tm term">등압선</span><span><span class="bk"><span class="n">1</span><span class="a" data-step="1">기압</span></span>이 같은 지점을 연결한 선</span></div>
+    <div class="ws-row"><span><b class="c-wd">바람</b>은 <span class="bk"><span class="n">2</span><span class="a" data-step="2">고기압</span></span>에서 저기압 쪽으로<br>불고, 등압선 간격이 <span class="bk"><span class="n">3</span><span class="a" data-step="3">좁을수록</span></span> 강하다.</span></div>
+    <div class="ws-row why" data-step="4"><i>왜?</i><span>간격이 좁으면 같은 거리에서<br>기압 차가 더 크기 때문이다.</span></div>
+  </div>
+  <div class="fine">그림: 교과서 31쪽 · 등압선은 보통 4 hPa 간격으로 그림(교과서 밖)</div>
+</section>
+
+<!-- ═══ s05 ═══ -->
+<section class="slide" id="s05" data-tile="light" data-title="일기 기호" data-notes="관측 지점마다 작은 기호 하나에 여러 정보를 담습니다. 지도서 100쪽의 기호(기온 20 ℃, 기압 1028.5 hPa, 비, 구름의 양 50 %)에 완자 42쪽의 풍향과 풍속(북동풍, 7 m/s)을 함께 그렸습니다.&#10;누를 때마다 기호의 한 부분이 강조되고 값이 채워집니다.&#10;① 기온 20 ℃. ② 기압: 285는 1028.5 hPa의 뒤 세 자리입니다. 앞의 10과 소수점을 줄여 씁니다. ③ 구름의 양: 원을 칠한 만큼 구름이 하늘을 덮었습니다. ④ 풍향: 바람이 불어오는 방향입니다. 막대가 북동쪽으로 뻗었으므로 북동쪽에서 불어오는 북동풍입니다. ⑤ 풍속: 긴 깃 하나가 5 m/s, 짧은 깃 하나가 2 m/s입니다.&#10;학생이 자주 하는 실수: 북동풍을 북동쪽으로 부는 바람으로 읽습니다. 초록 화살표로 불어오는 쪽을 확인시킵니다.">
+  <style>#s05 .mapbox{background:#f5f5f7}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>일기도와 날씨 영상</div><h2>일기 기호</h2></div>
+  <div class="mapbox" style="left:120px;top:250px;width:860px;height:740px" data-in="200"><svg id="s05-sv" viewBox="0 0 860 740" width="860" height="740"></svg></div>
+  <div class="ws-card side" style="left:1020px;top:250px;width:780px;height:740px;display:flex;flex-direction:column;justify-content:space-around" data-in="300">
+    <div class="ws-row"><span class="tm">기온</span><span><span class="bk"><span class="n">1</span><span class="a" data-step="1">20 ℃</span></span></span></div>
+    <div class="ws-row"><span class="tm">기압</span><span><span class="bk"><span class="n">2</span><span class="a" data-step="2">1028.5 hPa</span></span><br><span class="mu">뒤 세 자리 285만 적는다.</span></span></div>
+    <div class="ws-row"><span class="tm">구름의 양</span><span><span class="bk"><span class="n">3</span><span class="a" data-step="3">50 %</span></span></span></div>
+    <div class="ws-row"><span class="tm">풍향</span><span><span class="bk"><span class="n">4</span><span class="a" data-step="4">북동풍</span></span><br><span class="mu">바람이 불어오는 방향</span></span></div>
+    <div class="ws-row"><span class="tm">풍속</span><span><span class="bk"><span class="n">5</span><span class="a" data-step="5">7 m/s</span></span><br><span class="mu">긴 깃 5 m/s, 짧은 깃 2 m/s</span></span></div>
+  </div>
+  <div class="fine">모식 그림 · 기호의 뜻은 교과서 195쪽 참고</div>
+</section>
+
+<!-- ═══ s06 ═══ -->
+<section class="slide" id="s06" data-tile="light" data-title="가시 영상" data-notes="교과서 31쪽 그림 I-13의 왼쪽입니다. 가시(可視)는 볼 수 있다는 뜻입니다.&#10;1단계 ①반사: 햇빛 가운데 가시광선이 구름에 닿아 되돌아갑니다. 두꺼운 구름에서 많이, 얇은 구름에서 조금 되돌아갑니다.&#10;2단계 ②두꺼운: 위쪽 네모가 위성이 찍은 영상입니다. 두꺼운 구름은 밝게, 얇은 구름은 어둡게 나옵니다.&#10;3단계: 까닭입니다.&#10;4단계 ③밤: 밤이 되면 햇빛이 없어서 영상에 아무것도 나오지 않습니다.&#10;덧붙일 말: 땅에 쌓인 눈도 햇빛을 많이 반사해 가시 영상에서 밝게 보입니다(지도서 103쪽).">
+  <style>#s06 .ws-card .ws-row.why{grid-template-columns:60px 1fr;gap:16px}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>일기도와 날씨 영상</div><h2>가시 영상</h2></div>
+  <div class="scene"><svg id="s06-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="ws-card gl st" style="left:1120px;top:250px;width:680px" data-in="300">
+    <div class="ws-row"><span class="tm term c-sn">가시 영상</span><span>구름과 지표면에서 <span class="bk"><span class="n">1</span><span class="a" data-step="1">반사</span></span>된<br>가시광선의 강도를 나타낸 영상</span></div>
+    <div class="ws-row"><span>밝은 부분일수록<br><span class="bk"><span class="n">2</span><span class="a" data-step="2">두꺼운</span></span> 구름이 분포한다.</span></div>
+    <div class="ws-row why" data-step="3"><i>왜?</i><span>구름이 두꺼울수록 가시광선을<br>더 많이 반사하기 때문이다.</span></div>
+    <div class="ws-row"><span>태양 빛이 없는 <span class="bk"><span class="n">3</span><span class="a" data-step="4">밤</span></span>에는<br>관측할 수 없다.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 위성의 높이는 실제와 다름</div>
+</section>
+
+<!-- ═══ s07 ═══ -->
+<section class="slide" id="s07" data-tile="light" data-title="적외 영상" data-notes="교과서 31쪽 그림 I-13의 오른쪽입니다. 모든 물체는 온도에 따라 적외선을 방출합니다.&#10;1단계 ①적외선: 두 구름이 적외선을 내보냅니다. 낮은 구름에서 더 많이 나갑니다.&#10;2단계 ②낮고, 3단계 ③높은: 높은 구름이 영상에서 밝게 나옵니다.&#10;4단계: 까닭입니다. 높이 올라갈수록 기온이 낮아지므로 높은 구름은 온도가 낮고, 온도가 낮은 물체는 적외선을 적게 방출합니다. 적외 영상은 방출량이 적은 곳을 밝게 나타내도록 만든 영상입니다(완자 43쪽).&#10;5단계: 밤에도 구름은 적외선을 내보내므로 관측할 수 있습니다. 앞 장의 가시 영상과 비교합니다.&#10;학생이 자주 하는 오해: 밝은 곳은 뜨거운 곳이라고 생각합니다. 적외 영상에서는 반대입니다.">
+  <style>#s07 .ws-card .ws-row.why{grid-template-columns:60px 1fr;gap:16px}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>일기도와 날씨 영상</div><h2>적외 영상</h2></div>
+  <div class="scene"><svg id="s07-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="ws-card gl st" style="left:1100px;top:250px;width:700px" data-in="300">
+    <div class="ws-row"><span class="tm term c-ir">적외 영상</span><span>물체가 방출하는 <span class="bk"><span class="n">1</span><span class="a" data-step="1">적외선</span></span>의 양을<br>나타낸 영상</span></div>
+    <div class="ws-row"><span>밝은 부분일수록 온도가 <span class="bk"><span class="n">2</span><span class="a" data-step="2">낮고</span></span><br>높이가 <span class="bk"><span class="n">3</span><span class="a" data-step="3">높은</span></span> 구름이 분포한다.</span></div>
+    <div class="ws-row why" data-step="4"><i>왜?</i><span>온도가 낮은 구름은 적외선을 적게<br>방출하고, 방출량이 적은 곳을<br>밝게 나타내기 때문이다.</span></div>
+    <div class="ws-row" data-step="5"><span>낮뿐만 아니라 <b>밤에도</b> 관측할 수 있다.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 구름과 위성의 높이는 실제와 다름</div>
+</section>
+
+<!-- ═══ s08 ═══ -->
+<section class="slide" id="s08" data-tile="parchment" data-title="직접 해 보기 – 구름과 위성 영상" data-notes="구름의 두께와 높이를 바꾸면 두 영상의 밝기가 어떻게 달라지는지 봅니다.&#10;조작: 왼쪽 막대는 구름의 두께, 가운데 막대는 구름의 높이(구름 아래쪽의 높이), 오른쪽 단추는 낮과 밤입니다.&#10;해 볼 것: ① 두께만 늘려 보기 → 가시 영상이 밝아집니다. 꼭대기도 높아지므로 적외 영상도 함께 밝아집니다. ② 얇은 구름을 높이 올려 보기 → 가시 영상은 그대로이고 적외 영상만 밝아집니다. ③ 두껍고 높은 구름(적란운) → 두 영상에서 모두 밝습니다. 비가 많이 내릴 수 있는 구름입니다. ④ 밤 단추 → 가시 영상만 꺼집니다.&#10;계산: 가시 영상의 밝기는 두께에 따라 커지는 반사율, 적외 영상의 밝기는 구름 꼭대기의 온도(지표 15 ℃에서 1 km마다 6.5 ℃씩 낮아진다고 봄)로 구한 모식 값입니다. 얇은 구름을 뚫고 올라오는 적외선은 생각하지 않았습니다.">
+  <style>#s08 .ia-panel label{flex:1} #s08 .ia-panel input[type=range]{width:420px}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>일기도와 날씨 영상</div><h2>직접 해 보기 – 구름과 위성 영상</h2></div>
+  <div class="ia-box" data-in="150" style="background:#dcebf7"><svg id="s08-sv" viewBox="0 0 1680 600"></svg></div>
+  <div class="ia-panel"><label><span>구름의 두께</span><input type="range" id="s08-d" min="2" max="100" step="1" value="20"><span class="val" id="s08-dv"></span></label><label><span>구름 밑면의 높이</span><input type="range" id="s08-h" min="5" max="100" step="1" value="20"><span class="val" id="s08-hv"></span></label><button class="ia-btn" id="s08-n">밤으로</button></div>
+  <div class="fine">영상의 밝기는 구름의 두께와 꼭대기의 온도로 계산한 모식 값</div>
+</section>
+
+<!-- ═══ s09 ═══ -->
+<section class="slide" id="s09" data-tile="light" data-title="레이더 영상" data-notes="교과서 32쪽 그림 I-14입니다.&#10;1단계 ①전파: 레이더가 전파를 쏩니다. 구름 속 빗방울과 눈송이(강수 입자)에 부딪힙니다.&#10;2단계 ②반사파: 부딪힌 전파의 일부가 되돌아옵니다. 되돌아온 전파가 셀수록 강수 입자가 많거나 큽니다.&#10;3단계 ③이동 방향: 시간 간격을 두고 찍은 영상을 이어 보면 비구름이 어디로 가는지 알 수 있습니다.&#10;오른쪽은 기상청 레이더 영상입니다. 파랑 → 초록 → 노랑 → 빨강 순으로 비가 강하게 내립니다.&#10;덧붙일 말: 발사한 전파와 되돌아온 전파의 주파수 차이를 이용하면 비구름의 이동 속도도 알 수 있습니다(도플러 효과).">
+  <style>#s09 .ws-card.side .ws-row{grid-template-columns:280px 1fr} #s09 .ws-row:nth-child(2) .tm{color:#5c5c61;font-size:32px;font-weight:600}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>일기도와 날씨 영상</div><h2>레이더 영상</h2></div>
+  <div class="mapbox" style="left:120px;top:250px;width:880px;height:384px" data-in="200"><svg id="s09-sv" viewBox="0 0 880 440" width="880" height="384" preserveAspectRatio="xMidYMax slice"></svg></div>
+  <figure class="pic" style="left:1040px;top:250px;width:760px;height:384px" data-in="300"><img src="img/I.2.01/p32_레이더_영상.png" alt="교과서 그림 I-14 레이더 영상"></figure>
+  <div class="ws-card side" style="left:120px;top:668px;width:1680px" data-in="300">
+    <div class="ws-row"><span class="tm term c-rd">레이더 영상</span><span>대기로 발사한 <span class="bk"><span class="n">1</span><span class="a" data-step="1">전파</span></span>가 구름 속 강수 입자에 부딪혀<br>되돌아오는 <span class="bk"><span class="n">2</span><span class="a" data-step="2">반사파</span></span>를 나타낸 영상</span></div>
+    <div class="ws-row"><span class="tm term">알 수 있는 것</span><span>강수 입자의 분포, 강수량, 비나 눈이 내리는<br>구역의 <span class="bk"><span class="n">3</span><span class="a" data-step="3">이동 방향</span></span> 등을 파악할 수 있다.</span></div>
+  </div>
+  <div class="fine">왼쪽은 모식 그림 · 레이더 영상: 교과서 32쪽(기상청 기상자료개방포털)</div>
+</section>
+
+<!-- ═══ s10 ═══ -->
+<section class="slide" id="s10" data-tile="parchment" data-title="위성 영상과 레이더 영상의 비교" data-notes="세 영상을 한 줄씩 비교합니다. 빈칸은 누를 때마다 하나씩 채워집니다.&#10;① 두꺼운 구름 ② 높은 구름 ③ 강수량&#10;마지막 줄: 가시 영상과 적외 영상에서 모두 밝으면 두껍고 높이 솟은 구름입니다. 이런 구름(적란운)에서는 소나기가 내릴 수 있습니다.&#10;확인 질문: ‘새벽 3시에 구름이 우리나라로 오고 있는지 알아보려면 어떤 영상을 봐야 할까?’ → 적외 영상(그리고 비가 내리는지는 레이더 영상).">
+  <style>#s10 .tbl{font-size:36px} #s10 .tbl th,#s10 .tbl td{padding:28px 20px} #s10 .tbl thead th{font-size:30px;padding:16px 20px} #s10 .tbl tbody th{font-size:40px;padding-left:36px} #s10 .c-sn{color:var(--sn)}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>일기도와 날씨 영상</div><h2>위성 영상과 레이더 영상의 비교</h2></div>
+  <table class="tbl" data-in="200" style="left:120px;top:250px;width:1680px;background:#fff;border-radius:22px;overflow:hidden">
+    <colgroup><col style="width:330px"><col style="width:530px"><col style="width:530px"><col style="width:290px"></colgroup>
+    <thead><tr><th>영상</th><th>무엇을 관측하나</th><th>밝은 곳, 색</th><th>밤에 관측</th></tr></thead><tbody>
+    <tr><th class="c-sn">가시 영상</th><td>구름과 지표면에서<br><b>반사된 가시광선</b></td><td>밝을수록<br><span class="bk"><span class="n">1</span><span class="a" data-step="1">두꺼운</span></span> 구름</td><td>할 수 없다</td></tr>
+    <tr><th class="c-ir">적외 영상</th><td>물체가 <b>방출하는 적외선</b></td><td>밝을수록 온도가 낮고<br><span class="bk"><span class="n">2</span><span class="a" data-step="2">높은</span></span> 구름</td><td>할 수 있다</td></tr>
+    <tr><th class="c-rd">레이더 영상</th><td>강수 입자에 부딪혀<br><b>되돌아온 전파</b></td><td>붉은색에 가까울수록<br><span class="bk"><span class="n">3</span><span class="a" data-step="3">강수량</span></span>이 많다</td><td>할 수 있다</td></tr></tbody></table>
+  <div class="ws-card one" style="left:120px;top:842px;width:1680px;background:#fff" data-step="4"><div class="ws-row"><span>가시 영상과 적외 영상에서 <b>모두 밝은</b> 구름은 두껍고 높이 솟은 구름이므로 소나기가 내릴 수 있다.</span></div></div>
+</section>
+
+<!-- ═══ s11 ═══ -->
+<section class="slide" id="s11" data-tile="light" data-title="고기압과 저기압" data-notes="북반구에서 위에서 내려다본 모습입니다. 초록 줄은 지표 부근의 바람입니다.&#10;1단계 ①높은, 2단계 ②시계, 3단계 ③낮은, 4단계 ④시계 반대: 문장이 채워질 때마다 그 기압의 바람이 나타납니다.&#10;5단계 까닭: 지구가 자전하기 때문에 북반구에서는 움직이는 공기가 나아가는 방향의 오른쪽으로 휘어집니다(전향력, 완자 44쪽).&#10;중요: 고기압과 저기압은 정해진 값으로 나누는 것이 아니라 주변과 비교해서 정합니다. 1010 hPa인 곳도 주변이 1004 hPa이면 고기압입니다.&#10;그림의 등압선과 바람은 기압 분포를 식으로 계산해 그린 모식 그림입니다.">
+  <style>#s11 .ws-card.st .ws-row{grid-template-columns:auto 1fr;gap:24px;padding:10px 0;align-items:center} #s11 .ws-card.st .ws-row:nth-child(2){grid-template-columns:1fr}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>고기압과 날씨</div><h2>고기압과 저기압</h2></div>
+  <div class="mapbox" style="left:120px;top:240px;width:1680px;height:420px" data-in="200"><svg id="s11-sv" viewBox="0 0 1680 420" width="1680" height="420"></svg></div>
+  <div class="ws-card st" style="left:120px;top:690px;width:820px;height:216px;padding:12px 36px" data-in="300">
+    <div class="ws-row"><span class="tm term c-hi">고기압</span><span>주변보다 기압이 <span class="bk"><span class="n">1</span><span class="a" data-step="1">높은</span></span> 곳</span></div>
+    <div class="ws-row"><span>바람이 <span class="bk"><span class="n">2</span><span class="a" data-step="2">시계</span></span> 방향으로 휘어져<br>불어 나간다.</span></div>
+  </div>
+  <div class="ws-card st" style="left:980px;top:690px;width:820px;height:216px;padding:12px 36px" data-in="300">
+    <div class="ws-row"><span class="tm term c-lo">저기압</span><span>주변보다 기압이 <span class="bk"><span class="n">3</span><span class="a" data-step="3">낮은</span></span> 곳</span></div>
+    <div class="ws-row"><span>바람이 <span class="bk"><span class="n">4</span><span class="a" data-step="4">시계 반대</span></span> 방향으로 휘어져<br>불어 들어간다.</span></div>
+  </div>
+  <div class="ws-card one" style="left:120px;top:918px;width:1680px;padding:0;background:none" data-step="5"><div class="ws-row why" style="margin:0"><i>왜?</i><span>지구가 자전하기 때문에 북반구에서는 움직이는 공기가 나아가는 방향의 <b>오른쪽</b>으로 휘어진다.</span></div></div>
+  <div class="fine">모식 그림 · 북반구 · 까닭은 교과서 밖(참고서)</div>
+</section>
+
+<!-- ═══ s12 ═══ -->
+<section class="slide" id="s12" data-tile="light" data-title="기압과 날씨" data-notes="옆에서 본 단면입니다. 왼쪽이 고기압, 오른쪽이 저기압입니다.&#10;1단계 ①하강, 2단계 까닭, 3단계 ②맑다 / 4단계 ③상승, 5단계 까닭, 6단계 ④비.&#10;까닭의 사슬: 하강 → 주변 기압이 높아짐 → 압축되어 기온 상승 → 수증기가 응결하지 않음 → 구름이 사라짐. 상승 → 주변 기압이 낮아짐 → 팽창해 기온 하강 → 수증기가 응결 → 구름. 중학교에서 배운 단열 변화입니다(완자 44쪽).&#10;지표에서는 고기압에서 저기압 쪽으로 바람이 붑니다.&#10;주의: 저기압이라고 늘 비가 내리는 것은 아닙니다. 대체로 흐리거나 비가 내립니다.">
+  <style>#s12 .ws-card .ws-row.why{grid-template-columns:60px 1fr;gap:16px;font-size:34px}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>고기압과 날씨</div><h2>기압과 날씨</h2></div>
+  <div class="scene"><svg id="s12-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="ws-card gl st" style="left:120px;top:640px;width:820px;height:350px;padding:16px 36px" data-in="300">
+    <div class="ws-row"><span class="tm term c-hi">고기압</span><span>중심 부근에 <b class="c-hi"><span class="bk"><span class="n">1</span><span class="a" data-step="1">하강</span></span> 기류</b>가 발달해<br>구름이 없고 날씨가 <span class="bk"><span class="n">2</span><span class="a" data-step="3">맑다</span></span>.</span></div>
+    <div class="ws-row why" data-step="2"><i>왜?</i><span>내려오는 공기는 압축되어 기온이<br>올라가므로 구름이 사라진다.</span></div>
+  </div>
+  <div class="ws-card gl st" style="left:980px;top:640px;width:820px;height:350px;padding:16px 36px" data-in="300">
+    <div class="ws-row"><span class="tm term c-lo">저기압</span><span>중심 부근에 <b class="c-lo"><span class="bk"><span class="n">3</span><span class="a" data-step="4">상승</span></span> 기류</b>가 발달해 구름이<br>생기고 대체로 흐리거나 <span class="bk"><span class="n">4</span><span class="a" data-step="6">비</span></span>가 내린다.</span></div>
+    <div class="ws-row why" data-step="5"><i>왜?</i><span>올라가는 공기는 팽창해 기온이<br>내려가고 수증기가 응결한다.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 까닭은 교과서 밖(참고서)</div>
+</section>
+
+<!-- ═══ s13 ═══ -->
+<section class="slide" id="s13" data-tile="parchment" data-title="우리나라에 영향을 주는 기단" data-notes="교과서 32쪽 날개의 내용입니다.&#10;1단계 ①온도: 공기가 넓은 대륙이나 바다 위에 오래 머물면 열과 수증기를 주고받아 그곳과 성질이 비슷해집니다.&#10;2~5단계: 기단이 하나씩 나타납니다. 계절은 미리 보여 주고 성질을 빈칸으로 둡니다. ②한랭 건조 ③한랭 다습 ④온난 건조 ⑤고온 다습.&#10;6단계 까닭: 대륙에서 생기면 건조하고 바다에서 생기면 습합니다. 고위도에서 생기면 차고 저위도에서 생기면 따뜻합니다.&#10;연결: 정체성 고기압이 생기는 곳은 공기가 오래 머무르므로 기단이 생기는 곳이 될 수 있습니다. 다음 장에서 이어집니다.&#10;자료끼리 다른 점: 교과서 32쪽은 오호츠크해 기단의 계절을 초여름만 적었습니다. 화면은 완자 46쪽의 초여름 · 가을을 따랐습니다.">
+  <style>#s13 .tbl{font-size:36px} #s13 .tbl th,#s13 .tbl td{padding:17px 16px} #s13 .tbl tr:first-child th,#s13 .tbl tr:first-child td{border-top:0} #s13 .tbl th{padding-left:36px;font-weight:700} #s13 .tbl td{white-space:nowrap} #s13 .ws-row.why{margin:0;background:#fff}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>고기압과 날씨</div><h2>우리나라에 영향을 주는 기단</h2></div>
+  <div class="mapbox" style="left:120px;top:250px;width:820px;height:740px" data-in="200"><svg id="s13-sv" viewBox="0 0 820 740" width="820" height="740"></svg></div>
+  <div class="ws-card st" style="left:980px;top:250px;width:820px;padding:14px 36px;background:#fff" data-in="300">
+    <div class="ws-row"><span class="tm term">기단</span><span>한 지역에 오래 머물러 성질이 그 지역의<br><span class="bk"><span class="n">1</span><span class="a" data-step="1">온도</span></span>, 습도와 비슷해진 큰 공기 덩어리</span></div>
+  </div>
+  <table class="tbl" data-in="350" style="left:980px;top:456px;width:820px;background:#fff;border-radius:22px;overflow:hidden"><colgroup><col style="width:316px"><col style="width:244px"><col></colgroup><tbody>
+    <tr><th>시베리아 기단</th><td>겨울</td><td><span class="bk"><span class="n">2</span><span class="a" data-step="2">한랭 건조</span></span></td></tr>
+    <tr><th>오호츠크해 기단</th><td>초여름 · 가을</td><td><span class="bk"><span class="n">3</span><span class="a" data-step="3">한랭 다습</span></span></td></tr>
+    <tr><th>양쯔강 기단</th><td>봄 · 가을</td><td><span class="bk"><span class="n">4</span><span class="a" data-step="4">온난 건조</span></span></td></tr>
+    <tr><th>북태평양 기단</th><td>여름</td><td><span class="bk"><span class="n">5</span><span class="a" data-step="5">고온 다습</span></span></td></tr></tbody></table>
+  <div class="ws-card one" style="left:980px;top:850px;width:820px;padding:0;background:none" data-in="300">
+    <div class="ws-row why" data-step="6"><i>왜?</i><span>대륙에서 생기면 건조하고 바다에서 생기면 습하다.<br>고위도에서 생기면 차고, 저위도에서 생기면 따뜻하다.</span></div>
+  </div>
+  <div class="fine">바탕 지도: 교과서 33쪽 · 기단은 모식 · 오호츠크해 계절은 참고서</div>
+</section>
+
+<!-- ═══ s14 ═══ -->
+<section class="slide" id="s14" data-tile="light" data-title="정체성 고기압과 이동성 고기압" data-notes="교과서 32~33쪽입니다. 고기압은 중심부가 이동하는지에 따라 둘로 나눕니다.&#10;1단계 ①세력을 확장: 왼쪽 고기압은 자리를 지키면서 넓어졌다 줄었다 합니다.&#10;2단계 ②떨어져 나와, 3단계 ③작다: 오른쪽에서 작은 고기압이 떨어져 나와 움직입니다.&#10;4단계 ④편서풍: 중위도 상공에서는 서쪽에서 동쪽으로 바람이 불기 때문에 고기압과 저기압이 함께 동쪽으로 움직입니다. 뒤에 나오는 중위도 저기압도 같은 까닭으로 동쪽으로 갑니다.&#10;덧붙일 말: 겨울에서 봄으로 바뀔 때 지표면이 데워지면서 시베리아 고기압의 일부가 떨어져 나와 이동성 고기압이 잘 생깁니다(교과서 33쪽 보충).">
+  <div class="hd" data-in><div class="eb"><b>2</b>고기압과 날씨</div><h2>정체성 고기압과 이동성 고기압</h2></div>
+  <div class="mapbox" style="left:120px;top:250px;width:820px;height:330px" data-in="200"><svg id="s14-a" viewBox="0 0 820 370" width="820" height="330" preserveAspectRatio="xMidYMid slice"></svg></div>
+  <div class="mapbox" style="left:980px;top:250px;width:820px;height:330px" data-in="200"><svg id="s14-b" viewBox="0 0 820 370" width="820" height="330" preserveAspectRatio="xMidYMid slice"></svg></div>
+  <div class="ws-card st" style="left:120px;top:614px;width:820px;height:374px" data-in="300">
+    <div class="ws-row"><span class="tm term c-hi">정체성 고기압</span><span>중심부가 거의 이동하지 않고<br>한곳에 머무르며 <span class="bk"><span class="n">1</span><span class="a" data-step="1">세력을 확장</span></span>하는 고기압</span></div>
+    <div class="ws-row"><span><b>시베리아 고기압</b>, <b>북태평양 고기압</b> 등</span></div>
+  </div>
+  <div class="ws-card st" style="left:980px;top:614px;width:820px;height:374px" data-in="300">
+    <div class="ws-row"><span class="tm term c-hi">이동성 고기압</span><span>정체성 고기압에서 <span class="bk"><span class="n">2</span><span class="a" data-step="2">떨어져 나와</span></span><br>이동하는 고기압. 규모가 <span class="bk"><span class="n">3</span><span class="a" data-step="3">작다</span></span>.</span></div>
+    <div class="ws-row"><span>중위도에서 <span class="bk"><span class="n">4</span><span class="a" data-step="4">편서풍</span></span>의 영향으로<br>대체로 서쪽에서 동쪽으로 이동한다.</span></div>
+  </div>
+  <div class="fine">등압선은 모식 계산 · 며칠 동안의 움직임을 몇 초로 줄임</div>
+</section>
+
+<!-- ═══ s15 ═══ -->
+<section class="slide" id="s15" data-tile="parchment" data-title="시베리아 고기압" data-notes="교과서 33쪽 그림 I-16의 왼쪽(겨울)입니다. 그림을 누르면 크게 볼 수 있습니다.&#10;1단계 ①남쪽: 북서쪽 대륙에서 생긴 고기압이 남쪽으로 세력을 넓힙니다.&#10;2단계 ②한랭 건조, 3단계 ③북풍: 우리나라에 북쪽에서 차고 건조한 바람이 붑니다. 등압선이 촘촘하므로 바람도 강합니다(앞의 일기도 장).&#10;4단계: 날씨. 한파와 폭설이 나타나기도 합니다.&#10;5단계 까닭: 겨울 대륙의 지표면이 식으면서 그 위의 공기도 차고 무거워져 고기압이 됩니다(지도서 103쪽 한랭 고기압).&#10;학생이 할 만한 질문: 건조한데 왜 눈이 많이 오나요? 찬 공기가 상대적으로 따뜻한 서해를 지나며 열과 수증기를 얻기 때문입니다. 그래서 서해안에 눈이 많이 내립니다(완자 46쪽 심화).">
+  <div class="hd" data-in><div class="eb"><b>2</b>고기압과 날씨</div><h2>시베리아 고기압</h2></div>
+  <figure class="pic" style="left:120px;top:250px;width:900px;height:727px" data-in="200"><img src="img/I.2.01/p33_시베리아.png" alt="교과서 그림 I-16 시베리아 고기압"></figure>
+  <svg id="s15-ov" viewBox="0 0 1536 1240" style="position:absolute;left:120px;top:250px;width:900px;height:727px;pointer-events:none;z-index:2"></svg>
+  <div class="ws-card one" style="left:1060px;top:250px;width:740px;height:727px;background:#fff;display:flex;flex-direction:column;justify-content:space-evenly" data-in="300">
+    <div class="ws-row"><span><b>겨울</b>에 북서쪽에서 발달해<br><span class="bk"><span class="n">1</span><span class="a" data-step="1">남쪽</span></span>으로 세력을 확장한다.</span></div>
+    <div class="ws-row"><span>우리나라에 <span class="bk"><span class="n">2</span><span class="a" data-step="2">한랭 건조</span></span>한<br><span class="bk"><span class="n">3</span><span class="a" data-step="3">북풍</span></span> 계열의 바람이 분다.</span></div>
+    <div class="ws-row" data-step="4"><span><b>한파</b>와 <b>폭설</b>이 나타나기도 한다.</span></div>
+    <div class="ws-row why" data-step="5"><i>왜?</i><span>겨울에 차갑게 식은 대륙 위에서<br>생긴 고기압이기 때문이다.</span></div>
+  </div>
+  <div class="fine">그림: 교과서 33쪽 · 까닭은 교과서 밖(지도서)</div>
+</section>
+
+<!-- ═══ s16 ═══ -->
+<section class="slide" id="s16" data-tile="light" data-title="북태평양 고기압" data-notes="교과서 33쪽 그림 I-16의 오른쪽(여름)입니다.&#10;1단계 ①남동쪽: 남동쪽 바다에서 생긴 고기압이 북쪽으로 세력을 넓힙니다.&#10;2단계 ②고온 다습, 3단계 ③남풍: 고기압에서 시계 방향으로 불어 나가는 바람이 우리나라에는 남풍 계열로 옵니다.&#10;4단계 ④열대야: 장마가 끝나고 무더위와 열대야가 나타나기도 합니다. 열대야는 밤에도 기온이 25 ℃ 아래로 내려가지 않는 더운 밤입니다.&#10;5단계 까닭. 6단계: 초여름과 가을에는 오호츠크해 고기압의 영향을 받기도 합니다(완자 46쪽. 교과서 33쪽 보충은 봄에서 초여름). 초여름에는 장마가 생기는 데 영향을 줍니다(교과서 33쪽 보충).&#10;앞 장과 비교: 생긴 곳(대륙과 바다), 계절, 바람 방향, 성질이 모두 반대입니다.">
+  <style>#s16 .ws-card .ws-row{padding:10px 0}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>고기압과 날씨</div><h2>북태평양 고기압</h2></div>
+  <div class="ws-card one" style="left:120px;top:250px;width:740px;height:727px;display:flex;flex-direction:column;justify-content:space-evenly;padding:16px 36px" data-in="300">
+    <div class="ws-row"><span><b>여름</b>에 <span class="bk"><span class="n">1</span><span class="a" data-step="1">남동쪽</span></span> 해상에서<br>발달해 북쪽으로 세력을 확장한다.</span></div>
+    <div class="ws-row"><span>우리나라에 <span class="bk"><span class="n">2</span><span class="a" data-step="2">고온 다습</span></span>한<br><span class="bk"><span class="n">3</span><span class="a" data-step="3">남풍</span></span> 계열의 바람이 분다.</span></div>
+    <div class="ws-row"><span>장마가 끝나고 무더위와<br><span class="bk"><span class="n">4</span><span class="a" data-step="4">열대야</span></span>가 나타나기도 한다.</span></div>
+    <div class="ws-row why" data-step="5"><i>왜?</i><span>따뜻한 바다 위에서 생긴<br>고기압이기 때문이다.</span></div>
+    <div class="ws-row" data-step="6"><span>초여름과 가을에는 <b>오호츠크해 고기압</b>의<br>영향을 받기도 한다.</span></div>
+  </div>
+  <figure class="pic" style="left:900px;top:250px;width:900px;height:727px" data-in="200"><img src="img/I.2.01/p33_북태평양.png" alt="교과서 그림 I-16 북태평양 고기압"></figure>
+  <svg id="s16-ov" viewBox="0 0 1536 1240" style="position:absolute;left:900px;top:250px;width:900px;height:727px;pointer-events:none;z-index:2"></svg>
+  <div class="fine">그림: 교과서 33쪽 · 까닭은 지도서 · 오호츠크해 계절은 참고서</div>
+</section>
+
+<!-- ═══ s17 ═══ -->
+<section class="slide" id="s17" data-tile="parchment" data-title="이동성 고기압이 지나갈 때의 날씨" data-notes="교과서 33쪽 그림 I-17의 3일 동안의 일기도입니다. 그림을 누르면 크게 볼 수 있습니다.&#10;처음: 첫째 날, 서해에 있는 고기압(파란 고리)의 영향으로 우리나라는 맑습니다.&#10;1단계: 하루 뒤, 고기압이 동쪽으로 옮겨 가 우리나라와 일본에 걸쳐 있습니다.&#10;2단계: 다시 하루 뒤, 서쪽에서 전선을 동반한 저기압(빨간 고리)이 다가옵니다. 우리나라는 흐려지고 비가 내리기 시작합니다.&#10;3단계 ①봄, 4단계 ②저기압, 5단계 까닭.&#10;물어볼 것: ‘넷째 날의 날씨는 어떨까?’ 저기압이 지나가면 뒤따르는 고기압의 영향으로 다시 맑아집니다.">
+  <div class="hd" data-in><div class="eb"><b>2</b>고기압과 날씨</div><h2>이동성 고기압이 지나갈 때의 날씨</h2></div>
+  <div class="cap" style="left:120px;top:240px" data-in="200">첫째 날</div>
+  <div class="cap" style="left:693px;top:240px" data-step="1">1일 뒤</div>
+  <div class="cap" style="left:1266px;top:240px" data-step="2">다시 1일 뒤</div>
+  <figure class="pic" style="left:120px;top:290px;width:534px;height:416px" data-in="200"><img src="img/I.2.01/p33_1일.png" alt="교과서 그림 I-17 1일째 일기도"></figure>
+  <figure class="pic" style="left:693px;top:290px;width:534px;height:416px" data-step="1"><img src="img/I.2.01/p33_2일.png" alt="교과서 그림 I-17 2일째 일기도"></figure>
+  <figure class="pic" style="left:1266px;top:290px;width:534px;height:416px" data-step="2"><img src="img/I.2.01/p33_3일.png" alt="교과서 그림 I-17 3일째 일기도"></figure>
+  <svg id="s17-ov" viewBox="0 0 1680 416" style="position:absolute;left:120px;top:290px;width:1680px;height:416px;pointer-events:none;z-index:4"></svg>
+  <div class="ws-card one" style="left:120px;top:738px;width:1680px;background:#fff;padding:14px 36px" data-in="300">
+    <div class="ws-row"><span>우리나라의 <span class="bk"><span class="n">1</span><span class="a" data-step="3">봄</span></span>과 가을에는 <b>이동성 고기압</b>과 뒤이어 다가오는 <span class="bk"><span class="n">2</span><span class="a" data-step="4">저기압</span></span>의 영향으로<br>날씨가 자주 변한다. 2~3일 맑다가 흐려지고 비가 내리기도 한다.</span></div>
+    <div class="ws-row why" data-step="5"><i>왜?</i><span>고기압과 저기압이 편서풍을 따라 서쪽에서 동쪽으로 잇달아 지나가기 때문이다.</span></div>
+  </div>
+  <div class="fine">그림: 교과서 33쪽</div>
+</section>
+
+<!-- ═══ s18 ═══ -->
+<section class="slide" id="s18" data-tile="light" data-title="전선면과 전선" data-notes="교과서 34쪽입니다. 왼쪽 남색은 찬 공기, 오른쪽 주황은 따뜻한 공기입니다.&#10;1단계 ①경계면: 두 공기가 만나면 바로 섞이지 않고 경계가 생깁니다. 비스듬한 면이 전선면입니다.&#10;2단계 ②지표면: 전선면이 땅과 만나는 굵은 선이 전선입니다. 일기도에 그리는 선이 이 선입니다.&#10;3단계 까닭: 찬 공기는 밀도가 커서 아래에 놓이고, 따뜻한 공기는 그 위에 놓입니다. 그래서 전선면은 찬 공기 쪽으로 기울어집니다(완자 47쪽).&#10;4단계 ③풍향: 전선을 지나면 기온, 습도, 풍향이 크게 달라집니다. 전선면을 따라 공기가 올라가 구름이 생기고 비가 내립니다. 앞의 저기압과 같은 원리입니다.">
+  <style>#s18 .ws-card .ws-row.why{grid-template-columns:60px 1fr;gap:16px}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>전선면과 전선</h2></div>
+  <div class="scene"><svg id="s18-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="ws-card gl st" style="left:1120px;top:250px;width:680px;padding:16px 32px" data-in="300">
+    <div class="ws-row"><span class="tm term">전선면</span><span>찬 공기와 따뜻한 공기가 만나<br>생기는 <span class="bk"><span class="n">1</span><span class="a" data-step="1">경계면</span></span></span></div>
+    <div class="ws-row"><span class="tm term">전선</span><span>전선면이 <span class="bk"><span class="n">2</span><span class="a" data-step="2">지표면</span></span>과 만나는 선</span></div>
+    <div class="ws-row why" data-step="3"><i>왜?</i><span>찬 공기는 밀도가 커서 따뜻한<br>공기 아래에 놓인다. 그래서<br>전선면이 비스듬하다.</span></div>
+    <div class="ws-row"><span>전선 주위에서는 기온, 습도, <span class="bk"><span class="n">3</span><span class="a" data-step="4">풍향</span></span>이<br>크게 변하고 구름과 비가 생긴다.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 전선면의 기울기는 실제로 훨씬 완만함 · 까닭은 교과서 밖(참고서)</div>
+</section>
+
+<!-- ═══ s19 ═══ -->
+<section class="slide" id="s19" data-tile="parchment" data-title="한랭 전선과 온난 전선" data-notes="교과서 34쪽 날개의 정의입니다. 두 그림 모두 전선이 왼쪽에서 오른쪽으로 나아갑니다.&#10;1단계 ①찬, 2단계 ②아래로 파고들: 한랭 전선은 찬 공기가 밀고 들어가는 전선입니다. 따뜻한 공기가 갑자기 밀려 올라갑니다.&#10;3단계 ③따뜻한, 4단계 ④위로 올라갈: 온난 전선은 따뜻한 공기가 나아가는 전선입니다. 찬 공기 위를 비스듬히 타고 올라갑니다.&#10;기억하는 법: 이름은 밀고 들어오는 공기의 이름입니다. 찬 공기가 밀면 한랭 전선, 따뜻한 공기가 밀면 온난 전선.&#10;기호: 한랭 전선은 세모, 온난 전선은 반원입니다. 기호는 전선이 나아가는 쪽에 그립니다.">
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>한랭 전선과 온난 전선</h2></div>
+  <div class="mapbox" style="left:120px;top:250px;width:820px;height:440px" data-in="200"><svg id="s19-a" viewBox="0 0 820 440" width="820" height="440"></svg></div>
+  <div class="mapbox" style="left:980px;top:250px;width:820px;height:440px" data-in="200"><svg id="s19-b" viewBox="0 0 820 440" width="820" height="440"></svg></div>
+  <div class="ws-card st" style="left:120px;top:722px;width:820px;height:232px;background:#fff" data-in="300">
+    <div class="ws-row"><span class="tm term c-cd">한랭 전선</span><span><span class="bk"><span class="n">1</span><span class="a" data-step="1">찬</span></span> 공기가 따뜻한 공기<br><span class="bk"><span class="n">2</span><span class="a" data-step="2">아래로 파고들</span></span> 때 생기는 전선</span></div>
+  </div>
+  <div class="ws-card st" style="left:980px;top:722px;width:820px;height:232px;background:#fff" data-in="300">
+    <div class="ws-row"><span class="tm term c-wm">온난 전선</span><span><span class="bk"><span class="n">3</span><span class="a" data-step="3">따뜻한</span></span> 공기가 찬 공기<br><span class="bk"><span class="n">4</span><span class="a" data-step="4">위로 올라갈</span></span> 때 생기는 전선</span></div>
+  </div>
+  <div class="fine">모식 그림 · 높이와 전선면의 기울기를 크게 그림</div>
+</section>
+
+<!-- ═══ s20 ═══ -->
+<section class="slide" id="s20" data-tile="light" data-title="한랭 전선과 온난 전선의 비교" data-notes="한 줄씩 비교합니다. 빈칸은 누를 때마다 하나씩 채워집니다.&#10;①급하다 ②완만하다 ③적운형 ④층운형 ⑤좁은 지역 ⑥넓은 지역&#10;7단계 까닭: 전선면의 기울기가 급하면 따뜻한 공기가 빠르게 솟아 위로 높은 적운형 구름이 되고, 완만하면 천천히 올라가 옆으로 넓은 층운형 구름이 됩니다(지도서 99쪽).&#10;이동 속도(완자 47쪽): 무거운 찬 공기가 밀고 가는 한랭 전선이 더 빠릅니다. 이 차이 때문에 뒤에 나오는 폐색 전선이 생깁니다.&#10;오해 짚기: 한랭 전선의 비는 전선의 뒤쪽, 온난 전선의 비는 전선의 앞쪽에서 내립니다. 두 전선 모두 비가 내리는 곳은 찬 공기가 있는 쪽입니다.">
+  <style>#s20 .tbl{font-size:36px} #s20 .tbl th,#s20 .tbl td{padding:15px 20px} #s20 .tbl thead th{font-size:38px;font-weight:800;padding:12px 20px 14px} #s20 .tbl thead svg{display:block;margin:8px auto 0;border-radius:14px} #s20 .tbl tbody th{padding-left:36px;font-size:34px;font-weight:700} #s20 .ws-row.why{margin:0}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>한랭 전선과 온난 전선의 비교</h2></div>
+  <table class="tbl" data-in="200" style="left:120px;top:250px;width:1680px;background:#f5f5f7;border-radius:22px;overflow:hidden">
+    <colgroup><col style="width:320px"><col style="width:680px"><col style="width:680px"></colgroup>
+    <thead><tr><th></th><th><span class="c-cd">한랭 전선</span><svg id="s20-a" viewBox="0 0 560 190" width="560" height="190"></svg></th><th><span class="c-wm">온난 전선</span><svg id="s20-b" viewBox="0 0 560 190" width="560" height="190"></svg></th></tr></thead><tbody>
+    <tr><th>전선면의 기울기</th><td><span class="bk"><span class="n">1</span><span class="a" data-step="1">급하다</span></span></td><td><span class="bk"><span class="n">2</span><span class="a" data-step="2">완만하다</span></span></td></tr>
+    <tr><th>구름</th><td><span class="bk"><span class="n">3</span><span class="a" data-step="3">적운형</span></span> 구름</td><td><span class="bk"><span class="n">4</span><span class="a" data-step="4">층운형</span></span> 구름</td></tr>
+    <tr><th>비</th><td>전선 뒤쪽 <span class="bk"><span class="n">5</span><span class="a" data-step="5">좁은</span></span> 지역에 소나기</td><td>전선 앞쪽 <span class="bk"><span class="n">6</span><span class="a" data-step="6">넓은</span></span> 지역에 약한 비</td></tr>
+    <tr><th>이동 속도</th><td>빠르다</td><td>느리다</td></tr></tbody></table>
+  <div class="ws-card one" style="left:120px;top:912px;width:1680px;padding:0;background:none" data-in="300">
+    <div class="ws-row why" data-step="7"><i>왜?</i><span>기울기가 급하면 따뜻한 공기가 빠르게 솟아오르고, 완만하면 천천히 올라가기 때문이다.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 이동 속도와 까닭은 교과서 밖(참고서와 지도서)</div>
+</section>
+
+<!-- ═══ s21 ═══ -->
+<section class="slide" id="s21" data-tile="parchment" data-title="폐색 전선과 정체 전선" data-notes="교과서 34쪽 날개와 35쪽 보충입니다.&#10;1단계 ①한랭 전선, 2단계 ②온난 전선: 앞 장에서 본 대로 한랭 전선이 더 빠르므로 온난 전선을 따라잡습니다. 두 전선이 겹치면 따뜻한 공기는 위로 밀려 올라가고 땅 위에는 찬 공기만 남습니다.&#10;3단계 ③비슷한: 두 공기의 세력이 비슷하면 어느 쪽도 밀지 못해 전선이 한곳에 머무릅니다.&#10;4단계 ④장마 전선: 우리나라 초여름의 장마 전선이 정체 전선입니다. 같은 곳에 오래 머무르므로 비가 여러 날 이어집니다.&#10;기호: 폐색 전선은 세모와 반원이 같은 쪽에, 정체 전선은 세모와 반원이 서로 반대쪽에 있습니다.">
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>폐색 전선과 정체 전선</h2></div>
+  <div class="mapbox" style="left:120px;top:250px;width:820px;height:440px" data-in="200"><svg id="s21-a" viewBox="0 0 820 440" width="820" height="440"></svg></div>
+  <div class="mapbox" style="left:980px;top:250px;width:820px;height:440px" data-in="200"><svg id="s21-b" viewBox="0 0 820 440" width="820" height="440"></svg></div>
+  <div class="ws-card st" style="left:120px;top:722px;width:820px;height:256px;background:#fff" data-in="300">
+    <div class="ws-row"><span class="tm term c-oc">폐색 전선</span><span>이동 속도가 빠른 <span class="bk"><span class="n">1</span><span class="a" data-step="1">한랭 전선</span></span>이<br><span class="bk"><span class="n">2</span><span class="a" data-step="2">온난 전선</span></span>을 따라잡아 겹쳐진 전선</span></div>
+  </div>
+  <div class="ws-card st" style="left:980px;top:722px;width:820px;height:256px;background:#fff;padding:14px 36px" data-in="300">
+    <div class="ws-row"><span class="tm term">정체 전선</span><span>세력이 <span class="bk"><span class="n">3</span><span class="a" data-step="3">비슷한</span></span> 두 공기가 한곳에<br>오래 머물러 생기는 전선. 초여름의<br><span class="bk"><span class="n">4</span><span class="a" data-step="4">장마 전선</span></span>이 그 예이다.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 높이와 전선면의 기울기를 크게 그림</div>
+</section>
+
+<!-- ═══ s22 ═══ -->
+<section class="slide" id="s22" data-tile="light" data-title="중위도 저기압" data-notes="교과서 34쪽입니다. 온대 저기압이라는 말은 쓰지 않고 중위도 저기압으로 부릅니다(교과서 지도 방안).&#10;1단계 ①찬 공기, 2단계 ②따뜻한 공기: 북쪽의 찬 공기와 남쪽의 따뜻한 공기가 중위도에서 만납니다.&#10;3단계 ③남서쪽: 저기압 중심에서 남서쪽으로 한랭 전선이 뻗습니다.&#10;4단계 ④남동쪽: 남동쪽으로 온난 전선이 뻗습니다.&#10;5단계 ⑤편서풍: 저기압 전체가 서쪽에서 동쪽으로 이동합니다. 우리나라에는 온난 전선이 먼저, 한랭 전선이 나중에 지나갑니다.&#10;앞의 고기압·저기압 장과 연결: 저기압이므로 바람은 시계 반대 방향으로 휘어져 불어 들어갑니다. 그래서 서쪽에서는 찬 공기가 남쪽으로, 동쪽에서는 따뜻한 공기가 북쪽으로 움직입니다.">
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>중위도 저기압</h2></div>
+  <div class="scene"><svg id="s22-sv" viewBox="0 0 1920 1080"></svg></div>
+  <div class="ws-card gl st" style="left:1100px;top:250px;width:700px" data-in="300">
+    <div class="ws-row"><span class="tm term c-lo">중위도 저기압</span><span>고위도의 <span class="bk"><span class="n">1</span><span class="a" data-step="1">찬 공기</span></span>와 저위도의<br><span class="bk"><span class="n">2</span><span class="a" data-step="2">따뜻한 공기</span></span>가 만나 전선을<br>동반하며 생기는 저기압</span></div>
+    <div class="ws-row"><span>중심에서 <span class="bk"><span class="n">3</span><span class="a" data-step="3">남서쪽</span></span>으로 <b class="c-cd">한랭 전선</b>,<br><span class="bk"><span class="n">4</span><span class="a" data-step="4">남동쪽</span></span>으로 <b class="c-wm">온난 전선</b>이 발달한다.</span></div>
+    <div class="ws-row"><span><span class="bk"><span class="n">5</span><span class="a" data-step="5">편서풍</span></span>의 영향으로 서쪽에서<br>동쪽으로 이동한다.</span></div>
+  </div>
+  <div class="fine">바탕 지도: 교과서 33쪽 · 저기압은 모식 그림(북반구)</div>
+</section>
+
+<!-- ═══ s23 ═══ -->
+<section class="slide" id="s23" data-tile="parchment" data-title="중위도 저기압 주변의 날씨" data-notes="교과서 34쪽 그림 I-18을 위아래로 맞춰 다시 그렸습니다. 위는 하늘에서 내려다본 모습, 아래는 점선 가-나를 따라 자른 단면입니다. 두 그림의 전선 위치가 위아래로 맞습니다.&#10;서쪽에서 동쪽으로 이동하므로, 우리나라에 먼저 오는 순서대로 ㉠ → ㉡ → ㉢ 를 봅니다.&#10;1·2단계: ㉠ 온난 전선의 앞쪽. 기온이 낮고 남동풍, 층운형 구름, 넓은 지역에 약한 비.&#10;3·4단계: ㉡ 두 전선 사이. 기온이 높고 남서풍, 대체로 맑음.&#10;5·6단계: ㉢ 한랭 전선의 뒤쪽. 기온이 낮고 북서풍, 적운형 구름, 좁은 지역에 소나기.&#10;학생이 자주 하는 오해: 두 전선 사이가 저기압 한가운데라서 비가 가장 많이 온다고 생각합니다. 따뜻한 공기 속이라 전선면이 없어 대체로 맑습니다.&#10;덧붙일 말: 실제 영상에서는 저기압 중심 가까이의 두 전선 사이에도 구름이 있는 때가 많습니다(완자 49쪽).">
+  <style>#s23 .rg{padding:14px 32px} #s23 .hdn{font-size:36px} #s23 .rg .ws-row{line-height:1.62;padding:4px 0} #s23 .rg.on{outline:5px solid #0066cc}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>중위도 저기압 주변의 날씨</h2></div>
+  <div class="mapbox" style="left:120px;top:240px;width:1020px;height:750px" data-in="200"><svg id="s23-sv" viewBox="0 0 1020 750" width="1020" height="750"></svg></div>
+  <div class="ws-card one rg" style="left:1180px;top:240px;width:620px;height:236px;background:#fff" data-in="300"><div class="ws-row"><span><b class="hdn">㉠ 온난 전선의 앞쪽</b><br>기온이 <span class="bk"><span class="n">1</span><span class="a" data-step="1">낮고</span></span> 남동풍이 분다.<br><span class="bk"><span class="n">2</span><span class="a" data-step="2">층운형</span></span> 구름, 넓은 지역에 약한 비</span></div></div>
+  <div class="ws-card one rg" style="left:1180px;top:497px;width:620px;height:236px;background:#fff" data-in="400"><div class="ws-row"><span><b class="hdn">㉡ 온난 전선과 한랭 전선 사이</b><br>기온이 <span class="bk"><span class="n">3</span><span class="a" data-step="3">높고</span></span> 남서풍이 분다.<br>날씨가 대체로 <span class="bk"><span class="n">4</span><span class="a" data-step="4">맑다</span></span>.</span></div></div>
+  <div class="ws-card one rg" style="left:1180px;top:754px;width:620px;height:236px;background:#fff" data-in="500"><div class="ws-row"><span><b class="hdn">㉢ 한랭 전선의 뒤쪽</b><br>기온이 낮고 <span class="bk"><span class="n">5</span><span class="a" data-step="5">북서풍</span></span>이 분다.<br>적운형 구름, 좁은 지역에 <span class="bk"><span class="n">6</span><span class="a" data-step="6">소나기</span></span></span></div></div>
+  <div class="fine">모식 그림(북반구) · 단면의 높이와 전선면의 기울기를 크게 그림</div>
+</section>
+
+<!-- ═══ s24 ═══ -->
+<section class="slide" id="s24" data-tile="light" data-title="중위도 저기압이 통과할 때의 날씨 변화" data-notes="집이 있는 곳(관측 지점)은 그대로 있고, 저기압이 서쪽에서 동쪽으로 지나갑니다. 아래 그래프는 그 지점에서 잰 기온과 기압입니다. 곡선의 모양은 교과서 48쪽 4번 문제의 그래프와 같습니다.&#10;처음: 온난 전선의 앞쪽입니다. 층운형 구름에서 약한 비가 내리고 남동풍이 붑니다.&#10;1단계 ①상승: 온난 전선이 지나가면 따뜻한 공기 속으로 들어가 기온이 오릅니다. 기압은 저기압 중심이 가까워지면서 낮아집니다. 비가 그치고 남서풍이 붑니다.&#10;2단계 ②하강, 3단계 ③상승: 한랭 전선이 지나가면 찬 공기가 와서 기온이 내려가고 기압은 다시 올라갑니다. 소나기가 내리고 북서풍이 붑니다.&#10;4단계 ④시계: 남동풍 → 남서풍 → 북서풍. 바람이 불어오는 쪽이 시계 방향으로 돕니다.&#10;교과서 34쪽 보충의 내용입니다. 저기압 중심이 관측 지점의 북쪽을 지나갈 때의 이야기입니다.">
+  <style>#s24 #s24-sv,#s24 #s24-g{background:#f5f5f7} #s24 .ws-card .ws-row{line-height:1.42;padding:10px 0}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>중위도 저기압이 통과할 때의 날씨 변화</h2></div>
+  <div class="mapbox" style="left:120px;top:240px;width:1680px;height:330px" data-in="200"><svg id="s24-sv" viewBox="0 0 1680 330" width="1680" height="330"></svg></div>
+  <div class="mapbox" style="left:120px;top:596px;width:960px;height:394px" data-in="300"><svg id="s24-g" viewBox="0 0 960 394" width="960" height="394"></svg></div>
+  <div class="ws-card one" style="left:1120px;top:596px;width:680px;height:394px;padding:14px 32px" data-in="300">
+    <div class="ws-row"><span><b class="c-wm">온난 전선</b>이 통과하면<br>기온이 <span class="bk"><span class="n">1</span><span class="a" data-step="1">상승</span></span>한다.</span></div>
+    <div class="ws-row"><span><b class="c-cd">한랭 전선</b>이 통과하면 기온이<br><span class="bk"><span class="n">2</span><span class="a" data-step="2">하강</span></span>하고 기압이 <span class="bk"><span class="n">3</span><span class="a" data-step="3">상승</span></span>한다.</span></div>
+    <div class="ws-row"><span>풍향은 남동풍 → 남서풍 → 북서풍,<br>곧 <span class="bk"><span class="n">4</span><span class="a" data-step="4">시계</span></span> 방향으로 변한다.</span></div>
+  </div>
+  <div class="fine">모식 그림 · 하루 남짓 걸리는 변화를 몇 초로 줄임</div>
+</section>
+
+<!-- ═══ s25 ═══ -->
+<section class="slide" id="s25" data-tile="parchment" data-title="직접 해 보기 – 중위도 저기압의 통과" data-notes="저기압의 위치를 막대로 옮기면서 관측 지점의 날씨가 어떻게 바뀌는지 봅니다.&#10;조작: 막대를 오른쪽으로 끌면 저기압이 동쪽으로 갑니다. [움직이기]를 누르면 저절로 지나갑니다. 오른쪽 단추로 관측 지점을 바꿉니다.&#10;해 볼 것: ① 지점 A(중심의 남쪽)에서 온난 전선과 한랭 전선이 지나갈 때 기온과 풍향이 바뀌는 순간 찾기. ② 소나기가 내리는 시간과 약한 비가 내리는 시간 견주기. ③ 지점 B(중심의 북쪽)로 바꾸면 전선이 지나가지 않아 기온이 크게 오르지 않고, 풍향이 시계 반대 방향으로 바뀝니다(교과서 밖).&#10;계산: 기압은 식으로 만든 기압장에서, 풍향은 그 기압장의 경도와 전향력을 생각한 방향으로 구했습니다. 기온과 구름, 비는 전선까지의 거리로 정한 모식 값입니다.">
+  <style>#s25 .ia-panel label{flex:1} #s25 .ia-panel input[type=range]{width:900px} #s25 .ia-btn.sub.on{background:#0066cc;color:#fff}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>직접 해 보기 – 중위도 저기압의 통과</h2></div>
+  <div class="ia-box" data-in="150" style="background:#fff"><svg id="s25-sv" viewBox="0 0 1680 600"></svg></div>
+  <div class="ia-panel"><label><span>저기압의 위치</span><input type="range" id="s25-x" min="0" max="100" step="0.5" value="8"><span class="val" id="s25-xv"></span></label><button class="ia-btn" id="s25-p">움직이기</button><button class="ia-btn sub" id="s25-a">지점 A</button><button class="ia-btn sub" id="s25-b">지점 B</button></div>
+  <div class="fine">모식 계산 · 지점 B의 변화는 교과서 밖</div>
+</section>
+
+<!-- ═══ s26 ═══ -->
+<section class="slide" id="s26" data-tile="light" data-title="중위도 저기압의 일생" data-notes="교과서 35쪽 그림 I-19입니다. 한 장면이 여섯 단계로 이어집니다. 누를 때마다 오른쪽의 줄이 강조되고 그림이 다음 단계로 바뀝니다.&#10;1 ①정체: 북쪽의 찬 공기와 남쪽의 따뜻한 공기가 만나는 곳에 정체 전선이 생깁니다.&#10;2 ②파동: 남쪽과 북쪽에서 서로 반대 방향으로 바람이 불면서 전선이 물결처럼 휩니다.&#10;3: 파동이 자라 한랭 전선과 온난 전선이 되고 중위도 저기압이 발달합니다.&#10;4 ③따라잡는다: 빠른 한랭 전선이 온난 전선을 따라잡기 시작합니다.&#10;5 ④약해진다: 폐색 전선이 길어지면서 저기압의 세력이 약해집니다.&#10;6 ⑤안정: 따뜻한 공기가 위, 찬 공기가 아래에 놓여 더 움직이지 않게 되면 소멸합니다.&#10;발생에서 소멸까지 수일에서 1주일 정도 걸립니다(교과서 35쪽). 그동안 편서풍을 따라 동쪽으로 이동합니다.&#10;일기도에서 폐색 전선이 보이면 이미 발달이 끝나 가는 저기압이라는 뜻입니다.">
+  <style>#s26 .ws-card .ws-row{padding:6px 12px;line-height:1.36} #s26 .ws-card .no{line-height:1.36;color:#0066cc} #s26 .ws-row .mu{color:#48484a;font-size:32px}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>중위도 저기압의 일생</h2></div>
+  <div class="mapbox" style="left:120px;top:240px;width:900px;height:750px" data-in="200"><svg id="s26-sv" viewBox="0 0 900 750" width="900" height="750"></svg></div>
+  <div class="ws-card num" id="s26-cd" style="left:1060px;top:240px;width:740px;height:750px;padding:12px 24px;display:flex;flex-direction:column;justify-content:space-between" data-in="300">
+    <div class="ws-row" data-r="1"><span class="no">1</span><span><span class="bk"><span class="n">1</span><span class="a" data-step="1">정체</span></span> 전선 형성<br><span class="mu">찬 공기와 따뜻한 공기가 만난다</span></span></div>
+    <div class="ws-row" data-r="2"><span class="no">2</span><span><span class="bk"><span class="n">2</span><span class="a" data-step="2">파동</span></span> 형성<br><span class="mu">서로 반대 방향으로 바람이 분다</span></span></div>
+    <div class="ws-row" data-r="3"><span class="no">3</span><span>중위도 저기압 발달<br><span class="mu">한랭 전선과 온난 전선이 생긴다</span></span></div>
+    <div class="ws-row" data-r="4"><span class="no">4</span><span>폐색 전선 형성<br><span class="mu">한랭 전선이 온난 전선을 <span class="bk"><span class="n">3</span><span class="a" data-step="4">따라잡는다</span></span></span></span></div>
+    <div class="ws-row" data-r="5"><span class="no">5</span><span>폐색 전선 발달<br><span class="mu">저기압의 세력이 <span class="bk"><span class="n">4</span><span class="a" data-step="5">약해진다</span></span></span></span></div>
+    <div class="ws-row" data-r="6"><span class="no">6</span><span>중위도 저기압 소멸<br><span class="mu">따뜻한 공기가 위로 올라가 <span class="bk"><span class="n">5</span><span class="a" data-step="6">안정</span></span>해진다</span></span></div>
+  </div>
+  <div class="fine">모식 그림(북반구, 위에서 내려다본 모습) · 수일~1주일의 변화를 줄임</div>
+</section>
+
+<!-- ═══ s27 ═══ -->
+<section class="slide" id="s27" data-tile="parchment" data-title="중규모 저기압" data-notes="교과서 35쪽입니다.&#10;1단계 ①작고: 레이더 영상에서 비가 내리는 곳이 경기도 일부뿐입니다. 앞의 중위도 저기압은 우리나라 전체보다 넓은 지역에 영향을 줍니다.&#10;2단계 ②전선: 대부분 전선을 동반하지 않습니다.&#10;3단계: 날씨. 소나기와 함께 천둥, 번개, 강한 바람을 동반하기도 합니다.&#10;4단계: 우리나라의 예. 겨울 서해상에서 발달하면 폭설, 여름 장마 전선상에서 발달하면 폭우가 내리기도 합니다(교과서 35쪽 보충).&#10;중규모 저기압이 생기는 원리는 자세히 다루지 않습니다(교과서 지도 방안).&#10;자료끼리 다른 점: 교과서 35쪽과 47쪽은 전선을 동반하지 않는다고 적었습니다. 화면은 완자 47쪽의 대부분을 따랐습니다.">
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>중규모 저기압</h2></div>
+  <figure class="pic" style="left:120px;top:250px;width:860px;height:627px" data-in="200"><img src="img/I.2.01/p35_중규모_레이더.png" alt="교과서 그림 I-20 중규모 저기압이 발생했을 때의 레이더 영상"></figure>
+  <svg id="s27-ov" viewBox="0 0 860 627" style="position:absolute;left:120px;top:250px;width:860px;height:627px;pointer-events:none;z-index:2"></svg>
+  <div class="cap" style="left:120px;top:896px" data-in="300">중규모 저기압이 발생했을 때의 레이더 영상</div>
+  <div class="ws-card st" style="left:1020px;top:250px;width:780px;height:690px;background:#fff;display:flex;flex-direction:column;justify-content:space-evenly" data-in="300">
+    <div class="ws-row"><span class="tm term c-lo">중규모 저기압</span><span>규모가 <span class="bk"><span class="n">1</span><span class="a" data-step="1">작고</span></span> 좁은 지역에 영향을 주며<br>대부분 <span class="bk"><span class="n">2</span><span class="a" data-step="2">전선</span></span>을 동반하지 않는 저기압</span></div>
+    <div class="ws-row" data-step="3"><span>소나기와 함께 천둥, 번개, 강한 바람을<br>동반하기도 한다.</span></div>
+    <div class="ws-row" data-step="4"><span><b>겨울</b>에 서해상에서 발달하면 폭설,<br><b>여름</b>에 장마 전선상에서 발달하면<br>폭우가 내리기도 한다.</span></div>
+  </div>
+  <div class="fine">그림: 교과서 35쪽(기상청 기상자료개방포털) · ‘대부분’은 참고서</div>
+</section>
+
+<!-- ═══ s28 ═══ -->
+<section class="slide" id="s28" data-tile="parchment" data-title="탐구 – 일기도와 날씨 영상으로 날씨 분석하기" data-notes="교과서 36쪽 탐구입니다. 12시간 간격의 일기도, 위성 영상, 레이더 영상을 한 시각씩 봅니다.&#10;처음 화면: 9월 20일 9시. 1단계: 20일 21시. 2단계: 21일 9시. ← 키로 되돌아가며 견주게 합니다. 그림을 누르면 크게 볼 수 있습니다.&#10;우리 고장(원주)의 위치를 먼저 찾게 하고, 저기압과 구름과 강수 구역이 어느 쪽으로 움직였는지 묻습니다.&#10;답은 다음 장에서 하나씩 확인합니다.&#10;우리나라 주변의 기상 자료는 기상청 날씨누리 누리집에서 찾을 수 있습니다.">
+  <style>#s28 .tms{position:absolute;left:120px;top:248px;width:1680px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;z-index:3} #s28 .tms span{height:60px;border-radius:14px;background:#fff;color:#6e6e73;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:-.02em} #s28 .tms .on{background:#0066cc;color:#fff} #s28 .ktag{position:absolute;z-index:4;background:rgba(29,29,31,.86);color:#fff;font-size:30px;font-weight:700;border-radius:10px;padding:5px 16px;pointer-events:none} #s28 .ws-card{background:#fff;padding-top:14px;padding-bottom:14px} #s28 .ws-row{padding:7px 0}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>날씨의 분석과 예측</div><h2>탐구 – 일기도와 날씨 영상으로 날씨 분석하기</h2></div>
+  <div class="tms" data-in="150"><span id="s28-t0" class=on>2023년 9월 20일 9시</span><span id="s28-t1">2023년 9월 20일 21시</span><span id="s28-t2">2023년 9월 21일 9시</span></div>
+  <div class="grp" id="s28-g0">
+    <figure class="pic" style="left:120.0px;top:326px;width:533px;height:410px"><img src="img/I.2.01/p36_일기도1.png" alt="9월 20일 9시 일기도"></figure>
+    <figure class="pic" style="left:693.5px;top:326px;width:533px;height:410px"><img src="img/I.2.01/p36_위성1.png" alt="9월 20일 9시 위성 영상"></figure>
+    <figure class="pic" style="left:1267.0px;top:326px;width:533px;height:410px"><img src="img/I.2.01/p36_레이더1.png" alt="9월 20일 9시 레이더 영상"></figure>
+  </div>
+  <div class="grp" id="s28-g1" style=visibility:hidden>
+    <figure class="pic" style="left:120.0px;top:326px;width:533px;height:410px"><img src="img/I.2.01/p36_일기도2.png" alt="9월 20일 21시 일기도"></figure>
+    <figure class="pic" style="left:693.5px;top:326px;width:533px;height:410px"><img src="img/I.2.01/p36_위성2.png" alt="9월 20일 21시 위성 영상"></figure>
+    <figure class="pic" style="left:1267.0px;top:326px;width:533px;height:410px"><img src="img/I.2.01/p36_레이더2.png" alt="9월 20일 21시 레이더 영상"></figure>
+  </div>
+  <div class="grp" id="s28-g2" style=visibility:hidden>
+    <figure class="pic" style="left:120.0px;top:326px;width:533px;height:410px"><img src="img/I.2.01/p36_일기도3.png" alt="9월 21일 9시 일기도"></figure>
+    <figure class="pic" style="left:693.5px;top:326px;width:533px;height:410px"><img src="img/I.2.01/p36_위성3.png" alt="9월 21일 9시 위성 영상"></figure>
+    <figure class="pic" style="left:1267.0px;top:326px;width:533px;height:410px"><img src="img/I.2.01/p36_레이더3.png" alt="9월 21일 9시 레이더 영상"></figure>
+  </div>
+  <span class="ktag" style="left:134.0px;top:340px">일기도</span>
+  <span class="ktag" style="left:707.5px;top:340px">위성 영상</span>
+  <span class="ktag" style="left:1281.0px;top:340px">레이더 영상</span>
+  <div class="ws-card num" style="left:120px;top:760px;width:1680px" data-in="300">
+    <div class="ws-row"><span class="tm">1</span><span>일기도에서 <b>중위도 저기압</b>과 <b>고기압</b>의 이동 방향을 찾는다.</span></div>
+    <div class="ws-row"><span class="tm">2</span><span>세 자료를 이용해 우리 고장이 중위도 저기압의 영향을 받는 동안의 날씨 변화를 분석한다.</span></div>
+    <div class="ws-row"><span class="tm">3</span><span>중위도 저기압과 고기압의 이동 방향을 고려해 우리 고장의 다음 날 날씨를 예측한다.</span></div>
+  </div>
+  <div class="fine">그림: 교과서 36쪽(기상청 기상자료개방포털)</div>
+</section>
+
+<!-- ═══ s29 ═══ -->
+<section class="slide" id="s29" data-tile="light" data-title="탐구 – 결과 및 정리" data-notes="교과서 37쪽 결과 및 정리입니다. 답안은 교사용 교과서의 문장입니다.&#10;1단계: 왼쪽 일기도에 저기압의 자리가 표시됩니다. 위에서부터 9월 20일 9시, 20일 21시, 21일 9시입니다. 황해 → 동해 쪽으로 옮겨 갔습니다.&#10;2단계: 위성 영상과 레이더 영상은 앞 장으로 돌아가 함께 확인합니다.&#10;3단계: 중국 내륙의 고기압이 다가옵니다. 앞에서 배운 이동성 고기압과 날씨를 떠올리게 합니다.&#10;자료끼리 다른 점: 완자 49쪽 탐구도 9월 20일과 21일이지만 일기도가 교과서와 다릅니다. 그래서 날씨 설명도 다릅니다. 화면은 교과서 그림과 교과서 답안입니다.">
+  <style>#s29 .sc-list{left:438px;width:1362px}#s29 .sc-list{gap:18px} #s29 .sc-q{grid-template-columns:52px 1fr;background:#f5f5f7;border-radius:22px;padding:18px 32px;font-size:36px;align-content:start} #s29 .sc-a{background:#fff;font-size:34px;margin-top:10px;line-height:1.38;letter-spacing:-.03em} #s29 .tagc{display:inline-block;font-size:26px;font-weight:700;color:#5c5c61;margin-right:14px}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>날씨의 분석과 예측</div><h2>탐구 – 결과 및 정리</h2></div>
+  <figure class="pic" style="left:120px;top:250px;width:278px;height:234px" data-in="250"><img src="img/I.2.01/p36_일기도1.png" alt="9월 20일 9시 일기도"></figure>
+  <figure class="pic" style="left:120px;top:500px;width:278px;height:234px" data-in="250"><img src="img/I.2.01/p36_일기도2.png" alt="9월 20일 21시 일기도"></figure>
+  <figure class="pic" style="left:120px;top:750px;width:278px;height:234px" data-in="250"><img src="img/I.2.01/p36_일기도3.png" alt="9월 21일 9시 일기도"></figure>
+  <svg id="s29-ov" viewBox="0 0 278 734" style="position:absolute;left:120px;top:250px;width:278px;height:734px;pointer-events:none;z-index:4"></svg>
+  <div class="sc-list">
+    <div class="sc-q" data-in="150"><span class="no">1</span><span>중위도 저기압과 고기압은 어느 방향으로 이동했는지 설명해 보자.</span>
+      <div class="sc-a" data-step="1"><span class="h">예시 답안</span>우리나라 주변을 지나는 중위도 저기압과 고기압은<br><b>편서풍</b>의 영향을 받아 <b>서쪽에서 동쪽</b>으로 이동했다.</div></div>
+    <div class="sc-q" data-in="250"><span class="no">2</span><span>우리 고장이 중위도 저기압의 영향을 받는 동안 날씨가 어떻게 변했는지 설명해 보자.</span>
+      <div class="sc-a" data-step="2"><span class="h">예시 답안</span>9월 20일 9시에는 구름이 많고 비가 내렸다가<br>9월 20일 21시에는 구름의 양이 약간 줄었으며 비가 그쳤다.<br>9월 21일 9시에는 비가 내리지 않고 흐렸다.</div></div>
+    <div class="sc-q" data-in="350"><span class="no">3</span><span>우리 고장의 다음 날 날씨를 예측하고, 그 까닭을 설명해 보자.</span>
+      <div class="sc-a" data-step="3"><span class="h">예시 답안</span>동해상의 중위도 저기압이 동쪽으로 더 이동하고, 중국 내륙의<br>고기압이 우리나라로 접근하며 <b>맑은 날씨</b>가 나타날 것이다.</div></div>
+  </div>
+</section>
+
+<!-- ═══ s30 ═══ -->
+<section class="slide" id="s30" data-tile="parchment" data-title="스스로 확인하기" data-notes="교과서 37쪽 스스로 확인하기 1번과 2번입니다. 문제를 먼저 모두 읽고, 누를 때마다 예시 답안이 하나씩 나옵니다. 답안은 교사용 교과서의 문장입니다.&#10;1번: 앞의 시베리아 고기압 장을 떠올리게 합니다.&#10;2번: 온난 전선이 먼저, 한랭 전선이 나중에 지나간다는 순서를 먼저 말하게 합니다. 기온, 바람, 비의 차례로 정리하면 빠뜨리지 않습니다.">
+  <style>#s30 .sc-list{gap:28px} #s30 .sc-q{grid-template-columns:60px 1fr;background:#fff;border-radius:22px;padding:28px 36px;font-size:38px;align-content:start} #s30 .sc-a{background:#f5f5f7;font-size:36px;margin-top:16px;line-height:1.42;letter-spacing:-.025em} #s30 .tagc{display:inline-block;font-size:28px;font-weight:700;color:#5c5c61;margin-right:14px}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>날씨의 분석과 예측</div><h2>스스로 확인하기</h2></div>
+  <div class="sc-list">
+    <div class="sc-q" data-in="150"><span class="no">1</span><span>우리나라 <b>겨울 날씨</b>에 영향을 주는 고기압과 날씨의 특징을 설명해 보자.</span>
+      <div class="sc-a" data-step="1"><span class="h">예시 답안</span>우리나라의 겨울에는 북서쪽에서 발달한 <b>시베리아 고기압</b>이 남쪽으로 세력을<br>확장해 한랭 건조한 북풍 계열의 바람이 불고 한파와 폭설이 나타나기도 한다.</div></div>
+    <div class="sc-q" data-in="250"><span class="no">2</span><span><b>중위도 저기압</b>이 통과할 때 나타나는 날씨의 변화를 설명해 보자.</span>
+      <div class="sc-a" data-step="2"><span class="h">예시 답안</span>온난 전선이 접근하면 기온이 낮아지고 남동풍이 불며 넓은 지역에 약한 비가<br>내리고, 온난 전선이 통과한 뒤에는 기온이 상승하고 대체로 남서풍이 불며<br>날씨가 대체로 맑다. 이후 한랭 전선이 통과하면 기온이 하강하고 북서풍이<br>불며 좁은 지역에 소나기 형태의 비가 내린다.</div></div>
+  </div>
+</section>
+
+<!-- ═══ s30b ═══ -->
+<section class="slide" id="s30b" data-tile="parchment" data-title="스스로 확인하기 – 창의력 더하기" data-notes="교과서 37쪽 스스로 확인하기 3번(창의력 더하기)입니다. 답안은 교사용 교과서의 문장입니다.&#10;그림: 해가 동쪽 하늘에 있는 아침입니다. 무지개는 해의 반대쪽 하늘에 뜨므로 서쪽 하늘에 비가 내리고 있다는 뜻입니다.&#10;1단계: 비구름이 편서풍을 따라 동쪽(오른쪽)으로 다가옵니다. 예시 답안이 함께 나옵니다.&#10;덧붙일 말: 반대로 저녁에 동쪽 하늘에 무지개가 뜨면 비구름이 이미 지나간 것입니다.">
+  <style>#s30b .sc-list{gap:28px} #s30b .sc-q{grid-template-columns:60px 1fr;background:#fff;border-radius:22px;padding:20px 36px;font-size:38px;align-content:start} #s30b .sc-a{background:#f5f5f7;font-size:36px;margin-top:10px;line-height:1.42;letter-spacing:-.025em} #s30b .tagc{display:inline-block;font-size:28px;font-weight:700;color:#5c5c61;margin-right:14px}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>날씨의 분석과 예측</div><h2>스스로 확인하기 – 창의력 더하기</h2></div>
+  <div class="mapbox" style="left:120px;top:250px;width:1680px;height:360px" data-in="150"><svg id="s30b-sv" viewBox="0 0 1680 360" width="1680" height="360"></svg></div>
+  <div class="sc-list" style="top:638px">
+    <div class="sc-q" data-in="250"><span class="no">3</span><span><span class="tagc">창의력 더하기</span>서쪽 하늘에 <b>무지개</b>가 뜨면 날씨가 흐리거나 비가 내린다. 이러한 현상이 나타나는<br>까닭을 기압과 관련지어 설명해 보자.</span>
+      <div class="sc-a" data-step="1"><span class="h">예시 답안</span><b>저기압</b>이 발달해 비가 내리면 공기 중에 물방울이 많아져 무지개가 생길 수 있다.<br>우리나라는 편서풍대에 위치하므로 서쪽에서 동쪽으로 바람이 분다. 따라서 서쪽 하늘에<br>무지개가 뜨면 저기압이 다가오는 것이므로 날씨가 흐리거나 비가 내릴 수 있다.</div></div>
+  </div>
+  <div class="fine">모식 그림</div>
+</section>
+
+<!-- ═══ s31 ═══ -->
+<section class="slide" id="s31" data-tile="light" data-title="확인 문제 – 위성 영상" data-notes="교과서 48쪽 1번입니다. ㄱ → ㄴ → ㄷ 차례로 옳은지 묻고 확인한 뒤 답을 고릅니다. 정답은 ③입니다.&#10;ㄱ: 적외 영상에서는 밝은 부분일수록 온도가 낮고 높이가 높은 구름입니다.&#10;ㄴ: 가시 영상에서는 밝은 부분일수록 두꺼운 구름입니다.&#10;ㄷ: 강한 상승 기류가 발달한 곳에는 구름이 생깁니다. C 지점은 날씨가 대체로 맑습니다.&#10;그림을 누르면 크게 볼 수 있습니다.">
+  <style>#s31 .exl{left:1040px;top:370px;width:760px} #s31 .exr{padding:15px 0} #s31 .exr .ex{font-size:32px} #s31 .ok{color:#d70015;font-size:54px;font-weight:800;line-height:1;justify-self:center} #s31 .anx{position:absolute;left:120px;top:880px;width:860px;font-size:38px;font-weight:700;z-index:3} #s31 .cap{text-align:center;color:#3a3a3c}</style>
+  <div class="hd" data-in><div class="eb"><b>1</b>일기도와 날씨 영상</div><h2>확인 문제 – 위성 영상</h2></div>
+  <div class="exq" style="left:120px;top:246px;width:1680px" data-in="150">그림 (가)와 (나)는 어느 날 같은 시각에 인공위성으로 촬영한 우리나라 주변의 가시 영상과 적외 영상을<br>나타낸 것이다. 이에 대한 설명으로 옳은 것만을 있는 대로 고른 것은?</div>
+  <figure class="pic" style="left:120px;top:380px;width:420px;height:406px" data-in="250"><img src="img/I.2.01/p48_1가.png" alt="교과서 48쪽 1번 (가) 가시 영상"></figure>
+  <figure class="pic" style="left:570px;top:380px;width:420px;height:406px" data-in="250"><img src="img/I.2.01/p48_1나.png" alt="교과서 48쪽 1번 (나) 적외 영상"></figure>
+  <div class="cap" style="left:120px;top:800px;width:420px" data-in="250">(가) 가시 영상</div>
+  <div class="cap" style="left:570px;top:800px;width:420px" data-in="250">(나) 적외 영상</div>
+  <div class="exl" data-in="350">
+    <div class="exr"><b>ㄱ</b><span>구름의 높이는 A 지점이 B 지점보다 높다.<span class="ex ansg" data-step="1">적외 영상에서 A가 B보다 밝다.</span></span><span class="ok ansg" data-step="1">○</span></div>
+    <div class="exr"><b>ㄴ</b><span>구름의 두께는 A 지점이 B 지점보다 두껍다.<span class="ex ansg" data-step="2">가시 영상에서 A가 B보다 밝다.</span></span><span class="ok ansg" data-step="2">○</span></div>
+    <div class="exr"><b>ㄷ</b><span>C 지점에서는 강한 상승 기류가<br>발달했을 것이다.<span class="ex ansg" data-step="3">두 영상에서 모두 어두우므로 구름이 거의 없다.</span></span><span class="ok ansg" data-step="3">✕</span></div>
+    <div class="exr" style="grid-template-columns:1fr"><span style="line-height:1.6">① ㄱ &emsp; ② ㄷ &emsp; ③ ㄱ, ㄴ<br>④ ㄴ, ㄷ &emsp; ⑤ ㄱ, ㄴ, ㄷ</span></div>
+  </div>
+  <div class="anx"><span data-step="4">정답 <b style="color:#d70015">③ ㄱ, ㄴ</b></span></div>
+  <div class="fine">그림: 교과서 48쪽</div>
+</section>
+
+<!-- ═══ s32 ═══ -->
+<section class="slide" id="s32" data-tile="parchment" data-title="확인 문제 – 계절에 따른 일기도" data-notes="교과서 48쪽 2번(서술형)입니다. 답안은 교사용 교과서의 문장입니다.&#10;1단계 (가) 겨울, 2단계 (나) 여름: 고기압이 어느 쪽에 있는지 보고 계절을 정합니다. 대륙(북서쪽)에 있으면 겨울, 북태평양(남동쪽)에 있으면 여름입니다.&#10;3·4단계 A: 시베리아 고기압과 겨울 날씨.&#10;5·6단계 B: 북태평양 고기압과 여름 날씨.">
+  <style>#s32 .exq{font-size:34px;line-height:1.44} #s32 .pan{position:absolute;top:450px;width:820px;height:530px;border-radius:22px;background:#fff;z-index:1} #s32 .pic{z-index:3} #s32 .pt{position:absolute;width:320px;display:flex;flex-direction:column;gap:22px;font-size:38px;z-index:4;color:#1d1d1f} #s32 .pt .k{font-size:40px} #s32 .pd{position:absolute;top:842px;width:770px;font-size:36px;line-height:1.42;letter-spacing:-.03em;z-index:4;color:#1d1d1f} #s32 .bk.w{min-width:270px}</style>
+  <div class="hd" data-in><div class="eb"><b>2</b>고기압과 날씨</div><h2>확인 문제 – 계절에 따른 일기도</h2></div>
+  <div class="exq" style="left:120px;top:246px;width:1680px" data-in="150">그림 (가)와 (나)는 어느 해 우리나라 여름과 겨울에 정체성 고기압의 영향을 받을 때의 일기도를 순서 없이 나타낸 것이다.<br><b>⑴</b> (가)와 (나)는 어느 계절의 일기도인지 각각 써 보자.<br><b>⑵</b> A와 B에 발달한 고기압의 이름과, 우리나라가 각 고기압의 영향을 받을 때 나타나는 날씨의 특징을 설명해 보자.</div>
+  <div class="pan" style="left:120px" data-in="250"></div>
+  <figure class="pic" style="left:144px;top:474px;width:434px;height:350px" data-in="250"><img src="img/I.2.01/p33_시베리아.png" alt="일기도 (가)"></figure>
+  <svg id="s32-a" viewBox="0 0 434 350" style="position:absolute;left:144px;top:474px;width:434px;height:350px;pointer-events:none;z-index:4"></svg>
+  <div class="pt" style="left:606px;top:480px"><b class="k">(가)</b><span class="t1"><b>⑴</b> <span class="bk nn"><span class="a" data-step="1">겨울</span></span></span><span class="t1"><b>⑵</b> A:</span><span class="t1"><span class="bk nn w"><span class="a" data-step="3">시베리아 고기압</span></span></span></div>
+  <div class="pd ansg" style="left:148px" data-step="4">한랭 건조한 북풍 계열의 바람이 불고<br>한파와 폭설이 나타나기도 한다.</div>
+  <div class="pan" style="left:980px" data-in="350"></div>
+  <figure class="pic" style="left:1004px;top:474px;width:434px;height:350px" data-in="250"><img src="img/I.2.01/p33_북태평양.png" alt="일기도 (나)"></figure>
+  <svg id="s32-b" viewBox="0 0 434 350" style="position:absolute;left:1004px;top:474px;width:434px;height:350px;pointer-events:none;z-index:4"></svg>
+  <div class="pt" style="left:1466px;top:480px"><b class="k">(나)</b><span class="t1"><b>⑴</b> <span class="bk nn"><span class="a" data-step="2">여름</span></span></span><span class="t1"><b>⑵</b> B:</span><span class="t1"><span class="bk nn w"><span class="a" data-step="5">북태평양 고기압</span></span></span></div>
+  <div class="pd ansg" style="left:1008px" data-step="6">고온 다습한 남풍 계열의 바람이 불고<br>무더위와 열대야 현상이 나타나기도 한다.</div>
+</section>
+
+<!-- ═══ s33 ═══ -->
+<section class="slide" id="s33" data-tile="light" data-title="확인 문제 – 12시간 동안의 날씨 변화" data-notes="교과서 48쪽 3번입니다. (가)에서 A 지역이 두 전선 사이에 있는지, (나)에서 한랭 전선이 어디에 있는지 먼저 찾게 합니다. 정답은 ⑤입니다.&#10;A 지역은 12시간 동안 중위도 저기압의 한랭 전선이 통과했습니다. 기압은 높아지고 기온은 낮아지며 풍향은 남서풍에서 북서풍으로 바뀝니다. 좁은 지역에 소나기 형태의 비가 내립니다.&#10;그림을 누르면 크게 볼 수 있습니다.">
+  <style>#s33 .exl{left:1100px;top:370px;width:700px} #s33 .exr{padding:15px 0} #s33 .exr .ex{font-size:32px} #s33 .ok{color:#d70015;font-size:54px;font-weight:800;line-height:1;justify-self:center} #s33 .anx{position:absolute;left:120px;top:840px;width:860px;font-size:38px;font-weight:700;z-index:3} #s33 .cap{text-align:center;color:#3a3a3c}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>확인 문제 – 12시간 동안의 날씨 변화</h2></div>
+  <div class="exq" style="left:120px;top:246px;width:1680px" data-in="150">그림 (가)와 (나)는 12시간 간격으로 작성한 우리나라 주변의 일기도이다. 12시간 동안 A 지역에 나타난<br>날씨의 변화로 옳은 것만을 있는 대로 고른 것은?</div>
+  <figure class="pic" style="left:120px;top:390px;width:450px;height:338px" data-in="250"><img src="img/I.2.01/p48_3가.png" alt="교과서 48쪽 3번 (가)"></figure>
+  <figure class="pic" style="left:600px;top:390px;width:450px;height:338px" data-in="250"><img src="img/I.2.01/p48_3나.png" alt="교과서 48쪽 3번 (나)"></figure>
+  <div class="cap" style="left:120px;top:744px;width:450px" data-in="250">(가)</div>
+  <div class="cap" style="left:600px;top:744px;width:450px" data-in="250">(나) 12시간 뒤</div>
+  <div class="exl" data-in="350">
+    <div class="exr"><b>ㄱ</b><span>기압과 기온이 모두 낮아졌다.<span class="ex ansg" data-step="1">기온은 낮아지고 기압은 높아진다.</span></span><span class="ok ansg" data-step="1">✕</span></div>
+    <div class="exr"><b>ㄴ</b><span>풍향이 시계 방향으로 바뀌었다.<span class="ex ansg" data-step="2">남서풍에서 북서풍으로 바뀐다.</span></span><span class="ok ansg" data-step="2">○</span></div>
+    <div class="exr"><b>ㄷ</b><span>한랭 전선이 통과하면서<br>소나기가 내렸다.<span class="ex ansg" data-step="3">한랭 전선이 A 지역을 지나 동쪽에 있다.</span></span><span class="ok ansg" data-step="3">○</span></div>
+    <div class="exr" style="grid-template-columns:1fr"><span style="line-height:1.6">① ㄱ &emsp; ② ㄴ &emsp; ③ ㄷ<br>④ ㄱ, ㄴ &emsp; ⑤ ㄴ, ㄷ</span></div>
+  </div>
+  <div class="anx"><span data-step="4">정답 <b style="color:#d70015">⑤ ㄴ, ㄷ</b></span></div>
+  <div class="fine">그림: 교과서 48쪽</div>
+</section>
+
+<!-- ═══ s34 ═══ -->
+<section class="slide" id="s34" data-tile="parchment" data-title="확인 문제 – 기압과 기온의 변화" data-notes="교과서 48쪽 4번입니다. 앞의 중위도 저기압이 통과할 때의 날씨 변화 장과 같은 모양의 그래프입니다. 정답은 ④입니다.&#10;ㄱ: 6시경에 기온이 상승하고 기압이 낮아졌으므로 온난 전선이 통과했습니다.&#10;ㄴ: 6시와 18시 사이에는 온난 전선과 한랭 전선 사이에 있어 대체로 남풍 계열의 바람이 불었습니다.&#10;ㄷ: 18시경에는 기온이 낮아지고 기압이 높아졌으므로 한랭 전선이 통과해 소나기가 내렸을 것입니다.">
+  <style>#s34 .exl{left:1060px;top:370px;width:740px} #s34 .exr{padding:15px 0} #s34 .exr .ex{font-size:32px} #s34 .ok{color:#d70015;font-size:54px;font-weight:800;line-height:1;justify-self:center} #s34 .anx{position:absolute;left:120px;top:800px;width:860px;font-size:38px;font-weight:700;z-index:3} #s34 .cap{text-align:center;color:#3a3a3c}</style>
+  <div class="hd" data-in><div class="eb"><b>3</b>저기압과 날씨</div><h2>확인 문제 – 기압과 기온의 변화</h2></div>
+  <div class="exq" style="left:120px;top:246px;width:1680px" data-in="150">그림은 중위도 저기압이 우리나라를 통과하는 동안 어느 지역에서 관측한 기압과 기온을 나타낸 것이다.<br>이에 대한 설명으로 옳은 것만을 있는 대로 고른 것은?</div>
+  <figure class="pic" style="left:120px;top:390px;width:900px;height:337px" data-in="250"><img src="img/I.2.01/p48_4.png" alt="교과서 48쪽 4번 기압과 기온 그래프"></figure>
+  <div class="exl" data-in="350">
+    <div class="exr"><b>ㄱ</b><span>6시경에 온난 전선이 통과했다.<span class="ex ansg" data-step="1">기온이 상승하고 기압이 낮아졌다.</span></span><span class="ok ansg" data-step="1">○</span></div>
+    <div class="exr"><b>ㄴ</b><span>6시와 18시 사이에<br>북풍 계열의 바람이 불었다.<span class="ex ansg" data-step="2">두 전선 사이에서는 대체로<br>남풍 계열의 바람이 분다.</span></span><span class="ok ansg" data-step="2">✕</span></div>
+    <div class="exr"><b>ㄷ</b><span>18시경에 소나기가 내렸을 것이다.<span class="ex ansg" data-step="3">한랭 전선이 통과했다.</span></span><span class="ok ansg" data-step="3">○</span></div>
+    <div class="exr" style="grid-template-columns:1fr"><span style="line-height:1.6">① ㄱ &emsp; ② ㄴ &emsp; ③ ㄷ<br>④ ㄱ, ㄷ &emsp; ⑤ ㄴ, ㄷ</span></div>
+  </div>
+  <div class="anx"><span data-step="4">정답 <b style="color:#d70015">④ ㄱ, ㄷ</b></span></div>
+  <div class="fine">그림: 교과서 48쪽</div>
+</section>
+
+<!-- ═══ s35 ═══ -->
+<section class="slide" id="s35" data-tile="light" data-title="헷갈리는 개념 짚기" data-notes="학생이 자주 하는 오해 다섯 가지입니다. 왼쪽 문장을 먼저 읽고 맞는지 묻습니다. 누르면 줄이 그어지고 바른 설명이 나옵니다.&#10;1. 고기압과 저기압은 주변과 견주어 정합니다. 1013 hPa는 평균 해수면에서의 평균 기압일 뿐입니다.&#10;2. 가시 영상의 밝기(두께)와 적외 영상의 밝기(높이)를 바꾸어 말하는 경우도 많습니다.&#10;3. 두 전선의 비를 바꾸어 말하는 경우가 많습니다. 단면 그림을 떠올리게 합니다.&#10;4. 일기 기호에서 막대가 뻗은 쪽이 바람이 불어오는 쪽입니다.&#10;5. 중위도 저기압 주변의 날씨 장에서 ㄴ 구역을 떠올리게 합니다.">
+  <style>#s35 .mr{position:absolute;left:120px;width:1680px;height:132px;border-radius:20px;background:#f5f5f7;display:grid;grid-template-columns:760px 1fr;gap:28px;align-items:center;padding:0 32px;font-size:36px;line-height:1.34;letter-spacing:-.035em;z-index:3} #s35 .mr .q{font-weight:600} #s35 .mr .a{font-weight:500;border-left:5px solid #0066cc;padding-left:26px} #s35 .mr .a b{font-weight:800;color:#0B55B8} #s35 .strk{color:#48484a} html.noans #s35 .strk i{visibility:hidden!important}</style>
+  <div class="hd" data-in><div class="eb"><b>4</b>날씨의 분석과 예측</div><h2>헷갈리는 개념 짚기</h2></div>
+  <div class="mr" style="top:250px" data-in="150"><span class="q"><span class="strk">1013 hPa보다 기압이 높은 곳이 고기압이다.<i data-step="1" data-fx="wipe"></i></span></span><span class="a ansg" data-step="1" data-delay="350"><b>주변보다</b> 기압이 높은 곳이 고기압이다.<br>정해진 기준값은 없다.</span></div>
+  <div class="mr" style="top:398px" data-in="240"><span class="q"><span class="strk">적외 영상에서 밝은 곳은 온도가 높다.<i data-step="2" data-fx="wipe"></i></span></span><span class="a ansg" data-step="2" data-delay="350">밝을수록 온도가 <b>낮고</b> 높이가 높은 구름이다.<br>온도가 낮으면 적외선을 적게 방출한다.</span></div>
+  <div class="mr" style="top:546px" data-in="330"><span class="q"><span class="strk">온난 전선이 통과할 때 소나기가 내린다.<i data-step="3" data-fx="wipe"></i></span></span><span class="a ansg" data-step="3" data-delay="350">온난 전선 앞쪽에는 넓은 지역에 <b>약한 비</b>가 내린다.<br>소나기는 <b>한랭 전선 뒤쪽</b>에 내린다.</span></div>
+  <div class="mr" style="top:694px" data-in="420"><span class="q"><span class="strk">북서풍은 북서쪽으로 부는 바람이다.<i data-step="4" data-fx="wipe"></i></span></span><span class="a ansg" data-step="4" data-delay="350">북서쪽<b>에서</b> 불어오는 바람이다.<br>풍향은 바람이 불어오는 방향이다.</span></div>
+  <div class="mr" style="top:842px" data-in="510"><span class="q"><span class="strk">온난 전선과 한랭 전선 사이에 비가 많이 온다.<i data-step="5" data-fx="wipe"></i></span></span><span class="a ansg" data-step="5" data-delay="350">두 전선 사이는 날씨가 대체로 <b>맑다</b>.<br>비는 온난 전선 앞쪽과 한랭 전선 뒤쪽에 내린다.</span></div>
+</section>
+
+<div id="kwbar-host"></div>
+</div></div>
+
+<!-- 하단 컨트롤 -->
+<div id="progress"><i></i></div>
+<div id="stepdots"></div>
+<script src="../engine/deck.js"></script>
+<script>/* 엔진 파일을 못 찾으면(수업 파일이나 engine 폴더를 옮겼을 때) 빈 화면 대신 안내 — 2026-11-05 */window.Deck||document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px;background:#f5f5f7;color:#1d1d1f;font:500 20px/1.6 -apple-system,BlinkMacSystemFont,Malgun Gothic,sans-serif;text-align:center;word-break:keep-all"><b style="font-size:30px">슬라이드 엔진 파일을 찾지 못했습니다</b><div>이 수업 파일은 저장소의 <b>engine</b> 폴더(deck.js · deck.css)와 함께 있어야 열립니다.<br>수업 파일을 다른 폴더로 옮겼다면 파일 안의 <b>../engine/</b> 경로를 고치거나, 저장소 폴더 안에서 또는 수업 사이트에서 열어 주세요.</div><div style="font-size:15px;color:#6e6e73">찾아본 곳: '+decodeURI((document.currentScript.previousElementSibling||{}).src||'../engine/deck.js')+'</div></div>')</script>
+<script>
+/* ═══ 장면: 지구과학 I.2.01 기압과 날씨 변화 ═══ */
+const {U}=Deck;
+window.KW={items:['일기도와 날씨 영상','고기압과 날씨','저기압과 날씨','날씨의 분석과 예측'],
+  at:[-1,-1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,3,3,3,3,0,1,2,2,3]};
+/* ═══ 공용 도구(이 수업의 모든 장이 함께 씀) ═══ */
+const $id=id=>document.getElementById(id);
+const TAU=Math.PI*2, D2R=Math.PI/180;
+const f1=v=>(+v).toFixed(1), f2=v=>(+v).toFixed(2), f4=v=>(+v).toFixed(4);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sm=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};   // 부드러운 0→1
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);            // t가 a→b를 지나는 동안 0→1
+const eOut=t=>1-Math.pow(1-clamp(t,0,1),3), eIO=t=>{t=clamp(t,0,1);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+const rnd=i=>{const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v);};   // 늘 같은 값이 나오는 난수(배치용)
+const PRINT=document.documentElement.classList.contains('print');
+const STILL=()=>PRINT||Deck.STILL;   // 정지 화면(?still=1)·인쇄: 움직임 없이 마지막 모습만
+const svgEl=(tag,attrs,parent)=>U.el(tag,attrs,parent);
+const clearEl=g=>{while(g.firstChild)g.firstChild.remove();};
+function txt(parent,x,y,s,attrs={}){const t=U.el('text',Object.assign({x,y},attrs),parent);t.textContent=s;return t;}
+/* 글자 뒤 바탕색 테두리(선·그림 위에 놓인 이름표가 읽히게) */
+const halo=(bg='#fff',w=8)=>({stroke:bg,'stroke-width':w,'stroke-linejoin':'round','paint-order':'stroke'});
+const twid=(s,fs)=>[...String(s)].reduce((w,ch)=>w+(/[가-힣]/.test(ch)?1:.6),0)*fs;   // 글자 너비 어림
+const mixHex=(a,b,u)=>{const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),ch=s=>Math.round(lerp((A>>s)&255,(B>>s)&255,clamp(u,0,1)));return '#'+((1<<24)+(ch(16)<<16)+(ch(8)<<8)+ch(0)).toString(16).slice(1);};
+
+/* 색 약속(SVG용, CSS 변수와 같은 약속). K = 밝은 색(넓은 면·굵은 선), KT = 진한 색(밝은 바탕 위 글자), KD = 어두운 바탕 위 글자 */
+const K={hi:'#2B7DE0',lo:'#E8412F',cd:'#3D4FD0',wm:'#FF8A1F',oc:'#8B59C9',wd:'#2FB457',fw:'#35B8E8',sn:'#FFC400',ir:'#E0559A',rd:'#1FA594',gray:'#a1a1a6',ink:'#1d1d1f',sub:'#3a3a3c',white:'#f5f5f7'};
+const KT={hi:'#0B55B8',lo:'#C0281A',cd:'#2A3FB0',wm:'#B24A00',oc:'#6B35B0',wd:'#1E7A34',fw:'#0B6C93',sn:'#7D5A00',ir:'#B81458',rd:'#0A6A5B',gray:'#6e6e73',ink:'#1d1d1f'};
+const KD={hi:'#8EC5FF',lo:'#FF9A8F',cd:'#B3BEFF',wm:'#FFB066',oc:'#D3B5FF',wd:'#7BE39A',fw:'#86DDF9',sn:'#FFE066',ir:'#FFA3C6',rd:'#7FE0C4',gray:'#a1a1a6'};
+
+/* 점 목록 → 경로. lineD = 꺾은선, smoothD = 점들을 부드럽게 지나는 곡선(Catmull-Rom) */
+const lineD=P=>P.length?'M'+P.map(p=>f1(p[0])+' '+f1(p[1])).join(' L'):'';
+function smoothD(P,closed){
+  const n=P.length;if(n<3)return lineD(P)+(closed?'Z':'');
+  const g=i=>closed?P[(i+n)%n]:P[clamp(i,0,n-1)];let d='M'+f1(P[0][0])+' '+f1(P[0][1]);
+  for(let i=0;i<(closed?n:n-1);i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+    d+='C'+f1(p1[0]+(p2[0]-p0[0])/6)+' '+f1(p1[1]+(p2[1]-p0[1])/6)+' '+f1(p2[0]-(p3[0]-p1[0])/6)+' '+f1(p2[1]-(p3[1]-p1[1])/6)+' '+f1(p2[0])+' '+f1(p2[1]);}
+  return d+(closed?'Z':'');
+}
+/* 그러데이션: grad(defs,'id',[[0,'#fff'],[1,'#000',.5(투명도)]],{x1:0,y1:0,x2:0,y2:1}) / radial: {r:1,cx:.5,cy:.5} */
+function grad(defs,id,stops,o={}){
+  const rad=o.r!=null,g=svgEl(rad?'radialGradient':'linearGradient',Object.assign({id},rad?{cx:o.cx??.5,cy:o.cy??.5,r:o.r}:{x1:o.x1??0,y1:o.y1??0,x2:o.x2??0,y2:o.y2??1},o.user?{gradientUnits:'userSpaceOnUse'}:{}),defs);
+  stops.forEach(s=>svgEl('stop',Object.assign({offset:s[0],'stop-color':s[1]},s[2]!=null?{'stop-opacity':s[2]}:{}),g));return g;
+}
+
+/* 화살표 하나(선 + 머리) */
+function arrow(parent,x1,y1,x2,y2,color,w,attrs={}){
+  const g=U.el('g',attrs,parent);
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<3)return g;
+  const ux=dx/L,uy=dy/L,hl=Math.min(w*3.4,L*.6),hw=hl*.55;
+  const bx=x2-ux*hl,by=y2-uy*hl;
+  U.el('line',{x1:f1(x1),y1:f1(y1),x2:f1(bx+ux),y2:f1(by+uy),stroke:color,'stroke-width':w,'stroke-linecap':'round'},g);
+  U.el('polygon',{points:f1(x2)+','+f1(y2)+' '+f1(bx-uy*hw)+','+f1(by+ux*hw)+' '+f1(bx+uy*hw)+','+f1(by-ux*hw),fill:color},g);
+  return g;
+}
+/* 굵기가 에너지양을 나타내는 넓은 화살표(띠 + 머리) */
+function bandPts(x1,y1,x2,y2,w){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+  const hw=w/2+Math.max(8,w*.28),hl=Math.min(L*.45,Math.max(22,w*.55)),bx=x2-ux*hl,by=y2-uy*hl;
+  const P=[[x1+nx*w/2,y1+ny*w/2],[bx+nx*w/2,by+ny*w/2],[bx+nx*hw,by+ny*hw],[x2,y2],[bx-nx*hw,by-ny*hw],[bx-nx*w/2,by-ny*w/2],[x1-nx*w/2,y1-ny*w/2]];
+  return P.map(p=>f1(p[0])+','+f1(p[1])).join(' ');
+}
+function band(parent,x1,y1,x2,y2,w,color,attrs={}){return U.el('polygon',Object.assign({points:bandPts(x1,y1,x2,y2,w),fill:color},attrs),parent);}
+/* 복사를 나타내는 물결: (x1,y1)→(x2,y2) 위의 사인파. lam 파장, amp 진폭, ph 위상(움직임), a~b 보이는 구간(0~1).
+   태양 복사(단파)는 짧은 파장, 지구 복사(장파)는 긴 파장으로 그린다 */
+function wave(x1,y1,x2,y2,lam,amp,ph,a=0,b=1){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,p=[];
+  a=clamp(a,0,1);b=clamp(b,0,1);if(b<=a)return '';
+  for(let s=a*L;s<=b*L+.01;s+=3){const o=amp*Math.sin(TAU*(s/lam-ph));p.push(f1(x1+ux*s+nx*o)+' '+f1(y1+uy*s+ny*o));}
+  return 'M'+p.join(' L');
+}
+/* 물결 화살표(복사): ray = rayMake(부모,색,굵기) 한 번 만들고, 프레임마다 raySet(ray,x1,y1,x2,y2,파장,진폭,위상[,a,b])
+   끝(머리 쪽)은 진폭이 줄어 곧게 펴지며 화살촉으로 이어진다. a~b = 보이는 구간(0~1), 머리는 b 끝에 */
+function rayMake(par,col,w,attrs={}){const g=svgEl('g',attrs,par);g.__p=svgEl('path',{fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},g);g.__h=svgEl('polygon',{fill:col},g);g.__w=w;return g;}
+function raySet(g,x1,y1,x2,y2,lam,amp,ph,a=0,b=1){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy,ny=ux,w=g.__w,hl=Math.min(w*3.6,L*.4),p=[];
+  a=clamp(a,0,1);b=clamp(b,0,1);if(b-a<.02){g.__p.setAttribute('d','');g.__h.setAttribute('points','');return;}
+  const s0=a*L,s1=b*L-hl*.8;
+  for(let s=s0;s<=s1+.01;s+=3){const k=Math.min(1,(s1-s)/(lam*.6)),o=amp*k*Math.sin(TAU*(s/lam-ph));p.push(f1(x1+ux*s+nx*o)+' '+f1(y1+uy*s+ny*o));}
+  g.__p.setAttribute('d',p.length>1?'M'+p.join(' L'):'');
+  const tx=x1+ux*b*L,ty=y1+uy*b*L,bx=tx-ux*hl,by=ty-uy*hl,hw=hl*.52;
+  g.__h.setAttribute('points',f1(tx)+','+f1(ty)+' '+f1(bx+nx*hw)+','+f1(by+ny*hw)+' '+f1(bx-nx*hw)+','+f1(by-ny*hw));
+}
+/* 알약 이름표(SVG): pill(부모,x,y(가운데),글,{fs,bg,col,anchor:'middle',w}) */
+function pill(par,x,y,s,o={}){const fs=o.fs||26,an=o.anchor||'start',g=svgEl('g',{class:'pillg','data-pad':20,'data-an':an,'data-ax':f1(x)},par),w=twid(s,fs)+40,h=fs*1.5+8,x0=an==='middle'?x-w/2:an==='end'?x-w:x;
+  svgEl('rect',{x:f1(x0),y:f1(y-h/2),width:f1(w),height:f1(h),rx:f1(h/2),ry:f1(h/2),fill:o.bg||'rgba(29,29,31,.82)'},g);
+  txt(g,f1(an==='middle'?x:an==='end'?x-20:x+20),f1(y+fs*.36),s,{'font-size':fs,'font-weight':800,fill:o.col||'#fff','text-anchor':an});return g;}   // 2026-11-26: 폭은 그린 뒤 pillFit()이 실제 글자 폭 + 양쪽 20px로 맞춤(o.w는 쓰지 않음)
+/* pillFit(root): 알약(pill·s22pill)의 바탕 폭을 실제 글자 폭(getComputedTextLength) + 양쪽 같은 여백으로 맞춤 — twid 어림이 한글·띄어쓰기를 넓게 잡아 오른쪽이 남던 문제(2026-11-26 교사 지적). 보이지 않는 장(폭 0)은 건너뜀 */
+function pillFit(root){(root||document).querySelectorAll('g.pillg').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect');if(!t||!r)return;let tw=0;try{tw=t.getComputedTextLength();}catch(e){}if(!tw)return;
+  const pad=+g.dataset.pad,an=g.dataset.an,ax=+g.dataset.ax,w=tw+2*pad,x0=an==='middle'?ax-w/2:an==='end'?ax-w:ax;r.setAttribute('x',f1(x0));r.setAttribute('width',f1(w));if(g.dataset.mid)t.setAttribute('x',f1(x0+w/2));});}
+/* 뭉게구름: cloud(부모,x,y,크기배율,{fill,op}) — 원 여러 개를 겹친 묶음(가운데 아래가 (x,y)) */
+function cloud(par,x,y,s=1,o={}){const g=svgEl('g',{transform:'translate('+f1(x)+' '+f1(y)+') scale('+f2(s)+')',opacity:o.op??1},par),f=o.fill||'#fff';
+  [[-46,-8,30],[-14,-30,40],[26,-22,34],[56,-4,26],[4,-4,36]].forEach(q=>svgEl('circle',{cx:q[0],cy:q[1],r:q[2],fill:f},g));
+  svgEl('rect',{x:-74,y:-10,width:154,height:32,rx:16,fill:f},g);return g;}
+/* 별: stars(부모,개수,씨앗,너비,높이,{rmin,rmax}) — 원 요소 목록을 돌려줌(반짝임은 장면에서) */
+function stars(par,n,seed,W,H,o={}){const a=[];for(let i=0;i<n;i++){const r=lerp(o.rmin||.8,o.rmax||2.4,Math.pow(rnd(seed+i*3+2),3));
+  a.push(svgEl('circle',{cx:f1(rnd(seed+i*3)*W),cy:f1(rnd(seed+i*3+1)*H),r:f1(r),fill:'#fff','fill-opacity':f2(.35+.6*rnd(seed+i*7))},par));}return a;}
+/* 온도계: th = thermo(부모,x,y(구슬 중심),높이,{col,w}) → th.set(0~1) 로 높이를 바꿈 */
+function thermo(par,x,y,H,o={}){const w=o.w||22,r=w*.95,col=o.col||K.wm,g=svgEl('g',{},par);
+  svgEl('rect',{x:f1(x-w/2),y:f1(y-H),width:w,height:f1(H),rx:w/2,fill:o.bg||'#fff',stroke:o.line||'#c7c7cc','stroke-width':3},g);
+  svgEl('circle',{cx:x,cy:y,r:f1(r+3),fill:o.bg||'#fff',stroke:o.line||'#c7c7cc','stroke-width':3},g);
+  const col1=svgEl('rect',{x:f1(x-w/2+5),width:f1(w-10),rx:f1((w-10)/2),fill:col},g);svgEl('circle',{cx:x,cy:y,r:f1(r-2),fill:col},g);
+  const th={g,set(u){u=clamp(u,0,1);const h=(H-14)*u+r;col1.setAttribute('y',f1(y-h));col1.setAttribute('height',f1(h));},color(c){col1.setAttribute('fill',c);g.lastChild.setAttribute('fill',c);}};
+  th.set(o.v??.5);return th;}
+
+/* 인터랙티브 장의 조작 부품: 누르거나 끌어도 장이 넘어가지 않게(클릭·키·터치 밀기를 여기서 멈춤) */
+function iaIsolate(c){
+  c.$$('.ia-panel,.ia-ctl').forEach(p=>{
+    ['click','pointerdown','touchstart','touchend'].forEach(ev=>p.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+    p.querySelectorAll('input,button').forEach(el=>el.addEventListener('keydown',e=>e.stopPropagation()));
+  });
+}
+function svgP(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+/* 그림 속 끌기: dragOn(요소,svg,(점,'down'|'move'|'up')=>{}) — 끄는 동안 장이 넘어가지 않음. 값은 숨은 막대(input range)에 setRange로 넣어 발표자 창도 따라 하게 한다 */
+function dragOn(el,svg,fn){
+  el.style.cursor='grab';el.style.touchAction='none';
+  ['click','touchstart','touchend','touchmove'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(_){}fn(svgP(svg,e),'down');
+    const mv=ev=>{ev.stopPropagation();fn(svgP(svg,ev),'move');},up=ev=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);fn(svgP(svg,ev),'up');};
+    el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});
+}
+function setRange(inp,v){if(!inp)return;inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));}
+function redraw(holder,key,make){if(holder.__k===key)return;holder.__k=key;clearEl(holder);make(holder);}
+{let q=0;const run=()=>{q=0;pillFit(document.getElementById('stage'));};const ask=()=>{if(!q)q=requestAnimationFrame(run);};
+ new MutationObserver(ask).observe(document.getElementById('stage'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ if(document.fonts)document.fonts.ready.then(ask);ask();}
+/* 스스로 확인하기(s15): 정답 선택지(.opt.ok[data-ring=단계])에 손으로 그린 듯한 동그라미(II.1.1·II.1.2와 같은 방식). pathLength=1 필수 */
+function scRings(c){
+  c.$$('.opt.ok[data-ring]').forEach(o=>{const w=o.offsetWidth+8,h=o.offsetHeight+8,sv=svgEl('svg',{class:'ring',width:w,height:h,viewBox:'0 0 '+w+' '+h,'data-step':o.dataset.ring,'data-fx':'draw','data-dur':Math.round(520+w*2.2)},o);
+    svgEl('ellipse',{cx:f1(w/2),cy:f1(h/2),rx:f1(w/2-4),ry:f1(h/2-3),pathLength:1,transform:'rotate(-6 '+f1(w/2)+' '+f1(h/2)+')'},sv);});
+}
+function scDone(c,k){c.$$('.sc-q[data-q="'+k+'"]').forEach(q=>q.classList.add('done'));}
+
+/* 수식(KaTeX): <span class="tx" data-tex="LaTeX">대체 글</span>. 색은 \htmlClass{c-dn}{\rho}. tex(요소,'LaTeX') = 장면에서 바뀌는 식 */
+const TXO={throwOnError:false,strict:false,trust:true};
+function tex(el,s){if(!el||el.__tx===s)return;el.__tx=s;if(window.katex){try{katex.render(s,el,TXO);return;}catch(e){}}el.textContent=s;}
+function texAll(root){if(!window.katex)return;root.querySelectorAll('.tx[data-tex]').forEach(el=>{try{katex.render(el.dataset.tex,el,TXO);el.querySelectorAll(".vlist-s").forEach(v=>v.textContent="");}catch(e){}});}
+texAll(document);
+
+/* 장면 틀: scn('s04',단계 수,build(q),draw(o,t,p,k),{ms:{단계:길이},T:정지 시각,linear:[단계]})
+   build는 요소를 만들어 o를 돌려주고, draw는 시각 t·단계 진행 p(n)(n단계가 아직이면 0, 지났으면 1, 지금 단계면 0→1)로 모습을 정한다 */
+function scn(id,steps,build,draw,opt={}){const T=opt.T??3,pf=(k,e)=>n=>k>n?1:k===n?e:0;
+  const mk=R=>build(s=>R.$?R.$(s):R.querySelector(s));
+  {const o=mk(document),k=opt.thumb??steps;draw(o,T,pf(k,1),k);}
+  Deck.scene(id,{steps,enter(c){const o=c.o=mk(c);c.k=0;c.e=1;draw(o,STILL()?T:0,pf(0,1),0);if(!STILL())c.lp=c.loop(t=>draw(o,t,pf(c.k,c.e),c.k));if(opt.enter)opt.enter(c,o);},
+    go(c,k){c.k=k;if(STILL()){c.e=1;draw(c.o,T,pf(k,1),k);return;}c.e=0;c.tween((opt.ms&&opt.ms[k])||1100,e=>{c.e=e;},{ease:opt.linear&&opt.linear.includes(k)?'linear':'inOut'});}});}
+const op=(el,v)=>{el.setAttribute('opacity',f2(v));};
+/* 흐름선: fl=flow(부모,점들,색,굵기,{head:true}) → fl.set(나타난 정도 0~1, 시각, 굵기 배율) — 흰 점선이 흐르는 방향으로 움직인다 */
+function flow(par,P,col,w,o={}){const g=svgEl('g',{},par),d=smoothD(P,o.closed),cs=svgEl('path',{d,fill:'none',stroke:o.edge||'#fff','stroke-width':w+6,'stroke-linecap':'round','stroke-opacity':o.edgeo??.55,pathLength:1,'stroke-dasharray':'1 1'},g),b=svgEl('path',{d,fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':'1 1'},g),m=svgEl('path',{d,fill:'none',stroke:'#fff','stroke-width':Math.max(2.5,w*.3),'stroke-linecap':'round','stroke-dasharray':'14 46'},g),h=o.head===false?null:svgEl('polygon',{fill:col},g);
+  const n=P.length,a=P[n-2],e=P[n-1];
+  return {g,b,set(r,t,k=1,sp=60){const v=r>.001?1:0;g.setAttribute('opacity',v);if(!v)return;const W=w*k;[cs,b].forEach(p=>p.setAttribute('stroke-dashoffset',f4(1-r)));b.setAttribute('stroke-width',f1(W));cs.setAttribute('stroke-width',f1(W+6));m.setAttribute('stroke-width',f1(Math.max(2,W*.3)));m.setAttribute('stroke-dashoffset',f1(-(t*sp)%60));m.setAttribute('opacity',f2(seg(r,.85,1)*.95));
+    if(h){const L=Math.hypot(e[0]-a[0],e[1]-a[1])||1,ux=(e[0]-a[0])/L,uy=(e[1]-a[1])/L,hl=8+W*2.1,hw=hl*.56,x=e[0]+ux*hl*.7,y=e[1]+uy*hl*.7;h.setAttribute('points',[[x,y],[x-ux*hl-uy*hw,y-uy*hl+ux*hw],[x-ux*hl+uy*hw,y-uy*hl-ux*hw]].map(q=>f1(q[0])+','+f1(q[1])).join(' '));h.setAttribute('opacity',f2(seg(r,.9,1)));}}};}
+/* 이름표(굵은 글자 + 테두리) */
+const lb=(g,x,y,s,fs,col,o={})=>txt(g,x,y,s,Object.assign({'font-size':fs,'font-weight':800,fill:col,'text-anchor':o.a||'middle','letter-spacing':'-.02em'},o.h===null?{}:halo(o.h||'#fff',o.hw||9),o.cls?{class:o.cls}:{}));
+
+/* 바탕 지도와 등압선: 교과서 31·33쪽 일기도(PDF의 벡터 선)에서 읽음. 좌표 = 그림 I-16 시베리아 고기압 일기도의 왼쪽 위에서 잰 값(1pt = 10) */
+const LANDD="M586 1204L585 1209L591 1231L591 1241L644 1241L640 1227L640 1218L643 1211L642 1204L617 1206L599 1198L594 1198ZM220 1135L213 1131L179 1130L165 1137L152 1150L152 1162L162 1173L184 1175L207 1159L210 1150L221 1138ZM595 1017L577 1027L559 1053L547 1065L547 1084L554 1099L571 1114L592 1085L600 1065L600 1053L604 1045L603 1023ZM829 763L823 768L817 784L834 792L837 798L834 809L836 820L840 825L847 826L860 811L866 776L853 765L841 766ZM762 738L755 735L745 738L741 743L743 746L749 747L759 744ZM935 729L928 725L918 726L904 740L889 748L885 755L886 761L891 765L897 765L912 745L929 742L934 736ZM1100 514L1077 494L1072 495L1065 501L1055 498L1048 499L1044 513L1046 529L1053 539L1052 569L1044 587L1034 597L1026 611L993 638L984 637L979 641L969 660L969 673L961 682L942 682L915 695L881 704L850 738L847 747L860 747L866 743L872 733L885 730L918 713L925 707L951 700L956 701L960 706L958 712L960 722L967 727L971 727L982 719L983 710L991 701L987 690L991 683L1017 685L1029 681L1045 666L1058 663L1075 641L1089 647L1092 646L1097 636L1097 630L1091 622L1094 590L1086 568L1094 558L1106 531L1106 523ZM1051 433L1054 436L1070 436L1094 427L1105 428L1110 431L1133 432L1139 427L1146 410L1152 404L1187 389L1190 385L1189 377L1183 370L1173 373L1128 370L1100 358L1091 350L1076 343L1073 350L1082 366L1080 390L1076 398L1078 409L1072 416L1056 421L1052 425ZM1045 78L1035 90L1025 91L1021 95L1021 106L1026 118L1023 132L1028 146L1045 164L1052 205L1057 216L1056 247L1068 268L1066 278L1068 307L1070 312L1074 314L1095 301L1093 294L1076 280L1073 272L1074 255L1079 240L1080 228L1086 221L1093 218L1108 218L1111 215L1111 210L1106 200L1094 188L1092 180L1082 169L1074 149L1066 138L1062 129L1064 103ZM1232 -2L1235 21L1250 43L1253 64L1273 81L1283 98L1290 102L1294 97L1300 55L1317 36L1310 23L1307 -2ZM934 -2L-2 -2L-2 1241L164 1241L159 1233L147 1229L120 1207L105 1192L100 1181L77 1161L77 1150L83 1133L105 1115L117 1100L132 1095L144 1085L178 1076L199 1082L215 1080L222 1086L221 1105L225 1111L232 1114L235 1111L232 1097L240 1087L271 1082L289 1076L316 1073L321 1071L331 1059L339 1058L348 1049L357 1049L370 1057L383 1049L398 1046L412 1048L441 1042L453 1034L461 1025L490 1013L503 997L516 994L531 978L542 971L549 959L551 939L574 925L592 899L609 887L613 869L621 858L620 853L610 842L585 842L580 837L580 833L587 827L609 822L617 815L617 810L587 791L587 788L591 785L610 788L613 783L596 769L599 750L588 731L585 721L569 713L553 699L553 695L582 655L594 655L605 643L630 636L636 632L636 628L630 623L621 622L607 614L596 613L569 634L563 634L545 622L533 606L520 600L506 586L505 580L508 568L512 563L536 563L548 559L554 554L561 542L587 529L604 510L631 502L637 507L638 513L645 521L645 529L634 538L629 550L635 561L660 553L678 541L689 538L694 539L702 546L717 550L722 555L717 583L711 597L719 605L728 605L747 612L757 628L756 634L744 643L755 666L747 693L749 703L752 706L769 701L780 693L789 694L806 686L812 680L816 669L814 634L809 614L797 603L794 593L787 584L766 564L768 543L774 537L794 532L800 527L802 519L809 508L818 475L832 455L845 445L854 427L861 426L870 433L876 442L889 444L902 437L917 421L924 410L930 390L945 373L949 356L963 343L971 331L972 314L981 300L986 285L1001 267L1005 257L1008 222L1000 201L1004 183L1004 170L1009 159L1008 134L1005 128L986 119L989 114L1003 117L1004 113L977 88L966 90L957 103L935 108L919 94L916 79L911 74L896 73L887 64L889 55L899 47L909 33L921 24L934 4Z";
+const GRIDD="M79 -63L-143 427M318 -119L-146 1343M477 -126C471 -129 170 1347 170 1347M616 -63L530 1276M770 -41L854 1303M1175 1297L953 -40M1090 -31L1521 1275M1273 -63L1773 1027M-114 -72C-114 -72 91 235 761 235C761 235 1377 235 1644 -118M-127 1062C-127 1062 136 1160 757 1168C757 1168 1217 1192 1712 996M-154 330C-154 330 187 530 733 537C733 537 1319 537 1666 278M-220 663C-220 663 194 814 721 831C1296 849 1699 626 1699 626";
+const ISO={"i12": ["M-59 568C-41 597 -16 622 8 646C32 671 57 696 74 726C84 744 90 764 92 784", "M34 891C33 891 32 891 32 892C6 906 -23 911 -53 912", "M354 847C333 861 305 859 280 852C261 846 242 837 233 819C228 810 227 799 227 788C229 769 237 750 250 737C270 716 299 708 328 703C356 699 385 697 412 687C426 682 441 674 455 678C471 683 480 700 479 717C479 737 467 755 452 768", "M-68 449C-22 530 51 595 138 630", "M245 655C322 659 403 647 467 604C484 593 499 580 515 569C532 559 550 551 570 550C588 549 612 556 621 573C631 593 633 619 630 641C627 663 619 685 610 706C596 738 578 769 554 794C540 808 524 820 507 829C491 837 474 838 460 849C433 870 406 890 381 913", "M270 959C212 975 150 1004 101 1040C68 1065 39 1096 19 1132C10 1148 3 1163 7 1181C11 1199 14 1218 31 1229", "M620 820C561 888 460 913 415 991C403 1011 396 1037 406 1059C415 1080 438 1091 460 1096C482 1101 505 1100 528 1103C558 1108 587 1121 617 1131C726 1169 847 1173 958 1143", "M1077 1102C1137 1075 1197 1047 1259 1025C1285 1015 1313 1006 1341 1005C1406 1003 1466 1044 1531 1040", "M1411 852C1430 849 1467 859 1484 869", "M1284 847C1237 855 1191 872 1147 890C1080 918 1013 950 942 964C870 977 791 969 734 924C710 906 697 876 700 847C703 827 711 808 720 790C728 772 737 753 740 733", "M660 704C664 691 669 679 674 667C685 645 700 624 720 610C738 598 759 592 777 581C819 555 840 505 847 456C854 408 847 358 846 309C845 278 848 240 874 220C889 208 908 203 925 194C964 173 986 129 994 87C1002 44 994 -0 973 -38", "M-86 348C-67 352 -51 365 -39 380C-27 395 -18 412 -8 429C27 486 76 534 133 570C158 585 184 598 213 604C264 615 316 605 367 592C414 580 464 564 499 528", "M542 421C556 382 544 355 534 315C524 275 514 233 524 194C536 147 574 112 610 81C647 50 686 17 702 -27", "M490 414C482 531 374 576 286 556C217 541 157 501 109 449C69 403 35 352 -11 313C-27 300 -44 288 -65 285", "M483 288C483 284 459 218 503 153C547 88 626 28 630 -11", "M440 426C444 406 442 386 442 365C442 350 439 337 436 323C433 309 433 293 431 280C420 205 444 125 496 70C525 38 563 14 589 -21", "M-76 213C-29 210 16 232 52 262C88 293 116 332 143 371C156 390 170 409 184 428C198 446 213 468 231 483C250 499 283 506 308 506C330 506 344 503 360 498", "M396 154C402 120 411 85 432 57C453 28 484 9 514 -9", "M-72 136C-35 128 2 141 32 161C60 179 88 199 109 225C129 250 148 275 166 301C178 318 188 337 200 355C218 382 240 408 268 423C290 435 318 439 343 431C369 423 383 401 388 374C391 353 389 332 388 311C387 298 386 286 386 273", "M-39 73C-19 86 1 99 22 111C40 122 60 132 80 134C101 136 122 130 139 118C155 106 167 87 171 67C178 36 166 4 152 -24", "M572 305C573 309 574 313 575 317C590 369 603 419 626 468C632 480 638 492 647 502C667 525 693 526 719 511C754 490 780 456 794 418C807 380 808 338 798 298C792 273 782 246 789 220C795 196 816 178 838 165C860 153 884 143 904 128C950 91 963 20 934 -30", "M749 -8C735 16 721 42 701 63C678 89 649 108 622 130C600 148 579 171 568 197", "M649 324C646 328 644 332 643 336C636 355 641 376 650 395C658 414 669 431 675 451C676 456 677 462 681 465C685 469 691 470 696 469C701 469 706 466 711 463C734 450 754 430 764 405C774 380 771 349 753 329C751 327 748 324 746 321", "M784 -15C757 11 750 56 766 91C770 99 776 107 783 113C793 119 805 121 817 121C842 121 867 112 886 95C904 78 916 53 915 28C914 3 901 -21 880 -34", "M1025 -20C1036 11 1043 43 1044 77C1045 110 1039 144 1022 173C1002 207 970 231 944 260C930 276 919 292 916 312C911 336 911 361 911 385C911 393 911 401 911 409C912 447 913 485 905 522C898 559 881 596 852 620", "M894 800C948 830 1010 824 1064 797C1119 769 1159 712 1161 650C1163 611 1151 573 1148 534C1145 497 1150 459 1163 424C1171 399 1185 374 1207 360C1232 343 1265 341 1294 350C1323 359 1349 377 1372 396", "M1446 507C1451 526 1465 542 1482 551", "M1218 503C1216 517 1215 532 1216 547C1217 574 1221 601 1230 626C1234 639 1235 651 1239 664C1244 675 1250 686 1258 696C1277 719 1310 732 1339 722C1356 716 1369 703 1379 687C1388 672 1393 654 1397 636C1403 611 1407 585 1404 560C1400 525 1384 492 1363 463C1356 454 1349 445 1340 438C1331 431 1319 426 1308 426", "M883 687C882 671 892 661 901 647C910 634 921 623 932 610C968 567 989 511 992 455C993 421 988 388 990 355C991 339 993 323 998 308C1003 295 1017 288 1027 278C1047 257 1063 233 1073 206C1081 187 1085 166 1090 146C1094 124 1097 102 1096 80C1094 44 1079 10 1064 -22", "M1108 -10C1125 13 1134 41 1140 69C1145 98 1149 126 1155 155C1162 183 1172 211 1190 233C1208 256 1234 273 1263 275", "M1376 316C1391 329 1414 329 1433 322C1452 315 1468 302 1483 289", "M1144 -12C1164 2 1173 28 1181 52C1188 70 1194 89 1201 108C1209 132 1218 158 1234 179C1245 195 1262 208 1280 214", "M1407 231C1433 227 1431 228 1447 214C1463 200 1476 182 1493 169", "M1182 -11C1201 3 1214 24 1225 45C1236 66 1245 88 1258 108C1268 123 1281 136 1297 144", "M1416 135C1446 113 1471 84 1489 50", "M1252 -17L1270 29C1274 40 1287 73 1301 73", "M1416 62C1434 47 1438 37 1450 19C1462 2 1473 -15 1484 -32", "M1003 563C1003 541 1006 519 1010 498C1015 480 1020 461 1025 442C1026 438 1028 433 1030 428C1034 416 1040 405 1051 397C1061 390 1075 387 1086 392C1095 395 1102 402 1106 411C1111 419 1113 428 1115 438C1119 466 1119 496 1111 523C1106 540 1099 555 1089 569", "M226 243C225 247 225 250 225 253C223 275 230 297 239 317C246 335 254 353 268 366C282 379 303 386 320 378C333 372 342 359 345 345C349 332 347 317 344 304C339 282 329 260 316 242"], "win": ["M263 43C246 43 198 113 191 158C184 203 195 259 231 286C267 313 306 356 336 352C366 347 373 318 381 278C388 237 373 95 359 79", "M445 167C448 154 451 141 451 128C452 106 449 83 441 63C428 35 404 14 381 -6", "M274 -40C256 -40 228 -2 210 39C191 80 102 208 102 208C102 208 42 303 130 342C180 364 229 370 275 400C294 413 312 428 332 440C351 452 374 461 397 460C414 459 432 452 441 438C450 426 452 411 453 397C454 379 454 361 454 342C454 334 452 326 450 319", "M191 -56C166 43 98 132 8 183C0 188 -9 192 -17 188", "M132 -61C112 -15 75 21 38 56C13 81 -13 106 -47 117", "M-18 365C18 370 54 379 89 390C116 399 151 409 174 425C202 444 224 468 246 493C270 519 296 543 325 562C351 580 355 581 385 589C415 597 448 596 477 584C505 571 528 546 534 515C540 484 540 467 533 436C526 407 535 378 532 348C529 313 526 287 524 262", "M483 -52C529 28 575 114 578 208C579 252 571 297 576 341C583 392 606 440 630 486", "M651 590C650 656 580 701 517 716C480 725 462 720 425 715C382 710 346 699 314 669C294 649 274 629 256 607C238 585 225 561 206 541C166 499 108 456 50 446C20 441 -10 444 -39 455", "M678 928C670 940 656 947 642 950C627 954 613 954 598 954C570 955 542 956 514 955C490 954 464 968 440 973C408 980 372 981 341 967C311 953 289 925 276 895C263 864 257 831 251 798C247 775 246 747 237 726C227 705 214 684 201 664C177 630 148 598 114 574C98 562 81 551 63 542C47 534 28 531 10 529C-7 528 -21 524 -38 534", "M729 812C732 756 735 699 737 642C739 608 748 566 737 534C724 495 695 464 676 428C617 319 650 185 603 71C583 22 537 -13 508 -58", "M570 -70C585 -54 592 -33 606 -17C621 -2 646 25 657 43C675 75 696 109 700 148C704 193 695 237 705 282", "M735 421C745 433 758 444 767 457C795 498 812 541 818 588C825 638 859 685 895 719C905 728 915 736 922 746C931 758 936 774 939 789C945 819 942 851 931 880C918 917 860 967 817 970C801 971 785 969 770 972C751 975 735 987 718 996C701 1006 683 1015 665 1023C657 1027 647 1032 638 1033C629 1034 618 1034 608 1034", "M496 1043C437 1058 376 1072 317 1060C250 1045 193 995 169 931C155 891 153 847 140 805C118 736 62 678 -4 650", "M928 642C934 651 940 660 947 668C978 709 1014 746 1058 773C1087 790 1117 804 1143 827C1151 835 1160 843 1166 853C1185 880 1185 916 1180 947C1178 963 1167 979 1159 993C1149 1009 1139 1024 1128 1038C1107 1064 1081 1086 1050 1098C1011 1113 966 1112 929 1132C915 1139 906 1146 891 1146", "M605 -79C647 -69 721 12 734 53C753 117 743 182 749 248C754 311 772 371 804 425C826 462 856 493 875 532", "M721 1144C696 1139 671 1134 645 1132C587 1125 528 1126 470 1133C441 1136 412 1142 384 1149C370 1152 356 1158 343 1159C330 1160 318 1161 306 1163C236 1172 162 1169 101 1134C77 1120 55 1102 31 1086C7 1071 -20 1060 -48 1062", "M1531 1175L1446 1244", "M1245 699C1283 706 1315 730 1343 757C1370 784 1396 813 1429 834C1447 845 1468 854 1488 865C1507 876 1525 891 1535 911C1548 938 1544 971 1531 997C1517 1024 1495 1046 1473 1065C1418 1114 1358 1156 1295 1194C1232 1232 1172 1264 1101 1286", "M1134 656C1102 649 1069 642 1039 628C1008 614 981 593 964 564C947 534 944 497 929 466C906 418 857 386 834 337C823 315 819 290 817 265C814 226 821 188 824 149C827 115 826 81 826 46C825 9 780 -46 755 -73", "M904 -72C912 -29 908 15 898 59C878 150 833 246 902 329", "M981 454C997 499 1035 533 1079 549C1124 565 1173 564 1218 551C1263 539 1305 515 1343 487C1367 469 1391 449 1420 439C1450 429 1482 430 1511 438C1541 446 1569 459 1597 472", "M990 -78C980 -23 953 28 937 82C912 165 913 226 962 298", "M1014 402C1031 450 1082 484 1133 482C1185 479 1229 444 1265 407C1296 375 1326 338 1367 320C1404 304 1447 304 1486 313C1526 322 1563 340 1600 357", "M1118 -63C1096 -59 1076 -46 1062 -29C1047 -12 1038 8 1030 28C1002 102 997 184 1018 260", "M1075 352C1089 378 1123 389 1152 383C1181 377 1205 357 1225 336C1246 314 1263 289 1284 269C1328 228 1389 207 1448 212C1504 216 1555 242 1605 267", "M1103 59C1083 84 1077 105 1077 138C1077 171 1089 204 1109 231C1121 247 1136 261 1155 268C1190 280 1213 269 1235 242C1256 217 1269 184 1269 151C1270 100 1255 55 1210 30", "M1418 69C1405 48 1396 26 1391 2", "M1503 161C1523 180 1549 191 1577 192", "M1461 -11C1471 6 1497 58 1510 74C1524 90 1541 103 1561 110", "M461 2C487 34 502 75 504 117"], "sum": ["M183 85C155 86 134 116 133 146C132 171 144 196 162 213C179 230 204 237 227 236C250 235 272 226 287 208C302 189 307 162 298 140", "M99 -14C70 -3 50 27 45 59C40 92 47 125 60 155C84 212 128 258 181 284C233 310 294 316 350 303C372 298 394 289 410 271C422 257 429 238 433 220C444 178 445 131 425 94", "M218 -10C236 9 260 21 285 26", "M472 -12C517 27 544 90 541 153", "M582 320C579 342 572 362 559 378C546 394 527 405 507 405C477 405 452 383 425 369C349 329 257 350 178 318C141 303 109 277 74 258C39 240 -3 230 -38 248", "M713 165C727 177 732 197 736 207C745 234 745 267 729 292C716 312 687 323 666 310C652 301 643 286 636 270C627 250 615 221 619 199C621 186 625 173 631 161C631 161 637 148 659 145C682 143 699 152 713 165", "M770 -19C757 0 740 18 730 40C719 62 716 90 731 110C738 119 748 125 756 133C768 146 774 164 780 181C786 197 792 215 805 227C817 239 850 243 863 231", "M945 122C975 61 1036 2 1099 -12", "M868 -10C846 -2 826 14 817 36C808 59 810 88 824 107C839 126 866 134 886 122C903 113 912 94 922 78C938 54 957 32 978 14C987 7 995 1 1002 -7C1008 -16 1011 -29 1006 -39", "M-20 555C-3 572 17 583 39 585C62 587 85 579 101 562C117 545 125 519 119 495", "M-14 422C-4 423 4 424 13 424", "M358 613C344 629 333 649 328 671C323 691 316 710 320 731C322 742 327 752 336 758C346 764 358 763 368 758C378 753 386 745 394 737C424 701 445 656 453 609", "M390 877C434 859 473 829 503 791C525 764 537 734 552 703C567 674 589 652 614 631C636 611 654 584 665 556C674 533 685 496 717 503C732 506 743 518 753 529C763 539 775 548 789 549C802 549 813 538 820 528C831 514 836 496 843 479C850 462 860 445 875 436", "M1127 -7C1172 -5 1231 30 1246 77C1261 123 1253 165 1234 210C1214 258 1180 299 1138 326C1096 353 1046 367 998 364", "M1151 104C1161 118 1166 137 1166 155C1166 182 1156 210 1139 230C1122 251 1098 264 1073 267C1055 269 1035 265 1022 253C1007 239 1001 216 1002 195C1004 168 1014 133 1031 114", "M1261 -13C1284 -0 1307 33 1314 76", "M1296 241C1277 274 1258 308 1235 338C1211 368 1183 395 1149 410C1076 443 985 420 920 469C890 492 869 527 845 556C823 582 797 600 766 609C734 617 709 624 686 652", "M194 811C183 837 159 853 133 860C108 866 82 864 56 860C44 858 32 855 21 848C-14 825 2 781 34 764C62 748 96 755 126 755", "M253 943C211 983 154 1004 99 1000C54 997 8 978 -33 996", "M-11 650C3 659 18 666 34 670", "M342 826C332 829 322 832 313 835C255 856 209 908 150 924C87 942 21 915 -40 889", "M168 682C192 671 217 660 235 640C254 619 265 588 254 562C243 534 212 518 207 489C203 466 218 442 238 433C260 423 277 430 298 436C321 442 348 437 371 443C396 449 421 461 437 483C450 500 457 523 473 538C484 549 500 556 510 568C521 583 524 603 521 622C518 640 510 657 502 674C487 705 470 737 449 764", "M-24 1114C21 1094 73 1106 123 1104C176 1102 229 1083 272 1049C305 1024 332 992 365 968C407 937 455 920 500 893C544 867 586 827 596 774C596 774 598 765 602 754", "M667 810C666 813 665 817 663 820C647 860 622 895 602 932C581 969 564 1011 566 1054C568 1105 599 1152 639 1180C680 1207 729 1216 776 1215C824 1213 871 1202 917 1190", "M1388 224C1378 322 1329 416 1253 468C1177 520 1096 545 1007 534C986 532 952 529 933 541C916 552 905 577 892 592C852 639 787 649 739 686C732 692 726 697 719 702", "M1342 -6C1358 -1 1365 19 1369 38C1373 55 1377 73 1380 91", "M1473 -32C1454 -9 1445 37 1455 73", "M818 810C810 819 802 828 794 838C778 860 765 886 761 914C754 963 774 1013 807 1047C851 1091 909 1107 967 1098C1050 1086 1135 1087 1217 1102", "M1474 219C1494 332 1440 433 1373 505C1340 540 1310 561 1268 580C1199 612 1127 633 1056 657C1020 669 985 683 950 698C940 702 933 709 926 716", "M1377 1084C1447 1076 1514 1051 1573 1010", "M1076 1207C1095 1214 1110 1230 1130 1237C1156 1247 1183 1254 1210 1258C1334 1277 1453 1230 1571 1197", "M1042 754C1042 754 1005 788 1009 827C1013 867 1039 903 1086 897C1133 891 1154 875 1184 877C1213 879 1272 865 1281 814C1290 764 1274 750 1251 735C1229 720 1190 712 1175 714"]};
+
+/* 29장: 교과서 36쪽 일기도 세 장에서 저기압과 (셋째 날) 다가오는 고기압의 자리 */
+const S29L=[[116,118],[137,117],[180,111]],S29H=[[129,67]];
+
+/* ═══ 일기도 도구 ═══ */
+/* 동아시아 바탕 지도: asia(부모,{x,y,w,h,vb:[x,y,w,h],sea,land,edge,grid}) → 지도 좌표의 묶음 g (우리나라 가운데 약 (785,610)) */
+function asia(par,o){const s=svgEl('svg',{x:o.x||0,y:o.y||0,width:o.w,height:o.h,viewBox:o.vb.join(' '),preserveAspectRatio:'xMidYMid slice'},par);
+  svgEl('rect',{x:-2000,y:-2000,width:6000,height:6000,fill:o.sea||'#ACDBF5'},s);svgEl('path',{d:LANDD,fill:o.land||'#E4D5AB',stroke:o.edge||'#C9B684','stroke-width':3,'stroke-linejoin':'round','fill-rule':'evenodd'},s);
+  if(o.grid!==0)svgEl('path',{d:GRIDD,fill:'none',stroke:'#fff','stroke-opacity':o.gridO??.5,'stroke-width':2.5},s);return svgEl('g',{},s);}
+/* 기압장: C = [{x,y,p(중심 기압 차 hPa),a,b(퍼진 정도),r(기울기)}] → f(x,y) hPa */
+const PF=(C,base=1012)=>(x,y)=>{let p=base;for(const c of C){const dx=x-c.x,dy=y-c.y,ct=Math.cos(c.r||0),st=Math.sin(c.r||0),u=(dx*ct+dy*st)/c.a,v=(-dx*st+dy*ct)/(c.b||c.a);p+=c.p*Math.exp(-(u*u+v*v)/2);}return p;};
+/* 등압선: iso(f,[x0,y0,x1,y1],가로 칸 수,[값…]) → 값마다 경로 d */
+function iso(f,B,nx,L){const [x0,y0,x1,y1]=B,s=(x1-x0)/nx,ny=Math.ceil((y1-y0)/s),V=new Float64Array((nx+1)*(ny+1));
+  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)V[j*(nx+1)+i]=f(x0+i*s,y0+j*s);
+  return L.map(l=>{const d=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=V[j*(nx+1)+i]-l,b=V[j*(nx+1)+i+1]-l,c=V[(j+1)*(nx+1)+i+1]-l,e=V[(j+1)*(nx+1)+i]-l,n=(a>0)|(b>0)<<1|(c>0)<<2|(e>0)<<3;if(n===0||n===15)continue;
+    const X=x0+i*s,Y=y0+j*s,T=()=>f1(X+s*a/(a-b))+' '+f1(Y),R=()=>f1(X+s)+' '+f1(Y+s*b/(b-c)),D=()=>f1(X+s*e/(e-c))+' '+f1(Y+s),W=()=>f1(X)+' '+f1(Y+s*a/(a-e)),sg=(p,q)=>d.push('M'+p+'L'+q);
+    if(n===1||n===14)sg(W(),T());else if(n===2||n===13)sg(T(),R());else if(n===4||n===11)sg(R(),D());else if(n===8||n===7)sg(D(),W());else if(n===3||n===12)sg(W(),R());else if(n===6||n===9)sg(T(),D());else if(n===5){sg(W(),T());sg(R(),D());}else{sg(T(),R());sg(D(),W());}}
+    return d.join('');});}
+/* 지상의 바람(북반구): 기압 경도력을 오른쪽으로 휘게(등압선과 약 28°) → [vx,vy], 크기는 기압 경도에 비례 */
+function windAt(f,x,y,h=6,ang=62){const gx=(f(x+h,y)-f(x-h,y))/(2*h),gy=(f(x,y+h)-f(x,y-h))/(2*h),a=ang*D2R,c=Math.cos(a),s=Math.sin(a);return [-gx*c+gy*s,-gx*s-gy*c];}
+/* 바람이 흐르는 길: (x,y)에서 n걸음 */
+function stream(f,x,y,n,ds){const P=[[x,y]];for(let i=0;i<n;i++){const w=windAt(f,x,y),m=Math.hypot(w[0],w[1]);if(m<1e-6)break;x+=w[0]/m*ds;y+=w[1]/m*ds;P.push([x,y]);}return P;}
+/* 흐르는 바람 여러 줄: ws = winds(부모,길 목록,색,굵기) → ws.set(진하기,시각) */
+function winds(par,L,col,w){const g=svgEl('g',{},par),A=L.map((P,i)=>{const d=smoothD(P);return [svgEl('path',{d,fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-opacity':.28},g),svgEl('path',{d,fill:'none',stroke:col,'stroke-width':w*1.25,'stroke-linecap':'round',pathLength:100,'stroke-dasharray':'16 84'},g),svgEl('polygon',{fill:col},g),P,rnd(i*7+1)];});
+  return {g,set(r,t){op(g,r);if(r<.01)return;A.forEach(a=>{const u=((t*.28+a[4])%1),fd=Math.min(1,u*6,(1-u)*6);a[1].setAttribute('stroke-dashoffset',f1(16-u*100));a[1].setAttribute('opacity',f2(fd));const P=a[3],q=u*(P.length-1),i=Math.min(P.length-2,Math.floor(q)),e=q-i,x=lerp(P[i][0],P[i+1][0],e),y=lerp(P[i][1],P[i+1][1],e),dx=P[i+1][0]-P[i][0],dy=P[i+1][1]-P[i][1],m=Math.hypot(dx,dy)||1,ux=dx/m,uy=dy/m,h=w*2.6;
+    a[2].setAttribute('points',[[x+ux*h,y+uy*h],[x-uy*h*.62,y+ux*h*.62],[x+uy*h*.62,y-ux*h*.62]].map(p=>f1(p[0])+','+f1(p[1])).join(' '));a[2].setAttribute('opacity',f2(fd));});}};}
+/* 부드러운 점 목록(Catmull-Rom) */
+function curve(P,n=10){const R=[],g=i=>P[clamp(i,0,P.length-1)];for(let i=0;i<P.length-1;i++)for(let k=0;k<n;k++){const t=k/n,a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);R.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t)));}R.push(P[P.length-1]);return R;}
+/* 전선: fr = front(부모,'cold|warm|occ|stat',{s:기호 크기,gap:간격,w:굵기}) → fr.set(점들[,r 그려진 정도]). 기호는 나아가는 쪽(점 순서의 왼쪽 위)에 */
+function front(par,type,o={}){const s=o.s||15,gap=o.gap||s*3.6,w=o.w||6,g=svgEl('g',{},par),c1=type==='occ'?K.oc:K.cd,c2=type==='occ'?K.oc:K.wm;
+  const e=svgEl('path',{fill:'none',stroke:'#fff','stroke-width':w+5,'stroke-linecap':'round','stroke-opacity':.7},g),l=svgEl('path',{fill:'none',stroke:type==='warm'?c2:c1,'stroke-width':w,'stroke-linecap':'round'},g),l2=type==='stat'?svgEl('path',{fill:'none',stroke:c2,'stroke-width':w},g):null,a=svgEl('path',{fill:c1},g),b=svgEl('path',{fill:c2},g);
+  return {g,set(P,r=1){op(g,r>.01?1:0);if(r<=.01||P.length<2)return;const Q=curve(P,12),L=[0];for(let i=1;i<Q.length;i++)L.push(L[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]));const T=L[L.length-1]*r,at=v=>{let i=1;while(i<L.length-1&&L[i]<v)i++;const u=(v-L[i-1])/((L[i]-L[i-1])||1),p=[lerp(Q[i-1][0],Q[i][0],u),lerp(Q[i-1][1],Q[i][1],u)],dx=Q[i][0]-Q[i-1][0],dy=Q[i][1]-Q[i-1][1],m=Math.hypot(dx,dy)||1;return [p[0],p[1],dx/m,dy/m];};
+    const cut=Q.filter((q,i)=>L[i]<T).concat([at(T).slice(0,2)]),D=lineD(cut);e.setAttribute('d',D);l.setAttribute('d',D);let A='',Bb='',seg2='',k=0;
+    for(let v=gap*.62;v<T-s*.7;v+=gap,k++){const [x,y,ux,uy]=at(v),tri=type==='cold'||((type==='occ'||type==='stat')&&k%2===0),sd=type==='stat'&&tri?-1:1,nx=uy*sd,ny=-ux*sd;
+      if(tri)A+='M'+f1(x-ux*s)+' '+f1(y-uy*s)+'L'+f1(x+nx*s*1.55)+' '+f1(y+ny*s*1.55)+'L'+f1(x+ux*s)+' '+f1(y+uy*s)+'Z';
+      else Bb+='M'+f1(x-ux*s)+' '+f1(y-uy*s)+'A'+s+' '+s+' 0 0 '+(sd>0?1:0)+' '+f1(x+ux*s)+' '+f1(y+uy*s)+'Z';
+      if(l2&&!tri){const p=at(Math.max(0,v-gap/2)),q=at(Math.min(T,v+gap/2)),m=at(v);seg2+='M'+f1(p[0])+' '+f1(p[1])+'L'+f1(m[0])+' '+f1(m[1])+'L'+f1(q[0])+' '+f1(q[1]);}}
+    a.setAttribute('d',A);b.setAttribute('d',Bb);if(l2)l2.setAttribute('d',seg2);}};}
+/* 중위도 저기압의 전선 모양(중심에서 잰 값) */
+const COLD=[[0,0],[-20,72],[-66,150],[-142,222],[-240,272]],WARM=[[0,0],[84,6],[168,42],[244,104],[300,176]];
+const mv=(P,x,y,k=1)=>P.map(p=>[x+p[0]*k,y+p[1]*k]);
+/* 고·저 글자 */
+function hl(par,x,y,s,fs,o={}){return lb(par,x,y+fs*.36,s,fs,s==='고'?(o.dark?KD.hi:KT.hi):(o.dark?KD.lo:KT.lo),{h:o.h||'#fff',hw:o.hw||fs*.22});}
+
+/* ═══ 구름·비·단면 도구 ═══ */
+/* 적운형 구름(솟은 탑): 아래 가운데 (x,y), 폭 w, 높이 h, sh 어두움 0~1 */
+function cumu(par,x,y,w,h,o={}){const g=svgEl('g',{},par),n=o.n||46,C=[];for(let i=0;i<n;i++){const v=i/(n-1),e=.36+.2*Math.sin(Math.PI*Math.min(1,v*1.15))+(o.anvil&&v>.8?.3*(v-.8)/.2:0),u=(rnd(i*3+(o.sd||1))*2-1)*e;C.push([x+u*w,y-h*.09-v*h*.84,w*(.15+.08*rnd(i*5+2))*(v>.9?.85:1),v]);}
+  C.sort((a,b)=>a[3]-b[3]);C.forEach(c=>svgEl('circle',{cx:f1(c[0]),cy:f1(c[1]+w*.035),r:f1(c[2]),fill:mixHex(o.c0||'#8E9BAB',o.c1||'#DDE5EE',c[3])},g));C.forEach(c=>svgEl('circle',{cx:f1(c[0]-c[2]*.12),cy:f1(c[1]-c[2]*.12),r:f1(c[2]*.86),fill:mixHex(o.c2||'#B9C4D0',o.c3||'#FFFFFF',Math.min(1,c[3]*1.35))},g));return g;}
+/* 층운형 구름(길게 퍼진 띠): P = 아래쪽 점들, th 두께 */
+function strat(par,P,th,o={}){const g=svgEl('g',{},par),Q=curve(P,8);for(let k=0;k<3;k++)Q.forEach((q,i)=>{const r=th*(.42+.2*rnd(i*3+k*17));svgEl('ellipse',{cx:f1(q[0]+(rnd(i+k*9)-.5)*th*.8),cy:f1(q[1]-th*(.28+.24*k)),rx:f1(r*1.9),ry:f1(r*.62),fill:mixHex(o.c0||'#AEBBC9',o.c1||'#F4F7FB',k/2),'fill-opacity':o.o??.92},g);});return g;}
+/* 비: ra = rain(부모,개수,{w,len}) → ra.set(시각,i=>[x,위 y,아래 y],진하기) */
+function rain(par,n,o={}){const g=svgEl('g',{},par),w=o.w||4,len=o.len||26,sl=o.sl??-.22,A=[];for(let i=0;i<n;i++)A.push(svgEl('line',{stroke:o.col||K.fw,'stroke-width':w,'stroke-linecap':'round'},g));
+  return {g,set(t,f,r=1){op(g,r);if(r<.01)return;A.forEach((l,i)=>{const [x,a,b]=f(i),H=Math.max(1,b-a-len),y=a+((rnd(i*3)*H+t*(o.v||300)*(.85+.3*rnd(i)))%H);l.setAttribute('x1',f1(x));l.setAttribute('y1',f1(y));l.setAttribute('x2',f1(x+sl*len));l.setAttribute('y2',f1(y+len));});}};}
+/* 하늘과 땅 바탕 */
+function skyBg(sv,d,id,W,H,gy,o={}){grad(d,id,o.sky||[[0,'#5FA5E0'],[1,'#DCEFFB']]);svgEl('rect',{width:W,height:H,fill:'url(#'+id+')'},sv);if(gy<H){grad(d,id+'g',o.gr||[[0,'#8FB46A'],[1,'#6E8F4E']]);return svgEl('rect',{y:gy,width:W,height:H-gy,fill:'url(#'+id+'g)'},sv);}}
+/* 해 */
+function sunAt(par,x,y,r){const g=svgEl('g',{},par);svgEl('circle',{cx:x,cy:y,r:r*1.7,fill:K.sn,'fill-opacity':.25},g);svgEl('circle',{cx:x,cy:y,r,fill:'#FFD23F'},g);return g;}
+/* 인공위성 */
+function satel(par,x,y,s=1){const g=svgEl('g',{transform:'translate('+x+' '+y+') scale('+s+')'},par);[-1,1].forEach(k=>{svgEl('rect',{x:k>0?30:-120,y:-22,width:90,height:44,rx:4,fill:'#2C4F8F',stroke:'#C9D6EA','stroke-width':3},g);[1,2].forEach(i=>svgEl('line',{x1:(k>0?30:-120)+i*30,y1:-22,x2:(k>0?30:-120)+i*30,y2:22,stroke:'#C9D6EA','stroke-width':2},g));});
+  svgEl('rect',{x:-32,y:-30,width:64,height:60,rx:8,fill:'#E4E7EC',stroke:'#8d95a1','stroke-width':3},g);svgEl('path',{d:'M-18 30 L18 30 L10 52 L-10 52 Z',fill:'#5A5F68'},g);return g;}
+/* 레이더 관측소 */
+function radarSt(par,x,y,s=1){const g=svgEl('g',{transform:'translate('+x+' '+y+') scale('+s+')'},par);svgEl('path',{d:'M-26 0 L-20 -120 L20 -120 L26 0Z',fill:'#D9DDE3',stroke:'#8d95a1','stroke-width':3},g);svgEl('rect',{x:-36,y:-132,width:72,height:16,rx:4,fill:'#A8B0BB'},g);svgEl('circle',{cx:0,cy:-164,r:42,fill:'#fff',stroke:'#8d95a1','stroke-width':3},g);return g;}
+/* 집(관측 지점) */
+function house(par,x,y,s=1){const g=svgEl('g',{transform:'translate('+x+' '+y+') scale('+s+')'},par);svgEl('rect',{x:-30,y:-42,width:60,height:42,fill:'#fff',stroke:'#48484a','stroke-width':4},g);svgEl('path',{d:'M-42 -40 L0 -78 L42 -40Z',fill:'#48484a'},g);svgEl('rect',{x:-9,y:-26,width:18,height:26,fill:'#8e8e93'},g);return g;}
+/* 해·구름·비 작은 그림(날씨): wxIcon(부모,x,y,크기,'sun|part|cloud|rain|shower') */
+function wxIcon(par,x,y,s,k){const g=svgEl('g',{transform:'translate('+x+' '+y+') scale('+s+')'},par);if(k==='sun'||k==='part')sunAt(g,k==='part'?22:0,k==='part'?-18:0,k==='part'?20:28);
+  if(k!=='sun'){cloud(g,0,10,.62,{fill:k==='shower'?'#8895A5':k==='part'?'#F1F4F8':'#B7C1CD'});}if(k==='rain'||k==='shower')[-30,-10,10,30].forEach((q,i)=>svgEl('line',{x1:q,y1:32,x2:q-(k==='shower'?9:5),y2:k==='shower'?66:48,stroke:K.fw,'stroke-width':k==='shower'?7:4,'stroke-linecap':'round'},g));return g;}
+
+/* ═══ 전선 단면: sect(부모,{gy 땅 높이,H 구름 꼭대기까지,fc 한랭 전선 x|null,fw 온난 전선 x|null,x0,x1,sw 온난 전선면 기울기}) → r.set(시각,보임,비) ═══ */
+function sect(par,o){const g=svgEl('g',{},par),gy=o.gy,H=o.H,sw=o.sw||.3,fs=o.fs||30,r={g,F:[],R:[]};
+  const zc=x=>H*.86*Math.pow(clamp((o.fc-x)/(H*1.7),0,1),.55),zw=x=>Math.min(H*.86,Math.max(0,x-o.fw)*sw);
+  if(o.fc!=null){const P=[];for(let x=o.fc;x>=o.x0;x-=6)P.push([x,gy-zc(x)]);svgEl('path',{d:lineD(P)+' L'+o.x0+' '+gy+'Z',fill:K.cd,'fill-opacity':.3},g);svgEl('path',{d:lineD(P),fill:'none',stroke:KT.cd,'stroke-width':o.lw||6,'stroke-linecap':'round'},g);}
+  if(o.fw!=null){const P=[];for(let x=o.fw;x<=o.x1;x+=6)P.push([x,gy-zw(x)]);svgEl('path',{d:lineD(P)+' L'+o.x1+' '+gy+'Z',fill:K.cd,'fill-opacity':.3},g);svgEl('path',{d:lineD(P),fill:'none',stroke:KT.wm,'stroke-width':o.lw||6,'stroke-linecap':'round'},g);
+    const S=[];for(let i=0;i<=6;i++){const x=o.fw+H*(.12+i*.36);S.push([x,gy-zw(x)-H*.02]);}strat(g,S,H*.26,{o:.95});const a=rain(g,o.nr||26,{w:Math.max(2.5,H*.011),len:H*.07});r.R.push([a,i=>{const x=o.fw+H*(.3+1.85*(i+.5)/(o.nr||26));return [x,gy-zw(x)+2,gy];}]);}
+  if(o.fc!=null){const cx=o.fc-H*.27;cumu(g,cx,gy-H*.36,H*.6,H*.68,{sd:4,n:50,anvil:1});const a=rain(g,o.nc||18,{w:Math.max(3.5,H*.018),len:H*.12,v:520});r.R.push([a,i=>[cx-H*.2+H*.42*(i+.5)/(o.nc||18),gy-H*.4,gy]]);}
+  const w=H*.05;if(o.fc!=null){r.F.push(flow(g,[[o.fc-H*1.35,gy-H*.13],[o.fc-H*.98,gy-H*.13],[o.fc-H*.62,gy-H*.12]],K.cd,w));r.F.push(flow(g,[[o.fc+H*.5,gy-H*.12],[o.fc+H*.2,gy-H*.2],[o.fc+H*.08,gy-H*.58]],K.wm,w));}
+  if(o.fw!=null)r.F.push(flow(g,[[o.fw-H*.72,gy-H*.13],[o.fw-H*.1,gy-H*.2],[o.fw+H*.62,gy-H*.2-H*.62*sw-H*.12]],K.wm,w));
+  r.set=(t,a=1,b=1)=>{r.F.forEach(f=>f.set(a,t,1,80));r.R.forEach(q=>q[0].set(t,q[1],b));};return r;}
+
+
+/* ─── s01 ─── */
+/* 표지: 저기압(전선 동반)과 뒤따르는 고기압이 서 → 동으로 지나간다 */
+scn('s01',0,q=>{const sv=q('#s01-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv);
+  o.m=asia(sv,{w:1920,h:1080,vb:[230,300,1240,697.5],sea:'#0C2B49',land:'#2F5B57',edge:'#6FA39A',gridO:.14});
+  o.hi=[0,1].map(()=>svgEl('circle',{r:190,fill:'#FFD46B','fill-opacity':.1},o.m));
+  o.cl=[0,1].map(i=>{const g=svgEl('g',{},o.m);strat(g,[[-30,-10],[60,-46],[150,-40],[240,10],[310,90]],96,{c0:'#8FA5BA',c1:'#F2F7FC',o:.5});strat(g,[[-10,10],[-34,70],[-80,150],[-160,222],[-246,268]],46,{c0:'#8FA5BA',c1:'#FFFFFF',o:.72});return g;});
+  o.iso=svgEl('path',{fill:'none',stroke:'#CFE4F7','stroke-width':2.2,'stroke-opacity':.75},o.m);
+  o.f=[0,1].map(()=>[front(o.m,'cold',{s:12,w:5}),front(o.m,'warm',{s:12,w:5})]);
+  o.t=[0,1].map(()=>[hl(o.m,0,0,'저',50,{dark:1,h:'#0C2B49'}),hl(o.m,0,0,'고',50,{dark:1,h:'#0C2B49'})]);return o;},
+ (o,t)=>{const L=1300,C=[];[0,1].forEach(i=>{const u=(t*20+560+i*L)%(2*L),x=-180+u,y=560-40*Math.sin(u/420),xh=x-L/2,yh=600+30*Math.sin(u/300),fd=1;
+    C.push({x,y,p:-22*fd,a:150,b:125},{x:xh,y:yh,p:15,a:210,b:170});o.cl[i].setAttribute('transform','translate('+f1(x)+' '+f1(y)+')');o.f[i][0].set(mv(COLD,x,y));o.f[i][1].set(mv(WARM,x,y));o.hi[i].setAttribute('cx',f1(xh));o.hi[i].setAttribute('cy',f1(yh));
+    [[x,y],[xh,yh]].forEach((p,k)=>{o.t[i][k].setAttribute('x',f1(p[0]-(k?0:14)));o.t[i][k].setAttribute('y',f1(p[1]+(k?18:-14)));});});
+  const n=(o.n=(o.n||0)+1);if(n%2===1||STILL())o.iso.setAttribute('d',iso(PF(C),[200,280,1500,1010],58,[992,996,1000,1004,1008,1012,1016,1020,1024]).join(''));});
+
+/* ─── s02 ─── */
+/* 오늘의 키워드: 네 칸 */
+scn('s02',0,q=>{const o={},W=800,H=300,mk=(i,f)=>{const s=q('#s02-k'+i);clearEl(s);const d=svgEl('defs',{},s);f(s,d);return s;};
+  mk(1,(s,d)=>{grad(d,'s02-a',[[0,'#BFE0F6'],[1,'#EEF7FD']]);svgEl('rect',{width:W,height:H,fill:'url(#s02-a)'},s);const c=svgEl('clipPath',{id:'s02-c'},d);svgEl('rect',{x:24,y:24,width:236,height:200,rx:12},c);const g=svgEl('g',{'clip-path':'url(#s02-c)'},s),m=asia(g,{x:24,y:24,w:236,h:200,vb:[330,180,880,746],gridO:0});o.i1=svgEl('path',{fill:'none',stroke:KT.hi,'stroke-width':7},m);o.i1.setAttribute('d',iso(PF([{x:560,y:420,p:20,a:180,b:150},{x:950,y:560,p:-20,a:150,b:140}]),[330,180,1210,930],44,[996,1000,1004,1008,1012,1016,1020,1024,1028]).join(''));
+    svgEl('line',{x1:282,y1:30,x2:282,y2:270,stroke:'#fff','stroke-width':4},s);svgEl('line',{x1:540,y1:30,x2:540,y2:270,stroke:'#fff','stroke-width':4},s);
+    satel(s,410,52,.62);strat(s,[[320,196],[410,186],[500,196]],50);o.v=rayMake(s,K.sn,6);o.r=rayMake(s,K.ir,6);
+    cumu(s,694,140,170,100,{sd:4});o.ra=rain(s,12,{w:3.5,len:14});radarSt(s,590,226,.62);o.w=rayMake(s,K.rd,5);
+    lb(s,142,268,'일기도',30,KT.ink);lb(s,411,268,'위성 영상',30,KT.ink);lb(s,672,268,'레이더 영상',30,KT.ink);});
+  mk(2,(s,d)=>{const c=svgEl('clipPath',{id:'s02-c2'},d);svgEl('rect',{width:W,height:H},c);const m=asia(svgEl('g',{'clip-path':'url(#s02-c2)'},s),{w:W,h:H,vb:[180,240,1240,465]});o.h=svgEl('path',{fill:'none',stroke:K.hi,'stroke-width':4.5},m);o.h1=svgEl('circle',{cx:430,cy:430,fill:K.hi,'fill-opacity':.16},m);o.h2=svgEl('circle',{fill:K.hi,'fill-opacity':.18},m);hl(m,430,420,'고',66);o.g2=hl(m,0,0,'고',50);lb(s,176,266,'정체성 고기압',30,KT.hi);o.l2=lb(s,0,0,'이동성 고기압',30,KT.hi);});
+  mk(3,(s,d)=>{const c=svgEl('clipPath',{id:'s02-c3'},d);svgEl('rect',{width:W,height:H},c);const m=svgEl('g',{'clip-path':'url(#s02-c3)'},s);svgEl('rect',{width:W,height:H,fill:'#DDEFD6'},m);svgEl('path',{d:'M0 0H800V300 L660 236 L560 164 L400 84 L372 150 L322 220 L230 300 H0Z',fill:'#CFE0F2'},m);strat(m,[[420,70],[520,92],[610,142],[700,220]],76,{o:.75});cumu(m,330,236,96,150,{sd:3});o.ra2=rain(m,20,{w:3.5,len:16});
+    o.c=front(m,'cold',{s:12,w:6});o.wm=front(m,'warm',{s:12,w:6});o.c.set([[400,84],[384,140],[346,200],[280,256],[200,296]]);o.wm.set([[400,84],[480,94],[570,140],[650,206],[720,290]]);hl(m,392,50,'저',54);
+    lb(m,150,226,'한랭 전선',32,KT.cd,{h:'#CFE0F2'});lb(m,706,110,'온난 전선',32,KT.wm,{h:'#CFE0F2'});lb(m,484,250,'따뜻한 공기',28,KT.wm,{h:'#DDEFD6'});lb(m,120,90,'찬 공기',28,KT.cd,{h:'#CFE0F2'});});
+  mk(4,(s,d)=>{const c=svgEl('clipPath',{id:'s02-c4'},d);svgEl('rect',{width:W,height:H},c);const m=asia(svgEl('g',{'clip-path':'url(#s02-c4)'},s),{w:W,h:H,vb:[160,380,1240,465]});o.p=svgEl('path',{fill:'none',stroke:KT.hi,'stroke-width':4.5,'stroke-opacity':.75},m);o.f=[front(m,'cold',{s:13,w:6}),front(m,'warm',{s:13,w:6})];o.lo=hl(m,0,0,'저',62);o.hi=hl(m,0,0,'고',62);svgEl('circle',{cx:790,cy:570,r:13,fill:'#1d1d1f',stroke:'#fff','stroke-width':4},m);
+    svgEl('rect',{x:20,y:18,width:248,height:58,rx:14,fill:'#fff','fill-opacity':.94},s);txt(s,40,58,'우리나라',28,{});s.lastChild.setAttribute('font-size',28);s.lastChild.setAttribute('font-weight',700);s.lastChild.setAttribute('fill','#1d1d1f');o.ic=['shower','part','sun'].map(k=>wxIcon(s,218,46,.5,k));arrow(s,300,266,500,266,KT.ink,6);lb(s,276,276,'서',30,KT.ink);lb(s,528,276,'동',30,KT.ink);});
+  return o;},
+ (o,t)=>{raySet(o.v,470,16,420,150,20,5,-t);raySet(o.r,372,146,392,92,34,6,-t*.7);const u=(t*.5)%1;raySet(o.w,622,120,666,84,20,5,-t*2,0,1);o.ra.set(t,i=>[646+i*9,140,216],1);
+  const x=430+((t*40)%760),y=430+60*Math.sin((x-430)/380),r=1+.05*Math.sin(t*1.2),k=seg(x,430,620)*(1-seg(x,1120,1190));o.h1.setAttribute('r',f1(175*r));o.h2.setAttribute('cx',f1(x));o.h2.setAttribute('cy',f1(y));o.h2.setAttribute('r',f1(110*k));op(o.h2,k);o.g2.setAttribute('x',f1(x));o.g2.setAttribute('y',f1(y+18));op(o.g2,k);
+  const X=clamp((x-180)*800/1240,400,690);o.l2.setAttribute('x',f1(X));o.l2.setAttribute('y',f1(Math.min(286,(y-240)*300/465+92)));op(o.l2,k);o.h.setAttribute('d',iso(PF([{x:430,y:430,p:26*r,a:200,b:150},{x,y,p:15*k,a:95,b:85}],1004),[180,240,1420,706],52,[1010,1014,1018,1022,1026]).join(''));
+  o.ra2.set(t,i=>i<12?[430+i*24,96+i*8,150+i*8]:[300+(i-12)*8,222,290],1);
+  const v=(t*46+300)%1500,lx=100+v,ly=606,hx=lx-540;o.p.setAttribute('d',iso(PF([{x:lx,y:ly,p:-20,a:140,b:110},{x:hx,y:600,p:16,a:180,b:130},{x:lx+960,y:600,p:16,a:180,b:130}]),[160,380,1400,850],52,[996,1000,1004,1008,1012,1016,1020,1024]).join(''));o.f[0].set(mv(COLD,lx,ly,.8));o.f[1].set(mv(WARM,lx,ly,.8));o.lo.setAttribute('x',f1(lx));o.lo.setAttribute('y',f1(ly-14));o.hi.setAttribute('x',f1(hx));o.hi.setAttribute('y',f1(620));
+  const a=lx-790,st=a>-330&&a<150?0:a<330&&a>-420?1:2;o.ic.forEach((g,i)=>g.setAttribute('opacity',i===st?1:0));},{T:9});
+
+/* ─── s03 ─── */
+/* 콘도르: 데워진 산비탈의 상승 기류를 타고 맴돌며 올라간다 */
+scn('s03',2,q=>{const sv=q('#s03-sv'),o={u:[]};clearEl(sv);const d=svgEl('defs',{},sv);skyBg(sv,d,'s03-s',1920,1080,1080,{sky:[[0,'#4E9BDD'],[.7,'#D5ECFA'],[1,'#F2F8FC']]});sunAt(sv,1010,140,52);cloud(sv,1730,300,1.1,{op:.85});
+  svgEl('path',{d:'M700 1080 L980 700 L1120 800 L1330 520 L1450 640 L1640 380 L1790 560 L1920 460 V1080Z',fill:'#9DB3C4'},sv);svgEl('path',{d:'M0 1080 V930 C300 900 620 960 900 930 L1130 830 L1300 640 L1390 590 L1500 690 L1640 640 L1920 820 V1080Z',fill:'#7C9A63'},sv);svgEl('path',{d:'M1130 830 L1300 640 L1390 590 L1368 700 L1290 790 L1180 880 L980 1000 L900 930Z',fill:'#B9A36A'},sv);svgEl('path',{d:'M0 1080 V990 C500 960 1100 1010 1920 960 V1080Z',fill:'#5F7F4B'},sv);
+  o.ray=[0,1,2].map(()=>rayMake(sv,K.sn,8));[[1100,790,1130,560],[1200,700,1230,440],[1300,620,1330,330],[1400,580,1420,260]].forEach((p,i)=>o.u.push(flow(sv,[[p[0],p[1]],[p[0]-22,lerp(p[1],p[3],.35)],[p[2]+22,lerp(p[1],p[3],.7)],[p[2],p[3]]],K.lo,15,{edgeo:.5})));o.l=lb(sv,1560,500,'상승 기류',48,KT.lo);o.w=lb(sv,1420,900,'데워진 지표',36,KT.sn);
+  o.b=svgEl('g',{},sv);svgEl('path',{d:'M-9 16 L-20 48 L20 48 L9 16Z',fill:'#26262A'},o.b);o.wg=svgEl('path',{fill:'#26262A'},o.b);svgEl('ellipse',{cy:8,rx:15,ry:24,fill:'#26262A'},o.b);svgEl('ellipse',{cy:-17,rx:10,ry:6,fill:'#fff'},o.b);svgEl('circle',{cy:-26,r:8,fill:'#C98F7A'},o.b);return o;},
+ (o,t,p)=>{const a=p(1);o.ray.forEach((r,i)=>raySet(r,1040+i*34,196+i*4,1120+i*84,690-i*66,30,7,-t*.9));o.u.forEach((f,i)=>f.set(clamp(a*1.5-i*.16,0,1),t,1,90));op(o.l,a);
+  const T=16,u=(t%T)/T,up=u<.72?u/.72:1-(u-.72)/.28,an=u<.72?u/.72*TAU*3:0,x=u<.72?1290+170*Math.cos(an):lerp(1460,1460-0,1)+520*Math.sin(Math.PI*(u-.72)/.28)*-.0+0,X=u<.72?x:1460+260*Math.sin(Math.PI*(u-.72)/.28),y=lerp(640,250,sm(up))+(u<.72?46*Math.sin(an):0),dir=u<.72?-Math.sin(an):(u<.86?1:-1),k=.8+.25*up,bk=u<.72?20*Math.cos(an):0;o.b.setAttribute('transform','translate('+f1(X)+' '+f1(y)+') scale('+f2(k)+') rotate('+f1(bk)+')');const w=5*Math.sin(t*.9),z=v=>f1(v+w);o.wg.setAttribute('d','M0 -8 C-30 -20 -80 '+z(-34)+' -128 '+z(-38)+' L-162 '+z(-60)+' L-152 '+z(-42)+' L-172 '+z(-46)+' L-154 '+z(-31)+' L-170 '+z(-28)+' L-140 '+z(-18)+' C-90 '+z(-4)+' -50 14 0 16 C50 14 90 '+z(-4)+' 140 '+z(-18)+' L170 '+z(-28)+' L154 '+z(-31)+' L172 '+z(-46)+' L152 '+z(-42)+' L162 '+z(-60)+' L128 '+z(-38)+' C80 '+z(-34)+' 30 -20 0 -8Z');},{T:9.2});
+
+/* ─── s04 ─── */
+/* 일기도: 교과서 그림 위에 등압선을 덧그림 */
+scn('s04',4,q=>{const s=q('#s04-ov'),o={};clearEl(s);const d=svgEl('defs',{},s),c=svgEl('clipPath',{id:'s04-c'},d);svgEl('rect',{width:1458,height:1192},c);const g=svgEl('g',{'clip-path':'url(#s04-c)'},s);
+  o.L=ISO.i12.map(p=>svgEl('path',{d:p,fill:'none',stroke:'#0B55B8','stroke-width':9,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'1 1'},g));
+  o.H=[[290,295],[1052,500],[78,40]].map(p=>svgEl('circle',{cx:p[0],cy:p[1],r:62,fill:'none',stroke:K.hi,'stroke-width':12},g));o.W=[[700,362],[340,752],[1306,555],[826,40]].map(p=>svgEl('circle',{cx:p[0],cy:p[1],r:62,fill:'none',stroke:K.lo,'stroke-width':12},g));
+  o.n=svgEl('ellipse',{cx:500,cy:300,rx:215,ry:92,transform:'rotate(-66 500 300)',fill:K.wd,'fill-opacity':.18,stroke:K.wd,'stroke-width':10,'stroke-dasharray':'26 18'},g);o.a=arrow(g,400,330,628,404,K.wd,17);o.nl=lb(g,500,660,'간격이 좁은 곳',62,KT.wd);return o;},
+ (o,t,p,k)=>{const a=p(1),b=p(2),c=p(3),f=k>=2?1-.75*b:1;o.L.forEach((l,i)=>{l.setAttribute('stroke-dashoffset',f4(1-clamp(a*1.6-(i%10)*.06,0,1)));op(l,a>.01?f:0);});const r=1+.05*Math.sin(t*3);o.H.concat(o.W).forEach(e=>{op(e,b);e.setAttribute('r',f1(62*r));});op(o.n,c);op(o.a,c);op(o.nl,c);});
+
+/* ─── s05 ─── */
+/* 일기 기호: 한 부분씩 강조 */
+scn('s05',5,q=>{const sv=q('#s05-sv'),o={p:[]};clearEl(sv);const cx=440,cy=420,R=74,add=()=>{const g=svgEl('g',{},sv);o.p.push(g);return g;},T=(g,x,y,s,fs=84)=>txt(g,x,y,s,{'font-size':fs,'font-weight':700,fill:'#1d1d1f','text-anchor':'middle'});
+  const g1=add();T(g1,236,330,'20');const g2=add();T(g2,680,432,'285');
+  const g3=add();svgEl('circle',{cx,cy,r:R,fill:'#fff',stroke:'#1d1d1f','stroke-width':9},g3);svgEl('path',{d:`M${cx} ${cy-R} A${R} ${R} 0 0 1 ${cx} ${cy+R}Z`,fill:'#1d1d1f'},g3);
+  const a=-45*D2R,ux=Math.cos(a),uy=Math.sin(a),x1=cx+ux*R,y1=cy+uy*R,x2=cx+ux*330,y2=cy+uy*330,nx=-uy,ny=ux;const g4=add();svgEl('line',{x1,y1,x2,y2,stroke:'#1d1d1f','stroke-width':10,'stroke-linecap':'round'},g4);
+  const g5=add();[[0,96],[52,50]].forEach(b=>{const x=x2-ux*b[0],y=y2-uy*b[0];svgEl('line',{x1:x,y1:y,x2:x+nx*b[1]+ux*b[1]*.35,y2:y+ny*b[1]+uy*b[1]*.35,stroke:'#1d1d1f','stroke-width':10,'stroke-linecap':'round'},g5);});
+  svgEl('circle',{cx:236,cy:cy+8,r:17,fill:'#1d1d1f'},sv);txt(sv,236,cy+72,'비',{'font-size':34,'font-weight':700,fill:'#5c5c61','text-anchor':'middle'});
+  o.t=[lb(sv,236,236,'기온',38,KT.wm,{h:'#f5f5f7'}),lb(sv,680,494,'기압',38,KT.hi,{h:'#f5f5f7'}),lb(sv,440,560,'구름의 양',38,'#1d1d1f',{h:'#f5f5f7'}),lb(sv,470,150,'풍향',38,KT.wd,{h:'#f5f5f7'}),lb(sv,806,312,'풍속',38,KT.wd,{h:'#f5f5f7'})];
+  o.w=[0,1,2].map(i=>flow(sv,[[x2+90-i*4+nx*(i-1)*62,y2-60+ny*(i-1)*62],[x2-150+nx*(i-1)*62,y2+180+ny*(i-1)*62]].map(p=>p),K.wd,11,{edgeo:0}));o.w.forEach(f=>sv.insertBefore(f.g,sv.firstChild));
+  const c=svgEl('g',{transform:'translate(700 616)'},sv);[['북',0,-52],['남',0,76],['서',-74,12],['동',74,12]].forEach(v=>txt(c,v[1],v[2],v[0],{'font-size':28,'font-weight':700,fill:'#5c5c61','text-anchor':'middle'}));svgEl('path',{d:'M0 -38 V38 M-46 0 H46',stroke:'#8e8e93','stroke-width':4},c);o.nd=svgEl('path',{d:'M0 0 L30 -30',stroke:K.wd,'stroke-width':8,'stroke-linecap':'round'},c);return o;},
+ (o,t,p,k)=>{const C=['#B24A00','#0B55B8','#1d1d1f','#1E7A34','#1E7A34'];o.p.forEach((g,i)=>{const on=k===i+1;op(g,k===0||on||k>5?1:lerp(1,.28,k>0?1:0));});o.t.forEach((e,i)=>op(e,k>=i+1?(k===i+1?1:.55):0));o.w.forEach(f=>f.set(p(4)*(k===4||k===5?1:0),t,1,90));op(o.nd,p(4));});
+
+/* ─── s06 ─── */
+/* 위성 영상 장의 공통 바탕: 두 구름 위에 영상 칸 */
+function satScene(sv,id,o){const d=svgEl('defs',{},sv);skyBg(sv,d,id+'s',1920,1080,900,{sky:[[0,'#3F86CC'],[.8,'#CFE7F8']]});o.nt=svgEl('rect',{width:1920,height:1080,fill:'#071126'},sv);o.st=svgEl('g',{},sv);stars(o.st,60,9,1080,560);satel(sv,585,300,1);
+  o.im=[230,840].map((x,i)=>{const g=svgEl('g',{},sv);svgEl('rect',{x:x-110,y:400,width:220,height:150,rx:10,fill:'#17181C',stroke:'#fff','stroke-width':5},g);svgEl('path',{d:`M${x-110} 450H${x+110}M${x-110} 500H${x+110}M${x-37} 400V550M${x+37} 400V550`,stroke:'#fff','stroke-opacity':.28,'stroke-width':2},g);const c=svgEl('g',{},g);[[-30,10,46],[20,-6,50],[52,20,30],[-2,28,40]].forEach(q=>svgEl('circle',{cx:x+q[0],cy:472+q[1],r:q[2],fill:'#fff'},c));g.__c=c;return g;});return d;}
+scn('s06',4,q=>{const sv=q('#s06-sv'),o={};clearEl(sv);o.sec=sv.closest('section');satScene(sv,'s06',o);
+  cumu(sv,250,880,250,270,{sd:2});strat(sv,[[690,776],[790,768],[900,778]],34,{o:.75});o.A=[0,1,2].map(()=>rayMake(sv,K.sn,11));o.R=[0,1,2,3].map(()=>rayMake(sv,K.sn,9));o.P=rayMake(sv,K.sn,7);
+  lb(sv,440,800,'두꺼운 구름',34,'#1d1d1f',{a:'start'});lb(sv,800,850,'얇은 구름',34,'#1d1d1f');o.l=lb(sv,600,610,'가시광선',34,KT.sn);o.n=lb(sv,525,680,'햇빛이 없음',44,'#fff',{h:'#071126'});return o;},
+ (o,t,p)=>{const a=p(1),b=p(2),n=p(4),v=1-n;o.sec.classList.toggle('night',n>.5);op(o.nt,n*.82);op(o.st,n);
+  raySet(o.A[0],20,320,134,656,34,9,-t);raySet(o.A[1],1050,320,880,752,34,9,-t);raySet(o.A[2],1050,320,880,752,34,9,-t);op(o.A[0],v);op(o.A[1],v);op(o.A[2],0);
+raySet(o.R[0],300,604,520,350,26,8,-t,0,a);raySet(o.R[1],336,634,548,366,26,8,-t,0,a);raySet(o.R[2],362,668,576,380,26,8,-t,0,a);raySet(o.R[3],770,748,628,374,26,5,-t,0,a);o.R.forEach((r,i)=>op(r,a>.03?v:0));raySet(o.P,830,800,812,890,26,6,-t);op(o.P,v*.0);op(o.l,a*v);
+  o.im.forEach((g,i)=>{op(g,b);op(g.__c,(i?.28:1)*v);});op(o.n,n);});
+
+/* ─── s07 ─── */
+/* 적외 영상: 높은(찬) 구름은 적외선을 적게, 낮은(따뜻한) 구름은 많이 방출 */
+scn('s07',5,q=>{const sv=q('#s07-sv'),o={};clearEl(sv);o.sec=sv.closest('section');satScene(sv,'s07',o);
+  strat(sv,[[130,680],[250,668],[370,680]],56);strat(sv,[[660,864],[800,852],[930,864]],72,{c0:'#9AA8B7'});o.H=[-44,40].map(()=>rayMake(sv,K.ir,8));o.L=[0,1,2,3,4].map(()=>rayMake(sv,K.ir,8));
+  lb(sv,250,744,'높은 구름',34,'#1d1d1f');lb(sv,250,790,'온도가 낮다',32,KT.cd);lb(sv,800,926,'낮은 구름',34,'#1d1d1f');lb(sv,800,972,'온도가 높다',32,KT.wm);o.l=lb(sv,585,640,'적외선',38,KT.ir);return o;},
+ (o,t,p,k)=>{const a=p(1),b=p(2),n=p(5);o.sec.classList.toggle('night',n>.5);op(o.nt,n*.55);op(o.st,n);o.H.forEach((r,i)=>{const x=188+i*84;raySet(r,x,630,x,566,40,8,-t*.8,0,a);op(r,a>.03?1:0);});o.L.forEach((r,i)=>{const x=740+i*50;raySet(r,x,806,x,566,40,10,-t*.8,0,a);op(r,a>.03?1:0);});op(o.l,a);o.im.forEach((g,i)=>{op(g,b);op(g.__c,i?.26:1);});});
+
+/* ─── s08 ─── */
+/* 직접 해 보기: 구름의 두께·높이 → 두 영상의 밝기(모식 계산) */
+function s08build(q){const sv=q('#s08-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv);skyBg(sv,d,'s08-s',900,600,540,{sky:[[0,'#4E93D4'],[1,'#D6EAF8']]});o.nt=svgEl('rect',{width:900,height:600,fill:'#071126'},sv);
+  [2,4,6,8,10,12].forEach(z=>{svgEl('line',{x1:92,x2:880,y1:540-z*40,y2:540-z*40,stroke:'#fff','stroke-opacity':.4,'stroke-width':2},sv);lb(sv,82,550-z*40,String(z),26,'#1d1d1f',{a:'end',hw:7});});lb(sv,24,38,'높이(km)',28,'#1d1d1f',{a:'start',hw:7});
+  o.c=svgEl('g',{},sv);cumu(o.c,0,0,400,400,{sd:5,n:60});o.s=[0,1,2].map(()=>rayMake(sv,K.sn,9));o.r=[0,1,2].map(()=>rayMake(sv,K.ir,7));o.tl=lb(sv,850,0,'',30,'#1d1d1f',{a:'end'});
+  svgEl('rect',{x:900,width:780,height:600,fill:'#fff'},sv);o.v=['가시 영상','적외 영상'].map((n,i)=>{const x=950+i*360;txt(sv,x+160,64,n,{'font-size':38,'font-weight':800,fill:i?KT.ir:KT.sn,'text-anchor':'middle'});svgEl('rect',{x,y:88,width:320,height:260,rx:14,fill:'#121317'},sv);const g=svgEl('g',{},sv);[[-60,10,70],[20,-20,80],[80,24,52],[0,40,66]].forEach(c=>svgEl('circle',{cx:x+160+c[0],cy:216+c[1],r:c[2],fill:'#fff'},g));const e=txt(sv,x+160,404,'',{'font-size':32,'font-weight':700,fill:'#1d1d1f','text-anchor':'middle'});return {g,e};});
+  svgEl('rect',{x:950,y:436,width:680,height:136,rx:18,fill:'#f5f5f7'},sv);o.m=[txt(sv,1290,492,'',{'font-size':34,'font-weight':800,fill:'#1d1d1f','text-anchor':'middle'}),txt(sv,1290,542,'',{'font-size':32,'font-weight':600,fill:'#3a3a3c','text-anchor':'middle'})];return o;}
+function s08draw(o,D,Hh,n,t){const h=Hh*.1,d=Math.min(D*.1,12-h),top=h+d,T=15-6.5*top,al=n>.5?0:clamp(1-Math.exp(-d/2.2),0,1)*.92+.05*(1-n),br=clamp((15-T)/72,0,1);
+  op(o.nt,n*.8);o.c.setAttribute('transform','translate(470 '+f1(540-h*40)+') scale(1.02 '+f2(Math.max(.05,d*40/380))+')');const y=540-top*40;
+  o.s.forEach((r,i)=>{const x=390+i*80;raySet(r,x+110,Math.max(-20,y-190),x+20,y+4,30,8,-t);op(r,1-n);});o.r.forEach((r,i)=>{const x=330+i*60;const f=Math.pow((T+273)/288,4);raySet(r,x,y+4,x,Math.max(2,y-150*f),36,8*f,-t*.8);r.__p.setAttribute('stroke-width',f1(10*f));});
+  o.tl.textContent='구름 꼭대기 '+T.toFixed(0).replace('-','−')+' ℃';o.tl.setAttribute('y',f1(clamp(y+12,70,520)));op(o.v[0].g,al);op(o.v[1].g,.08+.9*br);
+  const w=(v)=>v>.7?'매우 밝음':v>.45?'밝음':v>.22?'어두움':'매우 어두움';o.v[0].e.textContent=n>.5?'관측할 수 없음':w(al);o.v[1].e.textContent=w(.08+.9*br);
+  const tk=d>4,hi=top>7;o.m[0].textContent=(tk?'두껍고 ':'얇고 ')+(h>5||hi?(tk?'높이 솟은 구름':'높은 구름'):'낮은 구름');o.m[1].textContent=n>.5?'밤에는 적외 영상으로만 구름을 볼 수 있다':tk&&hi?'두 영상에서 모두 밝다 → 소나기가 내릴 수 있다':hi?'가시 영상은 어둡고 적외 영상은 밝다':tk?'가시 영상이 더 밝다':'두 영상에서 모두 어둡다';}
+s08draw(s08build(s=>document.querySelector(s)),80,10,0,1);
+Deck.scene('s08',{enter(c){iaIsolate(c);const o=s08build(s=>c.$(s)),a=c.$('#s08-d'),b=c.$('#s08-h'),n=c.$('#s08-n');let nt=false,D=+a.value,H=+b.value,N=0;const rd=()=>{c.$('#s08-dv').textContent=(Math.min(+a.value*.1,12-b.value*.1)).toFixed(1)+' km';c.$('#s08-hv').textContent=(+b.value*.1).toFixed(1)+' km';};a.addEventListener('input',rd);b.addEventListener('input',rd);n.addEventListener('click',()=>{nt=!nt;n.textContent=nt?'낮으로':'밤으로';n.classList.toggle('on',nt);});rd();s08draw(o,D,H,0,1);if(!STILL())c.loop(t=>{D+=(+a.value-D)*.15;H+=(+b.value-H)*.15;N+=((nt?1:0)-N)*.12;s08draw(o,D,H,N,t);});}});
+
+/* ─── s09 ─── */
+/* 레이더: 전파 펄스가 나갔다가 강수 입자에 부딪혀 되돌아온다 */
+scn('s09',3,q=>{const sv=q('#s09-sv'),o={d:[]};clearEl(sv);const d=svgEl('defs',{},sv);skyBg(sv,d,'s09-s',880,440,372);o.g=svgEl('g',{},sv);cumu(o.g,630,226,360,170,{sd:7,n:54});for(let i=0;i<34;i++)o.d.push(svgEl('circle',{r:6,fill:K.fw,stroke:'#fff','stroke-width':2},o.g));radarSt(sv,130,384,1);
+  o.a=[0,1].map(()=>rayMake(sv,K.rd,9));o.b=[0,1].map(()=>rayMake(sv,'#0A6A5B',7));o.l=[lb(sv,330,120,'발사한 전파',32,KT.rd),lb(sv,430,332,'반사파',32,KT.rd),lb(sv,640,280,'강수 입자',32,KT.fw)];o.m=lb(sv,650,350,'이동 방향',32,KT.ink);o.ar=arrow(sv,560,366,760,366,'#1d1d1f',8);return o;},
+ (o,t,p,k)=>{const a=p(1),b=p(2),c=p(3),sh=c*(k===3?26*Math.sin(Math.min(t%6,6)/6*Math.PI-Math.PI/2)+26:0);o.g.setAttribute('transform','translate('+f1(sh)+' 0)');o.d.forEach((e,i)=>{const x=480+rnd(i*3)*300,y=92+((rnd(i*7)*150+t*16)%150);e.setAttribute('cx',f1(x));e.setAttribute('cy',f1(y));});
+  const pu=(r,x1,y1,x2,y2,ph)=>{const u=(t*.45+ph)%1.3;raySet(r,x1,y1,x2,y2,26,9,-t*2,clamp(u-.3,0,1),clamp(u,0,1));};
+  o.a.forEach((r,i)=>{pu(r,176,200,500,146,i*.65);op(r,a);});o.b.forEach((r,i)=>{pu(r,500,186,182,240,i*.65+.5);op(r,b);});op(o.l[0],a);op(o.l[2],a);op(o.l[1],b);op(o.m,c);op(o.ar,c);});
+
+/* ─── s11 ─── */
+/* 고기압과 저기압(북반구, 위에서 내려다본 모습): 기압장에서 바람을 계산 */
+const S11C=[{x:420,y:210,p:22,a:190,b:120},{x:1260,y:210,p:-22,a:190,b:120}];
+scn('s11',5,q=>{const sv=q('#s11-sv'),o={};clearEl(sv);const f=PF(S11C);svgEl('rect',{width:1680,height:420,fill:'#EAF4E4'},sv);svgEl('ellipse',{cx:420,cy:210,rx:330,ry:200,fill:K.hi,'fill-opacity':.12},sv);svgEl('ellipse',{cx:1260,cy:210,rx:330,ry:200,fill:K.lo,'fill-opacity':.12},sv);
+  svgEl('path',{d:iso(f,[0,0,1680,420],84,[994,998,1002,1006,1010,1014,1018,1022,1026,1030]).join(''),fill:'none',stroke:'#3B6EA8','stroke-width':3},sv);
+  [[1016,268,1],[1020,310,1],[1024,346,1],[1008,1412,0],[1004,1374,0],[1000,1334,0]].forEach(()=>{});
+  const mk=(cx,out)=>{const L=[];for(let i=0;i<9;i++){const a=i/9*TAU+.2,r=out?.52:1.55;const x=cx+190*r*Math.cos(a),y=210+120*r*Math.sin(a);L.push(stream(f,x,y,out?26:26,8));}return L;};
+  o.h=winds(sv,mk(420,1),K.wd,6);o.l=winds(sv,mk(1260,0),K.wd,6);hl(sv,420,206,'고',80,{h:'#EAF4E4'});hl(sv,1260,206,'저',80,{h:'#EAF4E4'});
+  o.r=[svgEl('path',{d:'M330 40 A200 130 0 0 1 520 44',fill:'none',stroke:KT.wd,'stroke-width':0},sv)];return o;},
+ (o,t,p)=>{o.h.set(p(2),t);o.l.set(p(4),t);},{T:2.2});
+
+/* ─── s12 ─── */
+/* 기압과 날씨: 단면(왼쪽 고기압, 오른쪽 저기압) */
+scn('s12',6,q=>{const sv=q('#s12-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv);skyBg(sv,d,'s12-s',1920,1080,600,{sky:[[0,'#4C96DA'],[.55,'#BFDFF6'],[1,'#E5F3FC']]});o.sun=sunAt(sv,250,270,44);svgEl('rect',{x:960,y:0,width:960,height:600,fill:'#5E6F82','fill-opacity':.0},sv);o.dk=sv.lastChild;
+  o.fc=[0,1,2].map(i=>{const g=svgEl('g',{},sv);cloud(g,390+i*140,360+((i*37)%50),.8,{fill:'#fff'});return g;});
+  o.cb=cumu(sv,1390,500,420,300,{sd:3,n:64,anvil:1});o.ra=rain(sv,46,{w:5,len:30});
+  o.dn=[430,530,630].map(x=>flow(sv,[[x,250],[x,380],[x,500]],K.hi,24,{edgeo:.4}));o.up=[1310,1390,1470].map(x=>flow(sv,[[x,496],[x,400],[x,300]],K.lo,24,{edgeo:.4}));
+  o.w=[flow(sv,[[480,560],[330,572],[200,566]],K.wd,12),flow(sv,[[600,560],[840,574],[1120,566]],K.wd,12),flow(sv,[[1760,566],[1660,572],[1560,566]],K.wd,12)];
+  hl(sv,530,548,'고',56);hl(sv,1390,548,'저',56);o.a=lb(sv,740,360,'하강 기류',44,KT.hi);o.b=lb(sv,1650,420,'상승 기류',44,KT.lo);o.c=lb(sv,790,420,'압축 → 기온 상승',32,KT.ink);o.e=lb(sv,1040,480,'팽창 → 기온 하강',32,KT.ink);return o;},
+ (o,t,p)=>{const a=p(1),b=p(2),c=p(3),u=p(4),w=p(5),r=p(6);o.dn.forEach((f,i)=>f.set(clamp(a*1.3-i*.1,0,1),t,1,90));o.up.forEach((f,i)=>f.set(clamp(u*1.3-i*.1,0,1),t,1,110));op(o.a,a);op(o.b,u);op(o.c,b);op(o.e,w);o.fc.forEach(g=>op(g,.95*(1-b)));op(o.sun,.25+.75*c);op(o.cb,.12+.88*w*1);op(o.cb,w>.01?.15+.85*w:(u>.01?.15*u:0));o.w[0].set(a,t,1,70);o.w[1].set(Math.max(0,u),t,1,70);o.w[2].set(u,t,1,70);o.ra.set(t,i=>[1250+i*6.4,500,596],r);});
+
+/* ─── s13 ─── */
+/* 네 기단 */
+scn('s13',6,q=>{const sv=q('#s13-sv'),o={};clearEl(sv);const m=asia(sv,{w:820,h:740,vb:[60,20,1330,1200]});
+  o.a=[[340,240,270,170,K.cd,'시베리아 기단',KT.cd,'겨울',[[560,370],[660,450],[735,540]]],[1130,190,222,150,K.cd,'오호츠크해 기단',KT.cd,'초여름 · 가을',[[1040,320],[950,430],[860,540]]],[330,800,240,150,K.wm,'양쯔강 기단',KT.wm,'봄 · 가을',[[540,760],[640,710],[715,655]]],[1080,1000,270,160,K.wm,'북태평양 기단',KT.wm,'여름',[[990,850],[910,770],[845,690]]]].map((a,i)=>{const g=svgEl('g',{},m);const e=svgEl('ellipse',{cx:a[0],cy:a[1],rx:a[2],ry:a[3],fill:a[4],'fill-opacity':i===1||i===3?.42:.36,stroke:a[4],'stroke-width':6},g);const f=flow(g,a[8],a[4],24);lb(g,a[0],a[1]-2,a[5],54,a[6]);lb(g,a[0],a[1]+60,a[7],48,KT.ink);return {g,e,f,a};});
+  svgEl('circle',{cx:785,cy:600,r:15,fill:'#1d1d1f',stroke:'#fff','stroke-width':5},m);return o;},
+ (o,t,p,k)=>{o.a.forEach((a,i)=>{const v=p(i+2);op(a.g,k===0&&i<0?1:v);const s=1+.03*Math.sin(t*1.1+i);a.e.setAttribute('rx',f1(a.a[2]*s*(.6+.4*v)));a.e.setAttribute('ry',f1(a.a[3]*s*(.6+.4*v)));a.f.set(seg(v,.35,1),t,1,90);});});
+
+/* ─── s14 ─── */
+/* 정체성 고기압(머무르며 넓어짐)과 이동성 고기압(떨어져 나와 동쪽으로) */
+scn('s14',4,q=>{const o={};[['a',[120,60,1300,586.6]],['b',[120,250,1300,586.6]]].forEach(v=>{const s=q('#s14-'+v[0]);clearEl(s);const m=asia(s,{w:820,h:370,vb:v[1]});o['f'+v[0]]=svgEl('ellipse',{fill:K.hi,'fill-opacity':.2},m);o['g'+v[0]]=svgEl('ellipse',{fill:K.hi,'fill-opacity':.24},m);o['i'+v[0]]=svgEl('path',{fill:'none',stroke:KT.hi,'stroke-width':4},m);o['h'+v[0]]=hl(m,0,0,'고',70);o['k'+v[0]]=hl(m,0,0,'고',56);if(v[0]==='b')o.w=[0,1].map(i=>flow(m,[[640,330+i*440],[880,318+i*440],[1130,335+i*440]],K.wd,20));if(v[0]==='b')o.wl=lb(m,1250,350,'편서풍',52,KT.wd);else{o.ar=[[[420,470],[440,540],[470,600]],[[590,400],[680,450],[750,510]]].map(P=>flow(m,P,K.hi,22));}});return o;},
+ (o,t,p,k)=>{const a=p(1),z=1+.05*Math.sin(t*.9)+.32*a*(.5-.5*Math.cos(t*.8)),X=430,Y=300;o.fa.setAttribute('cx',X);o.fa.setAttribute('cy',Y+20*z);o.fa.setAttribute('rx',f1(230*z));o.fa.setAttribute('ry',f1(170*z));o.ha.setAttribute('x',X);o.ha.setAttribute('y',Y+24);op(o.ka,0);op(o.ga,0);
+  o.ia.setAttribute('d',iso(PF([{x:X,y:Y+20*z,p:34*z,a:175*z,b:130*z}],1004),[60,0,1480,700],54,[1008,1012,1016,1020,1024,1028,1032]).join(''));o.ar.forEach(f=>f.set(a,t,1,80));
+  const b=p(2),T=9,u=k>=2?((t/T)%1):0,m=b*sm(seg(u,.06,.9)),x=lerp(400,1290,m),y=460+90*Math.sin(m*Math.PI)*.6,fd=k>=2?b*(1-seg(u,.9,1)):0;o.fb.setAttribute('cx',330);o.fb.setAttribute('cy',430);o.fb.setAttribute('rx',230);o.fb.setAttribute('ry',165);o.hb.setAttribute('x',310);o.hb.setAttribute('y',440);
+  o.gb.setAttribute('cx',f1(x));o.gb.setAttribute('cy',f1(y));o.gb.setAttribute('rx',f1(120*fd));o.gb.setAttribute('ry',f1(95*fd));op(o.gb,fd);o.kb.setAttribute('x',f1(x));o.kb.setAttribute('y',f1(y+20));op(o.kb,fd*seg(m,.08,.2));
+  o.ib.setAttribute('d',iso(PF([{x:320,y:430,p:30,a:180,b:130},{x,y,p:15*fd,a:85,b:70}],1004),[60,200,1480,880],54,[1008,1012,1016,1020,1024,1028]).join(''));o.w.forEach(f=>f.set(p(4),t,1,110));op(o.wl,p(4));},{T:4.4});
+
+/* ─── s15 ─── */
+/* 시베리아 고기압: 교과서 일기도 위 덧그림 */
+scn('s15',5,q=>{const s=q('#s15-ov'),o={};clearEl(s);const d=svgEl('defs',{},s),c=svgEl('clipPath',{id:'s15-c'},d);svgEl('rect',{width:1536,height:1240},c);const g=svgEl('g',{'clip-path':'url(#s15-c)'},s);
+  o.b=svgEl('ellipse',{cx:290,cy:170,rx:240,ry:180,fill:K.hi,'fill-opacity':.24},g);o.r=svgEl('circle',{cx:292,cy:168,r:78,fill:'none',stroke:K.hi,'stroke-width':14},g);o.f=[[[330,300],[400,470],[470,640]],[[440,250],[580,380],[690,500]],[[240,330],[260,520],[300,700]]].map(P=>flow(g,P,K.hi,26));
+  o.w=[[[690,400],[765,520],[830,680]],[[800,360],[880,480],[950,630]],[[590,560],[660,680],[730,820]]].map(P=>flow(g,P,K.wd,24));o.t=lb(g,1000,560,'북풍 계열',66,KT.wd,{a:'start',cls:'ansg'});o.s=[];for(let i=0;i<26;i++)o.s.push(svgEl('circle',{r:9,fill:'#fff',stroke:'#5C86AD','stroke-width':3.5},g));o.q=lb(g,900,800,'폭설',66,KT.fw,{a:'start'});return o;},
+ (o,t,p)=>{const a=p(1),w=p(3),s=p(4),z=1+.03*Math.sin(t*1.4);op(o.r,.35+.65*a);o.b.setAttribute('rx',f1(lerp(180,330,a)*z));o.b.setAttribute('ry',f1(lerp(140,330,a)*z));o.b.setAttribute('cy',f1(lerp(170,290,a)));o.f.forEach(f=>f.set(a,t,1,90));o.w.forEach((f,i)=>f.set(clamp(w*1.3-i*.12,0,1),t,1,130));op(o.t,w);op(o.q,s);
+  o.s.forEach((e,i)=>{const u=(rnd(i*3)+t*.22)%1,x=690+rnd(i*7)*110+u*46,y=560+u*180;e.setAttribute('cx',f1(x));e.setAttribute('cy',f1(y));op(e,s*Math.min(1,u*5,(1-u)*5));});});
+
+/* ─── s16 ─── */
+/* 북태평양 고기압 */
+scn('s16',6,q=>{const s=q('#s16-ov'),o={};clearEl(s);const d=svgEl('defs',{},s),c=svgEl('clipPath',{id:'s16-c'},d);svgEl('rect',{width:1536,height:1240},c);const g=svgEl('g',{'clip-path':'url(#s16-c)'},s);
+  o.b=svgEl('ellipse',{fill:K.hi,'fill-opacity':.24},g);o.r=svgEl('circle',{cx:1140,cy:792,r:78,fill:'none',stroke:K.hi,'stroke-width':14},g);o.f=[[[1060,700],[960,620],[880,560]],[[1180,680],[1160,580],[1120,480]]].map(P=>flow(g,P,K.hi,26));
+  o.w=[[[720,1010],[690,860],[720,700]],[[840,980],[800,840],[815,690]],[[600,980],[580,840],[620,700]]].map(P=>flow(g,P,K.wd,24));o.t=lb(g,560,1080,'남풍 계열',66,KT.wd,{cls:'ansg'});
+  o.o=svgEl('ellipse',{cx:1090,cy:160,rx:268,ry:138,fill:'#DDE2FB','fill-opacity':.96,stroke:K.cd,'stroke-width':9,'stroke-dasharray':'26 16'},g);o.ol=lb(g,1090,150,'오호츠크해 고기압',58,KT.cd);o.o2=lb(g,1090,224,'초여름 · 가을',54,KT.ink);return o;},
+ (o,t,p)=>{const a=p(1),w=p(3),e=p(6),z=1+.03*Math.sin(t*1.4);op(o.r,.35+.65*a);o.b.setAttribute('cx',f1(lerp(1140,1080,a)));o.b.setAttribute('cy',f1(lerp(800,740,a)));o.b.setAttribute('rx',f1(lerp(220,420,a)*z));o.b.setAttribute('ry',f1(lerp(150,270,a)*z));o.f.forEach(f=>f.set(a,t,1,90));o.w.forEach((f,i)=>f.set(clamp(w*1.3-i*.12,0,1),t,1,110));op(o.t,w);op(o.o,e);op(o.ol,e);op(o.o2,e);});
+
+/* ─── s17 ─── */
+/* 이동성 고기압: 날마다 고기압(파랑)과 저기압(빨강)의 자리 */
+scn('s17',5,q=>{const s=q('#s17-ov'),o={};clearEl(s);const R=(x,y,rx,ry,c)=>svgEl('ellipse',{cx:x,cy:y,rx,ry,fill:c,'fill-opacity':.2,stroke:c,'stroke-width':6},s);o.a=R(214,248,62,54,K.hi);o.b=svgEl('g',{},s);svgEl('ellipse',{cx:573+214,cy:248,rx:60,ry:52,fill:'none',stroke:K.hi,'stroke-width':6,'stroke-dasharray':'14 10'},o.b);o.bf=flow(o.b,[[573+286,250],[573+350,252],[573+420,262]],K.hi,16);o.c=R(1146+224,268,64,48,K.lo);
+  o.i=[[0,'sun'],[573,'part'],[1146,'rain']].map(v=>{const g=svgEl('g',{},s);svgEl('rect',{x:v[0]+388,y:18,width:128,height:112,rx:18,fill:'#fff','fill-opacity':.95},g);wxIcon(g,v[0]+452,v[1]==='rain'?62:74,.95,v[1]);return g;});return o;},
+ (o,t,p)=>{const z=1+.04*Math.sin(t*2);o.a.setAttribute('rx',f1(62*z));o.bf.set(p(1),t,1,80);o.c.setAttribute('rx',f1(64*z));op(o.b,p(1));op(o.i[1],p(1));op(o.c,p(2));op(o.i[2],p(2));});
+
+/* ─── s18 ─── */
+/* 전선면과 전선: 비스듬히 본 땅덩이 위의 두 공기 */
+scn('s18',4,q=>{const sv=q('#s18-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv);skyBg(sv,d,'s18-s',1920,1080,1080,{sky:[[0,'#6FAFE4'],[1,'#EEF7FD']]});
+  const I=o.I=(x,e,z)=>[110+x+e*.5,880-z-e*.34];o.P=(L)=>'M'+L.map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'Z';svgEl('path',{d:o.P([I(0,0,-46),I(740,0,-46),I(740,0,0),I(0,0,0)]),fill:'#8A6A45'},sv);svgEl('path',{d:o.P([I(740,0,-46),I(740,440,-46),I(740,440,0),I(740,0,0)]),fill:'#6F5436'},sv);svgEl('path',{d:o.P([I(0,0,0),I(740,0,0),I(740,440,0),I(0,440,0)]),fill:'#8DB56B'},sv);
+  o.bw=svgEl('path',{fill:K.wm,'fill-opacity':.2},sv);o.cb=svgEl('g',{},sv);o.cl=cumu(o.cb,520,520,300,190,{sd:6,n:44});o.sf=svgEl('path',{fill:K.cd,'fill-opacity':.42},sv);o.ff=svgEl('path',{fill:K.cd,'fill-opacity':.42},sv);o.fw=svgEl('path',{fill:K.wm,'fill-opacity':.22},sv);o.ed=svgEl('path',{fill:'none',stroke:'#fff','stroke-width':5,'stroke-opacity':.9},sv);o.hs=svgEl('path',{fill:'#fff','fill-opacity':.45},sv);o.ln=svgEl('path',{fill:'none',stroke:'#1d1d1f','stroke-width':13,'stroke-linecap':'round'},sv);
+  o.ra=rain(sv,26,{w:5,len:26});o.up=[0,1].map(i=>flow(sv,[[640+i*70,850-i*50],[540+i*70,760-i*60],[470+i*80,610-i*50]],K.wm,16));
+  o.t=[lb(sv,220,830,'찬 공기',42,KT.cd),lb(sv,760,830,'따뜻한 공기',42,KT.wm),lb(sv,240,556,'전선면',50,KT.cd,{cls:''}),lb(sv,930,660,'전선',50,KT.ink)];o.pt=svgEl('path',{d:'M880 664 L806 700',stroke:'#1d1d1f','stroke-width':5},sv);return o;},
+ (o,t,p)=>{const I=o.I,P=o.P,a=p(1),b=p(2),c=p(4),fx=lerp(250,470,a),g=lerp(150,0,a),z=x=>300*Math.pow(clamp((fx-x)/430,0,1),lerp(.18,.55,a)),L0=[],L1=[];for(let i=0;i<=30;i++){const x=fx*(1-i/30);L0.push(I(x,0,z(x)));L1.push(I(x,440,z(x)));}
+  o.ff.setAttribute('d',P(L0.concat([I(0,0,0)])));o.sf.setAttribute('d',P(L0.concat(L1.slice().reverse())));o.hs.setAttribute('d',P(L0.concat(L1.slice().reverse())));op(o.hs,a*(1-b)*(.45+.35*Math.sin(t*3)));o.ed.setAttribute('d',lineD(L0)+lineD(L1));
+  const zz=300,xw=fx+g,F=[];if(a<.98){F.push(I(xw,0,0),I(740,0,0),I(740,0,zz),I(xw,0,zz));}else{L0.forEach(q=>F.push(q));F.push(I(0,0,zz+30),I(740,0,zz+30),I(740,0,0));}o.fw.setAttribute('d',P(F));o.bw.setAttribute('d',P([I(740,0,0),I(740,440,0),I(740,440,a<.98?zz:zz+30),I(740,0,a<.98?zz:zz+30)]));
+  const A=I(fx,0,0),B=I(fx,440,0);o.ln.setAttribute('d',lineD([A,[lerp(A[0],B[0],b),lerp(A[1],B[1],b)]]));op(o.ln,b>.01?1:0);op(o.t[2],a);op(o.t[3],b);op(o.pt,b);op(o.cb,c);o.up.forEach(f=>f.set(c,t,1,90));o.ra.set(t,i=>{const x=300+rnd(i)*170,e=rnd(i*5)*300+60,q=I(x,e,0);return [q[0],520,q[1]];},c);});
+
+/* ─── s19 ─── */
+/* 두 전선의 단면(나아가는 모습) */
+scn('s19',4,q=>{const o={};['a','b'].forEach((n,i)=>{const s=q('#s19-'+n);clearEl(s);const d=svgEl('defs',{},s);skyBg(s,d,'s19-s'+n,820,440,380,{sky:[[0,i?'#A9CDEB':'#8FBFE8'],[1,'#F3F8FC']]});const g=o[n]=svgEl('g',{},s);
+    o['s'+n]=sect(g,i?{gy:380,H:290,fc:null,fw:260,x0:-300,x1:1300,sw:.32}:{gy:380,H:290,fc:480,fw:null,x0:-500,x1:1300});
+    if(i){lb(g,150,236,'따뜻한 공기',34,KT.wm);lb(g,690,352,'찬 공기',34,KT.cd);}else{lb(g,130,300,'찬 공기',34,KT.cd);lb(g,690,300,'따뜻한 공기',34,KT.wm);}
+    const f=o['f'+n]=svgEl('g',{},g);const x=i?260:480;svgEl('line',{x1:x-60,x2:x+60,y1:392,y2:392,stroke:i?K.wm:K.cd,'stroke-width':8},f);if(i)[-34,34].forEach(v=>svgEl('path',{d:`M${x+v-22} 392A22 22 0 0 1 ${x+v+22} 392Z`,fill:K.wm},f));else [-34,34].forEach(v=>svgEl('path',{d:`M${x+v-22} 392L${x+v} 362L${x+v+22} 392Z`,fill:K.cd},f));f.setAttribute('transform','translate(0 26)');op(f,0);
+    o['m'+n]=flow(g,[[x+70,420],[x+130,420],[x+190,420]],'#1d1d1f',8,{edgeo:.4});});return o;},
+ (o,t,p,k)=>{const D=(on)=>on?70*(.5-.5*Math.cos(Math.min(t%9,9)/9*TAU)):0;[['a',1,2],['b',3,4]].forEach(v=>{const a=p(v[1]),b=p(v[2]);o[v[0]].setAttribute('transform','translate('+f1(-30+(k>=v[1]?((t*14)%110)*0+D(1):0))+' 0)');o['s'+v[0]].set(t,1,.35+.65*b);o['s'+v[0]].F.forEach((f,i)=>{const warm=v[0]==='b'||i===1;f.set(warm?(v[0]==='b'?a:b):a,t,1,90);});op(o['f'+v[0]],0);o['m'+v[0]].set(a,t,1,60);});});
+
+/* ─── s20 ─── */
+/* 표 머리의 작은 단면 */
+scn('s20',7,q=>{const o={};['a','b'].forEach((n,i)=>{const s=q('#s20-'+n);clearEl(s);const d=svgEl('defs',{},s);skyBg(s,d,'s20-s'+n,560,190,166,{sky:[[0,'#A9CDEB'],[1,'#F3F8FC']]});o[n]=sect(s,i?{gy:166,H:140,fc:null,fw:170,x0:-100,x1:700,sw:.32,lw:4,nr:18}:{gy:166,H:140,fc:330,fw:null,x0:-300,x1:700,lw:4,nc:10});});return o;},(o,t)=>{o.a.set(t);o.b.set(t);});
+
+/* ─── s21 ─── */
+/* 폐색 전선(한랭 전선이 온난 전선을 따라잡음)과 정체 전선 */
+scn('s21',4,q=>{const o={};['a','b'].forEach((n,i)=>{const s=q('#s21-'+n);clearEl(s);const d=svgEl('defs',{},s);skyBg(s,d,'s21-s'+n,820,440,372,{sky:[[0,'#A3C6E4'],[1,'#F1F6FA']]});
+    if(!i){o.w=svgEl('path',{fill:K.wm,'fill-opacity':.32},s);o.c1=svgEl('path',{fill:K.cd,'fill-opacity':.36},s);o.c2=svgEl('path',{fill:K.cd,'fill-opacity':.28},s);o.cl=svgEl('g',{},s);cumu(o.cl,0,0,250,150,{sd:8,n:44});strat(o.cl,[[40,-20],[160,-60],[290,-96]],60);o.e1=svgEl('path',{fill:'none',stroke:KT.cd,'stroke-width':6,'stroke-linecap':'round'},s);o.e2=svgEl('path',{fill:'none',stroke:KT.wm,'stroke-width':6,'stroke-linecap':'round'},s);o.oc=svgEl('path',{fill:'none',stroke:KT.oc,'stroke-width':10,'stroke-linecap':'round'},s);o.ra=rain(s,30,{w:4,len:20});
+      o.f=flow(s,[[40,330],[120,330],[200,330]],K.cd,14);o.t=[lb(s,110,290,'찬 공기',32,KT.cd),lb(s,700,340,'찬 공기',32,KT.cd),lb(s,430,200,'따뜻한 공기',32,KT.wm)];o.s=front(s,'occ',{s:14,w:7,gap:44});}
+    else{const zz=x=>Math.max(0,(410-x))*.5;const P=[];for(let x=410;x>=-10;x-=10)P.push([x,372-Math.min(250,zz(x)*1.1)]);svgEl('path',{d:lineD(P)+' L-10 372Z',fill:K.cd,'fill-opacity':.34},s);svgEl('path',{d:lineD(P)+' L-10 0 L820 0 L820 372Z',fill:K.wm,'fill-opacity':.14},s);svgEl('path',{d:lineD(P),fill:'none',stroke:'#5c5c61','stroke-width':6},s);strat(s,[[380,344],[280,290],[170,232],[60,176]],84);strat(s,[[400,330],[300,270],[200,216]],70);o.rb=rain(s,34,{w:4,len:22});o.g=[flow(s,[[60,340],[150,340],[250,340]],K.cd,16),flow(s,[[760,330],[660,330],[560,330]],K.wm,16)];lb(s,110,300,'찬 공기',32,KT.cd);lb(s,670,286,'따뜻한 공기',32,KT.wm);o.sb=front(s,'stat',{s:14,w:7,gap:44});}});return o;},
+ (o,t,p,k)=>{const a=p(1),b=p(2),fw=470,fc=lerp(270,fw,b)+(k<2?8*Math.sin(t*.8):0),h=110*b,mk=(x)=>h+230*Math.pow(clamp((fc-x)/330,0,1),.6),mw=x=>h+Math.min(230,(x-fw)*.36),A=[],B=[];for(let x=fc;x>=-10;x-=10)A.push([x,372-mk(x)]);for(let x=fw;x<=830;x+=10)B.push([x,372-mw(x)]);
+  o.c1.setAttribute('d','M'+f1(fc)+' 372 L'+lineD(A).slice(1)+' L-10 372Z');o.c2.setAttribute('d','M'+fw+' 372 L'+lineD(B).slice(1)+' L830 372Z');o.e1.setAttribute('d',lineD(A));o.e2.setAttribute('d',lineD(B));o.w.setAttribute('d',lineD(A.slice().reverse())+' L'+f1(fc)+' 372 L'+fw+' 372 L'+lineD(B).slice(1)+' L830 0 L-10 0Z');o.oc.setAttribute('d','M'+fw+' 372 V'+f1(372-h));op(o.oc,b);
+  o.cl.setAttribute('transform','translate('+f1(lerp(fc-80,fw-90,b))+' '+f1(lerp(240,200,b))+')');o.ra.set(t,i=>i<14?[fc-150+i*9,lerp(250,230,b),370]:[fw+20+(i-14)*15,372-mw(fw+20+(i-14)*15)+4,370],1);o.f.set(Math.max(.99*a,k>=1?a:0),t,1,90);o.t[2].setAttribute('x',f1(lerp(380,470,b)));o.t[2].setAttribute('y',f1(lerp(354,150,b)));op(o.t[2],1);
+  o.s.set([[330,412],[430,412],[610,412]],b);o.rb.set(t,i=>{const x=60+i*9;return [x,372-Math.min(250,(410-x)*.55)+10,370];},.4+.6*p(4));o.g.forEach(f=>f.set(p(3),t,1,60+0));o.sb.set([[280,412],[400,412],[560,412]],p(3));});
+
+/* ─── s22 ─── */
+/* 중위도 저기압(지도 위) */
+scn('s22',5,q=>{const sv=q('#s22-sv'),o={};clearEl(sv);const m=asia(sv,{w:1920,h:1080,vb:[250,230,1240,697.5]});o.m=m;const f=PF([{x:0,y:0,p:-26,a:190,b:150}]);
+  o.g=svgEl('g',{},m);svgEl('circle',{cx:0,cy:0,r:10,fill:'none'},o.g);const cl=svgEl('g',{opacity:.9},o.g);strat(cl,[[-20,-6],[70,-40],[160,-26],[250,36],[310,110]],70,{o:.62});strat(cl,[[-14,16],[-34,72],[-78,146],[-150,214],[-236,262]],36,{o:.85});o.cl=cl;
+  svgEl('path',{d:iso(f,[-420,-330,460,420],60,[988,992,996,1000]).join(''),fill:'none',stroke:'#2F66A6','stroke-width':3},o.g);
+  o.c=[[[-215,-116],[-205,-10],[-150,86]],[[-320,-90],[-312,40],[-256,150]]].map(P=>flow(o.g,P,K.cd,17));o.w=[[[-30,290],[30,210],[70,110]],[[110,300],[165,220],[190,130]]].map(P=>flow(o.g,P,K.wm,17));o.lc=lb(o.g,-250,-136,'찬 공기',36,KT.cd,{cls:'ansg'});o.lw=lb(o.g,60,340,'따뜻한 공기',36,KT.wm,{cls:'ansg'});
+  o.f1=front(o.g,'cold',{s:13,w:6});o.f2=front(o.g,'warm',{s:13,w:6});o.l1=lb(o.g,-262,238,'한랭 전선',34,KT.cd);o.l2=lb(o.g,268,236,'온난 전선',34,KT.wm);hl(o.g,-20,-18,'저',58);o.a=flow(m,[[610,322],[760,318],[912,322]],K.wd,18);o.al=lb(m,760,372,'이동 방향',34,KT.wd);return o;},
+ (o,t,p,k)=>{const e=p(5),x=590+e*(40*(.5-.5*Math.cos(t*.5))),y=548;o.g.setAttribute('transform','translate('+f1(x)+' '+y+') scale(.92)');o.c.forEach(f=>f.set(p(1),t,1,100));o.w.forEach(f=>f.set(p(2),t,1,100));op(o.lc,p(1));op(o.lw,p(2));o.f1.set(COLD,p(3));o.f2.set(WARM,p(4));op(o.l1,p(3));op(o.l2,p(4));op(o.cl,.9*Math.max(p(3),p(4)));o.a.set(e,t,1,110);op(o.al,e);});
+
+/* ─── s23 ─── */
+/* 위에서 본 모습(위)과 가-나를 따라 자른 단면(아래): 전선의 가로 위치를 맞춤 */
+scn('s23',6,q=>{const sv=q('#s23-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv),W=1020,cy=222,FC=330,FW=600;
+  svgEl('rect',{width:W,height:380,fill:'#DCE9D2'},sv);svgEl('path',{d:`M0 0H${W}V380 L720 380 C700 320 660 262 ${FW} 222 C560 150 510 96 450 74 C446 130 410 180 ${FC} 222 C260 270 170 310 60 330 L0 340Z`,fill:K.cd,'fill-opacity':.2},sv);svgEl('path',{d:`M450 74 C510 96 560 150 ${FW} 222 C660 262 700 320 720 380 H0 V340 L60 330 C170 310 260 270 ${FC} 222 C410 180 446 130 450 74Z`,fill:K.wm,'fill-opacity':.2},sv);
+  const C=[[450,74],[436,128],[396,180],[330,222],[210,284],[60,330]],Wm=[[450,74],[520,104],[566,160],[600,222],[668,284],[716,372]];
+  strat(sv,[[470,64],[560,84],[640,150],[700,214],[780,300]],92,{o:.72});strat(sv,[[430,90],[410,140],[366,180],[290,222],[180,272]],40,{o:.9});
+  o.rg=[svgEl('path',{d:'M470 60 C600 60 700 150 760 230 C800 290 820 340 826 380 H728 C700 310 660 262 600 222 C566 160 530 104 470 80Z',fill:K.fw,'fill-opacity':.4},sv),svgEl('path',{d:'M450 100 C500 130 540 170 584 226 C640 280 680 320 700 380 H60 V350 C200 320 330 250 400 200 C436 160 446 130 450 100Z',fill:K.wm,'fill-opacity':.32},sv),svgEl('path',{d:'M430 70 C420 120 380 160 316 200 C240 240 150 280 50 310 L40 262 C140 240 220 200 290 160 C340 130 390 100 410 64Z',fill:K.fw,'fill-opacity':.5},sv)];
+  svgEl('line',{x1:20,x2:1000,y1:cy,y2:cy,stroke:'#1d1d1f','stroke-width':4,'stroke-dasharray':'14 10'},sv);o.f1=front(sv,'cold',{s:14,w:7});o.f2=front(sv,'warm',{s:14,w:7});hl(sv,440,42,'저',50);lb(sv,34,cy-14,'가',32,KT.ink);lb(sv,986,cy-14,'나',32,KT.ink);
+  o.w=[flow(sv,[[904,356],[872,306],[828,262]],K.wd,14),flow(sv,[[390,350],[440,310],[500,270]],K.wd,14),flow(sv,[[50,78],[108,126],[166,174]],K.wd,14)];o.wl=[lb(sv,954,332,'남동풍',32,KT.wd),lb(sv,560,340,'남서풍',32,KT.wd),lb(sv,210,110,'북서풍',32,KT.wd,{cls:'ansg'})];
+  const s=svgEl('svg',{x:0,y:400,width:W,height:350,viewBox:'0 0 1020 350'},sv),ds=svgEl('defs',{},s);skyBg(s,ds,'s23-k',W,350,296,{sky:[[0,'#8FBFE8'],[1,'#F3F8FC']]});o.s=sect(s,{gy:296,H:236,fc:FC,fw:FW,x0:-10,x1:1030,sw:.42,nr:24});lb(s,74,228,'찬 공기',32,KT.cd);lb(s,960,276,'찬 공기',32,KT.cd);lb(s,474,206,'따뜻한 공기',32,KT.wm);lb(s,34,338,'서',30,'#fff',{h:'#4B6A33'});lb(s,986,338,'동',30,'#fff',{h:'#4B6A33'});
+  [FC,FW].forEach(x=>svgEl('line',{x1:x,x2:x,y1:cy,y2:696,stroke:'#1d1d1f','stroke-width':3,'stroke-dasharray':'8 9'},sv));o.n=[[770,'㉠'],[466,'㉡'],[200,'㉢']].map(a=>{const g=svgEl('g',{},sv);svgEl('circle',{cx:a[0],cy:cy,r:27,fill:'#1d1d1f',stroke:'#fff','stroke-width':4},g);txt(g,a[0],cy+13,a[1][0]==='㉠'?'ㄱ':a[1][0]==='㉡'?'ㄴ':'ㄷ',{'font-size':34,'font-weight':800,fill:'#fff','text-anchor':'middle'});return g;});
+  o.f1.set(C);o.f2.set(Wm);return o;},
+ (o,t,p,k)=>{o.s.set(t);const c=k?Math.ceil(k/2):0;o.rg.forEach((e,i)=>op(e,c===i+1?.75+.25*Math.sin(t*3):0));o.w.forEach((f,i)=>f.set(i===2?p(5):p(i*2+1),t,1,90));o.wl.forEach((e,i)=>op(e,i===2?p(5):p(i*2+1)));o.n.forEach((g,i)=>op(g,c===0||c===i+1?1:.55));},{});
+
+/* ─── s24 ─── */
+/* 관측 지점 위로 저기압이 지나감 + 기온·기압 그래프(교과서 48쪽 4번의 모양) */
+const S24T=[[0,.13],[.26,.13],[.35,.2],[.4,.42],[.5,.58],[.62,.62],[.69,.6],[.735,.36],[.79,.31],[.9,.29],[1,.1]],S24P=[[0,.88],[.16,.8],[.28,.68],[.36,.5],[.42,.52],[.56,.57],[.66,.55],[.7,.42],[.725,.62],[.76,.7],[.84,.66],[.92,.76],[1,.84]];
+scn('s24',4,q=>{const sv=q('#s24-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv);skyBg(sv,d,'s24-k',1680,330,276,{sky:[[0,'#8FBFE8'],[1,'#F3F8FC']]});o.m=svgEl('g',{},sv);o.s=sect(o.m,{gy:276,H:232,fc:0,fw:600,x0:-1500,x1:2400,sw:.3,nr:34});o.lb=[[-430,230,'찬 공기',KT.cd,60],[480,170,'따뜻한 공기',KT.wm,95],[1100,252,'찬 공기',KT.cd,60],[-20,314,'한랭 전선',KT.cd,72],[600,314,'온난 전선',KT.wm,72]].map(a=>[lb(o.m,a[0],a[1],a[2],32,a[3]),a[0],a[4]]);
+  house(sv,840,276,.95);o.pp=svgEl('g',{transform:'translate(-146 0)'},sv);svgEl('path',{d:'M936 130 L976 206 L908 166Z',fill:'#fff'},o.pp);svgEl('rect',{x:742,y:18,width:196,height:150,rx:18,fill:'#fff'},o.pp);o.ic=['rain','sun','shower'].map(k=>wxIcon(o.pp,790,k==='sun'?76:62,.85,k));o.wg=svgEl('g',{},o.pp);arrow(o.wg,-34,0,34,0,K.wd,11);o.wt=txt(o.pp,840,152,'',{'font-size':30,'font-weight':800,fill:KT.wd,'text-anchor':'middle'});lb(sv,34,44,'서',32,KT.ink);lb(sv,1646,44,'동',32,KT.ink);
+  const g=q('#s24-g');clearEl(g);const X=o.X=u=>90+u*820,Y=o.Y=v=>330-v*270;svgEl('path',{d:'M90 40 V330 H930',fill:'none',stroke:'#1d1d1f','stroke-width':4},g);txt(g,920,376,'시간 →',{'font-size':30,'font-weight':700,fill:'#3a3a3c','text-anchor':'end'});[[.38,'온난 전선 통과',K.wm,KT.wm],[.705,'한랭 전선 통과',K.cd,KT.cd]].forEach(a=>{svgEl('line',{x1:X(a[0]),x2:X(a[0]),y1:44,y2:330,stroke:a[2],'stroke-width':4,'stroke-dasharray':'10 8'},g);txt(g,X(a[0]),374,a[1],{'font-size':30,'font-weight':800,fill:a[3],'text-anchor':'middle'});});
+  const mk=(P,c)=>svgEl('path',{d:smoothD(P.map(p=>[X(p[0]),Y(p[1])])),fill:'none',stroke:c,'stroke-width':9,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'1 1'},g);o.p=mk(S24P,'#48484a');o.t=mk(S24T,'#E0457B');o.p.setAttribute('stroke','#48484a');lb(g,150,72,'기압',34,'#3a3a3c',{h:'#f5f5f7'});lb(g,150,272,'기온',34,'#B81458',{h:'#f5f5f7'});o.cu=svgEl('line',{y1:44,y2:330,stroke:'#1d1d1f','stroke-width':4},g);return o;},
+ (o,t,p,k)=>{const e1=p(1),e2=p(2),xo=e2>0?lerp(300,-95,e2):lerp(900,300,e1),u=xo>600?lerp(.38,.1,(xo-600)/300):xo>0?lerp(.705,.38,xo/600):lerp(.705,1,Math.min(1,-xo/95));o.m.setAttribute('transform','translate('+f1(840-xo)+' 0)');o.s.set(t);o.lb.forEach(a=>{const x=a[1]+840-xo;a[0].setAttribute('display',x>a[2]&&x<1680-a[2]?'':'none');});
+  o.p.setAttribute('stroke-dashoffset',f4(1-u));o.t.setAttribute('stroke-dashoffset',f4(1-u));o.cu.setAttribute('x1',f1(o.X(u)));o.cu.setAttribute('x2',f1(o.X(u)));const s=xo>600?0:xo>0?1:2;o.ic.forEach((g,i)=>g.setAttribute('opacity',i===s?1:0));o.wg.setAttribute('transform','translate(890 72) rotate('+[-135,-45,45][s]+')');o.wt.textContent=['남동풍','남서풍','북서풍'][s];},{ms:{1:3600,2:4200}});
+
+/* ─── s25 ─── */
+/* 직접 해 보기: 저기압의 위치 → 지점의 날씨(모식 계산) */
+const S25ST={A:[800,665],B:[800,450]};
+function s25build(q){const sv=q('#s25-sv'),o={};clearEl(sv);const m=asia(sv,{w:1040,h:600,vb:[230,250,1200,692.3]});o.i=svgEl('path',{fill:'none',stroke:'#2F66A6','stroke-width':3.4},m);o.cl=svgEl('g',{},m);strat(o.cl,[[-20,-6],[70,-40],[160,-26],[250,36],[310,110]],70,{o:.62});strat(o.cl,[[-14,16],[-34,72],[-78,146],[-150,214],[-236,262]],36,{o:.85});o.f=[front(m,'cold',{s:13,w:7}),front(m,'warm',{s:13,w:7})];o.lo=hl(m,0,0,'저',58);
+  o.st={};for(const k in S25ST){const g=o.st[k]=svgEl('g',{},m);svgEl('circle',{cx:S25ST[k][0],cy:S25ST[k][1],r:19,stroke:'#fff','stroke-width':5},g);txt(g,S25ST[k][0]+1,S25ST[k][1]+11,k,{'font-size':32,'font-weight':800,fill:'#fff','text-anchor':'middle'});}
+  o.w=svgEl('g',{},m);arrow(o.w,-70,0,-26,0,K.wd,11);o.h=txt(sv,1080,56,'',{'font-size':38,'font-weight':800,fill:'#1d1d1f'});o.ic={};['sun','part','cloud','rain','shower'].forEach(k=>o.ic[k]=wxIcon(sv,1150,150,1.35,k));o.wx=txt(sv,1260,150,'',{'font-size':38,'font-weight':800,fill:'#1d1d1f'});o.w2=txt(sv,1260,198,'',{'font-size':32,'font-weight':600,fill:'#3a3a3c'});
+  o.b=[['기온','#E0559A','#B81458'],['기압','#6e6e73','#3a3a3c']].map((a,i)=>{const y=270+i*110;txt(sv,1080,y+34,a[0],{'font-size':36,'font-weight':800,fill:a[2]});const v=txt(sv,1640,y+34,'',{'font-size':36,'font-weight':700,fill:'#1d1d1f','text-anchor':'end'});svgEl('rect',{x:1080,y:y+50,width:560,height:28,rx:10,fill:'#e8e8ed'},sv);return {v,r:svgEl('rect',{x:1080,y:y+50,height:28,rx:10,fill:a[1]},sv)};});
+  txt(sv,1080,534,'풍향',{'font-size':36,'font-weight':800,fill:KT.wd});o.wd=txt(sv,1640,534,'',{'font-size':36,'font-weight':700,fill:'#1d1d1f','text-anchor':'end'});o.cp=svgEl('g',{},sv);arrow(o.cp,-46,0,46,0,K.wd,12);return o;}
+const atY=(P,y)=>{for(let i=1;i<P.length;i++)if(y<=P[i][1])return lerp(P[i-1][0],P[i][0],(y-P[i-1][1])/((P[i][1]-P[i-1][1])||1));return P[P.length-1][0];};
+function s25draw(o,u,k,t){const x=lerp(330,1330,u),y=520,S=S25ST[k],dx=S[0]-x,dy=S[1]-y,f=PF([{x,y,p:-24,a:190,b:150}]);o.i.setAttribute('d',iso(f,[200,230,1460,950],56,[988,992,996,1000,1004,1008]).join(''));o.cl.setAttribute('transform','translate('+f1(x)+' '+y+')');o.f[0].set(mv(COLD,x,y));o.f[1].set(mv(WARM,x,y));o.lo.setAttribute('x',f1(x-18));o.lo.setAttribute('y',y-6);
+  for(const q in S25ST)o.st[q].firstChild.setAttribute('fill',q===k?'#0066cc':'#8e8e93');const w=windAt(f,S[0],S[1]),gg=v=>1/(1+Math.exp(-v/16)),ca=dx-atY(COLD,Math.max(1,dy)),wa=dx-atY(WARM,Math.max(1,dy)),a=Math.atan2(w[1],w[0])+(dy>0?(-32*gg(wa)+35*(1-gg(ca))*Math.exp(Math.min(0,ca)/300))*D2R:0);o.w.setAttribute('transform','translate('+S[0]+' '+S[1]+') rotate('+f1(a/D2R)+')');o.cp.setAttribute('transform','translate(1330 522) rotate('+f1(a/D2R)+')');
+  const from=((a/D2R+180+90)%360+360)%360,N=['북풍','북동풍','동풍','남동풍','남풍','남서풍','서풍','북서풍'];let s,T;const g=v=>1/(1+Math.exp(-v/16));
+  if(dy>0){const a1=dx-atY(COLD,dy),b1=dx-atY(WARM,dy);T=11+13*g(a1)*(1-g(b1))+3*g(b1);s=b1>330?'cloud':b1>=0?'rain':a1>=0?'sun':a1>-110?'shower':a1>-230?'part':'sun';}else{const r=Math.hypot(dx,dy);T=12-1.5*Math.exp(-r*r/40000);s=r<230?'rain':r<340?'cloud':'part';}
+  const M={sun:['맑음',''],part:['구름이 조금 있음',''],cloud:['흐림',''],rain:['약한 비','층운형 구름'],shower:['소나기','적운형 구름']}[s];for(const q in o.ic)o.ic[q].setAttribute('opacity',q===s?1:0);o.wx.textContent=M[0];o.w2.textContent=M[1];o.wx.setAttribute('y',M[1]?150:172);const P=f(S[0],S[1]);o.b[0].v.textContent=T.toFixed(0)+' ℃';o.b[0].r.setAttribute('width',f1(560*(T-4)/24));o.b[1].v.textContent=P.toFixed(0)+' hPa';o.b[1].r.setAttribute('width',f1(560*clamp((P-980)/36,.03,1)));o.wd.textContent=N[Math.round(from/45)%8];
+  o.h.textContent='지점 '+k+'의 날씨';}
+s25draw(s25build(s=>document.querySelector(s)),.42,'A',1);
+Deck.scene('s25',{enter(c){iaIsolate(c);const o=s25build(s=>c.$(s)),r=c.$('#s25-x'),b=c.$('#s25-p'),A=c.$('#s25-a'),B=c.$('#s25-b');let k='A',play=false,u=+r.value/100,last=0;const lab=()=>{const v=+r.value;c.$('#s25-xv').textContent=v<34?'서쪽':v<62?'우리나라':'동쪽';},pick=n=>{k=n;A.classList.toggle('on',n==='A');B.classList.toggle('on',n==='B');};
+  r.addEventListener('input',lab);b.addEventListener('click',()=>{play=!play;if(play&&+r.value>=99)r.value=0;b.textContent=play?'멈추기':'움직이기';});A.addEventListener('click',()=>pick('A'));B.addEventListener('click',()=>pick('B'));pick('A');lab();s25draw(o,u,k,0);if(!STILL())c.loop(t=>{const dt=Math.min(.05,t-last);last=t;if(play){r.value=Math.min(100,+r.value+dt*7);r.__a=(r.__a||0)+dt*7;if(r.__a>=.5){r.value=Math.min(100,u*100+.0+r.__a);r.__a=0;}lab();if(+r.value>=100){play=false;b.textContent='움직이기';}}u+=(+r.value/100-u)*.18;s25draw(o,u,k,t);});}});
+
+/* ─── s26 ─── */
+/* 중위도 저기압의 일생: 전선 모양의 여섯 고비를 이어 붙임 */
+const S26=[{L:[450,400],O:[[450,400],[450,400],[450,400],[450,400]],C:[[450,400],[340,400],[230,400],[110,400],[-20,400]],W:[[450,400],[560,400],[670,400],[790,400],[920,400]]},
+ {L:[450,345],O:[[450,345],[450,345],[450,345],[450,345]],C:[[450,345],[392,388],[300,414],[170,415],[-20,404]],W:[[450,345],[540,362],[640,392],[770,402],[920,400]]},
+ {L:[450,280],O:[[450,280],[450,280],[450,280],[450,280]],C:[[450,280],[434,372],[372,462],[250,530],[90,562]],W:[[450,280],[550,292],[660,338],[770,412],[860,500]]},
+ {L:[430,262],O:[[430,262],[472,270],[506,298],[526,344]],C:[[526,344],[512,430],[446,522],[326,590],[150,620]],W:[[526,344],[612,360],[700,404],[790,474],[862,560]]},
+ {L:[400,250],O:[[400,250],[492,236],[584,286],[624,392]],C:[[624,392],[618,482],[552,576],[432,642],[270,672]],W:[[624,392],[694,416],[764,466],[822,534],[866,610]]},
+ {L:[400,300],O:[[400,300],[492,290],[584,336],[624,440]],C:[[624,440],[618,530],[552,620],[432,690],[270,720]],W:[[624,440],[694,460],[764,510],[822,580],[866,660]]}];
+scn('s26',6,q=>{const sv=q('#s26-sv'),o={c:[]};clearEl(sv);svgEl('rect',{width:900,height:750,fill:'#F6E3C9'},sv);o.n=svgEl('path',{fill:'#C3CDF0'},sv);o.r=svgEl('g',{},sv);o.top=svgEl('ellipse',{cx:440,cy:380,rx:250,ry:150,fill:'#F3B473','fill-opacity':.75,stroke:K.wm,'stroke-width':6,'stroke-dasharray':'16 12'},sv);for(let i=0;i<64;i++)o.c.push(svgEl('ellipse',{fill:i%3?'#F7FAFD':'#D5DDE6'},sv));
+  o.st=front(sv,'stat',{s:16,w:8,gap:62});o.fo=front(sv,'occ',{s:15,w:8,gap:46});o.fc=front(sv,'cold',{s:16,w:8});o.fw=front(sv,'warm',{s:16,w:8});
+  o.a=[flow(sv,[[640,270],[540,262],[430,266]],K.cd,18),flow(sv,[[250,530],[350,538],[460,534]],K.wm,18)];o.b=[flow(sv,[[120,300],[160,390],[220,470]],K.cd,18),flow(sv,[[600,640],[640,575],[658,496]],K.wm,18),flow(sv,[[700,200],[560,150],[420,152]],K.cd,18)];o.t=[lb(sv,450,120,'찬 공기',42,KT.cd,{h:'#C3CDF0'}),lb(sv,664,690,'따뜻한 공기',42,KT.wm,{h:'#F6E3C9'})];o.lo=hl(sv,0,0,'저',62);o.u=[lb(sv,440,370,'위: 따뜻한 공기',42,KT.wm,{h:'#F9D9B4'}),lb(sv,440,440,'아래: 찬 공기',42,KT.cd,{h:'#F9D9B4'})];o.dir=[lb(sv,450,44,'북',32,KT.ink,{h:'#C3CDF0'}),lb(sv,450,738,'남',32,KT.ink,{h:'#F6E3C9'})];o.cd=q('#s26-cd');return o;},
+ (o,t,p,k)=>{const i1=Math.max(0,k-1),i0=Math.max(0,i1-1),e=k>=2?sm(p(k)):1,A=S26[i0],B=S26[i1],mx=(P,Q)=>P.map((v,i)=>[lerp(v[0],Q[i][0],e),lerp(v[1],Q[i][1],e)]),O=mx(A.O,B.O),C=mx(A.C,B.C),W=mx(A.W,B.W),L=[lerp(A.L[0],B.L[0],e),lerp(A.L[1],B.L[1],e)],s=k<=1?1:lerp(i0+1,i1+1,e);
+  const cc=curve(C,6),cw=curve(W,6);const end=seg(s,5,6);o.n.setAttribute('d','M-30 -10 H930 V'+f1(lerp(W[4][1],760,end))+' L'+(end>.5?'930 760 L-30 760':lineD(cw.slice().reverse().concat(cc)).slice(1)+' L-30 '+f1(C[4][1]))+'Z');
+  const f=1-end,two=clamp(2.4-s,0,1);o.st.set(C.slice().reverse().concat(W.slice(1)),k>=1&&s<2.05?(k===1?p(1):1):0);op(o.st.g,k>=1?clamp((2.35-s)/.3,0,1):0);const m3=seg(s,2.1,2.5)*f;o.fc.set(C,m3>.01?1:0);op(o.fc.g,m3);o.fw.set(W,m3>.01?1:0);op(o.fw.g,m3);const oc=seg(s,3.1,3.7)*f;o.fo.set(O,oc>.01?1:0);op(o.fo.g,oc);
+  o.lo.setAttribute('x',f1(L[0]-12));o.lo.setAttribute('y',f1(L[1]-20));op(o.lo,seg(s,2.2,2.8)*f);o.a.forEach(g=>g.set(k>=1?clamp(2.6-s,0,1)>.3?1:0:1,t,1,70));o.b.forEach(g=>g.set(s>2.6&&s<5.4?1:0,t,1,100));op(o.top,end);o.u.forEach(g=>op(g,end));o.t.forEach(g=>op(g,1-end));
+  const Q=curve(O,4).concat(cw),R=cc,cv=k===0?0:lerp(.25,1,seg(s,1.6,3))*lerp(1,.0,end);o.c.forEach((g,i)=>{const w=i<40,P=w?Q:R,u=w?i/39:(i-40)/23,z=P[Math.min(P.length-1,Math.floor(u*(P.length-1)))],h=lerp(16,50,seg(s,2,3)),x=z[0]+(w?1:-1)*h*(.2+.9*rnd(i*3)),y=z[1]-h*(.3+1.1*rnd(i*5))*(w?1:.6);g.setAttribute('cx',f1(x));g.setAttribute('cy',f1(y));g.setAttribute('rx',f1((w?38:26)*(.6+.5*rnd(i))));g.setAttribute('ry',f1((w?22:19)*(.6+.5*rnd(i*2))));op(g,cv*.82);});
+  if(o.cd&&o.k!==k){o.k=k;o.cd.querySelectorAll('.ws-row').forEach((r,i)=>r.classList.toggle('cur',i+1===k));}},{ms:{2:1800,3:2000,4:2000,5:2000,6:2000},T:5});
+
+/* ─── s27 ─── */
+/* 중규모 저기압: 비가 내리는 좁은 지역 강조 */
+scn('s27',4,q=>{const s=q('#s27-ov'),o={};clearEl(s);o.r=svgEl('ellipse',{cx:386,cy:213,rx:74,ry:50,fill:'none',stroke:K.lo,'stroke-width':8},s);o.l=lb(s,176,336,'비가 내리는 곳',34,KT.lo);o.a=svgEl('path',{d:'M252 296 L316 252',stroke:KT.lo,'stroke-width':6},s);return o;},(o,t,p)=>{const a=p(1),z=1+.05*Math.sin(t*3);op(o.r,a);op(o.l,a);op(o.a,a);o.r.setAttribute('rx',f1(74*z));o.r.setAttribute('ry',f1(50*z));});
+
+/* ─── s28 ─── */
+/* 탐구: 누를 때마다 시각이 바뀜 */
+scn('s28',2,q=>({g:[0,1,2].map(i=>q('#s28-g'+i)),t:[0,1,2].map(i=>q('#s28-t'+i))}),(o,t,p,k)=>{o.g.forEach((g,i)=>{const v=i===0?1:p(i);g.style.opacity=f2(v);g.style.visibility=v>.01?'visible':'hidden';g.style.position='relative';g.style.zIndex=1+i;});o.t.forEach((e,i)=>e.classList.toggle('on',i===k));},{thumb:0});
+
+/* ─── s29 ─── */
+/* 결과: 세 일기도의 저기압(빨강)과 고기압(파랑) */
+scn('s29',3,q=>{const s=q('#s29-ov'),o={};clearEl(s);const R=(x,y,c)=>svgEl('ellipse',{cx:x,cy:y,rx:26,ry:20,fill:'none',stroke:c,'stroke-width':6},s);o.l=S29L.map((a,i)=>R(a[0],a[1]+250*i,K.lo));o.h=S29H.map(a=>R(a[0],a[1]+500,K.hi));return o;},(o,t,p)=>{o.l.forEach((e,i)=>op(e,clamp(p(1)*2-i*.4,0,1)));o.h.forEach((e,i)=>op(e,clamp(p(3)*2-i*.4,0,1)));});
+
+/* ─── s30b ─── */
+/* 서쪽 하늘의 무지개: 비구름이 편서풍을 따라 다가온다 */
+scn('s30b',1,q=>{const sv=q('#s30b-sv'),o={};clearEl(sv);const d=svgEl('defs',{},sv);skyBg(sv,d,'s30b-s',1680,360,300,{sky:[[0,'#7DB7E8'],[1,'#F2F8FC']]});sunAt(sv,1560,70,38);o.g=svgEl('g',{},sv);const c=svgEl('clipPath',{id:'s30b-c'},d);svgEl('rect',{x:-600,y:0,width:2600,height:300},c);const b=svgEl('g',{'clip-path':'url(#s30b-c)',opacity:.62},o.g);['#E8412F','#FF8A1F','#FFD60A','#2FB457','#2B7DE0','#3D4FD0','#8B59C9'].forEach((k,i)=>svgEl('circle',{cx:560,cy:380,r:290-i*9,fill:'none',stroke:k,'stroke-width':9.5},b));cumu(o.g,220,196,430,170,{sd:5,n:60});o.ra=rain(o.g,44,{w:4,len:24});hl(o.g,220,150,'저',64);
+  svgEl('circle',{cx:1150,cy:226,r:15,fill:'#3a3a3c'},sv);svgEl('path',{d:'M1150 240 V276 M1150 276 L1138 304 M1150 276 L1162 304 M1150 250 L1118 240',stroke:'#3a3a3c','stroke-width':11,'stroke-linecap':'round',fill:'none'},sv);lb(sv,36,344,'서',32,KT.ink);lb(sv,1644,344,'동',32,KT.ink);o.w=[flow(sv,[[900,60],[1080,54],[1270,62]],K.wd,16)];o.l=lb(sv,1085,114,'편서풍',38,KT.wd);return o;},
+ (o,t,p)=>{const a=p(1),x=a*(150+90*Math.sin(Math.min(t%8,8)/8*Math.PI-Math.PI/2)+0);o.g.setAttribute('transform','translate('+f1(a>0?Math.max(0,x):0)+' 0)');o.ra.set(t,i=>[40+i*8.4,196,300],1);o.w[0].set(a,t,1,120);op(o.l,a);},{T:4});
+
+/* ─── s32 ─── */
+/* 일기도의 고기압에 A, B */
+scn('s32',6,q=>{[['a',.255,.185,'A'],['b',.815,.69,'B']].forEach(v=>{const s=q('#s32-'+v[0]);clearEl(s);lb(s,434*v[1],350*v[2],v[3],40,'#1d1d1f');});return {};},()=>{});
+
+Deck.start();
+</script>
+</body>
+</html>
