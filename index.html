@@ -181,6 +181,7 @@ footer a:focus-visible{outline-color:var(--on-scene)}
 .years button[aria-selected="true"]{height:38px;font-size:18px;font-weight:800;color:var(--ink);background:var(--surface)}
 .years button:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
 .yr[hidden]{display:none}
+li.row[hidden],.grp[hidden],section[hidden],.sj[hidden]{display:none!important}   /* 닫은 수업(home/publish.js) */
 .dock button.sj{position:relative;font:700 16px var(--font);letter-spacing:-.01em;color:var(--muted);background:none;border:0;padding:16px 12px 15px;cursor:pointer;white-space:nowrap}
 .dock button.sj:hover{color:var(--ink)}
 .dock button.sj[aria-current="true"]{color:var(--ink)}
@@ -402,6 +403,7 @@ dialog::backdrop{background:rgba(4,12,24,.62)}
   </div>
   <p class="fine">왼쪽: φ는 위도, δ는 해의 적위 · 오른쪽: 지구의 북극 쪽에서 내려다본 모식 그림(크기와 거리는 실제 비율과 다름) · 시각은 계산한 값이라 실제와 1~2분 다를 수 있음</p>
 </dialog>
+<script src="home/publish.js"></script>
 <script>
 /* 수업 자료 목록 — 자료를 추가·삭제할 때는 여기만 고칩니다 */
 const SUBJECTS=[
@@ -507,7 +509,7 @@ YEARS.forEach(y=>{const g=GRP[y]=el('div','yr');g.id='y'+y;g.setAttribute('role'
 SUBJECTS.forEach(s=>{
   const sec=el('section'),h=el('h2',null,s.name);h.appendChild(el('span',null,s.grade));sec.appendChild(h);
   const row=it=>{
-    const li=el('li','row'),sim=it.type==='시뮬레이터',body=el('div'),ico=el('div','ico');
+    const li=it.li=el('li','row'),sim=it.type==='시뮬레이터',body=el('div'),ico=el('div','ico');
     {const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 48 48');sv.setAttribute('aria-hidden','true');const k=Object.keys(ICO).find(k=>it.href.includes(k));(ICO[k]||ICO._)(sv);ico.appendChild(sv);li.appendChild(ico);}
     body.appendChild(el('div','unit'+(sim?' simu':''),it.unit||it.type));
     const tt=el('div','tt'),a=el('a','main',it.title);a.href=encodeURI(it.href);tt.appendChild(a);body.appendChild(tt);
@@ -828,14 +830,14 @@ const searchReady=loadJS('home/search.js').then(()=>{SLIDES=HOME_SEARCH.slides;Q
   /* 연도 탭: 처음에는 2027. 고른 해는 주소(#2026)에 남겨, 수업에 들어갔다가 뒤로 와도 그 해가 보임 */
   const years=dock.querySelector('.years');let year=0;
   const tabs=YEARS.map(y=>{const b=el('button',null,String(y));b.type='button';b.id='t'+y;b.setAttribute('role','tab');b.setAttribute('aria-controls','y'+y);GRP[y].setAttribute('aria-labelledby','t'+y);b.onclick=()=>choose(y,true);years.appendChild(b);return b;});
-  const show=y=>{year=y;YEARS.forEach((v,i)=>{const on=v===y;tabs[i].setAttribute('aria-selected',on);tabs[i].tabIndex=on?0:-1;GRP[v].hidden=!on;});SUBJECTS.forEach(s=>s.btn.hidden=s.year!==y);};
+  const show=y=>{year=y;YEARS.forEach((v,i)=>{const on=v===y;tabs[i].setAttribute('aria-selected',on);tabs[i].tabIndex=on?0:-1;GRP[v].hidden=!on;});SUBJECTS.forEach(s=>s.btn.hidden=s.year!==y||s.sec.hidden);};
   const choose=(y,click)=>{if(y===year)return;show(y);if(click)history.replaceState(history.state,'',location.pathname+location.search+(y===2027?'':'#'+y));
     if(list.getBoundingClientRect().top<0)GRP[y].firstElementChild.scrollIntoView({block:'start'});mark();};   /* 아래쪽을 보던 중이면 그 해의 첫 과목으로 */
   years.addEventListener('keydown',e=>{const i=YEARS.indexOf(year),j={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:YEARS.length-1}[e.key];if(j==null)return;e.preventDefault();const n=(j+YEARS.length)%YEARS.length;choose(YEARS[n],true);tabs[n].focus();});
   const fromHash=()=>YEARS.includes(+location.hash.slice(1))?+location.hash.slice(1):2027;
   addEventListener('hashchange',()=>choose(fromHash()));
   show(fromHash());
-  const mark=()=>{const y=innerHeight*.42;let cur=null;SUBJECTS.forEach(s=>{if(s.year===year&&s.sec.getBoundingClientRect().top<y)cur=s;});if(scrollY<120)cur=null;SUBJECTS.forEach(s=>s.btn.setAttribute('aria-current',s===cur));};
+  const mark=()=>{const y=innerHeight*.42;let cur=null;SUBJECTS.forEach(s=>{if(s.year===year&&!s.sec.hidden&&s.sec.getBoundingClientRect().top<y)cur=s;});if(scrollY<120)cur=null;SUBJECTS.forEach(s=>s.btn.setAttribute('aria-current',s===cur));};
   addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
   const find=dock.querySelector('.find'),inp=find.querySelector('input'),hits=dock.querySelector('.hits');
   const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=s=>[...s].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch;}).join('');
@@ -850,9 +852,9 @@ const searchReady=loadJS('home/search.js').then(()=>{SLIDES=HOME_SEARCH.slides;Q
   const mk=t=>{const n=norm(t);return {t,n,c:cho(n),h:heads(t)};},on=(x,q)=>hit(q.cho?x.c:x.n,x.h,q.all,q.cho,x.end)>=0||(q.w.length>1&&q.w.every(w=>hit(q.cho?x.c:x.n,x.h,w,q.cho)>=0));   // 붙여 쓴 것으로 안 맞으면, 띄어 쓴 낱말이 모두 들어 있는지
   const parts=t=>t.replace(/\([^)]*\)/g,'').split(/\s[–—]\s|\s·\s|\svs\s|,\s/).map(norm);   // '만조 · 간조'처럼 나란히 쓴 이름은 하나하나를 그 낱말의 자리로 봄
   const build=()=>{DATA=[];SUBJECTS.forEach(s=>s.items.forEach(it=>{const u=encodeURI(it.href);
-      DATA.push({unit:1,t:mk(it.title),name:s.name+(it.unit?' · '+it.unit:''),words:it.note?it.note.split(' · ').map(mk):[],href:u});
+      DATA.push({unit:1,raw:it.href,t:mk(it.title),name:s.name+(it.unit?' · '+it.unit:''),words:it.note?it.note.split(' · ').map(mk):[],href:u});
       (SLIDES[it.href]||[]).forEach(([id,t,lead,L,big],i)=>{if(i<2||t==='맺음')return;   // 1·2쪽은 표지와 오늘의 키워드라 뺌
-        DATA.push({t:{...mk(t),end:1},big:big?{...mk(big),end:1}:null,lead,L:(L||[]).map(([w,d,k])=>({...mk(w),d,k})),page:i+1,it,sub:s,href:u+'?k=99#'+id});});}));};   // k=99: 설명이 다 나온 마지막 단계로 엶. 마지막에는 사라지는 설명이면(자료의 k) 그 설명이 보이는 단계로
+        DATA.push({raw:it.href,t:{...mk(t),end:1},big:big?{...mk(big),end:1}:null,lead,L:(L||[]).map(([w,d,k])=>({...mk(w),d,k})),page:i+1,it,sub:s,href:u+'?k=99#'+id});});}));};   // k=99: 설명이 다 나온 마지막 단계로 엶. 마지막에는 사라지는 설명이면(자료의 k) 그 설명이 보이는 단계로
   const hl=(node,text,q,end)=>{   /* 찾은 글자를 진하게(띄어쓰기·가운데점은 건너뛰고 맞춤) */
     const map=[],raw=[...text];let n='';raw.forEach((ch,i)=>{const k=norm(ch);if(k){n+=q.cho?cho(k):k;map.push(i);}});const h=heads(text),R=[];
     [q.all,...q.w].some((w,k)=>{if(k&&q.w.length<2)return true;const p=hit(n,h,w,q.cho,end);if(p>=0)R.push([map[p],map[p+w.length-1]+1]);return !k&&p>=0;});
@@ -862,7 +864,7 @@ const searchReady=loadJS('home/search.js').then(()=>{SLIDES=HOME_SEARCH.slides;Q
   const run=()=>{const w=inp.value.trim().split(/\s+/).map(norm).filter(Boolean),q={w,all:w.join('')};hits.textContent='';sel=-1;q.cho=/^[ㄱ-ㅎ]+$/.test(q.all);
     if(!q.all||(q.cho&&q.all.length<2)){hits.hidden=true;return;}
     const raw=inp.value.trim(),word='‘'+raw+'’',unit=[],def=[],head=[];
-    DATA.forEach(d=>{const t=on(d.t,q);if(d.unit){const k=d.words.find(x=>on(x,q));if(t||k)unit.push([d,t?null:k]);return;}
+    DATA.forEach(d=>{if(!PUB.shows(d.raw))return;const t=on(d.t,q);if(d.unit){const k=d.words.find(x=>on(x,q));if(t||k)unit.push([d,t?null:k]);return;}
       const big=!t&&d.big&&on(d.big,q),L=d.L.filter(x=>on(x,q));if(!t&&!big&&!L.length)return;
       const same=x=>!q.cho&&parts(x.t).includes(q.all),own=L.filter(x=>x.d&&same(x));(own.length||same(d.t)?def:head).push({d,big,L:own.concat(L.filter(x=>!own.includes(x)))});});
     const n=def.length+head.length;
@@ -884,6 +886,7 @@ const searchReady=loadJS('home/search.js').then(()=>{SLIDES=HOME_SEARCH.slides;Q
     /* 결과가 화면 아래로 넘치면 찾기 칸을 화면 맨 위(따라다니는 자리)로 올려 결과가 다 보이게 함 */
     const y=dock.getBoundingClientRect().top-(parseFloat(getComputedStyle(dock).top)||0);if(y>1&&hits.getBoundingClientRect().bottom>innerHeight)scrollBy({top:y,behavior:CALM?'auto':'smooth'});};
   build();searchReady.then(()=>{build();if(inp.value)run();});
+  PUB.onChange(()=>{if(inp.value&&!hits.hidden)run();mark();});
   inp.addEventListener('input',()=>{dock.classList.add('open');run();});
   const open=()=>{dock.classList.add('open');if(inp.value)run();},shut=()=>{hits.hidden=true;if(!inp.value)dock.classList.remove('open');};
   inp.addEventListener('focus',open);
@@ -896,7 +899,7 @@ const searchReady=loadJS('home/search.js').then(()=>{SLIDES=HOME_SEARCH.slides;Q
 /* 책갈피 하나를 이 기기의 저장에서 지움(이름 · 장 · 단계 · 시각이 모두 같은 것) */
 const dropMark=(key,p)=>{try{const m=JSON.parse(localStorage.getItem(key)||'[]'),j=m.findIndex(q=>q&&q.name===p.name&&q.i===p.i&&q.k===p.k&&q.t===p.t);if(j<0)return;m.splice(j,1);m.length?localStorage.setItem(key,JSON.stringify(m)):localStorage.removeItem(key);}catch(e){}};
 const resume=()=>{const box=$id('resume'),A=[],open=box.classList.contains('all');box.textContent='';box.className='resume';
-  SUBJECTS.forEach(s=>s.items.forEach(it=>{const key='deck-marks:'+new URL(encodeURI(it.href),document.baseURI).pathname;let m=[];try{m=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){}const n=(SLIDES[it.href]||[]).length||1e9;if(Array.isArray(m))m.forEach(p=>{if(p&&Number.isInteger(p.i)&&p.i>=0&&p.i<n)A.push({p,it,s,key});});}));
+  SUBJECTS.forEach(s=>s.items.forEach(it=>{if(!PUB.shows(it.href))return;const key='deck-marks:'+new URL(encodeURI(it.href),document.baseURI).pathname;let m=[];try{m=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){}const n=(SLIDES[it.href]||[]).length||1e9;if(Array.isArray(m))m.forEach(p=>{if(p&&Number.isInteger(p.i)&&p.i>=0&&p.i<n)A.push({p,it,s,key});});}));
   document.body.classList.toggle('marks',A.length>0);if(!A.length)return;
   A.sort((x,y)=>(y.p.t||0)-(x.p.t||0));
   const d0=ASTRO.midnight(Date.now()),when=t=>{const q=Math.round((d0-ASTRO.midnight(t))/864e5);return q<=0?'오늘':q===1?'어제':q<7?q+'일 전':new Date(t).getMonth()+1+'월 '+new Date(t).getDate()+'일';};
@@ -910,8 +913,24 @@ const resume=()=>{const box=$id('resume'),A=[],open=box.classList.contains('all'
     li.append(a,x);if(n>3&&!open)li.hidden=true;ul.appendChild(li);});
   if(A.length>3){const all=()=>box.classList.contains('all'),label=()=>all()?'접기':'모두 보기 '+A.length+'개';if(open)box.classList.add('all');const b=el('button',null,label());b.type='button';if(A.length===4)b.className='only4';b.onclick=()=>{const o=box.classList.toggle('all');ul.querySelectorAll('li').forEach((l,i)=>{if(i>3)l.hidden=!o;});b.textContent=label();};t.appendChild(b);}
 };
-resume();searchReady.then(resume);   // 장 제목은 찾기 자료가 온 뒤에 붙음(그때 지금은 없는 장을 가리키는 옛 책갈피도 빠짐). 보여 줄 책갈피가 하나도 없으면 상자를 비워 두고, 빈 상자는 .resume:empty가 통째로 없앰
-addEventListener('pageshow',e=>{if(e.persisted)resume();});addEventListener('storage',e=>{if(!e.key||e.key.startsWith('deck-marks:'))resume();});   // 수업에서 저장하고 뒤로 가기로 돌아오거나, 다른 탭에서 저장했을 때
+/* ── 공개 · 비공개(home/publish.js): 닫은 수업의 줄을 숨기고, 줄이 하나도 없는 묶음 · 과목도 숨김. 교사 화면에서는 모두 보이고 단추가 붙음 ── */
+const pubButton=(label,fn,cls)=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b;};
+const applyPub=()=>{SUBJECTS.forEach(s=>{
+    s.items.forEach(it=>{const open=PUB.isOpen(it.href);it.li.hidden=!PUB.shows(it.href);it.li.classList.toggle('shut',PUB.admin&&!open);
+      it.li.querySelector('.pubb')?.remove();
+      if(PUB.admin){const b=pubButton(open?'공개 중':'비공개',()=>PUB.set([it.href],!PUB.isOpen(it.href)),'pubb'+(open?'':' off'));b.setAttribute('aria-label',it.title+(open?' 비공개로 바꾸기':' 공개하기'));it.li.querySelector('.side').appendChild(b);}});
+    s.sec.querySelectorAll('.grp').forEach(g=>{const n=g.querySelectorAll('li.row:not([hidden])').length;g.hidden=!n;const u=g.querySelector('summary u');if(u)u.textContent=n+(g.classList.contains('simg')?'개':'단원');});
+    s.sec.hidden=!s.items.some(it=>PUB.shows(it.href));
+    const h=s.sec.querySelector('h2');h.querySelector('.puball')?.remove();
+    if(PUB.admin){const w=el('span','puball'),all=s.items.map(it=>it.href);w.append(pubButton('모두 열기',()=>PUB.set(all,true)),pubButton('모두 닫기',()=>PUB.set(all,false)));h.appendChild(w);}
+    if(s.btn)s.btn.hidden=GRP[s.year].hidden||s.sec.hidden;
+  });
+  YEARS.forEach(y=>{const all=SUBJECTS.filter(s=>s.year===y),seen=all.filter(s=>!s.sec.hidden),gap=seen.length<all.length;seen.forEach((s,i)=>s.sec.style.marginLeft=gap?(i%2?'auto':'0'):'');});   // 숨긴 과목이 있으면 좌우 번갈이를 보이는 것끼리 다시 맞춤
+  YEARS.forEach(y=>{let p=GRP[y].querySelector('.nothing');const none=!SUBJECTS.some(s=>s.year===y&&!s.sec.hidden);
+    if(none&&!p){p=el('p','nothing','아직 공개한 수업이 없습니다.');p.style.cssText='text-align:center;padding:40px 16px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)';GRP[y].prepend(p);}else if(!none&&p)p.remove();});};
+PUB.onChange(()=>{applyPub();resume();});
+applyPub();resume();searchReady.then(resume);   // 장 제목은 찾기 자료가 온 뒤에 붙음(그때 지금은 없는 장을 가리키는 옛 책갈피도 빠짐). 보여 줄 책갈피가 하나도 없으면 상자를 비워 두고, 빈 상자는 .resume:empty가 통째로 없앰
+addEventListener('pageshow',e=>{if(e.persisted)resume();});PUB.start();addEventListener('storage',e=>{if(!e.key||e.key.startsWith('deck-marks:'))resume();});   // 수업에서 저장하고 뒤로 가기로 돌아오거나, 다른 탭에서 저장했을 때
 /* ── QR 크게 보기: 수업에 단원 키가 있으면 짧은 주소(qr/index.html), 없으면 그 자료의 주소 그대로 ── */
 let qrLoad=null;
 const openQR=(s,it)=>{const D=$id('qr'),q=D.querySelector('.q'),p=D.querySelector('p');D.querySelector('.u').textContent=s.name+(it.unit?' '+it.unit:'');D.querySelector('h2').textContent=it.title;q.textContent='';p.textContent='earth.esbest.net';D.showModal();
