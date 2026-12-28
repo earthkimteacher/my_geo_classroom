@@ -2946,11 +2946,11 @@ function s28build(R){const q=s=>R.$?R.$(s):R.querySelector(s),sv=q('#s28-sv'),o=
   o.th=thermo(sv,S28.x[0]+w+58,598,236,{w:28,col:K.tp});txt(sv,S28.x[0]+w+58,322,'수온',{'font-size':30,'font-weight':800,'text-anchor':'middle',fill:KT.tp});
   o.n2=svgEl('g',{},sv);txt(o.n2,S28.x[1]+w+24,306,'염류',{'font-size':30,'font-weight':800,fill:KT.sl});o.n3=svgEl('g',{},sv);txt(o.n3,S28.x[2]+w+24,306,'수압',{'font-size':30,'font-weight':800,fill:'#1d1d1f'});
   return o;}
-function s28draw(o,t,p){const {w,b,H,ry,dv}=S28,cold=eIO(seg(p[1],0,1)),pr=eIO(seg(p[3],.12,1));
+function s28draw(o,t,p){const {w,b,H,ry,dv}=S28,cold=eIO(seg(p[1],0,1)),pr=eIO(seg(p[3],.12,1)),sp=lerp(3.4,1.5,cold);o.ph=o.t0==null?t*sp:o.ph+Math.max(0,t-o.t0)*sp;o.t0=t;   /* 빠르기가 바뀌므로 매 순간의 움직임을 더함 */
   o.C.forEach((c,i)=>{const sh=i===0?cold:i===2?pr:0,h=H*(1-dv*sh),y=b-h,m=c.x+w/2,col=mixHex(seaCol(i===0?lerp(24,3,cold):13),'#ffffff',i===0?lerp(.3,.42,cold):.3),am=i===0?lerp(6.5,2.6,cold):4.2;
     c.wt.setAttribute('d',`M${c.x} ${f1(y)} V${b-2} A${w/2} ${ry} 0 0 0 ${c.x+w} ${b-2} V${f1(y)}Z`);c.wt.setAttribute('fill',col);c.sf.setAttribute('cy',f1(y));c.sf.setAttribute('fill',mixHex(col,'#ffffff',.42));
     const X=u=>c.x+16+(w-32)*u,Y=v=>y+ry+4+(h-ry-2)*v;
-    c.p.forEach(e=>{const s=t*(i===0?lerp(3.4,1.5,cold):2.4)*e.f;e.e.setAttribute('cx',f1(X(e.u)+am*Math.sin(s+e.a)));e.e.setAttribute('cy',f1(Y(e.v)+am*.8*Math.cos(s*.87+e.a*2)));});
+    c.p.forEach(e=>{const s=(i===0?o.ph:t*2.4)*e.f;e.e.setAttribute('cx',f1(X(e.u)+am*Math.sin(s+e.a)));e.e.setAttribute('cy',f1(Y(e.v)+am*.8*Math.cos(s*.87+e.a*2)));});
     if(c.s)c.s.forEach(e=>{const u=seg(p[2],e.t,e.t+.42),fx=X(e.u),fy=Y(e.v),y0=236,v=u<.45?lerp(y0,y+10,Math.pow(u/.45,2)):lerp(y+10,fy,eOut((u-.45)/.55)),z=u>=1?1:0;e.e.setAttribute('cx',f1(fx+z*3*Math.sin(t*1.9+e.a)));e.e.setAttribute('cy',f1(v+z*3*Math.cos(t*1.6+e.a)));e.e.setAttribute('opacity',u<=0?0:f2(seg(u,0,.08)));});
     if(c.pl){const a=seg(p[3],0,.14);c.pl.setAttribute('opacity',f2(a));c.pl.setAttribute('transform',`translate(0 ${f1(y-(1-a)*40)})`);}});
   o.th.set(lerp(.82,.2,cold));o.th.color(mixHex('#FF8A1F','#123C7C',cold));
