@@ -46,6 +46,34 @@ if(Q.get('ans')==='0')rootEl.classList.add('noans');
 if(Q.get('print')==='1')rootEl.classList.add('print');
 const ROLE=Q.get('screen')==='1'?'screen':(Q.get('thumb')==='1'?'thumb':'main'),THUMB=ROLE==='thumb';   // screen = 프로젝터 창, thumb = 발표자 보기의 미리보기
 if(ROLE!=='main')rootEl.classList.add(ROLE);
+/* 그림 나눠 받기(2026-12-28 교사 요청 '첫 로딩이 느리다'): 브라우저는 수업 파일을 읽는 동안 모든 장의 그림을 한꺼번에 받기 시작한다.
+   엔진이 읽히자마자 장 속 그림의 주소를 data-pk-… 칸으로 옮겨 받기를 멈추고(pkHold), 지금 장의 그림부터 받은 뒤 다음 장, 그다음 장… 순서로
+   한 번에 PK_MAX개씩 끝까지 미리 받는다(pkRun). 다 받은 그림은 제자리로 돌려놓으므로(pkBack) 결국 예전과 같은 상태가 된다.
+   장 원본(__pristine)에는 늘 원래 주소가 들어 있어 뒤로 가기·&k= 이동·장면 코드는 그대로. 목차를 열면 남은 그림을 모두 돌려놓는다.
+   정지 화면·인쇄(?still=1·?print=1)는 그림이 빠지면 안 되므로 예전처럼 한꺼번에 받는다. 파일 안에 든 그림(data:)과 loading="lazy"는 건드리지 않음 */
+const PK_ON=THUMB||!(STILL||rootEl.classList.contains('print')),PK_MAX=4,PK={run:new Map(),done:new Set()};   // run: 받는 중(주소 → Image) · done: 받은(또는 실패한) 주소
+function pkHold(){
+  if(!PK_ON)return;
+  document.querySelectorAll('#stage>.slide img[src]:not([loading="lazy"]),#stage>.slide image[href]').forEach(e=>{
+    const a=e.localName==='img'?'src':'href',v=e.getAttribute(a);
+    if(!v||/^(data|blob):|^#/.test(v)||(a==='src'&&e.complete&&e.naturalWidth))return;
+    e.setAttribute('data-pk-'+a,v);e.removeAttribute(a);
+  });
+}
+const pkUrl=e=>e.getAttribute('data-pk-src')||e.getAttribute('data-pk-href');
+const pkHeld=el=>Array.from(el.querySelectorAll('[data-pk-src],[data-pk-href]'));
+function pkBack(e){['src','href'].forEach(a=>{const v=e.getAttribute('data-pk-'+a);if(v!=null){e.removeAttribute('data-pk-'+a);e.setAttribute(a,v);}});}
+function pkRun(){   // 지금 장 → 뒤 장들 → 앞 장들(가까운 것부터)
+  if(!PK_ON||Deck.i<0)return;
+  const n=Deck.list.length,i=Deck.i,go=u=>{
+    const im=new Image(),end=()=>{PK.run.delete(u);PK.done.add(u);pkHeld(stage).forEach(e=>{if(pkUrl(e)===u)pkBack(e);});pkRun();};
+    PK.run.set(u,im);im.onload=im.onerror=end;im.src=u;
+  };
+  const cur=Deck.list[i].__pics;cur.forEach(u=>{if(!PK.done.has(u)&&!PK.run.has(u))go(u);});
+  if(cur.some(u=>PK.run.has(u)))return;   // 지금 장의 그림을 다 받기 전에는 다른 장의 것을 새로 받지 않음
+  for(let d=1;d<n;d++)for(const u of Deck.list[d<n-i?i+d:n-1-d].__pics){if(PK.run.size>=PK_MAX)return;if(!PK.done.has(u)&&!PK.run.has(u))go(u);}
+}
+pkHold();
 let REMOTE=false,QUIET=0,PV=false;   // REMOTE: 다른 창의 명령을 따라 하는 중(다시 보내지 않음) · QUIET: 보내지 않는 내부 동작 · PV: 발표자 보기
 const LINK={on:false,id:Math.random().toString(36).slice(2,10),n:0,last:{},peers:{},ch:null,ls:true,at:0,was:false,key:'deck-link:'+location.pathname};
 
@@ -231,6 +259,7 @@ async function show(i,k=0,o={}){
   const c=new Ctx(to);Deck.ctx=c;Deck.i=i;Deck.k=k;
   document.body.classList.toggle('on-light',/light|parchment/.test(to.dataset.tile));
   updateChrome();
+  pkRun();
   const def=scenes[to.id]||{};
   c.instant=instant||k>0;
   await safe(async()=>{runDecl(c,0);if(def.enter)await def.enter(c);},c);
@@ -422,6 +451,7 @@ function ovLayout(n){
 function ovMark(i){ovSel=i;Deck.list.forEach((s,j)=>s.classList.toggle('sel',j===i));}
 function openToc(){
   if(OV)return;
+  pkHeld(stage).forEach(pkBack);
   zvReset(false);OV=1;closeOverlays();if(LZ.on)lzSet(false);if(LS.on)lsSet(false);
   const L=ovLayout(Deck.list.length),K=window.KW;
   stage.style.setProperty('--ovw',(3/L.s).toFixed(1)+'px');
@@ -1233,11 +1263,13 @@ Deck.start=function(){
   // ?print=1 학생용 인쇄: data-qr 가 있는 장에 '이 장(또는 data-qr 가 가리키는 장)을 휴대폰으로 열어 보는' QR 상자를 넣는다(2026-12-13 교사 요청 — 직접 해 보기·움직이는 장).
   // QR 주소 = https://earth.esbest.net/qr/#단원키.장id → qr/index.html 이 그 수업의 그 장(?s=1 학생 모드)으로 보냄. 단원키는 <meta name="qr-unit" content="c">.
   if(rootEl.classList.contains('print'))qrMount();
+  pkHold();   // 수업 코드가 미리 그려 둔 그림까지
   Deck.list.forEach(sec=>{
+    sec.__pics=[...new Set(pkHeld(sec).map(pkUrl))];
     sec.querySelectorAll('[data-fx="draw"]').forEach(el=>{
       (el.matches(GEOM)?[el]:Array.from(el.querySelectorAll(GEOM))).forEach(g=>g.setAttribute('pathLength','1'));
     });
-    sec.__pristine=sec.innerHTML;
+    sec.__pristine=sec.innerHTML.replace(/ data-pk-(src|href)="/g,' $1="');
   });
   buildKw();
   ovl=document.createElement('div');ovl.id='ovl';stage.appendChild(ovl);
