@@ -25,6 +25,7 @@
   earth.esbest.net 첫 화면(수업 자료 목록).
   자료를 추가할 때는 아래 <script>의 SUBJECTS만 고칩니다. 바로가기 · 찾기 · 이어서 수업 · QR은 이 목록에서 저절로 만들어집니다.
   - 과목 순서: 통합과학1 → 통합과학2 → 과학탐구실험2 → 지구과학 → 지구시스템과학(교사 결정. 새 과목이 생기면 교사가 자리를 정함)
+  - 연도 탭: 과목에 year를 적지 않으면 2027, year:2026이면 2026 탭에 나옵니다. 처음 열면 2027(주소 끝에 #2026을 붙이면 2026).
   - 과목마다: name(과목 이름) · short(휴대폰 바로가기에 쓰는 짧은 이름) · grade · parts(대단원 번호와 이름) · items(자료) · links(바깥 자료실)
   - parts: 단원 번호의 맨 앞 로마 숫자가 열쇠입니다. 자료가 5개 이상인 과목에 대단원 소제목이 붙고, 8개를 넘으면 상자가 넓어지며 대단원별 세 칸이 됩니다(휴대폰은 접었다 폄).
   - 과목 안 items: 단원 번호 순(I.01 → I.06 → II.01 …). 단원 번호가 없는 시뮬레이터는 unit을 비웁니다.
@@ -149,7 +150,10 @@ footer a:focus-visible{outline-color:var(--on-scene)}
 .vbar[aria-pressed="true"] .vlab{color:var(--ink);font-weight:700}
 @media (max-width:640px){.vpanel{right:auto;left:0;width:min(320px,calc(100vw - 40px))}.visitBox.end .vpanel{left:auto;right:0}}
 @media (prefers-reduced-motion:reduce){.visit svg{transition:none}}
-.bar>span,.visit{white-space:nowrap}
+.bar>.me,.visit{white-space:nowrap}
+/* 왼쪽 위 이름: 모양은 글자 그대로이고, 누르면 '전환 속도' 설정이 열림 */
+.bar>.me{font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bar>.me:focus-visible{outline:3px solid var(--on-scene);outline-offset:4px;border-radius:6px}
 /* 해·달 자리: 휴대폰에서는 제목 위에 비워 두고(#skyGap), 그 위에 보이지 않는 단추(#skyBtn)를 얹어 누르면 '오늘의 하늘'이 열림. 위치는 배경 스크립트가 정함 */
 #skyGap{display:none}
 #skyBtn{position:absolute;z-index:3;border:0;background:none;border-radius:20px;cursor:pointer;font:inherit}
@@ -171,8 +175,15 @@ footer a:focus-visible{outline-color:var(--on-scene)}
 @keyframes tipFloat{from{transform:translateY(-2.5px) rotate(-2deg)}to{transform:translateY(2.5px) rotate(-1deg)}}
 @media (prefers-reduced-motion:reduce){#skyTip.on,#skyTip span{animation:none}}
 /* 과목 바로가기와 찾기: 한 줄 띠가 스크롤하면 위에 붙음 */
-.dock{position:sticky;top:12px;z-index:4;display:flex;align-items:stretch;gap:6px;margin:0 0 44px;padding:0 8px 0 10px;border-radius:16px;background:var(--surface);box-shadow:0 10px 30px var(--shadow)}
+.dock{position:sticky;top:50px;z-index:4;display:flex;align-items:stretch;gap:6px;margin:40px 0 44px;padding:0 8px 0 10px;border-radius:0 16px 16px 16px;background:var(--surface);box-shadow:0 10px 30px var(--shadow)}
 .dock .subs{display:flex}
+/* 연도 탭: 바로가기 띠 위에 붙은 색인표. 고른 해만 띠와 같은 색으로 이어짐 */
+.years{position:absolute;left:0;bottom:100%;display:flex;align-items:flex-end;gap:3px}
+.years button{font:700 16px var(--font);font-variant-numeric:tabular-nums;color:var(--muted);background:var(--rowbg);border:0;border-radius:12px 12px 0 0;height:34px;padding:0 20px;cursor:pointer}
+.years button:hover{color:var(--ink)}
+.years button[aria-selected="true"]{height:38px;font-size:18px;font-weight:800;color:var(--ink);background:var(--surface)}
+.years button:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.yr[hidden]{display:none}
 .dock button.sj{position:relative;font:700 16px var(--font);letter-spacing:-.01em;color:var(--muted);background:none;border:0;padding:16px 12px 15px;cursor:pointer;white-space:nowrap}
 .dock button.sj:hover{color:var(--ink)}
 .dock button.sj[aria-current="true"]{color:var(--ink)}
@@ -200,12 +211,12 @@ footer a:focus-visible{outline-color:var(--on-scene)}
 .hits a>span.ld{color:var(--muted)}
 .hits mark{background:none;color:var(--accent);font-weight:800}
 .hits p{padding:16px 12px;color:var(--muted);font-size:15px}
-#list>section,.tips{scroll-margin-top:106px}
-@media (max-width:760px){#list>section,.tips{scroll-margin-top:86px}}
+#list section,.tips{scroll-margin-top:144px}
+@media (max-width:760px){#list section,.tips{scroll-margin-top:120px}}
 /* 이어서 수업(이 브라우저에 저장된 책갈피). 책갈피가 없으면 자리도 없음 */
 .resume:empty{display:none}
 .dock:has(.subs:empty){visibility:hidden}   /* 스크립트가 과목 이름을 채우기 전에는 빈 흰 띠를 보이지 않게(자리는 그대로) */
-.resume{margin:0 0 28px;padding:16px 18px 14px;border-radius:18px;background:var(--panel);box-shadow:0 10px 30px var(--shadow);color:var(--ink)}
+.resume{margin:0 0 18px;padding:16px 18px 14px;border-radius:18px;background:var(--panel);box-shadow:0 10px 30px var(--shadow);color:var(--ink)}
 .resume .t{white-space:nowrap;display:flex;align-items:baseline;gap:10px;margin-bottom:10px;font-size:18px;font-weight:800}
 .resume .t small{font-size:14px;font-weight:500;color:var(--muted)}
 .resume .t button{margin-left:auto;font:600 14px var(--font);color:var(--accent);background:none;border:0;cursor:pointer;padding:4px}
@@ -268,6 +279,22 @@ dialog::backdrop{background:rgba(4,12,24,.62)}
 #qr .q{width:min(58vh,72vw);aspect-ratio:1;margin:18px auto 14px;background:#fff;padding:12px;border-radius:12px}
 #qr .q svg{display:block;width:100%;height:100%}
 #qr p{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+/* 설정: 전환 속도 */
+#set{width:min(380px,calc(100vw - 24px))}
+#set .in{padding:24px 22px 20px}
+#set h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:14px;padding-right:36px}
+#set fieldset{border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#set legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#set label{position:relative;display:grid;justify-items:center;gap:2px;padding:12px 4px 10px;border-radius:12px;background:var(--rowbg);border:2px solid transparent;cursor:pointer}
+#set label:hover{border-color:var(--line)}
+#set input{position:absolute;opacity:0;pointer-events:none}
+#set label b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+@media (max-width:359px){#set label b{font-size:19px}}
+#set label small{font-size:13px;font-weight:600;color:var(--muted)}
+#set label:has(input:checked){border-color:var(--accent)}
+#set label:has(input:checked) b{color:var(--accent)}
+#set label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+#set p{font-size:14px;color:var(--muted);margin-top:14px;word-break:keep-all}
 /* 슬라이드 사용법 */
 .use{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px 40px}
 .use h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px}
@@ -300,8 +327,9 @@ dialog::backdrop{background:rgba(4,12,24,.62)}
   .resume ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dock button.sj{padding-inline:9px;font-size:15px}}
 @media (max-width:760px){
-  .dock{top:8px;margin-bottom:28px;gap:0;padding:0 4px 0 6px;border-radius:14px}
-  .dock .subs{display:flex;flex:1;min-width:0;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+  .dock{top:42px;margin-bottom:28px;gap:0;padding:0 4px 0 6px;border-radius:0 14px 14px 14px}
+  .years button{height:30px;font-size:15px;padding:0 17px}.years button[aria-selected="true"]{height:34px;font-size:16px}
+  .dock .subs{display:flex;flex:1;min-width:0;justify-content:space-around;overflow-x:auto;scrollbar-width:none}
   .dock button.sj{font-size:14px;padding:14px 5px 13px;letter-spacing:-.03em}.dock button.sj[aria-current="true"]::after{left:5px;right:5px;bottom:7px}
   .dock button.sj .l{display:none}.dock button.sj .s{display:inline}
   .find{flex:none;margin-left:2px;width:40px;padding:0;justify-content:center;background:none;border-color:transparent}
@@ -326,7 +354,7 @@ dialog::backdrop{background:rgba(4,12,24,.62)}
 <div class="wrap">
   <button id="skyBtn" type="button" aria-label="오늘의 하늘 보기" title="오늘의 하늘 보기"></button><div id="skyTip" aria-hidden="true"><span>여기를 <br>눌러 보세요!</span></div>
   <div class="bar">
-    <span>진광고등학교 교사 김덕영</span>
+    <button class="me" id="meBtn" type="button" aria-haspopup="dialog">진광고등학교 교사 김덕영</button>
     <div class="visitBox end" id="visit" hidden>
       <button class="visit" id="visitBtn" type="button" aria-expanded="false" aria-controls="vpanel" title="최근 7일 방문자 보기"><span>오늘 방문자 <b id="visitN"></b>명</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="vpanel" id="vpanel" hidden role="dialog" aria-label="최근 7일 방문자">
@@ -342,6 +370,7 @@ dialog::backdrop{background:rgba(4,12,24,.62)}
   </header>
   <div class="resume" id="resume"></div>
   <nav class="dock" id="dock" aria-label="과목 바로가기와 찾기">
+    <div class="years" role="tablist" aria-label="연도"></div>
     <div class="subs"></div>
     <div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" aria-label="단원 · 장 · 용어 찾기" placeholder="단원 · 장 · 용어 찾기" autocomplete="off" spellcheck="false" enterkeyhint="go"></div>
     <div class="hits" hidden></div>
@@ -384,6 +413,11 @@ dialog::backdrop{background:rgba(4,12,24,.62)}
   <footer>자료 원본: <a href="https://github.com/earthkimteacher/my_geo_classroom">GitHub 저장소</a><div class="foot2">배경은 층의 순서를 나타낸 모식도이며, 두께의 비율은 실제와 다릅니다.</div></footer>
 </div>
 <dialog id="qr" aria-labelledby="qrT"><button class="x" type="button" aria-label="닫기">×</button><div class="u"></div><h2 id="qrT"></h2><div class="q"></div><p></p></dialog>
+<dialog id="set" aria-labelledby="setT"><button class="x" type="button" aria-label="닫기">×</button>
+  <div class="in"><h2 id="setT">전환 속도</h2>
+    <fieldset><legend>전환 속도</legend><label><input type="radio" name="speed" value="1"><b>1배</b><small>원래 속도</small></label><label><input type="radio" name="speed" value="1.25"><b>1.25배</b><small>기본</small></label><label><input type="radio" name="speed" value="1.5"><b>1.5배</b><small>빠르게</small></label></fieldset>
+    <p>이 브라우저에만 저장됩니다. 열어 둔 수업은 새로 고침하면 바뀝니다.</p></div>
+</dialog>
 <dialog id="sky" aria-labelledby="skyT"><button class="x" type="button" aria-label="닫기">×</button>
   <h2 id="skyT">오늘의 하늘</h2><div class="d"></div>
   <div class="two">
@@ -406,7 +440,7 @@ const SUBJECTS=[
     {unit:'I.1.1',type:'슬라이드',title:'지질 시대의 환경과 생물 변화',note:'시상 화석과 표준 화석 · 지질 시대의 구분 · 선캄브리아시대 · 고생대 · 중생대 · 신생대 · 수륙 분포와 기후 · 생물 대멸종 · 생물다양성',href:'통합과학2/I.1.1geologictime.html'},
     {unit:'II.1.3',type:'슬라이드',title:'지구 환경의 변화',note:'복사 평형 · 온실 효과 · 지구 온난화 · 지구 열수지 · 대기 대순환 · 사막화 · 엘니뇨 · 기후 변화 완화와 적응',href:'통합과학2/II.1.3change.html'},
   ]},
-  {name:'과학탐구실험2',short:'탐구2',grade:'고1',parts:{I:'생활 속의 과학 탐구'},items:[
+  {name:'과학탐구실험2',year:2026,short:'탐구2',grade:'고1',parts:{I:'생활 속의 과학 탐구'},items:[
     {unit:'I.06',type:'슬라이드',title:'생활 속 문제를 과학으로 해결해 볼까?',note:'대기 오염 물질 · 수질 오염 물질 · 미세 먼지 · 환경 기준 · 측정 계획',href:'과학탐구실험2/I.06environment.html'},
   ]},
   {name:'지구과학',short:'지구과학',grade:'고2',parts:{I:'대기와 해양의 상호작용',II:'지구의 역사와 한반도의 암석',III:'태양계 천체와 별과 우주의 진화'},items:[
@@ -431,7 +465,7 @@ const SUBJECTS=[
   ],links:[
     {type:'노션',hide:true,title:'학생용 수업 자료 PDF',href:'https://esbest.notion.site/2-32d4a95fb28280e198bfd571eef92fec',embed:'https://esbest.notion.site/ebd/32d4a95fb28280e198bfd571eef92fec'},
   ]},
-  {name:'행성우주과학',short:'행성우주',grade:'고3',parts:{I:'우주 탐사와 행성계',II:'태양과 별의 관측',III:'은하와 우주'},items:[
+  {name:'행성우주과학',year:2026,short:'행성우주',grade:'고3',parts:{I:'우주 탐사와 행성계',II:'태양과 별의 관측',III:'은하와 우주'},items:[
     {unit:'I.03',type:'슬라이드',title:'케플러 법칙',note:'태양의 중력 · 타원 궤도 법칙 · 이심률 · 근일점과 원일점 · 면적 속도 일정 법칙 · 각운동량 보존 · 조화 법칙 · 회합 주기',href:'행성우주과학/I.03kepler.html',dev:true},
     {unit:'I.05',type:'슬라이드',title:'외계 행성계 탐사',note:'외계 행성계 · 질량 중심 · 시선 속도 · 도플러 효과 · 청색 이동과 적색 이동 · 식현상 · 미세 중력 렌즈 현상 · 생명 가능 지대 · 별의 수명 · 외계 생명체의 존재 조건',href:'행성우주과학/I.05exoplanet.html',dev:true},
     {unit:'II.02',type:'슬라이드',title:'별의 거리 측정',note:'시차 · 연주시차 · 파섹 · 별의 밝기와 등급 · 로그 · 겉보기 등급과 절대 등급 · 거리지수 · 분광형과 H-R도 · 연주시차와 거리지수의 비교',href:'행성우주과학/II.02parallax.html',dev:true},
@@ -439,7 +473,7 @@ const SUBJECTS=[
     {unit:'III.02',type:'슬라이드',title:'성간 물질',note:'성간 기체와 성간 티끌 · H Ⅱ 영역 · 분자운 · 성간 소광 · 암흑 성운 · 성간 적색화 · 반사 성운 · 색초과 · 성간 소광의 보정',href:'행성우주과학/III.02interstellar.html',dev:true},
   ]},
 ];
-SUBJECTS.forEach(s=>{s.items=s.items.filter(x=>!x.hide);});   // hide:true인 자료는 목록 · 찾기 · 이어서 수업에서 모두 뺌
+SUBJECTS.forEach(s=>{s.items=s.items.filter(x=>!x.hide);s.year=s.year||2027;});   // hide:true인 자료는 목록 · 찾기 · 이어서 수업에서 모두 뺌
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
 const ICON={down:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v8M3.5 6.5L7 10l3.5-3.5M2.5 12.5h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   out:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3H3v8h8V9M8 2.5h3.5V6M11.5 2.5L6.5 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
@@ -485,6 +519,9 @@ const $id=i=>document.getElementById(i),CALM=matchMedia('(prefers-reduced-motion
 const loadJS=src=>new Promise((ok,no)=>{const c=document.createElement('script');c.src=src;c.onload=ok;c.onerror=no;document.head.appendChild(c);});
 const QRI='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h2v2h-2zM15.5 15.5h1.5v1.5h-1.5zM12 16.2h1.6M16.4 12v1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 const CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* 연도마다 묶음 하나: 고른 해의 묶음만 보임(좌우로 번갈아 놓는 모양은 묶음 안에서 따로 셈). 찾기와 이어서 수업은 두 해를 모두 보여 줌 */
+const YEARS=[2026,2027],GRP={};
+YEARS.forEach(y=>{const g=GRP[y]=el('div','yr');g.id='y'+y;g.setAttribute('role','tabpanel');g.hidden=true;list.appendChild(g);});
 SUBJECTS.forEach(s=>{
   const sec=el('section'),h=el('h2',null,s.name);h.appendChild(el('span',null,s.grade));sec.appendChild(h);
   const row=it=>{
@@ -507,7 +544,7 @@ SUBJECTS.forEach(s=>{
       d.appendChild(t);const ul=el('ul','rows');g.a.forEach(it=>ul.appendChild(row(it)));d.appendChild(ul);box.appendChild(d);});
     sec.appendChild(box);
   }else{const ul=el('ul','rows');s.items.forEach(it=>ul.appendChild(row(it)));sec.appendChild(ul);}
-  s.sec=sec;list.appendChild(sec);
+  s.sec=sec;GRP[s.year].appendChild(sec);
 });
 /* 바깥 자료실(노션 등) 상자는 항상 모든 과목 뒤에 모아 놓습니다. hide:true면 보이지 않습니다. */
 SUBJECTS.forEach(s=>{
@@ -516,7 +553,7 @@ SUBJECTS.forEach(s=>{
     hd.appendChild(el('span',null,K.title));hd.appendChild(el('span','kind',s.name+' · '+K.type));
     const out=el('a','out');out.append('새 탭으로 열기');out.insertAdjacentHTML('beforeend',ICON.out);out.href=K.href;out.target='_blank';out.rel='noopener';hd.appendChild(out);w.appendChild(hd);
     if(K.embed){const box=el('div','box'),f=el('iframe');f.src=K.embed;f.title=K.title;f.loading='lazy';box.appendChild(f);w.appendChild(box);}
-    list.appendChild(w);
+    GRP[s.year].appendChild(w);
   });
 });
 /* 오늘 방문자 수 — Firebase Firestore의 visits/날짜(한국 시간) 문서에 n을 셉니다.
@@ -645,8 +682,8 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
   const pageRect=e=>{const r=e.getBoundingClientRect();return {x0:r.left+scrollX,y0:r.top+scrollY,x1:r.right+scrollX,y1:r.bottom+scrollY};};
   const measure=()=>{const h1=document.querySelector('.hero h1'),bar=document.querySelector('.bar'),ph=document.getElementById('skyGap'),wx=pageRect(wrap).x0;
     const rg=document.createRange();rg.selectNodeContents(h1);BOX.title=pageRect(rg);BOX.bar=pageRect(bar).y1;
-    BOX.rects=[...document.querySelectorAll('#list>section,.tips,.resume:not(:empty),footer')].map(pageRect);
-    {const k=document.querySelector('.dock'),r=pageRect(k),y1=pageRect(list).y0-parseFloat(getComputedStyle(k).marginBottom);BOX.rects.push({x0:r.x0,x1:r.x1,y0:y1-k.offsetHeight,y1});}   /* 띠는 스크롤하면 위에 붙어 움직이므로 원래 자리(목록 바로 위)로 */
+    BOX.rects=[...document.querySelectorAll('#list section,.tips,.resume:not(:empty),footer')].map(pageRect).filter(r=>r.x1>r.x0);
+    {const k=document.querySelector('.dock'),r=pageRect(k),y1=pageRect(list).y0-parseFloat(getComputedStyle(k).marginBottom);BOX.rects.push({x0:r.x0,x1:r.x1,y0:y1-k.offsetHeight-38,y1});}   /* 띠는 스크롤하면 위에 붙어 움직이므로 원래 자리(목록 바로 위)로 */
     BOX.first=Math.min(H,...BOX.rects.map(r=>r.y0));
     const small=W<700;SLOT.r=small?30:Math.max(40,Math.min(W,H)*.055);
     const x=W*(small?.74:.82),y=small?(pageRect(ph).y0+pageRect(ph).y1)/2-20:(BOX.title.y0+BOX.title.y1)/2;DAYMOON.x=small?Math.max(62,W*.19):W*.52;DAYMOON.y=small?y:Math.max(BOX.bar+44,BOX.title.y0-90);
@@ -806,7 +843,17 @@ const searchReady=loadJS('home/search.js').then(()=>{SLIDES=HOME_SEARCH.slides;Q
 /* ── 과목 바로가기 · 찾기(단원 · 장 제목 · 카드 제목과 용어의 설명) ── */
 (()=>{const dock=$id('dock'),subs=dock.querySelector('.subs');
   SUBJECTS.forEach(s=>{const b=el('button','sj');b.type='button';b.append(el('span','l',s.name),el('span','s',s.short||s.name));b.setAttribute('aria-label',s.name+'로 가기');b.onclick=()=>s.sec.scrollIntoView({behavior:CALM?'auto':'smooth',block:'start'});s.btn=b;subs.appendChild(b);});
-  const mark=()=>{const y=innerHeight*.42;let cur=null;SUBJECTS.forEach(s=>{if(s.sec.getBoundingClientRect().top<y)cur=s;});if(scrollY<120)cur=null;SUBJECTS.forEach(s=>s.btn.setAttribute('aria-current',s===cur));};
+  /* 연도 탭: 처음에는 2027. 고른 해는 주소(#2026)에 남겨, 수업에 들어갔다가 뒤로 와도 그 해가 보임 */
+  const years=dock.querySelector('.years');let year=0;
+  const tabs=YEARS.map(y=>{const b=el('button',null,String(y));b.type='button';b.id='t'+y;b.setAttribute('role','tab');b.setAttribute('aria-controls','y'+y);GRP[y].setAttribute('aria-labelledby','t'+y);b.onclick=()=>choose(y,true);years.appendChild(b);return b;});
+  const show=y=>{year=y;YEARS.forEach((v,i)=>{const on=v===y;tabs[i].setAttribute('aria-selected',on);tabs[i].tabIndex=on?0:-1;GRP[v].hidden=!on;});SUBJECTS.forEach(s=>s.btn.hidden=s.year!==y);};
+  const choose=(y,click)=>{if(y===year)return;show(y);if(click)history.replaceState(history.state,'',location.pathname+location.search+(y===2027?'':'#'+y));
+    if(list.getBoundingClientRect().top<0)GRP[y].firstElementChild.scrollIntoView({block:'start'});mark();};   /* 아래쪽을 보던 중이면 그 해의 첫 과목으로 */
+  years.addEventListener('keydown',e=>{const i=YEARS.indexOf(year),j={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:YEARS.length-1}[e.key];if(j==null)return;e.preventDefault();const n=(j+YEARS.length)%YEARS.length;choose(YEARS[n],true);tabs[n].focus();});
+  const fromHash=()=>YEARS.includes(+location.hash.slice(1))?+location.hash.slice(1):2027;
+  addEventListener('hashchange',()=>choose(fromHash()));
+  show(fromHash());
+  const mark=()=>{const y=innerHeight*.42;let cur=null;SUBJECTS.forEach(s=>{if(s.year===year&&s.sec.getBoundingClientRect().top<y)cur=s;});if(scrollY<120)cur=null;SUBJECTS.forEach(s=>s.btn.setAttribute('aria-current',s===cur));};
   addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
   const find=dock.querySelector('.find'),inp=find.querySelector('input'),hits=dock.querySelector('.hits');
   const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=s=>[...s].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch;}).join('');
@@ -889,6 +936,10 @@ const openQR=(s,it)=>{const D=$id('qr'),q=D.querySelector('.q'),p=D.querySelecto
   searchReady.then(()=>qrLoad=qrLoad||loadJS('engine/vendor/qrcodegen/qrcodegen.js')).then(()=>{const k=QRKEY[it.href],url='https://earth.esbest.net/'+(k?'qr/#'+k:it.href.split('/').map(encodeURIComponent).join('/')),c=qrcodegen.QrCode.encodeText(url,qrcodegen.QrCode.Ecc.MEDIUM);let d='';
     for(let y=0;y<c.size;y++)for(let x=0;x<c.size;x++)if(c.getModule(x,y))d+='M'+x+' '+y+'h1v1h-1z';
     q.innerHTML='<svg viewBox="-1 -1 '+(c.size+2)+' '+(c.size+2)+'" shape-rendering="crispEdges" role="img" aria-label="QR 코드"><path fill="#000" d="'+d+'"/></svg>';if(k)p.textContent=url.replace('https://','');}).catch(()=>{qrLoad=null;q.textContent='QR을 만들지 못했습니다.';});};
+/* 전환 속도(왼쪽 위 이름을 누름): 수업 화면(engine)이 같은 값을 읽음. localStorage 'deck-speed' = '1' · '1.25' · '1.5', 없거나 다른 값이면 1.25 */
+$id('meBtn').onclick=()=>{const D=$id('set');let v=null;try{v=localStorage.getItem('deck-speed');}catch(e){}
+  (D.querySelector('input[value="'+v+'"]')||D.querySelector('input[value="1.25"]')).checked=true;D.showModal();D.querySelector('input:checked').focus();};
+$id('set').addEventListener('change',e=>{try{localStorage.setItem('deck-speed',e.target.value);}catch(err){}});
 document.querySelectorAll('dialog').forEach(D=>{D.querySelector('.x').onclick=()=>D.close();D.addEventListener('click',e=>{if(e.target===D)D.close();});});
 /* ── 오늘의 하늘: 해나 달을 누르면 열림 ── */
 (()=>{const D=$id('sky');let tex=null;
