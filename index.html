@@ -39,7 +39,8 @@
   - 단추 앞의 작은 그림은 ICO에 자료 파일 이름(href의 일부)으로 적습니다. 그림이 없는 자료는 지구 모양 기본 그림이 나옵니다.
   ★ 수업을 올리거나 고친 뒤에는 저장소 폴더에서  node tools/build_search.js  를 한 번 돌립니다(1초. 찾기 · 이어서 수업의 장 제목 · QR의 짧은 주소에 쓰는 home/search.js).
   - home/search.js(장 제목 · 카드 제목 · 용어의 설명)와 home/stars.js(별)는 목록이 나온 뒤에 불러오며, 못 불러와도 목록과 링크는 그대로 동작합니다.
-  - 배경은 페이지 길이만큼 긴 캔버스 하나(#scene)에 그리는 지구 단면입니다: 하늘 → 구름 → 바다 → 해저. 상자와 함께 스크롤됩니다(2026-11-27: 휴대폰에서 배경이 상자보다 늦게 따라와 어긋나고, 주소창이 숨을 때 울컥하던 것을 고침).
+  - 배경은 지구 단면(하늘 → 구름 → 바다 → 해저)이고 페이지에 붙어 상자와 함께 스크롤됩니다(#scene). 바탕은 같은 색의 그러데이션이고, 그 위에 지금 보이는 곳과 위아래 한 칸만 작은 캔버스 조각으로 그려 돌려 씁니다.
+    (2026-12-29: 화면에 고정한 긴 그림을 스크롤만큼 밀어 올리던 방식은 휴대폰에서 상자와 어긋나 이 방식으로 바꿈. 스크롤하는 동안은 배경의 움직임도 멈춤)
     맨 위는 원주 기준으로 낮이면 해, 밤이면 지금 떠 있는 달 · 별 · 행성이고, 해의 고도에 따라 전체 색이 낮 → 노을 → 밤으로 바뀝니다(아래 '하늘 계산' · '배경 장면' 스크립트).
   - og.png는 링크를 보낼 때 나오는 그림, favicon.svg · favicon.png는 탭 아이콘입니다.
   README.md의 '수업 자료' 목록도 같은 내용·같은 순서로 함께 고칩니다.
@@ -63,26 +64,23 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:clip}
-body{background:var(--s-sp1);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{position:relative;background:var(--s-sp1);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit;text-decoration:none}
-#sceneBox{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;overflow:hidden;z-index:0}   /* 화면에 고정된 창(맨 위·맨 아래에서 더 당기면 배경은 가만히, 상자만 움직임) */
-#scene{position:absolute;top:0;left:0;width:100%;will-change:transform}   /* 페이지 길이만큼 긴 그림 */
-/* 긴 그림을 스크롤만큼 올림 — 브라우저가 스크롤과 같은 박자로 직접 처리(스크롤 연동 애니메이션). 지원하지 않는 브라우저는 스크립트가 대신 */
-@supports (animation-timeline:scroll()){#scene{animation:sceneUp linear both;animation-timeline:scroll(root block)}}
-@keyframes sceneUp{from{transform:translateY(0)}to{transform:translateY(calc(-100% + 100vh));transform:translateY(calc(-100% + 100dvh))}}
+#scene{position:absolute;inset:0;overflow:hidden;z-index:0;contain:strict}   /* 페이지에 붙어 있는 배경: 상자와 함께 브라우저가 직접 스크롤하므로 서로 어긋날 수 없음 */
+#scene canvas{position:absolute;left:0;display:block}
 #vh{position:absolute;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}   /* 주소창이 숨어도 그대로인 화면 높이를 재는 자 */
-.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 28px 72px}
+.wrap{position:relative;z-index:1;max-width:calc(1140px + 2*var(--side));margin:0 auto;padding:28px var(--side) 88px;--side:clamp(20px,5vw,72px)}
 .bar{display:flex;align-items:center;justify-content:flex-end;min-height:34px;gap:16px;font-size:16px;font-weight:600;color:var(--on-scene)}
 .hero{min-height:min(50svh,440px);display:flex;flex-direction:column;justify-content:center;color:var(--on-scene);padding:24px 0 32px}
 .hero p.who{margin:0 0 10px;padding-left:.15em;font-size:clamp(17px,1.9vw,24px);font-weight:700;opacity:.95}
 .hero h1{font-size:clamp(40px,7vw,92px);font-weight:800;letter-spacing:-.035em;line-height:1.05;overflow-wrap:break-word;min-width:0}
 .hero p{font-size:clamp(17px,1.8vw,22px);font-weight:500;margin-top:16px;opacity:.92}
-section{width:min(100%,760px);margin-top:40px;padding:26px 26px 22px;border-radius:28px;background:var(--panel);box-shadow:0 18px 50px var(--shadow)}
+section{width:min(100%,760px);margin-top:48px;padding:34px 34px 34px;border-radius:28px;background:var(--panel);box-shadow:0 18px 50px var(--shadow)}
 section:first-child{margin-top:0}
 section:nth-of-type(even){margin-left:auto}
 section.ext{margin-left:0}
 section.wide{width:100%}
-section h2{display:flex;align-items:baseline;gap:12px;font-size:30px;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+section h2{display:flex;align-items:baseline;gap:12px;font-size:30px;font-weight:800;letter-spacing:-.02em;margin-bottom:22px;line-height:1.2}
 section h2 span{font-size:17px;font-weight:600;color:var(--muted)}
 .rows{list-style:none;display:grid;gap:10px}
 .row{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 18px;border-radius:var(--r-card);background:var(--rowbg);border:1.5px solid transparent;transition:border-color .15s,transform .15s}
@@ -105,7 +103,7 @@ section h2 span{font-size:17px;font-weight:600;color:var(--muted)}
 .out{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap}
 .ext .box{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--surface)}
 .ext iframe{display:block;width:100%;height:min(75vh,760px);border:0;background:var(--surface)}
-.tips{margin-top:40px;padding:16px 26px;border-radius:28px;background:var(--panel);box-shadow:0 18px 50px var(--shadow)}
+.tips{margin-top:48px;padding:20px 34px;border-radius:28px;background:var(--panel);box-shadow:0 18px 50px var(--shadow)}
 .tips h2{font-size:19px;font-weight:800}
 .tips h2 button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .tips h2 span::after{content:'펼치기 ▾';font-size:14px;font-weight:600;color:var(--muted)}
@@ -114,23 +112,23 @@ section h2 span{font-size:17px;font-weight:600;color:var(--muted)}
 .tips:not(.open) .use{display:none}
 .tips ul{list-style:none;display:grid;font-size:15px;color:var(--muted)}
 .tips kbd{display:inline-block;min-width:28px;padding:1px 7px;border-radius:6px;border:1px solid var(--line);background:var(--rowbg);color:var(--ink);font:600 13px var(--font);text-align:center}
-footer{margin-top:40px;font-size:14px;color:var(--on-scene)}
+footer{margin-top:48px;font-size:14px;color:var(--on-scene)}
 footer a{text-decoration:underline}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 footer a:focus-visible{outline-color:var(--on-scene)}
 @supports selector(:has(*)){.row .main:focus-visible{outline:none}.row:has(.main:focus-visible){outline:3px solid var(--accent);outline-offset:2px}}
 @media (prefers-reduced-motion:reduce){.row{transition:none}.row:hover{transform:none}}
 @media (max-width:760px){
-  .wrap{padding:16px 16px 56px}
+  .wrap{padding:18px var(--side) 64px}
   .hero{min-height:50svh;padding:20px 4px 32px}
-  section{padding:20px 14px 16px;border-radius:24px;margin-top:24px}
+  section{padding:24px 18px 18px;border-radius:26px;margin-top:32px}
   section h2{font-size:24px;padding:0 4px}
   .row{padding:12px 12px;grid-template-columns:48px minmax(0,1fr);gap:4px 12px}
   .ico{width:48px;height:48px;border-radius:12px}
   .row .side{grid-column:2}
   .row .side:empty{display:none}
   .row .tt{font-size:19px}
-  .tips{margin-top:24px}
+  .tips{margin-top:32px;padding:18px 22px}
 }
 /* 오늘 방문자 수(Firebase) — 머리 오른쪽 위. 누르면 최근 7일 막대그래프 */
 .visitBox{position:relative;z-index:5}
@@ -180,7 +178,7 @@ footer a:focus-visible{outline-color:var(--on-scene)}
 @keyframes tipFloat{from{transform:translateY(-2.5px) rotate(-2deg)}to{transform:translateY(2.5px) rotate(-1deg)}}
 @media (prefers-reduced-motion:reduce){#skyTip.on,#skyTip span{animation:none}}
 /* 과목 바로가기와 찾기: 한 줄 띠가 스크롤하면 위에 붙음 */
-.dock{position:sticky;top:50px;z-index:4;display:flex;align-items:stretch;gap:6px;margin:78px 0 40px;padding:0 8px 0 10px;border-radius:0 20px 20px 20px;background:var(--surface);box-shadow:0 10px 30px var(--shadow)}
+.dock{position:sticky;top:50px;z-index:4;display:flex;align-items:stretch;gap:6px;margin:78px 0 48px;padding:0 10px 0 14px;border-radius:0 20px 20px 20px;background:var(--surface);box-shadow:0 10px 30px var(--shadow)}
 .dock .subs{display:flex}
 /* 연도 탭: 바로가기 띠 위에 붙은 색인표. 고른 해만 띠와 같은 색으로 이어짐 */
 .years{position:absolute;left:0;bottom:100%;display:flex;align-items:flex-end;gap:3px}
@@ -248,29 +246,29 @@ body.marks .hero{min-height:min(44svh,400px);padding-bottom:28px}
 .grp>summary,.grp>.gh{display:flex;align-items:baseline;gap:8px;list-style:none;font-size:16px;font-weight:700;color:var(--ink);padding:2px 4px 8px}
 .grp>summary::-webkit-details-marker{display:none}
 .gh em,.grp summary em{font-style:normal;color:var(--accent);min-width:1.1em}
-.gh u,.grp summary u{text-decoration:none;font-weight:600;font-size:14px;color:var(--muted);margin-left:auto}
+.gh u,.grp summary u{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--muted);margin-left:auto}
 .grp summary svg{width:14px;height:14px;align-self:center;color:var(--muted);transition:transform .18s;display:none}
 section.many{width:100%}
-section.many .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+section.many .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 section.many .grp+.grp{margin-top:0}
 @media (min-width:1021px){section.many .cols.n2{grid-template-columns:repeat(2,minmax(0,1fr))}section.many .cols.n1{grid-template-columns:1fr}}
-li.mid{display:flex;align-items:center;gap:6px;padding:4px 4px 0;font-size:13px;font-weight:700;color:var(--muted)}
-li.mid:not(:first-child){margin-top:8px}
+li.mid{display:flex;align-items:center;gap:6px;padding:4px 4px 0;font-size:14.5px;font-weight:700;color:var(--muted)}
+li.mid:not(:first-child){margin-top:12px}
 li.mid em{font-style:normal;color:var(--accent)}li.mid em::after{content:'.'}
 li.mid::after{content:'';flex:1;height:1px;margin-left:4px;background:var(--line)}
 section.many .grp>summary{pointer-events:none;border-bottom:2px solid var(--line);margin-bottom:8px;padding:2px 2px 9px}
 section.many .grp.simg{grid-column:1/-1}
 section.many .grp.simg .rows{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}
-section.many .rows{gap:6px}
-section.many .row{grid-template-columns:36px minmax(0,1fr);gap:0 12px;padding:13px 16px;border-radius:20px;align-items:start}
+section.many .rows{gap:10px}
+section.many .row{grid-template-columns:36px minmax(0,1fr);gap:0 14px;padding:16px 18px;border-radius:20px;align-items:start}
 section.many .row .main::after{border-radius:20px}
 section.many .ico{width:36px;height:36px;border-radius:9px;align-self:center}
-section.many .row .unit{font-size:13px;line-height:1.3}
-section.many .row .tt{font-size:17px;line-height:1.3}
-section.many .row .note{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+section.many .row .unit{font-size:14.5px;line-height:1.3}
+section.many .row .tt{font-size:17px;line-height:1.3;text-wrap:balance}
+section.many .row .note{font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 section.many .row .side{grid-column:2;margin:0}
 section.many .row .side:has(.pdf,.pubb){margin:7px 0 3px}
-section.many .row .dev{font-size:10.5px;line-height:13px;border-width:1px;vertical-align:0}
+section.many .row .dev{font-size:12px;line-height:15px;border-width:1px;vertical-align:0}
 section.many .pdf{padding:3px 10px;font-size:13px}
 /* QR 크게 보기 */
 .qrb{position:relative;z-index:1;flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;opacity:0;transition:opacity .12s}
@@ -343,7 +341,7 @@ dialog::backdrop{background:rgba(4,12,24,.62)}
 @media (prefers-reduced-motion:reduce){.grp summary svg,.qrb{transition:none}}
 /* 합친 과목 상자의 칸(통합과학1 · 2) */
 section.many .grp>summary .term{font-size:14px;font-weight:600;color:var(--muted)}
-li.part{display:flex;gap:8px;padding:6px 4px 0;font-size:15px;font-weight:700;color:var(--ink)}li.part:not(:first-child){margin-top:14px}
+li.part{display:flex;gap:8px;padding:6px 4px 0;font-size:16px;font-weight:700;color:var(--ink)}li.part:not(:first-child){margin-top:14px}
 li.part em{font-style:normal;color:var(--accent);min-width:1.1em}
 .colpub{margin:0 0 6px}.colpub .puball{margin:0}
 /* 과목 상자 · 이어서 수업 · 상단바(연도 탭 포함): 뒤의 장면이 비치는 유리(반투명 + 뒤를 흐리게 + 밝은 테두리). 글자가 흐려지지 않게 유리 위의 회색 글자는 조금 진하게.
@@ -378,7 +376,7 @@ li.part em{font-style:normal;color:var(--accent);min-width:1.1em}
 .pick>div{min-height:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row.op .pick{grid-template-rows:1fr;transition-duration:.28s}
 section:not(.many) .row.has-ws .pick{margin-top:-4px}section:not(.many) .row.has-ws.op .pick{margin-top:0}
-section.many .row .pick>div{margin:0 -6px}
+section.many .row .pick>div{margin:0 -8px}
 section.many .row.has-ws.op{padding-bottom:10px}
 .pb{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:11px;height:42px;border-radius:10px;background:rgba(7,84,137,.11);color:var(--accent);font-size:15px;font-weight:700;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .16s,transform .22s cubic-bezier(.32,.72,0,1),filter .15s}
 .pb.go{background:var(--accent);color:var(--surface)}
@@ -390,6 +388,13 @@ a.pb:hover{filter:brightness(1.08)}.row.op a.pb:active{transform:scale(.97)}
 .pb svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-color-scheme:dark){.pb{background:rgba(124,196,245,.18)}}
 @media (prefers-reduced-motion:reduce){.row.has-ws,.pick,.pb,.wsh .more{transition:none!important}}
+/* 펼친 폴드 · 태블릿처럼 세 칸이 좁은 폭: 대단원 둘은 나란히, 셋째는 아래에 넓게(수업 줄은 두 줄씩) */
+@media (min-width:1021px) and (max-width:1239px){
+  section.many .cols:not(.n1,.n2){grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+  section.many .cols:not(.n1,.n2) .grp:nth-child(3){grid-column:1/-1}
+  section.many .cols:not(.n1,.n2) .grp:nth-child(3) .rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
+  section.many .cols:not(.n1,.n2) .grp:nth-child(3) li.mid{grid-column:1/-1}
+}
 /* 아직 안 만든 단원 */
 .row.plan{opacity:.5}
 .row.plan:hover{border-color:transparent;transform:none}
@@ -397,7 +402,7 @@ a.pb:hover{filter:brightness(1.08)}.row.op a.pb:active{transform:scale(.97)}
 </style>
 </head>
 <body>
-<div id="sceneBox" aria-hidden="true"><canvas id="scene"></canvas></div><div id="vh" aria-hidden="true"></div>
+<div id="scene" aria-hidden="true"></div><div id="vh" aria-hidden="true"></div>
 <div class="wrap">
   <button id="skyBtn" type="button" aria-label="오늘의 하늘 보기" title="오늘의 하늘 보기"></button><div id="skyTip" aria-hidden="true"><span>여기를 <br>눌러 보세요!</span></div>
   <div class="bar">
@@ -743,8 +748,8 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
 
 /* ── 배경 장면: 세로 4화면 높이의 지구 단면(0 우주 · 1 높은 하늘 · 2 해수면 · 3.5 해저)을 스크롤에 맞춰 내려다봄 ── */
 (()=>{
-  const cv=document.getElementById('scene'),c=cv.getContext('2d'),STILL=CALM;
-  let W=0,H=0,DH=0,SC=0,top=0,rr=0,pal={},t=0,last=0,NOWT=Date.now();
+  const box=document.getElementById('scene'),STILL=CALM;let c=document.createElement('canvas').getContext('2d');   /* c = 지금 그리는 조각 */
+  let W=0,H=0,DH=0,SC=0,TH=0,D=1,top=0,rr=0,pal={},t=0,last=0,NOWT=Date.now();
   const KEYS=['sk1','sk2','se0','se1','se2','se3','star','moon','sun','cloud','wave1','wave2','ray','bed1','bed2','bed3','bed4','magma','isle','rock','coral','paper'];
   /* 하루의 빛: 원주의 지금 해 고도로 장면 전체의 색을 정함 — 낮(8° 이상) · 해 질 무렵(1°) · 어스름(-6°) · 밤(-14° 아래). 사이는 섞음 */
   const LIGHT={
@@ -770,12 +775,15 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
   const moonLabel=(x,y)=>{if(W<700&&MOON.name.includes('→')){c.fillText('낮달:',x,y);c.fillText(MOON.name,x,y+19);}else c.fillText('낮달: '+MOON.name,x,y);};
   const wisps=Array.from({length:7},(_,i)=>({x:rnd(),y:.08+i*.13+rnd()*.05,s:.9+rnd()*1.1,v:.0015+rnd()*.003}));
   const Y=w=>w*SC-top;   /* 장면 좌표(0 우주 ~ 4 해저 끝) → 지금 그리는 칸 안의 위치. 장면 전체가 페이지 길이에 맞춰 늘어남 */
-  /* 그림 크기: 폭 = 화면 폭, 높이 = 페이지(.wrap) 길이. 주소창이 숨거나 나와도 H(가장 큰 화면 높이)·페이지 길이는 그대로라 다시 만들지 않음 */
+  /* 크기: 장면(SC*4)은 페이지 길이에 맞추되, 단추를 펼치는 정도로 길이가 조금 바뀔 때는 그대로 둠(배경이 출렁이지 않게 — 늘어난 아래쪽은 맨 아래 지층으로 채워짐) */
   const wrap=document.querySelector('.wrap'),vh=document.getElementById('vh');
-  const resize=()=>{const w=document.documentElement.clientWidth,h=Math.max(vh.offsetHeight||innerHeight,1),dh=Math.max(wrap.offsetHeight,h);
-    if(w===W&&h===H&&dh===DH)return false;W=w;H=h;DH=dh;SC=DH/4;
-    let d=Math.min(2,devicePixelRatio||1);while(d>1&&W*DH*d*d>16e6)d-=.05;   /* 그림 픽셀 수 1,600만 이하(휴대폰 브라우저 한도) */
-    cv.style.height=DH+'px';cv.width=Math.round(W*d);cv.height=Math.round(DH*d);cv.dataset.d=d;measure();return true;};
+  const resize=()=>{const w=document.documentElement.clientWidth,h=Math.max(vh.offsetHeight||innerHeight,1),dh=Math.max(wrap.offsetHeight,h),all=SC*4;
+    const fit=w!==W||h!==H||(dh!==DH&&(performance.now()<4000||dh>all*1.35||dh<all*.85));DH=dh;
+    if(fit){W=w;H=h;SC=DH/4;TH=2*Math.ceil(H/6);backdrop();}
+    measure();return fit;};
+  /* 조각을 아직 못 그린 곳에 비치는 바탕: 장면과 같은 자리의 같은 색 */
+  const backdrop=()=>{const p=w=>Math.round(w*SC)+'px',L=[[0,'sp0'],[.84,'sp1'],[1.16,'sk0'],[1.6,'sk1'],[2,'sk2'],[2,'se0'],[2.48,'se1'],[3.12,'se2'],[3.5,'se3'],[3.5,'bed1'],[3.6,'bed1'],[3.6,'bed2'],[3.7,'bed2'],[3.7,'bed3'],[3.8,'bed3'],[3.8,'bed4']];
+    box.style.background='linear-gradient('+L.map(([y,k])=>pal[k]+' '+p(y)).join(',')+')';document.documentElement.style.backgroundColor=pal.sp0;};
   /* ── 화면 위 자리 재기: 해·달의 자리(SLOT)는 제목 위치에서 정함 → 단원이 늘어 페이지가 길어져도 제목과 함께 있고 겹치지 않음 ── */
   const SLOT={x:0,y:0,r:0},DAYMOON={x:0,y:0},BOX={title:null,rects:[],bar:0,first:0};
   const pageRect=e=>{const r=e.getBoundingClientRect();return {x0:r.left+scrollX,y0:r.top+scrollY,x1:r.right+scrollX,y1:r.bottom+scrollY};};
@@ -842,16 +850,21 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
   const drawSky=()=>{const soft=(x,y)=>{for(const r of SKY.soft)if(x>r[0]&&y>r[1]&&x<r[2]&&y<r[3])return r[4];return 1;};
     const fig=Math.max(0,(SKY.dusk-.55)/.45);   /* 별자리 선·이름은 충분히 어두워진 뒤에 */
     c.strokeStyle=pal.star;c.lineWidth=1;c.lineCap='round';if(fig>0)SKY.lines.forEach(([a,b])=>{const m=soft((a.x+b.x)/2,(a.y+b.y)/2);c.globalAlpha=.3*Math.min(a.la,b.la)*fig*m;const L=Math.hypot(b.x-a.x,b.y-a.y),q=Math.min(.35,7/L);c.beginPath();c.moveTo(a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q-top);c.lineTo(b.x-(b.x-a.x)*q,b.y-(b.y-a.y)*q-top);c.stroke();});
-    c.fillStyle=pal.star;SKY.pts.forEach(s=>{const y=s.y-top;if(y<-6||y>H+6)return;c.globalAlpha=s.a*(.8+.2*Math.sin(t*1.3+s.ph))*soft(s.x,s.y);c.beginPath();c.arc(s.x,y,s.r,0,6.3);c.fill();});
+    c.fillStyle=pal.star;SKY.pts.forEach(s=>{const y=s.y-top;if(y<-6||y>TH+7)return;c.globalAlpha=s.a*(.8+.2*Math.sin(t*1.3+s.ph))*soft(s.x,s.y);c.beginPath();c.arc(s.x,y,s.r,0,6.3);c.fill();});
     c.textAlign='center';SKY.planets.forEach(p=>{c.globalAlpha=p.a;c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y-top,p.r,0,6.3);c.fill();if(p.lab){c.globalAlpha=.95;c.font='600 13px '+FONT;c.fillText(p.n,p.x,p.y+22-top);}});
     c.fillStyle=pal.star;c.font='500 13px '+FONT;if(fig>0)SKY.names.forEach(q=>{c.globalAlpha=.7*fig;c.fillText(q.n,q.x,q.y-top);});
     c.globalAlpha=.86;c.font='600 14px '+FONT;c.textAlign=W<700?'left':'right';c.fillText(SKY.cap,SKY.capX,BOX.bar+30-top);c.globalAlpha=1;c.textAlign='center';};
   /* 밤의 등대: 8초에 한 바퀴 도는 불빛 */
   const beam=(x,y)=>{const a=t*Math.PI/4;[a,a+Math.PI].forEach(q=>{const cx=Math.cos(q),L=Math.min(W*.55,620)*cx,h=8+34*Math.abs(cx),g=c.createLinearGradient(x,y,x+L,y);g.addColorStop(0,'rgba(255,236,170,.55)');g.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=g;c.globalAlpha=NIGHT*(.35+.5*Math.max(0,Math.sin(q)));c.beginPath();c.moveTo(x,y-3);c.lineTo(x+L,y-h*.6);c.lineTo(x+L,y+h*.6);c.lineTo(x,y+3);c.fill();});c.globalAlpha=NIGHT;c.fillStyle='#fff3c4';c.beginPath();c.arc(x,y,5,0,6.3);c.fill();c.globalAlpha=1;};
 
-  /* 페이지의 한 칸(위 끝 y0부터 화면 높이 H만큼)을 다시 그림 */
-  const paint=y0=>{const d=+cv.dataset.d;top=Math.max(0,Math.min(DH-H,y0));c.save();c.setTransform(d,0,0,d,0,top*d);c.beginPath();c.rect(0,0,W,H);c.clip();draw();c.restore();};
-  const paintAll=()=>{for(let y=0;y<DH;y+=H)paint(y);};
+  /* ── 조각: 화면 높이의 1/3짜리 캔버스 여섯 장을 돌려 씀(보이는 곳 + 위아래 한 칸). 페이지가 아무리 길어져도 메모리는 그대로.
+     글자가 있는 맨 위는 2배, 나머지는 1.5배까지만 선명하게 ── */
+  const POOL=[],paint=k=>{c=k.c;D=k.d;top=k.i*TH;c.setTransform(D,0,0,D,0,0);draw();};
+  const place=all=>{const last=Math.ceil(DH/TH)-1,a=Math.max(0,Math.floor(scrollY/TH)-1),b=Math.min(last,Math.floor((scrollY+H)/TH)+1);
+    for(let i=a;i<=b;i++){const n=i%6,k=POOL[n]||(POOL[n]={cv:box.appendChild(document.createElement('canvas')),i:-1}),was=k.i;if(was===i&&!all)continue;
+      const d=Math.min(i*TH<BOX.first?2:1.5,devicePixelRatio||1),w=Math.ceil(W*d),h=Math.ceil((TH+1)*d);   /* 1px씩 겹쳐 이음매가 보이지 않게 */
+      if(k.cv.width!==w||k.cv.height!==h){k.cv.width=w;k.cv.height=h;k.cv.style.width=w/d+'px';k.cv.style.height=h/d+'px';}
+      k.c=k.c||k.cv.getContext('2d',{alpha:false});k.d=d;k.i=i;if(was!==i)k.cv.style.top=i*TH+'px';paint(k);}};
   const cloud=(x,y,s)=>{c.beginPath();[[0,0,26],[30,-14,30],[62,-4,24],[86,6,18],[-22,8,16]].forEach(([dx,dy,r])=>{c.moveTo(x+(dx+r)*s,y+dy*s);c.arc(x+dx*s,y+dy*s,r*s,0,6.3);});c.rect(x-22*s,y+2*s,108*s,22*s);c.fill();};
   const surf=(x,k)=>Y(2)+ (6+k*3)*Math.sin(x/(90+k*40)+t*(.9-k*.2)+k*2)+k*16;      // 물결 k번째 겹
   const bed=x=>3.52-.16*Math.exp(-((((x/W)-.72)/Math.max(.15,150/W))**2))+.035*Math.sin(x/W*7);       // 해저 지형(화면 높이 단위), 오른쪽에 완만한 해산(좁은 화면에서도 뾰족하지 않게 폭을 150px 이상으로)
@@ -863,7 +876,7 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
       if(!SUN.day)drawSky();
       if(SUN.day){   /* 낮 하늘: 높은 곳의 새털구름(권운)과, 떠 있는 날에는 낮달 */
         c.strokeStyle=pal.cloud;c.lineCap='round';
-        wisps.forEach(w=>{const x=((w.x+t*w.v)%1.3-.2)*W,y=Y(w.y),k=w.s*Math.max(.7,Math.min(1.4,W/1100));if(y<-60||y>H+60)return;
+        wisps.forEach(w=>{const x=((w.x+t*w.v)%1.3-.2)*W,y=Y(w.y),k=w.s*Math.max(.7,Math.min(1.4,W/1100));if(y<-60||y>TH+60)return;
           for(let j=0;j<4;j++){const q=k*(1-j*.13);c.globalAlpha=.3-j*.05;c.lineWidth=1.8-j*.25;c.beginPath();c.moveTo(x+j*22*k,y+j*9*k);c.quadraticCurveTo(x+j*22*k+60*q,y+j*9*k-22*q,x+j*22*k+130*q,y+j*9*k-27*q);c.quadraticCurveTo(x+j*22*k+148*q,y+j*9*k-29*q,x+j*22*k+152*q,y+j*9*k-19*q);c.stroke();}});
         c.globalAlpha=1;
         if(SUN.moonUp){const dx=DAYMOON.x,dy=DAYMOON.y-top,dr=Math.min(W,H)*(W<700?.042:.03),de=MOON.e*Math.PI/180;
@@ -878,23 +891,23 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
         c.fillStyle=pal.star;c.globalAlpha=.9;c.font='600 14px '+FONT;c.textAlign='center';c.fillText('오늘 해의 남중 고도 '+SUN.noon+'° ›',mx,my+mr*1.62+26);c.globalAlpha=1;
       }else{
         c.save();c.translate(mx,my);if(SKY.up)c.rotate(wax?SKY.tilt:SKY.tilt+Math.PI);c.fillStyle=mix(pal.sp1,'#8fa3c2',.22);c.globalAlpha=SKY.up?1:.6;c.beginPath();c.arc(0,0,mr,0,6.3);c.fill();c.globalAlpha=SKY.up?1:.55;
-        if(!wax)c.scale(-1,1);c.fillStyle=pal.moon;c.beginPath();c.arc(0,0,mr,-Math.PI/2,Math.PI/2);c.ellipse(0,0,mr*Math.abs(Math.cos(e)),mr,0,Math.PI/2,-Math.PI/2,Math.cos(e)>0);c.fill();c.clip();c.setTransform(+cv.dataset.d,0,0,+cv.dataset.d,0,top*(+cv.dataset.d));maria(mx,my,mr);c.restore();
+        if(!wax)c.scale(-1,1);c.fillStyle=pal.moon;c.beginPath();c.arc(0,0,mr,-Math.PI/2,Math.PI/2);c.ellipse(0,0,mr*Math.abs(Math.cos(e)),mr,0,Math.PI/2,-Math.PI/2,Math.cos(e)>0);c.fill();c.clip();c.setTransform(D,0,0,D,0,0);maria(mx,my,mr);c.restore();
         c.fillStyle=pal.star;c.globalAlpha=.9;c.font='600 14px '+FONT;c.textAlign='center';c.fillText('오늘의 달: '+MOON.name+' ›',mx,my+mr+26);if(!SKY.up&&SKY.rise)c.fillText((SKY.rise>=ASTRO.midnight(NOWT)+864e5?'내일 ':'')+hm(SKY.rise)+'에 뜸',mx,my+mr+46);c.globalAlpha=1;
       }
     }
     /* 구름·비·바람 */
-    if(Y(1.15)<H&&Y(2)>0){
+    if(Y(1.15)<TH+1&&Y(2.2)>0){
       c.strokeStyle=pal.cloud;c.lineCap='round';
       for(let i=0;i<5;i++){const y0=Y(1.42+i*.115),A=H*.02,L=W*.32+i*40;c.globalAlpha=.55;c.lineWidth=2.2;c.setLineDash([26,34]);c.lineDashOffset=-t*(34+i*9);c.beginPath();for(let x=-20;x<=W+20;x+=16){const y=y0+A*Math.sin(x/L*6.283+i*1.7);x<0?c.moveTo(x,y):c.lineTo(x,y);}c.stroke();}
       c.setLineDash([]);c.globalAlpha=1;
-      clouds.forEach(k=>{const x=((k.x+t*k.v)%1.3-.15)*W,y=Y(k.y),s=k.s*Math.max(.7,Math.min(1.5,W/900));if(y<-80||y>H+80)return;
+      clouds.forEach(k=>{const x=((k.x+t*k.v)%1.3-.15)*W,y=Y(k.y),s=k.s*Math.max(.7,Math.min(1.5,W/900));if(y<-80-H*.11||y>TH+80)return;
         if(k.rain){c.strokeStyle=pal.wave2;c.lineWidth=2.4;c.globalAlpha=.8;for(let i=0;i<8;i++){const f=((t*.9+i*.37)%1),rx=x+(i*12-10)*s,ry=y+26*s+f*H*.11;c.beginPath();c.moveTo(rx,ry);c.lineTo(rx-5,ry+13);c.stroke();}c.globalAlpha=1;}
         c.fillStyle=pal.cloud;c.globalAlpha=.96;cloud(x,y,s);c.globalAlpha=1;});
       /* 라디오존데(관측 풍선) */
       const bx=W*.08,by=Y(1.95-((t*.012)%.8));c.strokeStyle=pal.cloud;c.lineWidth=1.4;c.beginPath();c.moveTo(bx,by+14);c.lineTo(bx,by+46);c.stroke();c.fillStyle=pal.coral;c.beginPath();c.ellipse(bx,by,12,15,0,0,6.3);c.fill();c.fillStyle=pal.paper;c.fillRect(bx-5,by+46,10,9);
     }
     /* 바다 */
-    if(Y(2)<H+40){
+    if(Y(2)-H*.1-90<TH){
       /* 섬과 등대(물결보다 뒤) */
       const ix=W*.9,iy=Y(2);c.fillStyle=pal.isle;c.beginPath();c.moveTo(ix-W*.13,iy+20);c.quadraticCurveTo(ix-W*.03,iy-H*.1,ix+W*.02,iy-H*.07);c.quadraticCurveTo(ix+W*.07,iy-H*.05,ix+W*.12,iy+20);c.fill();
       c.fillStyle=pal.paper;c.beginPath();c.moveTo(ix-6,iy-H*.075);c.lineTo(ix-3.5,iy-H*.075-34);c.lineTo(ix+3.5,iy-H*.075-34);c.lineTo(ix+6,iy-H*.075);c.fill();c.fillStyle=NIGHT>.3?'#ffe9a8':pal.coral;c.fillRect(ix-5,iy-H*.075-42,10,8);if(NIGHT>.3)beam(ix,iy-H*.075-38);
@@ -903,13 +916,13 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
       const ux=W*.26,uy=surf(ux,0);c.save();c.translate(ux,uy);c.rotate(.08*Math.sin(t*.9));c.fillStyle=pal.coral;c.fillRect(-9,-12,18,14);c.fillStyle=pal.paper;c.fillRect(-2,-34,4,22);c.beginPath();c.arc(0,-36,4,0,6.3);c.fill();c.restore();
       g=c.createLinearGradient(0,Y(2),0,Y(3.6));[[0,'se0'],[.3,'se1'],[.7,'se2'],[1,'se3']].forEach(([o,k])=>g.addColorStop(o,pal[k]));c.fillStyle=g;c.beginPath();c.moveTo(0,H+10);for(let x=0;x<=W+12;x+=12)c.lineTo(x,surf(x,2));c.lineTo(W,H+10);c.fill();
       /* 물속으로 드는 빛 */
-      c.fillStyle=pal.ray;for(let i=0;i<5;i++){const x0=W*(.1+i*.2)+40*Math.sin(t*.2+i),top=Y(2)+30;c.globalAlpha=(.07+.03*Math.sin(t*.5+i*2))*(1-.8*NIGHT);c.beginPath();c.moveTo(x0,top);c.lineTo(x0+60,top);c.lineTo(x0-80,top+H*.9);c.lineTo(x0-220,top+H*.9);c.fill();}c.globalAlpha=1;
+      g=c.createLinearGradient(0,Y(2)+30,0,Y(2)+30+H*.9);g.addColorStop(0,pal.ray);g.addColorStop(1,pal.ray+'00');c.fillStyle=g;for(let i=0;i<5;i++){const x0=W*(.1+i*.2)+40*Math.sin(t*.2+i),top=Y(2)+30;c.globalAlpha=(.07+.03*Math.sin(t*.5+i*2))*(1-.8*NIGHT);c.beginPath();c.moveTo(x0,top);c.lineTo(x0+60,top);c.lineTo(x0-80,top+H*.9);c.lineTo(x0-220,top+H*.9);c.fill();}c.globalAlpha=1;
       /* 해류 */
       c.strokeStyle=pal.ray;c.lineWidth=2;for(let i=0;i<4;i++){const y0=Y(2.5+i*.2),L=W*.5;c.globalAlpha=.3;c.setLineDash([30,44]);c.lineDashOffset=(i%2?1:-1)*t*(20+i*5);c.beginPath();for(let x=-20;x<=W+20;x+=18){const y=y0+H*.018*Math.sin(x/L*6.283+i);x<0?c.moveTo(x,y):c.lineTo(x,y);}c.stroke();}c.setLineDash([]);c.globalAlpha=1;
       /* 공기 방울 */
-      c.strokeStyle=pal.ray;c.lineWidth=1.3;bubbles.forEach(b=>{const yw=3.45-((b.y+t*b.v)%1)*1.38,y=Y(yw);if(y<-10||y>H+10)return;c.globalAlpha=.5*Math.min(1,(yw-2.06)*8);if(c.globalAlpha<=0)return;c.beginPath();c.arc(b.x*W+8*Math.sin(t+b.ph),y,b.r,0,6.3);c.stroke();});c.globalAlpha=1;
+      c.strokeStyle=pal.ray;c.lineWidth=1.3;bubbles.forEach(b=>{const yw=3.45-((b.y+t*b.v)%1)*1.38,y=Y(yw);if(y<-10||y>TH+10)return;c.globalAlpha=.5*Math.min(1,(yw-2.06)*8);if(c.globalAlpha<=0)return;c.beginPath();c.arc(b.x*W+8*Math.sin(t+b.ph),y,b.r,0,6.3);c.stroke();});c.globalAlpha=1;
       /* 해저: 열수 분출과 지층 */
-      if(Y(3.2)<H){
+      if(Y(3.36)-H*.32-40<TH){
         const vx=W*.72,vy=Y(bed(vx));smoke.forEach(s=>{const f=(s.ph+t*.07)%1;c.globalAlpha=.42*(1-f);c.fillStyle=pal.rock;c.beginPath();c.arc(vx+s.dx*70*f+10*Math.sin(t+s.ph*9),vy-f*H*.3,6+f*26,0,6.3);c.fill();});c.globalAlpha=1;
         ['bed1','bed2','bed3','bed4'].forEach((k,n)=>{c.fillStyle=pal[k];c.beginPath();c.moveTo(0,H+10);for(let x=0;x<=W+12;x+=12)c.lineTo(x,Y(bed(x)+n*.1+(n?.012*Math.sin(x/W*9+n*2):0)));c.lineTo(W,H+10);c.fill();});
         const R=Math.min(H*.32,SC*.45),y=Y(4.02),g=c.createRadialGradient(vx,y,4,vx,y,R);g.addColorStop(0,'rgba(255,122,47,.95)');g.addColorStop(.45,'rgba(255,122,47,.42)');g.addColorStop(1,'rgba(255,122,47,0)');c.fillStyle=g;c.globalAlpha=.8+.15*Math.sin(t*1.2);c.fillRect(vx-R,y-R,2*R,2*R);c.globalAlpha=1;
@@ -917,28 +930,27 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
       }
     }
   }
-  /* 매 프레임: 지금 보이는 칸 + 나머지 칸 하나씩 돌아가며(보이지 않던 곳도 늘 거의 최신 모습 — 빠르게 스크롤해도 옛 모습이 비치지 않게) */
-  const frame=ms=>{if(!last)last=ms;t+=Math.min(.05,(ms-last)/1000);last=ms;const n=Math.ceil(DH/H);rr=(rr+1)%n;paint(rr*H);paint(scrollY);requestAnimationFrame(frame);};
+  /* 1초에 30번: 보이는 조각 + 안 보이는 조각 하나씩. 스크롤하는 동안은 그리지 않아 화면이 스크롤에만 힘을 씀 */
+  let moved=-1e9;const seen=k=>k.i*TH<scrollY+H&&(k.i+1)*TH>scrollY,live=k=>k&&k.i>=0;
+  const frame=ms=>{requestAnimationFrame(frame);if(ms-last<30)return;const dt=Math.min(.05,(ms-last)/1000);last=ms;if(performance.now()-moved<160)return;
+    t+=dt;const K=POOL.filter(live),rest=K.filter(k=>!seen(k));K.filter(seen).forEach(paint);if(rest.length)paint(rest[rr=(rr+1)%rest.length]);};
   readSky();readPal();resize();
-  /* 스크롤 연동 애니메이션을 지원하지 않는 브라우저: 그림 위치를 스크립트로 맞춤 */
-  const SDA=window.CSS&&CSS.supports('animation-timeline','scroll()');
-  const follow=()=>{if(!SDA)cv.style.transform='translateY('+(-scrollY)+'px)';};
-  addEventListener('scroll',follow,{passive:true});follow();
-  const refit=()=>{if(resize())paintAll();else{measure();if(STILL)paintAll();}};   /* 폭(화면 회전·폴드 펼침)이나 페이지 길이가 바뀌면 다시 만들고, 아니면 자리만 다시 잼 */
+  addEventListener('scroll',()=>{const now=performance.now(),start=now-moved>160;moved=now;if(start&&!STILL)POOL.filter(k=>live(k)&&!seen(k)).forEach(paint);place();},{passive:true});
+  const refit=()=>place(resize()||STILL);   /* 폭(화면 회전·폴드 펼침)이나 페이지 길이가 바뀌면 다시 만들고, 아니면 자리만 다시 잼 */
   addEventListener('resize',refit);
-  if(window.ResizeObserver)new ResizeObserver(refit).observe(wrap);   /* 상자 내용·글꼴이 늦게 불려 페이지 길이가 바뀔 때 */
-  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{readPal();if(STILL)paintAll();});
+  let rz=0;if(window.ResizeObserver)new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(refit,180);}).observe(wrap);   /* 상자 내용·글꼴이 늦게 불려 페이지 길이가 바뀔 때 */
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{readPal();backdrop();place(true);});
   /* 별 자료는 밤에만 불러옴. 못 불러와도 달·행성과 목록은 그대로 */
-  const needStars=()=>{if(SUN.day||needStars.on)return;needStars.on=true;loadJS('home/stars.js').then(()=>{STARS=window.HOME_STARS||null;measure();if(STILL)paintAll();}).catch(()=>{});};
+  const needStars=()=>{if(SUN.day||needStars.on)return;needStars.on=true;loadJS('home/stars.js').then(()=>{STARS=window.HOME_STARS||null;measure();if(STILL)place(true);}).catch(()=>{});};
   /* 페이지를 오래 열어 두거나 뒤로 가기로 돌아와도 '지금' 하늘이 되도록 1분마다, 그리고 화면을 다시 볼 때 새로 계산 */
-  const tick=()=>{if(document.hidden)return;readSky();readPal();needStars();measure();if(STILL)paintAll();};
+  const tick=()=>{if(document.hidden)return;readSky();readPal();backdrop();needStars();measure();if(STILL)place(true);};
   setInterval(tick,6e4);document.addEventListener('visibilitychange',tick);addEventListener('pageshow',e=>{if(e.persisted)tick();});
-  needStars();if(STILL){t=13;paintAll();}else{paintAll();requestAnimationFrame(frame);}
+  needStars();if(STILL){t=13;place(true);}else{place(true);requestAnimationFrame(frame);}
 })();
 
 /* 찾기 자료(home/search.js — 도구가 만드는 파일): 수업마다 [장 id, 장 제목, 첫 설명, [[이름표, 설명, 설명이 보이는 단계]], 화면의 큰 제목]과 QR 단원 키 */
 let SLIDES={},QRKEY={},searchBad=false;
-const searchReady=loadJS('home/search.js').then(()=>{SLIDES=HOME_SEARCH.slides;QRKEY=HOME_SEARCH.qr;}).catch(()=>{searchBad=true;});
+let searchLoad=null;const searchReady=()=>searchLoad=searchLoad||loadJS('home/search.js').then(()=>{SLIDES=HOME_SEARCH.slides;QRKEY=HOME_SEARCH.qr;}).catch(()=>{searchBad=true;});   // 약 300KB라 처음부터 받지 않고 찾기 · QR · 이어서 수업이 필요할 때 받음
 /* ── 과목 바로가기 · 찾기(단원 · 장 제목 · 카드 제목과 용어의 설명) ── */
 (()=>{const dock=$id('dock'),subs=dock.querySelector('.subs');
   SUBJECTS.forEach(s=>{const b=el('button','sj');b.type='button';b.append(el('span','l',s.name),el('span','s',s.short||s.name));b.setAttribute('aria-label',s.name+'로 가기');b.onclick=()=>s.sec.scrollIntoView({behavior:CALM?'auto':'smooth',block:'start'});s.btn=b;subs.appendChild(b);});
@@ -995,15 +1007,15 @@ const searchReady=loadJS('home/search.js').then(()=>{SLIDES=HOME_SEARCH.slides;Q
     units('단원',unit.filter(u=>!u[1]));
     slides(word+josa(raw,'을','를')+' 설명하는 곳',def);slides('제목에 '+word+josa(raw,'이','가')+' 들어 있는 곳',head);
     units('핵심 개념에 들어 있는 단원',unit.filter(u=>u[1]));
-    if(!n&&!unit.length)hits.appendChild(el('p',null,word+' 설명이나 제목을 찾지 못했습니다. 다른 낱말로 찾아 보세요.'));
+    if(asked!==2)hits.appendChild(el('p',null,'슬라이드에서 찾는 중입니다…'));else if(!n&&!unit.length)hits.appendChild(el('p',null,word+' 설명이나 제목을 찾지 못했습니다. 다른 낱말로 찾아 보세요.'));
     if(searchBad)hits.appendChild(el('p',null,'슬라이드 자료를 불러오지 못해 단원에서만 찾았습니다.'));
     hits.hidden=false;hits.scrollTop=0;
     /* 결과가 화면 아래로 넘치면 찾기 칸을 화면 맨 위(따라다니는 자리)로 올려 결과가 다 보이게 함 */
     const y=dock.getBoundingClientRect().top-(parseFloat(getComputedStyle(dock).top)||0);if(y>1&&hits.getBoundingClientRect().bottom>innerHeight)scrollBy({top:y,behavior:CALM?'auto':'smooth'});};
-  build();searchReady.then(()=>{build();if(inp.value)run();});
+  build();let asked=false;const ready=()=>{if(asked)return;asked=true;searchReady().then(()=>{asked=2;build();if(inp.value)run();});};
   PUB.onChange(()=>{if(inp.value&&!hits.hidden)run();mark();});
-  inp.addEventListener('input',()=>{dock.classList.add('open');run();});
-  const open=()=>{dock.classList.add('open');if(inp.value)run();},shut=()=>{hits.hidden=true;if(!inp.value)dock.classList.remove('open');};
+  inp.addEventListener('input',()=>{ready();dock.classList.add('open');run();});
+  const open=()=>{ready();dock.classList.add('open');if(inp.value)run();},shut=()=>{hits.hidden=true;if(!inp.value)dock.classList.remove('open');};
   inp.addEventListener('focus',open);
   inp.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='ArrowDown'){e.preventDefault();pick(sel+1);}else if(e.key==='ArrowUp'){e.preventDefault();pick(sel-1);}else if(e.key==='Enter'){const L=links();if(L.length)L[Math.max(0,sel)].click();}else if(e.key==='Escape'){inp.value='';run();inp.blur();shut();}});
   document.addEventListener('pointerdown',e=>{if(!dock.contains(e.target))shut();});
@@ -1067,12 +1079,12 @@ if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:red
     const step=now=>{n.scrollLeft=Math.max(0,Math.min(max,(now-t0)*.06));if(n.scrollLeft<max-1)raf=requestAnimationFrame(step);};
     raf=requestAnimationFrame(step);});
 }
-applyPub();resume();searchReady.then(resume);   // 장 제목은 찾기 자료가 온 뒤에 붙음(그때 지금은 없는 장을 가리키는 옛 책갈피도 빠짐). 보여 줄 책갈피가 하나도 없으면 상자를 비워 두고, 빈 상자는 .resume:empty가 통째로 없앰
+applyPub();resume();if(document.body.classList.contains('marks'))searchReady().then(resume);   // 장 제목은 찾기 자료가 온 뒤에 붙음(그때 지금은 없는 장을 가리키는 옛 책갈피도 빠짐). 보여 줄 책갈피가 하나도 없으면 상자를 비워 두고, 빈 상자는 .resume:empty가 통째로 없앰
 addEventListener('pageshow',e=>{if(e.persisted)resume();});PUB.start();addEventListener('storage',e=>{if(!e.key||e.key.startsWith('deck-marks:'))resume();});   // 수업에서 저장하고 뒤로 가기로 돌아오거나, 다른 탭에서 저장했을 때
 /* ── QR 크게 보기: 수업에 단원 키가 있으면 짧은 주소(qr/index.html), 없으면 그 자료의 주소 그대로 ── */
 let qrLoad=null;
 const openQR=(s,it)=>{const D=$id('qr'),q=D.querySelector('.q'),p=D.querySelector('p');D.querySelector('.u').textContent=(it.course||s.name)+(it.unit?' '+it.unit:'');D.querySelector('h2').textContent=it.title;q.textContent='';p.textContent='earth.esbest.net';D.showModal();
-  searchReady.then(()=>qrLoad=qrLoad||loadJS('engine/vendor/qrcodegen/qrcodegen.js')).then(()=>{const k=QRKEY[it.href],url='https://earth.esbest.net/'+(k?'qr/#'+k:it.href.split('/').map(encodeURIComponent).join('/')),c=qrcodegen.QrCode.encodeText(url,qrcodegen.QrCode.Ecc.MEDIUM);let d='';
+  searchReady().then(()=>qrLoad=qrLoad||loadJS('engine/vendor/qrcodegen/qrcodegen.js')).then(()=>{const k=QRKEY[it.href],url='https://earth.esbest.net/'+(k?'qr/#'+k:it.href.split('/').map(encodeURIComponent).join('/')),c=qrcodegen.QrCode.encodeText(url,qrcodegen.QrCode.Ecc.MEDIUM);let d='';
     for(let y=0;y<c.size;y++)for(let x=0;x<c.size;x++)if(c.getModule(x,y))d+='M'+x+' '+y+'h1v1h-1z';
     q.innerHTML='<svg viewBox="-1 -1 '+(c.size+2)+' '+(c.size+2)+'" shape-rendering="crispEdges" role="img" aria-label="QR 코드"><path fill="#000" d="'+d+'"/></svg>';if(k)p.textContent=url.replace('https://','');}).catch(()=>{qrLoad=null;q.textContent='QR을 만들지 못했습니다.';});};
 document.querySelectorAll('dialog').forEach(D=>{D.querySelector('.x').onclick=()=>D.close();D.addEventListener('click',e=>{if(e.target===D)D.close();});});
