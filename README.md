@@ -56,8 +56,8 @@
 | II.04. 해일 | 슬라이드 — 천해파 · 해일 · 폭풍 해일 · 지진 해일 · 피해와 대처 | [열기](https://earth.esbest.net/지구시스템과학/II.04surge.html) |
 | II.05. 조석 | 슬라이드 — 조석 · 기조력 · 조석 주기와 양상 · 사리와 조금 | [열기](https://earth.esbest.net/지구시스템과학/II.05tide.html) |
 | III.01~02. 지구의 대기와 생명체 · 지구 열수지 | 슬라이드 — 선택적 흡수 · 생명체의 존재 조건 · 생명 가능 지대 · 열 출입 · 지구 열수지 | [열기](https://earth.esbest.net/지구시스템과학/III.01-02atmosphere.html) |
-| III.03. 대기 안정도와 강수 | 슬라이드 — 단열 변화 · 상승 응결 고도 · 대기 안정도 · 구름과 안개 · 강수 과정 | [열기](https://earth.esbest.net/지구시스템과학/III.03stability.html) · [학생용 PDF](https://earth.esbest.net/지구시스템과학/PDF/III.03stability_학생용.pdf) |
-| III.04~05. 기압의 연직 분포와 대기를 움직이는 힘 · 여러 가지 바람 | 슬라이드 — 정역학 평형 · 대기를 움직이는 힘 · 상층의 바람 · 지상의 바람 · 일기도 | [열기](https://earth.esbest.net/지구시스템과학/III.04-05wind.html) · [학생용 PDF](https://earth.esbest.net/지구시스템과학/PDF/III.04-05wind_학생용.pdf) |
+| III.03. 대기 안정도와 강수 | 슬라이드 — 단열 변화 · 상승 응결 고도 · 대기 안정도 · 구름과 안개 · 강수 과정 | [열기](https://earth.esbest.net/지구시스템과학/III.03stability.html) |
+| III.04~05. 기압의 연직 분포와 대기를 움직이는 힘 · 여러 가지 바람 | 슬라이드 — 정역학 평형 · 대기를 움직이는 힘 · 상층의 바람 · 지상의 바람 · 일기도 | [열기](https://earth.esbest.net/지구시스템과학/III.04-05wind.html) |
 | 학생용 수업 자료 PDF | 노션 — 단원별 수업 자료를 내려받는 페이지 | [열기](https://esbest.notion.site/2-32d4a95fb28280e198bfd571eef92fec) |
 
 ### 행성우주과학 (고3)

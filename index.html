@@ -31,7 +31,7 @@
   - 과목마다: name(과목 이름) · short(휴대폰 바로가기에 쓰는 짧은 이름) · grade · parts(대단원 번호와 이름) · items(자료) · links(바깥 자료실)
   - parts: 단원 번호의 맨 앞 로마 숫자가 열쇠입니다. 자료가 5개 이상인 과목에 대단원 소제목이 붙고, 8개를 넘으면 상자가 넓어지며 대단원별 세 칸이 됩니다(휴대폰은 접었다 폄).
   - 과목 안 items: 단원 번호 순(I.01 → I.06 → II.01 …). 단원 번호가 없는 시뮬레이터는 unit을 비웁니다.
-  - 학생용 PDF가 있으면 pdf에 경로를 적습니다(과목폴더/PDF/파일.pdf). 단추에 '학생용 PDF' 내려받기가 생깁니다.
+  - (2026-12-29부터 '학생용 PDF' 단추는 쓰지 않고 학습지(ws)로 안내합니다.)
   - 아직 다듬는 중인 자료는 dev:true를 적습니다. 단추 오른쪽에 '개발중' 표시가 붙습니다.
   - 파일은 두고 첫 화면에서만 숨길 자료는 hide:true를 적습니다.
   - 과목의 바깥 자료실(노션 등)은 links에 적습니다: {type,title,href,embed}. 모든 과목 상자 뒤에 따로 놓는 넓은 상자로
@@ -368,12 +368,12 @@ li.part em{font-style:normal;color:var(--accent);min-width:1.1em}
 }
 /* 과목이 여섯이 된 뒤(2026-12-25): 좁은 휴대폰에서 마지막 과목이 찾기 단추와 겹치지 않게 */
 @media (max-width:389px){.dock button.sj{font-size:13px;padding-inline:2.5px;letter-spacing:-.04em}.dock button.sj[aria-current="true"]::after{left:2.5px;right:2.5px}}
-/* 학습지가 있는 줄: 누르면 [슬라이드][학습지] 단추가 조용히 펼쳐짐 */
+/* 수업 줄: 누르면 [슬라이드][학습지] 단추가 조용히 펼쳐짐 */
 .row.has-ws{transition:border-color .2s,box-shadow .28s cubic-bezier(.32,.72,0,1),background .2s,transform .15s}
 .row.has-ws.op{border-color:transparent;background:var(--surface);box-shadow:0 8px 24px rgba(10,40,70,.16);transform:none}
 .wsh{display:inline-flex;align-items:center;gap:2px;margin-left:7px;vertical-align:-2px;color:var(--accent)}
-.wsh svg{width:14px;height:14px}.wsh svg+svg{width:12px;height:12px;transition:transform .28s cubic-bezier(.32,.72,0,1)}
-.op .wsh svg+svg{transform:rotate(180deg)}
+.wsh svg{width:14px;height:14px}.wsh .more{width:12px;height:12px;transition:transform .28s cubic-bezier(.32,.72,0,1)}
+.op .wsh .more{transform:rotate(180deg)}
 .pick{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s cubic-bezier(.32,.72,0,1),margin .22s}
 .pick>div{min-height:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row.op .pick{grid-template-rows:1fr;transition-duration:.28s}
@@ -384,11 +384,16 @@ section.many .row.has-ws.op{padding-bottom:10px}
 .pb.go{background:var(--accent);color:var(--surface)}
 .pb.none{background:none;color:var(--muted);border:1.5px dashed var(--line);font-size:14px}
 .row.op .pb{opacity:1;transform:none;transition:opacity .24s .05s,transform .3s cubic-bezier(.32,.72,0,1) .04s,filter .15s}
+.row.op .pb.none{opacity:.55}
 a.pb:hover{filter:brightness(1.08)}.row.op a.pb:active{transform:scale(.97)}
 .pb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .pb svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-color-scheme:dark){.pb{background:rgba(124,196,245,.18)}}
-@media (prefers-reduced-motion:reduce){.row.has-ws,.pick,.pb,.wsh svg+svg{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.row.has-ws,.pick,.pb,.wsh .more{transition:none!important}}
+/* 아직 안 만든 단원 */
+.row.plan{opacity:.5}
+.row.plan:hover{border-color:transparent;transform:none}
+.row.plan .dev{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -466,7 +471,8 @@ a.pb:hover{filter:brightness(1.08)}.row.op a.pb:active{transform:scale(.97)}
 <script src="home/publish.js"></script>
 <script>
 /* 수업 자료 목록 — 자료를 추가·삭제할 때는 여기만 고칩니다
-   학습지: 자료에 ws:'과목폴더/학습지/파일.pdf'를 적으면 그 줄을 눌렀을 때 [슬라이드][학습지] 단추가 펼쳐집니다.
+   아직 안 만든 단원은 과목의 plan:[['단원 번호','이름']]에 적습니다(흐리게 '개발예정'). 만들면 plan에서 지우고 items에 넣습니다.
+   수업 줄을 누르면 [슬라이드][학습지] 단추가 펼쳐집니다. 학습지를 올리면 ws:'과목폴더/학습지/파일.pdf'를 적습니다(없으면 '학습지 준비 중').
    학습지만 먼저 올리면 soon:true도 적습니다(href는 앞으로 만들 슬라이드 파일 이름 — '슬라이드 준비 중'으로 보임). */
 const SUBJECTS=[
   {name:'통합과학1',box:'통합과학',term:'1학기',grade:'고1',parts:{II:'물질과 규칙성',III:'시스템과 상호작용'},mids:{'II.1':'원소의 생성과 규칙성','II.2':'자연의 구성 물질','III.1':'지구시스템'},items:[
@@ -483,7 +489,7 @@ const SUBJECTS=[
   {name:'과학탐구실험2',year:2026,short:'탐구2',grade:'고1',parts:{I:'생활 속의 과학 탐구'},items:[
     {unit:'I.06',type:'슬라이드',title:'생활 속 문제를 과학으로 해결해 볼까?',note:'대기 오염 물질 · 수질 오염 물질 · 미세 먼지 · 환경 기준 · 측정 계획',href:'과학탐구실험2/I.06environment.html'},
   ]},
-  {name:'지구과학',short:'지구과학',grade:'고2',term:'1학기',parts:{I:'대기와 해양의 상호작용',II:'지구의 역사와 한반도의 암석',III:'태양계 천체와 별과 우주의 진화'},mids:{'I.1':'해수의 성질과 순환','I.2':'날씨 변화와 악기상','I.3':'대기와 해양의 상호작용','II.1':'지구의 역사','II.2':'한반도의 암석','III.1':'태양계 천체와 별'},items:[
+  {name:'지구과학',short:'지구과학',grade:'고2',term:'1학기',parts:{I:'대기와 해양의 상호작용',II:'지구의 역사와 한반도의 암석',III:'태양계 천체와 별과 우주의 진화'},mids:{'I.1':'해수의 성질과 순환','I.2':'날씨 변화와 악기상','I.3':'대기와 해양의 상호작용','II.1':'지구의 역사','II.2':'한반도의 암석','III.1':'태양계 천체와 별','III.2':'은하와 우주'},plan:[['II.2.03','국가지질공원'],['III.2.01','외부 은하'],['III.2.02','허블-르메트르 법칙과 우주 팽창'],['III.2.03','현대 우주론의 정립']],items:[
     {unit:'I.1.01',type:'슬라이드',title:'해수의 성질',note:'표층 수온 분포 · 혼합층 · 수온 약층 · 심해층 · 염분 · 염분비 일정 법칙 · 해수의 밀도 · 수온 염분도(T-S도) · 용존산소량 · 해양 산성화',href:'지구과학/I.1.01seawater.html',dev:true},
     {unit:'I.1.02',type:'슬라이드',title:'해수의 순환',note:'심층 순환 · 해수의 침강 · 수괴 · 남극 저층수 · 북대서양 심층수 · 표층 순환 · 환류 · 난류와 한류 · 에너지 불균형 · 영거 드라이아스',href:'지구과학/I.1.02circulation.html',dev:true},
     {unit:'I.2.01',type:'슬라이드',title:'기압과 날씨 변화',note:'일기도 · 일기 기호 · 가시 영상과 적외 영상 · 레이더 영상 · 고기압과 저기압 · 기단 · 전선 · 중위도 저기압 · 중규모 저기압',href:'지구과학/I.2.01pressure.html',dev:true},
@@ -501,16 +507,16 @@ const SUBJECTS=[
     {unit:'',type:'시뮬레이터',hide:true,title:'행성의 역행과 순행 시뮬레이터',note:'겉보기 운동 · 순행과 역행 · 유 · 내행성과 외행성 · 내합과 외합 · 충',href:'지구과학/행성의 역행과 순행 시뮬레이터.html'},
     {unit:'',type:'시뮬레이터',hide:true,title:'지구 외적 요인(밀란코비치 주기)에 의한 기후 변화 시뮬레이터',note:'이심률 · 자전축 기울기 · 세차 운동 · 근일점과 원일점 · 기후 변화',href:'지구과학/밀란코비치 시뮬레이터.html'},
   ]},
-  {name:'지구시스템과학',short:'지구시스템',grade:'고2',term:'2학기',parts:{I:'지구 탄생과 생동하는 지구',II:'해수의 운동과 순환',III:'강수 과정과 대기의 운동'},cols:true,items:[
+  {name:'지구시스템과학',short:'지구시스템',grade:'고2',term:'2학기',parts:{I:'지구 탄생과 생동하는 지구',II:'해수의 운동과 순환',III:'강수 과정과 대기의 운동'},cols:true,plan:[['I.01','지구의 형성 과정'],['I.02','생명체와 지구시스템의 상호작용'],['I.03','판 구조론의 발달사와 플룸 구조론'],['I.04','화산 활동과 화성암의 특성'],['I.05','지진파와 지구 내부 구조'],['II.01','해수를 움직이는 힘'],['II.02','지형류'],['II.03','해파'],['III.06','편서풍 파동']],items:[
     {unit:'II.04',type:'슬라이드',title:'해일',note:'천해파 · 해일 · 폭풍 해일 · 지진 해일 · 피해와 대처',href:'지구시스템과학/II.04surge.html'},
     {unit:'II.05',type:'슬라이드',title:'조석',note:'조석 · 기조력 · 조석 주기와 양상 · 사리와 조금',href:'지구시스템과학/II.05tide.html'},
     {unit:'III.01~02',type:'슬라이드',title:'지구의 대기와 생명체 · 지구 열수지',note:'선택적 흡수 · 생명체의 존재 조건 · 생명 가능 지대 · 열 출입 · 지구 열수지',href:'지구시스템과학/III.01-02atmosphere.html'},
-    {unit:'III.03',type:'슬라이드',title:'대기 안정도와 강수',note:'단열 변화 · 상승 응결 고도 · 대기 안정도 · 구름과 안개 · 강수 과정',href:'지구시스템과학/III.03stability.html',pdf:'지구시스템과학/PDF/III.03stability_학생용.pdf'},
-    {unit:'III.04~05',type:'슬라이드',title:'기압의 연직 분포와 대기를 움직이는 힘 · 여러 가지 바람',note:'정역학 평형 · 대기를 움직이는 힘 · 상층의 바람 · 지상의 바람 · 일기도',href:'지구시스템과학/III.04-05wind.html',pdf:'지구시스템과학/PDF/III.04-05wind_학생용.pdf'},
+    {unit:'III.03',type:'슬라이드',title:'대기 안정도와 강수',note:'단열 변화 · 상승 응결 고도 · 대기 안정도 · 구름과 안개 · 강수 과정',href:'지구시스템과학/III.03stability.html'},
+    {unit:'III.04~05',type:'슬라이드',title:'기압의 연직 분포와 대기를 움직이는 힘 · 여러 가지 바람',note:'정역학 평형 · 대기를 움직이는 힘 · 상층의 바람 · 지상의 바람 · 일기도',href:'지구시스템과학/III.04-05wind.html'},
   ],links:[
     {type:'노션',hide:true,title:'학생용 수업 자료 PDF',href:'https://esbest.notion.site/2-32d4a95fb28280e198bfd571eef92fec',embed:'https://esbest.notion.site/ebd/32d4a95fb28280e198bfd571eef92fec'},
   ]},
-  {name:'행성우주과학',year:2026,short:'행성우주',grade:'고3',parts:{I:'우주 탐사와 행성계',II:'태양과 별의 관측',III:'은하와 우주'},items:[
+  {name:'행성우주과학',year:2026,short:'행성우주',grade:'고3',parts:{I:'우주 탐사와 행성계',II:'태양과 별의 관측',III:'은하와 우주'},plan:[['I.01','우주 탐사의 성과'],['I.02','우주 위험 감시'],['I.04','태양계 행성과 소천체'],['II.01','태양 관측'],['II.03','별의 운동'],['II.04','쌍성과 별의 질량'],['II.05','변광성'],['III.03','우리은하의 회전과 질량 분포'],['III.04','전천 탐사와 은하의 공간 분포'],['III.05','은하의 집단과 우주거대구조']],items:[
     {unit:'I.03',type:'슬라이드',title:'케플러 법칙',note:'태양의 중력 · 타원 궤도 법칙 · 이심률 · 근일점과 원일점 · 면적 속도 일정 법칙 · 각운동량 보존 · 조화 법칙 · 회합 주기',href:'행성우주과학/I.03kepler.html',dev:true},
     {unit:'I.05',type:'슬라이드',title:'외계 행성계 탐사',note:'외계 행성계 · 질량 중심 · 시선 속도 · 도플러 효과 · 청색 이동과 적색 이동 · 식현상 · 미세 중력 렌즈 현상 · 생명 가능 지대 · 별의 수명 · 외계 생명체의 존재 조건',href:'행성우주과학/I.05exoplanet.html',dev:true},
     {unit:'II.02',type:'슬라이드',title:'별의 거리 측정',note:'시차 · 연주시차 · 파섹 · 별의 밝기와 등급 · 로그 · 겉보기 등급과 절대 등급 · 거리지수 · 분광형과 H-R도 · 연주시차와 거리지수의 비교',href:'행성우주과학/II.02parallax.html',dev:true},
@@ -573,8 +579,8 @@ const $id=i=>document.getElementById(i),CALM=matchMedia('(prefers-reduced-motion
 /* 목록이 나온 뒤에 따로 불러오는 파일. 실패해도 목록과 링크는 그대로 */
 const loadJS=src=>new Promise((ok,no)=>{const c=document.createElement('script');c.src=src;c.onload=ok;c.onerror=no;document.head.appendChild(c);});
 const QRI='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h2v2h-2zM15.5 15.5h1.5v1.5h-1.5zM12 16.2h1.6M16.4 12v1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-/* 학습지 단추 그림: 문서·화살표 표시, 화면(슬라이드), 문서(학습지) */
-const WSMARK='<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1.5h5.5l3 3v10H4zM6 8h4.5M6 11h4.5"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
+/* 학습지 단추 그림: 학습지 있음 표시(문서), 펼침 화살표, 화면(슬라이드), 문서(학습지) */
+const DOC_I='<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1.5h5.5l3 3v10H4zM6 8h4.5M6 11h4.5"/></svg>',MORE_I='<svg class="more" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
 const SLIDE_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM10 8.5l5 2.5-5 2.5zM8 21h8M12 17v4"/></svg>',SHEET_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>';
 const CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* 연도마다 묶음 하나: 고른 해의 묶음만 보임(좌우로 번갈아 놓는 모양은 묶음 안에서 따로 셈). 찾기와 이어서 수업은 두 해를 모두 보여 줌 */
@@ -583,6 +589,8 @@ YEARS.forEach(y=>{const g=GRP[y]=el('div','yr');g.id='y'+y;g.setAttribute('role'
 SUBJECTS.forEach(s=>{
   const sec=el('section'),h=el('h2',null,s.name);h.appendChild(el('span',null,s.grade+(s.term?' · '+s.term:'')));sec.appendChild(h);
   const row=it=>{
+    if(it.plan){const li=el('li','row plan'),body=el('div'),ico=el('div','ico'),sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 48 48');sv.setAttribute('aria-hidden','true');ICO._(sv);ico.appendChild(sv);
+      const u=el('div','unit',it.unit);u.appendChild(el('span','dev','개발예정'));body.append(u,el('div','tt',it.title));li.append(ico,body);return li;}
     const li=it.li=el('li','row'),sim=it.type==='시뮬레이터',body=el('div'),ico=el('div','ico');
     {const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 48 48');sv.setAttribute('aria-hidden','true');const k=Object.keys(ICO).find(k=>it.href.includes(k));(ICO[k]||ICO._)(sv);ico.appendChild(sv);li.appendChild(ico);}
     const u=el('div','unit'+(sim?' simu':''),it.unit||it.type);if(it.dev)u.appendChild(el('span','dev','개발중'));body.appendChild(u);
@@ -592,26 +600,28 @@ SUBJECTS.forEach(s=>{
     if(it.pdf){const p=el('a','pdf');p.innerHTML=ICON.down;p.append('학생용 PDF');p.href=encodeURI(it.pdf);p.setAttribute('download','');side.appendChild(p);}
     if(!it.soon){const b=el('button','qrb');b.type='button';b.innerHTML=QRI;b.title='QR 크게 보기';b.setAttribute('aria-label',it.title+' QR 크게 보기');b.onclick=e=>{if(e.pointerType==='touch')a.click();else openQR(s,it);};side.appendChild(b);}   // 마우스를 올리거나 키보드로 옮겨 갔을 때만 보임. 손가락으로 누르면 그 줄의 링크를 연 것으로 봄
     li.appendChild(side);
-    if(it.ws){   // 학습지가 있는 줄: 누르면 단추 둘. 슬라이드를 아직 안 만든 수업(soon)은 '슬라이드 준비 중'
-      li.classList.add('has-ws');u.insertAdjacentHTML('beforeend','<span class="wsh" title="학습지 있음">'+WSMARK+'</span>');
+    if(!sim){   // 모든 수업 줄: 누르면 [슬라이드][학습지] 단추. 아직 없는 쪽은 '준비 중'(학습지는 ws, 슬라이드는 soon)
+      li.classList.add('has-ws');u.insertAdjacentHTML('beforeend','<span class="wsh"'+(it.ws?' title="학습지 있음">'+DOC_I:'>')+MORE_I+'</span>');
       const p=el('div','pick'),two=el('div');p.inert=true;
       const btn=(cls,icon,label,href)=>{const b=el(href?'a':'span','pb'+cls);if(href)b.href=encodeURI(href);b.innerHTML=icon;b.appendChild(el('span',null,label));two.appendChild(b);};
-      btn(it.soon?' none':' go',SLIDE_I,it.soon?'슬라이드 준비 중':'슬라이드',it.soon?'':it.href);btn('',SHEET_I,'학습지',it.ws);
+      btn(it.soon?' none':' go',SLIDE_I,it.soon?'슬라이드 준비 중':'슬라이드',it.soon?'':it.href);btn(it.ws?'':' none',SHEET_I,it.ws?'학습지':'학습지 준비 중',it.ws||'');
       p.appendChild(two);li.appendChild(p);a.setAttribute('aria-expanded','false');}
     return li;};
+  /* 만든 수업과 아직 안 만든 단원(plan)을 단원 번호 순서로 섞음. s.items는 만든 것만(공개·찾기·책갈피는 그대로) */
+  const all=x=>x.plan?x.items.concat(x.plan.map(([unit,title])=>({unit,title,plan:true}))).sort((a,b)=>a.unit<b.unit?-1:1):x.items,L=all(s);
   if(s.books){   /* 과목마다 세로 한 칸(좁은 화면은 접었다 폄): 대단원 이름 아래에 중단원 구분선 */
     sec.classList.add('many');const box=el('div','cols n'+Math.min(3,s.books.length)),wide=matchMedia('(min-width:1021px)');
     const line=(cls,no,name)=>{const li=el('li',cls);li.append(el('em',null,no),el('span',null,name||''));return li;};
-    s.books.forEach(B=>{const d=B.col=el('details','grp'),t=el('summary');t.append(el('span',null,B.name),el('small','term',B.term||''),el('u',null,B.items.length+'단원'));t.insertAdjacentHTML('beforeend',CHEV);
+    s.books.forEach(B=>{const d=B.col=el('details','grp'),t=el('summary');t.append(el('span',null,B.name),el('small','term',B.term||''),el('u',null,all(B).length+'단원'));t.insertAdjacentHTML('beforeend',CHEV);
       d.open=wide.matches;wide.addEventListener('change',()=>{d.open=wide.matches;});d.appendChild(t);
-      const ul=el('ul','rows');let part='',mid='';B.items.forEach(it=>{const p=it.unit.split('.'),m=p.length===3?p[0]+'.'+p[1]:'';
+      const ul=el('ul','rows');let part='',mid='';all(B).forEach(it=>{const p=it.unit.split('.'),m=p.length===3?p[0]+'.'+p[1]:'';
         if(p[0]!==part){part=p[0];ul.appendChild(line('part',part,B.parts&&B.parts[part]));}
         if(m&&m!==mid&&B.mids&&B.mids[m])ul.appendChild(line('mid',p[1],B.mids[m]));mid=m;
         ul.appendChild(row(it));});d.appendChild(ul);box.appendChild(d);});
     sec.appendChild(box);
-  }else if(s.items.length>=5){   /* 자료가 5개 이상이면 대단원 소제목, 8개를 넘으면 대단원별 세 칸(좁은 화면은 접었다 폄) */
-    const many=s.items.length>8||s.cols,box=el('div','cols'),gs=[],wide=matchMedia('(min-width:1021px)');if(many)sec.classList.add('many');
-    s.items.forEach(it=>{const k=it.unit?it.unit.split('.')[0]:'';let g=gs.find(g=>g.k===k);if(!g)gs.push(g={k,a:[]});g.a.push(it);});
+  }else if(L.length>=5){   /* 자료가 5개 이상이면 대단원 소제목, 8개를 넘으면 대단원별 세 칸(좁은 화면은 접었다 폄) */
+    const many=L.length>8||s.cols,box=el('div','cols'),gs=[],wide=matchMedia('(min-width:1021px)');if(many)sec.classList.add('many');
+    L.forEach(it=>{const k=it.unit?it.unit.split('.')[0]:'';let g=gs.find(g=>g.k===k);if(!g)gs.push(g={k,a:[]});g.a.push(it);});
     gs.forEach(g=>{const d=el(many?'details':'div','grp'+(g.k?'':' simg')),t=el(many?'summary':'div',many?null:'gh');
       if(g.k)t.appendChild(el('em',null,g.k));t.append(g.k?(s.parts&&s.parts[g.k]||''):'시뮬레이터');
       if(many){t.appendChild(el('u',null,g.a.length+(g.k?'단원':'개')));t.insertAdjacentHTML('beforeend',CHEV);d.open=wide.matches;wide.addEventListener('change',()=>{d.open=wide.matches;});}
@@ -619,7 +629,7 @@ SUBJECTS.forEach(s=>{
         if(m&&m!==mid&&s.mids&&s.mids[m]){const li=el('li','mid');li.append(el('em',null,p[1]),el('span',null,s.mids[m]));ul.appendChild(li);}mid=m;ul.appendChild(row(it));});d.appendChild(ul);box.appendChild(d);});   // 중단원이 바뀌는 곳에 이름을 적은 구분선
     if(many&&gs.length<3)box.classList.add('n'+gs.length);   // 대단원이 셋보다 적으면 칸 수를 맞춤
     sec.appendChild(box);
-  }else{const ul=el('ul','rows');s.items.forEach(it=>ul.appendChild(row(it)));sec.appendChild(ul);}
+  }else{const ul=el('ul','rows');L.forEach(it=>ul.appendChild(row(it)));sec.appendChild(ul);}
   s.sec=sec;GRP[s.year].appendChild(sec);
 });
 /* 바깥 자료실(노션 등) 상자는 항상 모든 과목 뒤에 모아 놓습니다. hide:true면 보이지 않습니다. */
@@ -1038,7 +1048,7 @@ const applyPub=()=>{SUBJECTS.forEach(s=>{
   YEARS.forEach(y=>{let p=GRP[y].querySelector('.nothing');const none=!SUBJECTS.some(s=>s.year===y&&!s.sec.hidden);
     if(none&&!p){p=el('p','nothing','아직 공개한 수업이 없습니다.');p.style.cssText='text-align:center;padding:40px 16px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)';GRP[y].prepend(p);}else if(!none&&p)p.remove();});};
 PUB.onChange(()=>{applyPub();resume();});
-// 학습지가 있는 줄은 누르면 단추를 펼침(새 탭으로 열기 같은 누름은 그대로)
+// 수업 줄은 누르면 단추를 펼침(새 탭으로 열기 같은 누름은 그대로)
 {const open=(row,on)=>{row.classList.toggle('op',on);row.querySelector('.pick').inert=!on;row.querySelector('.main').setAttribute('aria-expanded',on);};
  const shut=keep=>document.querySelectorAll('.row.op').forEach(r=>{if(r!==keep)open(r,false);});
  document.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
