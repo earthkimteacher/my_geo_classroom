@@ -364,6 +364,12 @@ li.part em{font-style:normal;color:var(--accent);min-width:1.1em}
     #list section,.tips,.resume,.dock{--rowbg:#eef3f7}.years button{--g-bg:#eef3f7}}
   @media (prefers-reduced-transparency:reduce) and (prefers-color-scheme:dark){#list section,.tips,.resume,.dock{--rowbg:#1c2936}.years button{--g-bg:#1c2936}}
 }
+/* 느린 기기(배경 스크립트가 붙임): 뒤를 흐리지 않고 덜 비치는 상자 */
+html.lite :is(#list section,.tips,.resume),html.lite .dock::before,html.lite .years button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite :is(#list section,.tips,.resume){--g-bg:rgba(236,244,250,.88)}
+html.lite .dock{--g-bg:#eaf2f8}html.lite .years button{--g-bg:#d3e0ea!important}html.lite .years button[aria-selected="true"]{--g-bg:#eaf2f8!important}   /* 상단바는 아래로 글자가 지나가므로 비치지 않게 */
+html.lite #skyTip span{animation:none}
+@media (prefers-color-scheme:dark){html.lite :is(#list section,.tips,.resume){--g-bg:rgba(16,28,42,.86)}html.lite .dock{--g-bg:#16263a}html.lite .years button{--g-bg:#0f1c2b!important}html.lite .years button[aria-selected="true"]{--g-bg:#16263a!important}}
 /* 과목이 여섯이 된 뒤(2026-12-25): 좁은 휴대폰에서 마지막 과목이 찾기 단추와 겹치지 않게 */
 @media (max-width:389px){.dock button.sj{font-size:13px;padding-inline:2.5px;letter-spacing:-.04em}.dock button.sj[aria-current="true"]::after{left:2.5px;right:2.5px}}
 /* 수업 줄: 누르면 [슬라이드][학습지] 단추가 조용히 펼쳐짐 */
@@ -748,7 +754,7 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
 
 /* ── 배경 장면: 세로 4화면 높이의 지구 단면(0 우주 · 1 높은 하늘 · 2 해수면 · 3.5 해저)을 스크롤에 맞춰 내려다봄 ── */
 (()=>{
-  const box=document.getElementById('scene'),STILL=CALM;let c=document.createElement('canvas').getContext('2d');   /* c = 지금 그리는 조각 */
+  const box=document.getElementById('scene');let STILL=CALM,LV=0,c=document.createElement('canvas').getContext('2d');   /* c = 지금 그리는 조각 */
   let W=0,H=0,DH=0,SC=0,TH=0,D=1,top=0,rr=0,pal={},t=0,last=0,NOWT=Date.now();
   const KEYS=['sk1','sk2','se0','se1','se2','se3','star','moon','sun','cloud','wave1','wave2','ray','bed1','bed2','bed3','bed4','magma','isle','rock','coral','paper'];
   /* 하루의 빛: 원주의 지금 해 고도로 장면 전체의 색을 정함 — 낮(8° 이상) · 해 질 무렵(1°) · 어스름(-6°) · 밤(-14° 아래). 사이는 섞음 */
@@ -932,7 +938,15 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
   }
   /* 1초에 30번: 보이는 조각 + 안 보이는 조각 하나씩. 스크롤하는 동안은 그리지 않아 화면이 스크롤에만 힘을 씀 */
   let moved=-1e9;const seen=k=>k.i*TH<scrollY+H&&(k.i+1)*TH>scrollY,live=k=>k&&k.i>=0;
-  const frame=ms=>{requestAnimationFrame(frame);if(ms-last<30)return;const dt=Math.min(.05,(ms-last)/1000);last=ms;if(performance.now()-moved<160)return;
+  /* 느린 기기에서는 저절로 가벼워짐: 화면이 그려지는 간격을 약 1.5초씩 재서 두 번 이어 느리면 한 단계 내림
+     1단계 = 배경을 1초에 15번, 2단계 = 배경을 멈추고 유리 상자의 흐림을 뺌(html.lite). 2단계는 이 브라우저에 7일 동안 기억.
+     절전 모드처럼 고르게 1초에 30번인 것은 느린 것으로 보지 않음. 주소에 ?lite=1이면 처음부터 가볍게, ?lite=0이면 늘 원래 모습 */
+  const FORCE=new URLSearchParams(location.search).get('lite'),lite=keep=>{LV=2;STILL=true;document.documentElement.classList.add('lite');if(keep)try{localStorage.setItem('home-lite',Date.now());}catch(e){}};
+  let gaps=[],seenMs=0,bad=0;
+  const gauge=ms=>{const g=ms-seenMs;seenMs=ms;if(FORCE==='0'||performance.now()<3000||g>1000||document.hidden)return;gaps.push(g);const sum=gaps.reduce((a,b)=>a+b,0);if(sum<1500)return;
+    const n=gaps.length,slow=gaps.filter(x=>x>25).length/n,even=gaps.filter(x=>x>29&&x<38).length/n;gaps=[];
+    bad=sum/n>42||(slow>.2&&even<.85)?bad+1:0;if(bad<2)return;bad=0;if(LV===0)LV=1;else{lite(true);place(true);}};
+  const frame=ms=>{gauge(ms);if(STILL)return;requestAnimationFrame(frame);if(ms-last<(LV?62:30))return;const dt=Math.min(.07,(ms-last)/1000);last=ms;if(performance.now()-moved<160)return;
     t+=dt;const K=POOL.filter(live),rest=K.filter(k=>!seen(k));K.filter(seen).forEach(paint);if(rest.length)paint(rest[rr=(rr+1)%rest.length]);};
   readSky();readPal();resize();
   addEventListener('scroll',()=>{const now=performance.now(),start=now-moved>160;moved=now;if(start&&!STILL)POOL.filter(k=>live(k)&&!seen(k)).forEach(paint);place();},{passive:true});
@@ -945,6 +959,7 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
   /* 페이지를 오래 열어 두거나 뒤로 가기로 돌아와도 '지금' 하늘이 되도록 1분마다, 그리고 화면을 다시 볼 때 새로 계산 */
   const tick=()=>{if(document.hidden)return;readSky();readPal();backdrop();needStars();measure();if(STILL)place(true);};
   setInterval(tick,6e4);document.addEventListener('visibilitychange',tick);addEventListener('pageshow',e=>{if(e.persisted)tick();});
+  try{const m=+localStorage.getItem('home-lite');if(FORCE!=='0'&&(FORCE==='1'||(m&&Date.now()-m<7*864e5)))lite();}catch(e){}
   needStars();if(STILL){t=13;place(true);}else{place(true);requestAnimationFrame(frame);}
 })();
 
