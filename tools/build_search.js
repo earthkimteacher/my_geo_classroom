@@ -132,7 +132,7 @@ const SUBJECTS=literal('index.html','SUBJECTS','[',']'),UNITS=literal('qr/index.
 const SHOW=fs.existsSync(STEPS)?JSON.parse(fs.readFileSync(STEPS,'utf8')):{};
 const items=SUBJECTS.flatMap(s=>s.items),qr={},slides={};
 items.forEach(it=>{
-  [it.href,it.pdf].filter(Boolean).forEach(f=>{if(!fs.existsSync(path.join(ROOT,f)))bad.push('파일이 없음: '+f);});
+  [it.soon?null:it.href,it.pdf,it.ws].filter(Boolean).forEach(f=>{if(!fs.existsSync(path.join(ROOT,f)))bad.push('파일이 없음: '+f);});
   if(it.type!=='슬라이드'||!fs.existsSync(path.join(ROOT,it.href)))return;
   const unit=Object.keys(UNITS).find(k=>UNITS[k]===it.href);
   if(unit)qr[it.href]=unit;else warn.push('qr/index.html에 단원 키가 없음(QR은 긴 주소로 만들어짐): '+it.href);
