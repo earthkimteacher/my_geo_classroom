@@ -181,7 +181,7 @@ footer a:focus-visible{outline-color:var(--on-scene)}
 .years button[aria-selected="true"]{height:38px;font-size:18px;font-weight:800;color:var(--ink);background:var(--surface)}
 .years button:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
 .yr[hidden]{display:none}
-li.row[hidden],.grp[hidden],section[hidden],.sj[hidden]{display:none!important}   /* 닫은 수업(home/publish.js) */
+li.row[hidden],li.mid[hidden],.grp[hidden],section[hidden],.sj[hidden]{display:none!important}   /* 닫은 수업(home/publish.js) */
 .dock button.sj{position:relative;font:700 16px var(--font);letter-spacing:-.01em;color:var(--muted);background:none;border:0;padding:16px 12px 15px;cursor:pointer;white-space:nowrap}
 .dock button.sj:hover{color:var(--ink)}
 .dock button.sj[aria-current="true"]{color:var(--ink)}
@@ -245,6 +245,11 @@ body.marks .hero{min-height:min(66svh,600px);padding-bottom:44px}
 section.many{width:100%}
 section.many .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 section.many .grp+.grp{margin-top:0}
+@media (min-width:1021px){section.many .cols.n2{grid-template-columns:repeat(2,minmax(0,1fr))}section.many .cols.n1{grid-template-columns:1fr}}
+li.mid{display:flex;align-items:center;gap:6px;padding:4px 4px 0;font-size:13px;font-weight:700;color:var(--muted)}
+li.mid:not(:first-child){margin-top:8px}
+li.mid em{font-style:normal;color:var(--accent)}li.mid em::after{content:'.'}
+li.mid::after{content:'';flex:1;height:1px;margin-left:4px;background:var(--line)}
 section.many .grp>summary{pointer-events:none;border-bottom:2px solid var(--line);margin-bottom:8px;padding:2px 2px 9px}
 section.many .grp.simg{grid-column:1/-1}
 section.many .grp.simg .rows{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}
@@ -407,7 +412,7 @@ dialog::backdrop{background:rgba(4,12,24,.62)}
 <script>
 /* 수업 자료 목록 — 자료를 추가·삭제할 때는 여기만 고칩니다 */
 const SUBJECTS=[
-  {name:'통합과학1',short:'통합1',grade:'고1',parts:{II:'물질과 규칙성',III:'시스템과 상호작용'},items:[
+  {name:'통합과학1',short:'통합1',grade:'고1',parts:{II:'물질과 규칙성',III:'시스템과 상호작용'},mids:{'II.1':'원소의 생성과 규칙성','II.2':'자연의 구성 물질','III.1':'지구시스템'},items:[
     {unit:'II.1.1',type:'슬라이드',title:'우주 초기에 생성된 원소',note:'스펙트럼 · 우주의 구성 원소 · 빅뱅 우주론 · 초기 우주의 원소 생성 · 우주 배경 복사',href:'통합과학1/II.1.1bigbang.html'},
     {unit:'II.1.2',type:'슬라이드',title:'별의 진화와 원소의 생성',note:'별의 탄생 · 수소 핵융합 반응 · 별의 진화와 원소의 생성 · 초신성 폭발 · 태양계와 지구의 형성 · 원소의 유래',href:'통합과학1/II.1.2stars.html'},
     {unit:'II.2.1',type:'슬라이드',title:'지각과 생명체를 구성하는 물질 - 규산염 광물',note:'기본 단위체 · 지각과 생명체의 구성 원소 · 규산염 사면체 · 규산염 광물의 결합 구조 · 광물의 성질',href:'통합과학1/II.2.1silicate.html'},
@@ -421,7 +426,7 @@ const SUBJECTS=[
   {name:'과학탐구실험2',year:2026,short:'탐구2',grade:'고1',parts:{I:'생활 속의 과학 탐구'},items:[
     {unit:'I.06',type:'슬라이드',title:'생활 속 문제를 과학으로 해결해 볼까?',note:'대기 오염 물질 · 수질 오염 물질 · 미세 먼지 · 환경 기준 · 측정 계획',href:'과학탐구실험2/I.06environment.html'},
   ]},
-  {name:'지구과학',short:'지구과학',grade:'고2',parts:{I:'대기와 해양의 상호작용',II:'지구의 역사와 한반도의 암석',III:'태양계 천체와 별과 우주의 진화'},items:[
+  {name:'지구과학',short:'지구과학',grade:'고2',parts:{I:'대기와 해양의 상호작용',II:'지구의 역사와 한반도의 암석',III:'태양계 천체와 별과 우주의 진화'},mids:{'I.1':'해수의 성질과 순환','I.2':'날씨 변화와 악기상','I.3':'대기와 해양의 상호작용','II.1':'지구의 역사','II.2':'한반도의 암석','III.1':'태양계 천체와 별'},items:[
     {unit:'I.1.01',type:'슬라이드',title:'해수의 성질',note:'표층 수온 분포 · 혼합층 · 수온 약층 · 심해층 · 염분 · 염분비 일정 법칙 · 해수의 밀도 · 수온 염분도(T-S도) · 용존산소량 · 해양 산성화',href:'지구과학/I.1.01seawater.html',dev:true},
     {unit:'I.1.02',type:'슬라이드',title:'해수의 순환',note:'심층 순환 · 해수의 침강 · 수괴 · 남극 저층수 · 북대서양 심층수 · 표층 순환 · 환류 · 난류와 한류 · 에너지 불균형 · 영거 드라이아스',href:'지구과학/I.1.02circulation.html',dev:true},
     {unit:'I.2.01',type:'슬라이드',title:'기압과 날씨 변화',note:'일기도 · 일기 기호 · 가시 영상과 적외 영상 · 레이더 영상 · 고기압과 저기압 · 기단 · 전선 · 중위도 저기압 · 중규모 저기압',href:'지구과학/I.2.01pressure.html',dev:true},
@@ -439,7 +444,7 @@ const SUBJECTS=[
     {unit:'',type:'시뮬레이터',hide:true,title:'행성의 역행과 순행 시뮬레이터',note:'겉보기 운동 · 순행과 역행 · 유 · 내행성과 외행성 · 내합과 외합 · 충',href:'지구과학/행성의 역행과 순행 시뮬레이터.html'},
     {unit:'',type:'시뮬레이터',hide:true,title:'지구 외적 요인(밀란코비치 주기)에 의한 기후 변화 시뮬레이터',note:'이심률 · 자전축 기울기 · 세차 운동 · 근일점과 원일점 · 기후 변화',href:'지구과학/밀란코비치 시뮬레이터.html'},
   ]},
-  {name:'지구시스템과학',short:'지구시스템',grade:'고2',parts:{I:'지구 탄생과 생동하는 지구',II:'해수의 운동과 순환',III:'강수 과정과 대기의 운동'},items:[
+  {name:'지구시스템과학',short:'지구시스템',grade:'고2',parts:{I:'지구 탄생과 생동하는 지구',II:'해수의 운동과 순환',III:'강수 과정과 대기의 운동'},cols:true,items:[
     {unit:'II.04',type:'슬라이드',title:'해일',note:'천해파 · 해일 · 폭풍 해일 · 지진 해일 · 피해와 대처',href:'지구시스템과학/II.04surge.html'},
     {unit:'II.05',type:'슬라이드',title:'조석',note:'조석 · 기조력 · 조석 주기와 양상 · 사리와 조금',href:'지구시스템과학/II.05tide.html'},
     {unit:'III.01~02',type:'슬라이드',title:'지구의 대기와 생명체 · 지구 열수지',note:'선택적 흡수 · 생명체의 존재 조건 · 생명 가능 지대 · 열 출입 · 지구 열수지',href:'지구시스템과학/III.01-02atmosphere.html'},
@@ -524,12 +529,14 @@ SUBJECTS.forEach(s=>{
     {const b=el('button','qrb');b.type='button';b.innerHTML=QRI;b.title='QR 크게 보기';b.setAttribute('aria-label',it.title+' QR 크게 보기');b.onclick=e=>{if(e.pointerType==='touch')a.click();else openQR(s,it);};side.appendChild(b);}   // 마우스를 올리거나 키보드로 옮겨 갔을 때만 보임. 손가락으로 누르면 그 줄의 링크를 연 것으로 봄
     li.appendChild(side);return li;};
   if(s.items.length>=5){   /* 자료가 5개 이상이면 대단원 소제목, 8개를 넘으면 대단원별 세 칸(좁은 화면은 접었다 폄) */
-    const many=s.items.length>8,box=el('div','cols'),gs=[],wide=matchMedia('(min-width:1021px)');if(many)sec.classList.add('many');
+    const many=s.items.length>8||s.cols,box=el('div','cols'),gs=[],wide=matchMedia('(min-width:1021px)');if(many)sec.classList.add('many');
     s.items.forEach(it=>{const k=it.unit?it.unit.split('.')[0]:'';let g=gs.find(g=>g.k===k);if(!g)gs.push(g={k,a:[]});g.a.push(it);});
     gs.forEach(g=>{const d=el(many?'details':'div','grp'+(g.k?'':' simg')),t=el(many?'summary':'div',many?null:'gh');
       if(g.k)t.appendChild(el('em',null,g.k));t.append(g.k?(s.parts&&s.parts[g.k]||''):'시뮬레이터');
       if(many){t.appendChild(el('u',null,g.a.length+(g.k?'단원':'개')));t.insertAdjacentHTML('beforeend',CHEV);d.open=wide.matches;wide.addEventListener('change',()=>{d.open=wide.matches;});}
-      d.appendChild(t);const ul=el('ul','rows');g.a.forEach(it=>ul.appendChild(row(it)));d.appendChild(ul);box.appendChild(d);});
+      d.appendChild(t);const ul=el('ul','rows');let mid='';g.a.forEach(it=>{const p=(it.unit||'').split('.'),m=p.length===3?p[0]+'.'+p[1]:'';
+        if(m&&m!==mid&&s.mids&&s.mids[m]){const li=el('li','mid');li.append(el('em',null,p[1]),el('span',null,s.mids[m]));ul.appendChild(li);}mid=m;ul.appendChild(row(it));});d.appendChild(ul);box.appendChild(d);});   // 중단원이 바뀌는 곳에 이름을 적은 구분선
+    if(many&&gs.length<3)box.classList.add('n'+gs.length);   // 대단원이 셋보다 적으면 칸 수를 맞춤
     sec.appendChild(box);
   }else{const ul=el('ul','rows');s.items.forEach(it=>ul.appendChild(row(it)));sec.appendChild(ul);}
   s.sec=sec;GRP[s.year].appendChild(sec);
@@ -923,6 +930,7 @@ const applyPub=()=>{SUBJECTS.forEach(s=>{
     s.items.forEach(it=>{const open=PUB.isOpen(it.href);it.li.hidden=!PUB.shows(it.href);it.li.classList.toggle('shut',PUB.admin&&!open);
       it.li.querySelector('.pubb')?.remove();
       if(PUB.admin){const b=pubButton(open?'공개 중':'비공개',()=>PUB.set([it.href],!PUB.isOpen(it.href)),'pubb'+(open?'':' off'));b.setAttribute('aria-label',it.title+(open?' 비공개로 바꾸기':' 공개하기'));it.li.querySelector('.side').appendChild(b);}});
+    s.sec.querySelectorAll('li.mid').forEach(m=>{let n=m.nextElementSibling,any=false;while(n&&!n.classList.contains('mid')){any=any||!n.hidden;n=n.nextElementSibling;}m.hidden=!any;});   // 아래 수업이 모두 닫힌 중단원은 구분선도 숨김
     s.sec.querySelectorAll('.grp').forEach(g=>{const n=g.querySelectorAll('li.row:not([hidden])').length;g.hidden=!n;const u=g.querySelector('summary u');if(u)u.textContent=n+(g.classList.contains('simg')?'개':'단원');});
     s.sec.hidden=!s.items.some(it=>PUB.shows(it.href));
     const h=s.sec.querySelector('h2');h.querySelector('.puball')?.remove();
