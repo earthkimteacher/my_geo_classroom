@@ -561,6 +561,19 @@ SUBJECTS.forEach(s=>{
   const $=id=>document.getElementById(id);
   const show=n=>{if(!n)return;$('visitN').textContent=Number(n).toLocaleString('ko-KR');$('visit').hidden=false;};
   let seen=null;try{seen=localStorage.getItem('visitDay');}catch(e){}
+  /* 기기 · 운영체제 · 접속 경로의 합계(visitStats/날짜). 교사 화면(home/stats.js)에서만 봅니다. 한 사람씩의 기록은 남기지 않고 해당 칸에 1씩 더합니다.
+     방문자 수와 따로 보내므로, 이쪽이 실패해도(보안 규칙 등) 방문자 수는 그대로 세어집니다. */
+  const countKind=()=>{
+    const ua=navigator.userAgent,touch=navigator.maxTouchPoints>1;
+    const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&touch),android=/Android/.test(ua)||(/Linux x86|Linux arm/.test(ua)&&touch);   // 태블릿은 컴퓨터처럼 자신을 알리기도 함
+    const dev=/iPhone|iPod|Android.*Mobile/.test(ua)?'m_phone':ios||android?'m_tablet':'m_pc';
+    const os=ios?'os_ios':android?'os_android':/Windows/.test(ua)?'os_windows':/Macintosh/.test(ua)?'os_mac':/CrOS/.test(ua)?'os_chrome':'os_etc';
+    let host='';try{host=new URL(document.referrer).hostname;}catch(e){}
+    const from=/KAKAOTALK/i.test(ua)?'f_kakao':host===location.hostname?'f_lesson':/(^|\.)(google|naver|daum|bing)\./.test(host)?'f_search':host?'f_link':'f_direct';
+    fetch(DB+':commit?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{transform:{
+      document:'projects/my-geo-classroom/databases/(default)/documents/visitStats/'+day,
+      fieldTransforms:[dev,os,from].map(k=>({fieldPath:k,increment:{integerValue:'1'}}))}}]})}).catch(()=>{});
+  };
   if(seen===day){
     fetch(DB+'/visits/'+day+'?key='+KEY).then(r=>r.ok?r.json():null).then(d=>show(d&&d.fields&&d.fields.n&&d.fields.n.integerValue)).catch(()=>{});
   }else{
@@ -569,7 +582,7 @@ SUBJECTS.forEach(s=>{
       fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})})
     .then(r=>r.ok?r.json():null)
     .then(d=>{const n=d&&d.writeResults&&d.writeResults[0].transformResults&&d.writeResults[0].transformResults[0].integerValue;
-      if(n){try{localStorage.setItem('visitDay',day);}catch(e){}show(n);}})
+      if(n){try{localStorage.setItem('visitDay',day);}catch(e){}show(n);countKind();}})
     .catch(()=>{});
   }
   /* 최근 7일 그래프 — 처음 열 때 한 번만 불러옵니다. 기록이 없는 날은 0명 */

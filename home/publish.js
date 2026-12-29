@@ -33,7 +33,10 @@ const PUB=(()=>{
       await read();signedIn(hrefs.length+'개를 '+(open?'공개':'비공개')+'로 바꿨습니다.');
     }catch(e){say('저장하지 못했습니다('+e+'). 다시 눌러 주세요.','로그아웃',()=>auth.signOut());}
   };
-  const signedIn=text=>say(text||'교사 화면 · 학생에게도 바로 반영됩니다.','로그아웃',()=>auth.signOut());
+  const signedIn=text=>{say(text||'교사 화면 · 학생에게도 바로 반영됩니다.','로그아웃',()=>auth.signOut());log.hidden=false;};
+  /* 방문 기록(home/stats.js)은 교사 계정일 때만 불러옴 */
+  let log=null,stats=null;
+  const openStats=()=>{(stats=stats||loadJS('home/stats.js')).then(()=>STATS.open(()=>auth.currentUser.getIdToken())).catch(()=>{stats=null;say('방문 기록을 불러오지 못했습니다.','로그아웃',()=>auth.signOut());});};
   const login=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say('로그인하지 못했습니다('+(e.code||e)+').','다시 로그인',login));
   const startTeacher=async()=>{
     const css=document.createElement('style');
@@ -44,7 +47,7 @@ const PUB=(()=>{
       'li.row.shut .ico,li.row.shut .note,li.row.shut .tt,li.row.shut .unit{opacity:.45}'+
       '.puball{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle}.puball button{padding:5px 10px;font-size:13px;background:rgba(127,127,127,.22);color:inherit}';
     document.head.appendChild(css);
-    bar=document.createElement('div');bar.id='pubbar';msg=document.createElement('span');msg.setAttribute('role','status');btn=document.createElement('button');btn.type='button';bar.append(msg,btn);document.body.appendChild(bar);
+    bar=document.createElement('div');bar.id='pubbar';msg=document.createElement('span');msg.setAttribute('role','status');btn=document.createElement('button');btn.type='button';log=document.createElement('button');log.type='button';log.textContent='방문 기록';log.hidden=true;log.onclick=openStats;bar.append(msg,log,btn);document.body.appendChild(bar);
     say('불러오는 중…');
     try{
       const V='https://www.gstatic.com/firebasejs/10.12.2/';
@@ -52,7 +55,7 @@ const PUB=(()=>{
       firebase.initializeApp({apiKey:KEY,authDomain:PROJECT+'.firebaseapp.com',projectId:PROJECT});auth=firebase.auth();
     }catch(e){say('로그인 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');return;}
     auth.onAuthStateChanged(async user=>{
-      if(!user){admin=false;emit();say('교사 화면','구글로 로그인',login);return;}
+      if(!user){admin=false;log.hidden=true;if(typeof STATS!=='undefined')STATS.close();emit();say('교사 화면','구글로 로그인',login);return;}
       say('계정을 확인하는 중…');
       try{
         token=await user.getIdToken();
