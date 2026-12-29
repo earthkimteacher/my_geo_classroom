@@ -1881,11 +1881,11 @@ scn('s26',4,q=>{const s=svIn(q,'s26'),o={g:cvIn(q,'s26',1920,1080,1)};o.f=[band2
   const k=7*Math.sin(t*2.1);o.f.forEach((e,i)=>{e.setAttribute('transform',`translate(${f1(i<2?k+10*u:-k-10*u)} 0)`);op(e,seg(u,0,.1));});},{ms:{1:4600},linear:[1]});
 
 /* ─── s27 ─── */
-Deck.scene('s27',bScene('s27',{st:[{cam:{...B_CAM,d:33,sx:620,sy:620},u:{md:0,A:0,th:0,cut:9,gr:0,pl:0}},{cam:B_CAM,on:'f',u:{A:1.4},ms:3600},{on:'f a'},{on:'f a b'},{}],make:(c,W,sv)=>({f:bGrp(bForce(sv,K.ps,1)),
+Deck.scene('s27',bScene('s27',{st:[{cam:{...B_CAM,d:33,sx:620,sy:620},u:{md:0,A:0,th:0,cut:9,gr:0,pl:0}},{cam:{...B_CAM,d:28.5,sy:610},on:'f',u:{A:1.4},ms:3600},{on:'f a'},{on:'f a b'},{}],make:(c,W,sv)=>({f:bGrp(bForce(sv,K.ps,1)),
   a:bLb(sv,{s:'배사',at:W=>[-3*W.r,B_Y0+W.u.A-.1,0],dy:-96,fs:50,cls:'ansg'}),b:bLb(sv,{s:'향사',at:W=>[3*W.r,B_Y0-W.u.A-.1,B_Z*.2],dy:-150,fs:50,cls:'ansg'})})}));
 
 /* ─── s28 ─── */
-Deck.scene('s28',bScene('s28',{st:[{cam:{...B_CAM,el:24,d:28},on:'n',u:{md:0,A:1.4,th:0,cut:9,gr:0,pl:0}},{cam:{...B_CAM,el:44,az:-18,at:[0,-2,0],d:30,sy:602},on:'m',u:{cut:-1.3},ms:4200},{on:'m a'},{on:'m a b'},{}],make:(c,W,sv)=>{const F=[6,7,8,9,10].map(j=>bNum(sv,j,W=>[0,bLy(j),B_Z]));
+Deck.scene('s28',bScene('s28',{st:[{cam:{...B_CAM,el:24,d:29.5,sy:610},on:'n',u:{md:0,A:1.4,th:0,cut:9,gr:0,pl:0}},{cam:{...B_CAM,el:44,az:-18,at:[0,-2,0],d:30,sy:602},on:'m',u:{cut:-1.3},ms:4200},{on:'m a'},{on:'m a b'},{}],make:(c,W,sv)=>{const F=[6,7,8,9,10].map(j=>bNum(sv,j,W=>[0,bLy(j),B_Z]));
   const M=[bNum(sv,7,W=>[-3*W.r,-1.3,1.1]),bNum(sv,10,W=>[3*W.r,-1.3,1.1])];[8,9].forEach(j=>{const f=W=>Math.asin((bLy(j)+1.3)/1.4)*W.r/B_K;M.push(bNum(sv,j,W=>[f(W),-1.3,1.1]));if(j===8)M.push(bNum(sv,j,W=>[-6*W.r-f(W),-1.3,1.1]));else M.push(bNum(sv,j,W=>[6*W.r-f(W),-1.3,1.1]));});
   return {n:bGrp(F),m:bGrp(M),
    a:bGrp([bArr(sv,{col:'#1d1d1f',w:22,a:W=>[-.4*W.r,-1.3,-1.5],b:W=>[-2.6*W.r,-1.3,-1.5]}),bLb(sv,{s:'배사',at:W=>[-3*W.r,-1.3,-1.5],dy:-130,fs:46}),bArr(sv,{col:'#1d1d1f',w:22,a:W=>[-5.6*W.r,-1.3,-1.5],b:W=>[-3.4*W.r,-1.3,-1.5]})]),
@@ -1896,7 +1896,7 @@ scn('s29',3,q=>{const s=q('#s29-ln');clearEl(s);const P=[[[668,186],[775,197],[8
  (o,t,p)=>{o.L.forEach((z,i)=>{const u=sm(seg(p(1),i*.2,.6+i*.2));z.forEach(e=>{e.setAttribute('stroke-dashoffset',f4(1-u));e.setAttribute('opacity',u>.002?1:0);});});},{ms:{1:2400}});
 
 /* ─── s30 ─── */
-Deck.scene('s30',bScene('s30',{st:[{cam:{...B_CAM,az:-20,el:18,sy:625,d:28},u:{md:0,A:1.45,th:0,cut:-1.3,gr:0,pl:0}},{on:'p',u:{pl:1}},{on:'p q'},{on:'p r',u:{th:36},ms:2600},{on:'p s',u:{th:70},ms:2800},{on:'s',u:{pl:.25}}],make:(c,W,sv)=>({
+Deck.scene('s30',bScene('s30',{st:[{cam:{...B_CAM,az:-20,el:18,sy:596,d:28},u:{md:0,A:1.45,th:0,cut:-1.3,gr:0,pl:0}},{on:'p',u:{pl:1}},{on:'p q'},{on:'p r',u:{th:36},ms:2600},{on:'p s',u:{th:70},ms:2800},{on:'s',u:{pl:.25}}],make:(c,W,sv)=>({
   p:bLb(sv,{s:'습곡축면',at:W=>{const h=(W.u.th||0)*D2R,l=3.0;return [-3*W.r+l*Math.sin(h),B_PY+l*Math.cos(h),-B_Z*.4];},dx:-190,dy:-60,fs:44,col:KT.fo,lc:KT.fo,cls:'ansg'}),q:bLb(sv,{s:'정습곡',at:W=>W.fixed,fs:56}),r:bLb(sv,{s:'경사 습곡',at:W=>W.fixed,fs:56}),s:bLb(sv,{s:'횡와 습곡',at:W=>W.fixed,fs:56})})}));
 
 /* ─── s31 ─── */
