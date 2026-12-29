@@ -753,6 +753,7 @@ const moonName=e=>e<12||e>348?'삭':e<24?'삭 → 초승달':e<48?'초승달':e<
 const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'}).format(new Date(t)).split(':');return (+h)+'시 '+(+m)+'분';};
 
 /* ── 배경 장면: 세로 4화면 높이의 지구 단면(0 우주 · 1 높은 하늘 · 2 해수면 · 3.5 해저)을 스크롤에 맞춰 내려다봄 ── */
+const SCENE={snap(){},swap(){}};   /* 연도 탭이 배경과 함께 바뀌도록 아래에서 채움 */
 (()=>{
   const box=document.getElementById('scene');let STILL=CALM,LV=0,c=document.createElement('canvas').getContext('2d');   /* c = 지금 그리는 조각 */
   let W=0,H=0,DH=0,SC=0,TH=0,D=1,top=0,rr=0,pal={},t=0,last=0,NOWT=Date.now();
@@ -783,8 +784,8 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
   const Y=w=>w*SC-top;   /* 장면 좌표(0 우주 ~ 4 해저 끝) → 지금 그리는 칸 안의 위치. 장면 전체가 페이지 길이에 맞춰 늘어남 */
   /* 크기: 장면(SC*4)은 페이지 길이에 맞추되, 단추를 펼치는 정도로 길이가 조금 바뀔 때는 그대로 둠(배경이 출렁이지 않게 — 늘어난 아래쪽은 맨 아래 지층으로 채워짐) */
   const wrap=document.querySelector('.wrap'),vh=document.getElementById('vh');
-  const resize=()=>{const w=document.documentElement.clientWidth,h=Math.max(vh.offsetHeight||innerHeight,1),dh=Math.max(wrap.offsetHeight,h),all=SC*4;
-    const fit=w!==W||h!==H||(dh!==DH&&(performance.now()<4000||dh>all*1.35||dh<all*.85));DH=dh;
+  const resize=now=>{const w=document.documentElement.clientWidth,h=Math.max(vh.offsetHeight||innerHeight,1),dh=Math.max(wrap.offsetHeight,h),all=SC*4;
+    const fit=now||w!==W||h!==H||(dh!==DH&&(performance.now()<4000||dh>all*1.35||dh<all*.85));DH=dh;
     if(fit){W=w;H=h;SC=DH/4;TH=2*Math.ceil(H/6);backdrop();}
     measure();return fit;};
   /* 조각을 아직 못 그린 곳에 비치는 바탕: 장면과 같은 자리의 같은 색 */
@@ -866,11 +867,13 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
   /* ── 조각: 화면 높이의 1/3짜리 캔버스 여섯 장을 돌려 씀(보이는 곳 + 위아래 한 칸). 페이지가 아무리 길어져도 메모리는 그대로.
      글자가 있는 맨 위는 2배, 나머지는 1.5배까지만 선명하게 ── */
   const POOL=[],paint=k=>{c=k.c;D=k.d;top=k.i*TH;c.setTransform(D,0,0,D,0,0);draw();};
-  const place=all=>{const last=Math.ceil(DH/TH)-1,a=Math.max(0,Math.floor(scrollY/TH)-1),b=Math.min(last,Math.floor((scrollY+H)/TH)+1);
+  const place=all=>{if(all)POOL.forEach(k=>{k.i=-1;});   /* 예전 크기로 그린 조각이 남지 않게 모두 다시 */
+    const last=Math.ceil(DH/TH)-1,a=Math.max(0,Math.floor(scrollY/TH)-1),b=Math.min(last,Math.floor((scrollY+H)/TH)+1);
     for(let i=a;i<=b;i++){const n=i%6,k=POOL[n]||(POOL[n]={cv:box.appendChild(document.createElement('canvas')),i:-1}),was=k.i;if(was===i&&!all)continue;
       const d=Math.min(i*TH<BOX.first?2:1.5,devicePixelRatio||1),w=Math.ceil(W*d),h=Math.ceil((TH+1)*d);   /* 1px씩 겹쳐 이음매가 보이지 않게 */
       if(k.cv.width!==w||k.cv.height!==h){k.cv.width=w;k.cv.height=h;k.cv.style.width=w/d+'px';k.cv.style.height=h/d+'px';}
-      k.c=k.c||k.cv.getContext('2d',{alpha:false});k.d=d;k.i=i;if(was!==i)k.cv.style.top=i*TH+'px';paint(k);}};
+      k.c=k.c||k.cv.getContext('2d',{alpha:false});k.d=d;k.i=i;if(was!==i){k.cv.style.top=i*TH+'px';k.cv.style.visibility='';}paint(k);}
+    if(all)POOL.forEach(k=>{if(k.i<0)k.cv.style.visibility='hidden';});};
   const cloud=(x,y,s)=>{c.beginPath();[[0,0,26],[30,-14,30],[62,-4,24],[86,6,18],[-22,8,16]].forEach(([dx,dy,r])=>{c.moveTo(x+(dx+r)*s,y+dy*s);c.arc(x+dx*s,y+dy*s,r*s,0,6.3);});c.rect(x-22*s,y+2*s,108*s,22*s);c.fill();};
   const surf=(x,k)=>Y(2)+ (6+k*3)*Math.sin(x/(90+k*40)+t*(.9-k*.2)+k*2)+k*16;      // 물결 k번째 겹
   const bed=x=>3.52-.16*Math.exp(-((((x/W)-.72)/Math.max(.15,150/W))**2))+.035*Math.sin(x/W*7);       // 해저 지형(화면 높이 단위), 오른쪽에 완만한 해산(좁은 화면에서도 뾰족하지 않게 폭을 150px 이상으로)
@@ -950,6 +953,11 @@ const hm=t=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',
     t+=dt;const K=POOL.filter(live),rest=K.filter(k=>!seen(k));K.filter(seen).forEach(paint);if(rest.length)paint(rest[rr=(rr+1)%rest.length]);};
   readSky();readPal();resize();
   addEventListener('scroll',()=>{const now=performance.now(),start=now-moved>160;moved=now;if(start&&!STILL)POOL.filter(k=>live(k)&&!seen(k)).forEach(paint);place();},{passive:true});
+  /* 연도 탭: 페이지 길이가 크게 바뀌므로 배경을 내용과 같은 순간에 새로 맞추고, 바뀌기 전 배경을 위에 얹어 서서히 지움(하늘에서 바다로 튀어 보이지 않게) */
+  SCENE.snap=()=>{if(STILL||!W)return null;const o=document.createElement('canvas'),x=o.getContext('2d'),y=scrollY;o.width=W;o.height=H;
+    POOL.filter(k=>live(k)&&seen(k)).forEach(k=>x.drawImage(k.cv,0,k.i*TH-y,k.cv.width/k.d,k.cv.height/k.d));return o;};
+  SCENE.swap=o=>{resize(true);place(true);if(!o)return;o.style.cssText='z-index:1;top:'+scrollY+'px;width:'+W+'px;height:'+H+'px';box.appendChild(o);
+    const off=()=>o.remove();o.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-in-out',fill:'forwards'}).finished.then(off,off);};
   const refit=()=>place(resize()||STILL);   /* 폭(화면 회전·폴드 펼침)이나 페이지 길이가 바뀌면 다시 만들고, 아니면 자리만 다시 잼 */
   addEventListener('resize',refit);
   let rz=0;if(window.ResizeObserver)new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(refit,180);}).observe(wrap);   /* 상자 내용·글꼴이 늦게 불려 페이지 길이가 바뀔 때 */
@@ -973,8 +981,8 @@ let searchLoad=null;const searchReady=()=>searchLoad=searchLoad||loadJS('home/se
   const years=dock.querySelector('.years');let year=0;
   const tabs=YEARS.map(y=>{const b=el('button',null,String(y));b.type='button';b.id='t'+y;b.setAttribute('role','tab');b.setAttribute('aria-controls','y'+y);GRP[y].setAttribute('aria-labelledby','t'+y);b.onclick=()=>choose(y,true);years.appendChild(b);return b;});
   const show=y=>{year=y;YEARS.forEach((v,i)=>{const on=v===y;tabs[i].setAttribute('aria-selected',on);tabs[i].tabIndex=on?0:-1;GRP[v].hidden=!on;});SUBJECTS.forEach(s=>s.btn.hidden=s.year!==y||s.sec.hidden);};
-  const choose=(y,click)=>{if(y===year)return;show(y);if(click)history.replaceState(history.state,'',location.pathname+location.search+(y===2027?'':'#'+y));
-    if(list.getBoundingClientRect().top<0)GRP[y].firstElementChild.scrollIntoView({block:'start'});mark();};   /* 아래쪽을 보던 중이면 그 해의 첫 과목으로 */
+  const choose=(y,click)=>{if(y===year)return;const old=SCENE.snap();show(y);if(click)history.replaceState(history.state,'',location.pathname+location.search+(y===2027?'':'#'+y));
+    if(list.getBoundingClientRect().top<0)GRP[y].firstElementChild.scrollIntoView({block:'start'});SCENE.swap(old);mark();};   /* 아래쪽을 보던 중이면 그 해의 첫 과목으로 */
   years.addEventListener('keydown',e=>{const i=YEARS.indexOf(year),j={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:YEARS.length-1}[e.key];if(j==null)return;e.preventDefault();const n=(j+YEARS.length)%YEARS.length;choose(YEARS[n],true);tabs[n].focus();});
   const fromHash=()=>YEARS.includes(+location.hash.slice(1))?+location.hash.slice(1):2027;
   addEventListener('hashchange',()=>choose(fromHash()));
