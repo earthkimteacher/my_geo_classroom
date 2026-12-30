@@ -30,7 +30,7 @@ def kjs(m):
 s=re.sub(r'<link rel="stylesheet" href="([^"]*engine/vendor/katex@[^"]*\.css)">',kcss,s,count=1)
 s=re.sub(r'<script src="([^"]*engine/vendor/katex@[^"]*\.js)"></script>',kjs,s,count=1)
 # 2-2) 그래픽 카드 그리기 도구(engine/gl-kit.js · flow-kit.js)를 쓰는 수업이면 제자리에 넣기(2026-12-30)
-s=re.sub(r'<script src="([^"]*engine/(?:gl|flow)-kit\.js)"></script>',lambda m:'<script>\n/* ── 그래픽 카드 그리기 도구를 합친 것 ── */\n'+open(os.path.join(d,m.group(1)),encoding='utf-8').read().replace('</script','<\\/script')+'\n</script>',s)
+s=re.sub(r'<script src="([^"]*engine/(?!three)[a-z]+-kit\.js)"></script>',lambda m:'<script>\n/* ── 그래픽 카드 그리기 도구를 합친 것 ── */\n'+open(os.path.join(d,m.group(1)),encoding='utf-8').read().replace('</script','<\\/script')+'\n</script>',s)
 # 3) 그림(img/…)을 파일 안에 넣기
 n=[0]
 def emb(m):
@@ -40,10 +40,12 @@ def emb(m):
     return m.group(1)+'data:'+mime+';base64,'+base64.b64encode(open(p,'rb').read()).decode()+m.group(3)
 s=re.sub(r'''((?:src|href)=["'])(img/[^"']+)(["'])''',emb,s)
 s=re.sub(r'''(url\(["']?)(img/[^"')]+)(["']?\))''',emb,s)
+# 3-2) 장면 코드 속에 통째로 적힌 그림 경로('img/…')도 넣기(2026-12-30)
+s=re.sub(r'''(["'])(img/[^"'\n]+\.(?:webp|png|jpe?g|svg))(\1)''',emb,s)
 # 4) 머리 주석 한 줄 고치기
 s=s.replace(' 수업 슬라이드 — 엔진은 공용 파일 ../engine/deck.css · ../engine/deck.js(2026-11-05 떼어 냄), 이 파일에는 이 수업의 장·스타일·장면만',
             ' 수업 슬라이드 — 단일 파일(공용 엔진 engine/deck.css·deck.js와 그림을 이 파일 안에 합침, engine/build_single.py)')
-left=[x for x in re.findall(r'''(?:src|href)=["']([^"'#][^"']*)["']''',s) if not re.match(r'(https?:|data:|mailto:|javascript:)',x) and 'engine/deck.' not in x]   # 엔진 설명 주석 속 경로는 빼고 셈
+left=[x for x in re.findall(r'''(?:src|href)=["']([^"'#][^"']*)["']''',s) if not re.match(r'(https?:|data:|mailto:|javascript:)',x) and 'engine/deck.' not in x and not re.search(r'engine/(?!three)[a-z]+-kit\.js', x)]   # 엔진 설명 주석 속 경로는 빼고 셈
 open(out,'w',encoding='utf-8').write(s)
 print('만듦:',out)
 print('  크기 %.1f MB · 넣은 그림 %d개'%(os.path.getsize(out)/1048576,n[0])+(' · 아직 바깥 파일을 가리키는 곳: '+', '.join(sorted(set(left))[:8]) if left else ' · 바깥 파일을 가리키는 곳 없음(인터넷은 본문 글꼴'+('만)' if 'npm/katex' not in s else '·수식만)')))

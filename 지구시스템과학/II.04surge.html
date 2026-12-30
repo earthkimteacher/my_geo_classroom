@@ -10,7 +10,7 @@
 <meta property="og:description" content="천해파 · 해일 · 폭풍 해일 · 지진 해일 · 피해와 대처">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://earth.esbest.net/%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%ED%95%99/II.04surge.html">
-<meta property="og:image" content="https://earth.esbest.net/%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%ED%95%99/img/og/II.04surge.jpg?v=25ca8995">
+<meta property="og:image" content="https://earth.esbest.net/%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%ED%95%99/img/og/II.04surge.jpg?v=407420a4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
@@ -41,6 +41,7 @@
 ═══════════════════════════════════════════════════════════════════
 -->
 <link rel="stylesheet" href="../engine/deck.css">
+<script src="../engine/coast-kit.js"></script>
 <style>
 /* ── 해일 수업에서 추가한 스타일 ──
    격자(모든 장 공통): 좌우 여백 120px → 내용 x 120~1800(폭 1680), 머리(.hd) 아래 내용 시작 y 250,
@@ -88,7 +89,10 @@
 /* 인터랙티브 장: 장면 상자(x 120~1800, y 250~850) + 아래 조작 막대(y 874~962) */
 .ia-box{position:absolute;left:120px;top:250px;width:1680px;height:600px;border-radius:18px;overflow:hidden;z-index:1}
 .ia-box svg{display:block;width:1680px;height:600px;position:relative;z-index:1}
-.ia-box canvas.gx{position:absolute;left:0;top:0;width:1680px;height:600px}   /* 8장: 그래픽 카드로 그린 바다(SVG 글자 뒤) */
+.ia-box canvas.gx{position:absolute;left:0;top:0;width:1680px;height:600px}   /* 6·8장: 그래픽 카드로 그린 바다(SVG 글자 뒤) */
+#s01-gx,#s01-gx canvas.gx{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#s01-gx i{position:absolute;left:1604px;top:391px;width:360px;height:360px;background:radial-gradient(closest-side,rgba(255,222,150,.62),rgba(255,196,96,.22) 14%,rgba(255,180,80,.07) 42%,transparent)}   /* 등대 불빛의 번짐 */
+#s01-gx:not(:has(canvas)) i{display:none}
 .ia-panel{position:absolute;left:120px;width:1680px;top:874px;height:88px;display:flex;align-items:center;gap:28px;padding:0 32px;border-radius:18px;background:#f5f5f7;font-size:32px;font-weight:600;color:var(--ink);z-index:5}
 .ia-panel label{display:flex;align-items:center;gap:16px;white-space:nowrap}
 .ia-panel input[type=range]{width:340px;height:40px;accent-color:var(--act);cursor:pointer}
@@ -121,6 +125,7 @@ html.print #s01 #s01-cloud,html.print #s01 #s01-lamp{display:none}
 
 <!-- ═══ s01 표지 ═══ -->
 <section class="slide" id="s01" data-tile="black" data-title="표지" data-notes="">
+  <div class="abs" id="s01-gx"><i></i></div>
   <svg class="full-svg" viewBox="0 0 1920 1080" id="s01-svg">
     <defs>
       <linearGradient id="s01-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#010307"/><stop offset="1" stop-color="#10243a"/></linearGradient>
@@ -421,10 +426,10 @@ function s1build(c){
 function s1draw(c,t){
   const {y0,shore}=S1,xc=c.xc,Amax=s1A(shore);
   const run=c.ph==='run'||c.ph==='back'?c.r:0;
-  const A=s1A(Math.min(xc,shore))*(1-.55*run),w=Math.max(90,240*s1v(Math.min(xc,shore-1))/S1.v0);
+  const A=s1A(Math.min(xc,shore))*(c.ph==='back'?.45*run:1-.55*run),w=Math.max(90,240*s1v(Math.min(xc,shore-1))/S1.v0);
   const up=Amax*1.7*run;
-  const eta=x=>{const rp=4*Math.sin(2*Math.PI*(x/170-t/2.8))+2.5*Math.sin(2*Math.PI*(x/73+t/1.9));
-    return Math.max(A*Math.exp(-Math.pow((x-xc)/w,2)),up*Math.pow(clamp((x-(shore-300))/300,0,1),2))+rp*(1-clamp((x-shore+200)/200,0,1));};
+  const rip=x=>(4*Math.sin(2*Math.PI*(x/170-t/2.8))+2.5*Math.sin(2*Math.PI*(x/73+t/1.9)))*(1-clamp((x-shore+200)/200,0,1)),
+    hump=x=>Math.max(A*Math.exp(-Math.pow((x-xc)/w,2)),up*Math.pow(clamp((x-(shore-300))/300,0,1),2)),eta=x=>hump(x)+rip(x);
   const lev=y0-up;let xf=shore;if(up>0)while(xf<1916&&s1land(xf)>lev)xf+=4;
   const pts=[];for(let x=0;x<shore;x+=8)pts.push(x+' '+f1(y0-eta(x)));
   pts.push(shore+' '+f1(up>0?lev:y0-eta(shore)));
@@ -432,9 +437,38 @@ function s1draw(c,t){
   $id('s01-water').setAttribute('d','M'+sea.join(' L')+' L1920 1080 L0 1080Z');
   $id('s01-crest').setAttribute('d','M'+pts.join(' L')+(up>0?' L'+xf+' '+f1(lev):''));
   c.clouds.forEach(o=>o.e.setAttribute('cx',f1(((o.x0+t*14)%2600+2600)%2600-400)));   // 구름은 바다 → 육지 쪽으로 천천히
+  if(c.gl&&!S1G.draw({t:t+3,row:s1row(c,hump,rip,up)}))c.gl=false;
+  c.sv.style.display=c.gl?'none':'';
 }
+/* 표지의 그래픽 카드 그림(engine/coast-kit.js): 앞면은 위 SVG와 같은 자리의 단면(해안선 x 1520, 해수면 y 840)이고 그 뒤로 밤바다와 마을이 이어진다. 물 높이는 위 s1eta와 같은 계산 */
+const S1ROW={X0:-1700,DX:5,N:760};
+const S1G=CoastKit.scene({key:'표지',W:1920,H:1080,V:[840,250,1400,840],row:S1ROW,spill:1,shadow:[1380,-20,1000,2000],
+  light:{LS:[-.30,.50,.80],LC:[.250,.300,.390],AM:[.034,.050,.080],HZ:[.020,.046,.086],fog:[300,3600],wa:[.008,.048,.088],wb:[.0010,.0085,.030],wd:110,gl:.9,sl:13,sh:.12},
+  glsl:`float cst(float z){return smoothstep(0.,260.,z)*(40.*sin(z/230.+.4)+17.*sin(z/97.)-14.);}
+float toX(vec2 q){return q.x+cst(q.y)*smoothstep(700.,1400.,q.x);}
+float bed(vec2 q){float d=toX(q)-1520.;if(d<0.)return max(.57*d,-420.);float h=.32*min(d,430.)+.10*clamp(d-430.,0.,900.);return h+(nz(q/1100.+.2)-.40)*300.*smoothstep(330.,900.,d)*smoothstep(40.,500.,q.y)+nz(q/3600.+.55)*760.*smoothstep(900.,3200.,q.y)*smoothstep(300.,2200.,d);}
+float wat(vec2 q){vec4 r=row(toX(q));return r.x+r.z*exp(-q.y/70.);}
+float foam(vec2 q,float d){return row(toX(q)).y;}
+vec3 sky(vec3 d){float e=max(d.y,0.);vec3 c=mix(uHZ,vec3(.0008,.0018,.0052),smoothstep(0.,.36,e));vec2 p=d.xz/(e+.12);float n=nz(p*.055+vec2(uT*.0010,0.))*.65+nb(p*.13+vec2(uT*.0016,.3))*.35,k=smoothstep(.40,.66,n)*smoothstep(.0,.08,e);
+  vec3 cl=mix(vec3(.0016,.0032,.0068),vec3(.0062,.0100,.0180),smoothstep(.66,.42,n));float g=max(dot(d,uLS),0.);c+=vec3(.016,.024,.038)*pow(g,14.);c=mix(c,cl*(1.+1.6*pow(g,8.)),k*.85);
+  vec2 s=d.xy/max(d.z,.05)*170.;vec2 i=floor(s);float r=fract(sin(dot(i,vec2(127.1,311.7)))*43758.5);c+=vec3(.55,.65,.80)*step(.993,r)*fract(r*7919.)*smoothstep(.17,.0,length(fract(s)-.5))*(1.-k)*smoothstep(.08,.22,e)*step(.05,d.z);
+  return c;}
+vec4 ground(vec2 q,float h,vec3 N){float n=nb(q/150.),n2=nz(q/90.);vec3 c=mix(vec3(.50,.42,.30),mix(vec3(.10,.17,.07),vec3(.19,.25,.11),n),smoothstep(7.,20.,h+(n2-.5)*14.));float l=row(toX(q)).x;return vec4(c*(.78+.44*n2),smoothstep(max(l,0.)+13.,max(l,0.)+1.,h));}
+vec3 soil(vec2 p,float d,float h){vec3 g=strata(p,-p.y,vec3(.20,.17,.15),vec3(.32,.27,.23),48.,.06);return mix(g,mix(vec3(.44,.37,.27),vec3(.13,.20,.08),smoothstep(6.,16.,h)),smoothstep(8.,4.,d));}`,
+  gy:X=>.32*(X-1520),cx:(X,z)=>{const s=clamp(z/260,0,1);return X-s*s*(3-2*s)*(40*Math.sin(z/230+.4)+17*Math.sin(z/97)-14);},
+  town(M){const L=[1,.70,.30],H=(X,z,w,d,h,r,a,i)=>M.house({X,z,w,d,h,r,a,i,lit:L});H(1604,40,60,50,44,28,0,1);H(1692,52,62,52,46,29,0,0);M.lighthouse({X:1812,z:40,h:172});let i=3;
+    for(let z=150;z<1900;z+=96)for(let X=1584;X<1850;X+=88){const jx=(M.rn()-.5)*24,jz=(M.rn()-.5)*30;if(M.rn()<.16)continue;const w=48+M.rn()*16;if(M.free(X+jx,z+jz,38))H(X+jx,z+jz,w,44+M.rn()*14,36+M.rn()*12,22+M.rn()*8,(M.rn()-.5)*.24+(M.rn()<.25?Math.PI/2:0),i++);}
+    for(let k=0;k<420;k++){const z=16+M.rn()*1900,X=1570+Math.pow(M.rn(),.7)*330;if(X<1840&&M.rn()<.6)continue;const s=34+M.rn()*28;if(M.free(X,z,s*.36))M.tree({X,z,s});}}});
+/* 자리 X마다 물 높이(px)와 거품: 바다에서는 s1draw와 같은 물결, 땅 위로 밀려든 물은 앞쪽 끝이 얇은 혀 모양 */
+function s1row(c,eta,rp,up){const R=S1ROW,Z=c.row||(c.row=new Float32Array(R.N*4)),sh=S1.shore;up=Math.max(up,eta(sh));const xf=sh+up/.32;   // 물결의 마루가 해안에 닿는 순간부터 땅 위로 이어짐
+  for(let i=0;i<R.N;i++){const X=R.X0+i*R.DX,g=S1.y0-s1land(Math.min(X,1950));let z=X<=sh?eta(X):-9,f=0;
+    if(X<=sh)f=clamp((eta(X)/Math.max(10,-g)-.55)*1.1,0,.8);
+    if(up>0&&X>sh-120&&X<=xf+4){const d=Math.max(0,xf-X),l=Math.max(g,0)+Math.max(0,up-Math.max(g,0))*Math.min(1,1.15*Math.sqrt(d/110));if(X>sh)z=l;f=Math.max(f,clamp(1-d/90,0,1)*.8*Math.min(1,up/20));}
+    Z[i*4]=z;Z[i*4+1]=f;Z[i*4+2]=X<=sh?rp(X):0;}
+  return Z;}
 Deck.scene('s01',{
   enter(c){
+    c.gl=S1G.mount(c.$('#s01-gx'));c.sv=c.$('#s01-svg');
     s1build(c);s1draw(c,0);
     if(document.documentElement.classList.contains('print'))return;
     c.loop((t,dt)=>{
@@ -543,7 +577,8 @@ function s4eq(c,x){   // 평형 수위(cm) = 기압에 의한 상승 + (강풍�
   const dp=1013-c.p,s=c.s,wind=c.wind?Math.exp(-Math.pow((S4.shore-s)/400,2)):0;
   return dp*Math.exp(-Math.pow((x-s)/S4.R,2))+(c.wind?1.2*Math.max(dp,30)*wind*Math.exp(-(S4.shore-x)/180):0);   // 바람 몫: 해안에서 기압 몫보다 크게(모식)
 }
-function s4init(c){const n=Math.round(S4.shore/S4.dx)+1;c.E=new Float64Array(n);c.V=new Float64Array(n);for(let i=0;i<n;i++)c.E[i]=s4eq(c,i*S4.dx);}
+function s4init(c){const n=Math.round(S4.shore/S4.dx)+1;c.E=new Float64Array(n);c.V=new Float64Array(n);for(let i=0;i<n;i++)c.E[i]=s4eq(c,i*S4.dx);
+  c.gE=new Float64Array(n);c.gV=new Float64Array(n);for(let i=0;i<n;i++)c.gE[i]=s4eq({p:c.p,s:c.s,wind:false},i*S4.dx);}   // gE · gV: 기압에 의한 몫만(그래픽 카드 그림용)
 function s4step(c,dt){
   const {w,g,c2,dx}=S4,E=c.E,V=c.V,n=E.length,k=w*w,tt=Math.min(dt,.1),m=Math.max(1,Math.ceil(tt*120)),d=tt/m,q=c2/(dx*dx);
   const EQ=new Float64Array(n);for(let i=0;i<n;i++)EQ[i]=s4eq(c,i*dx);
@@ -558,18 +593,19 @@ function s4build(c){
   const defs=svgEl('defs',{},g);
   const lg=svgEl('linearGradient',{id:'s05i-sea',gradientUnits:'userSpaceOnUse',x1:0,y1:120,x2:0,y2:580},defs);
   svgEl('stop',{offset:0,'stop-color':'#4fb3e6'},lg);svgEl('stop',{offset:1,'stop-color':'#1d6fa8'},lg);
-  svgEl('rect',{x:0,y:0,width:1680,height:600,fill:'#eef6fc'},g);                        // 하늘
-  c.sea=svgEl('path',{fill:'url(#s05i-sea)'},g);                                          // 바다(해수면 곡선 아래)
+  const bs=c.base=svgEl('g',{},g);                                                        // 그래픽 카드를 못 쓸 때·인쇄 때 보이는 그림
+  svgEl('rect',{x:0,y:0,width:1680,height:600,fill:'#eef6fc'},bs);                       // 하늘
+  c.sea=svgEl('path',{fill:'url(#s05i-sea)'},bs);                                          // 바다(해수면 곡선 아래)
   const lp=[];for(let x=0;x<=1680;x+=8)lp.push(x+' '+f1(s4land(x)));
-  svgEl('path',{d:'M'+lp.join(' L')+' L1680 600 L0 600Z',fill:'#d8b98a'},g);              // 바다 밑과 육지(한 선)
-  svgEl('path',{d:'M'+lp.join(' L'),fill:'none',stroke:'#a8875c','stroke-width':4},g);
-  c.flood=svgEl('path',{fill:'url(#s05i-sea)'},g);                                        // 육지로 밀려든 바닷물(땅 위)
+  svgEl('path',{d:'M'+lp.join(' L')+' L1680 600 L0 600Z',fill:'#d8b98a'},bs);              // 바다 밑과 육지(한 선)
+  svgEl('path',{d:'M'+lp.join(' L'),fill:'none',stroke:'#a8875c','stroke-width':4},bs);
+  c.flood=svgEl('path',{fill:'url(#s05i-sea)'},bs);                                        // 육지로 밀려든 바닷물(땅 위)
   const hx=1460,hy=s4land(hx);                                                            // 집
-  svgEl('rect',{x:hx-50,y:f1(hy-70),width:100,height:74,fill:'#fff',stroke:'#6e6e73','stroke-width':3},g);
-  svgEl('path',{d:'M'+(hx-66)+' '+f1(hy-66)+' L'+hx+' '+f1(hy-126)+' L'+(hx+66)+' '+f1(hy-66)+'Z',fill:'#d9534f'},g);
+  svgEl('rect',{x:hx-50,y:f1(hy-70),width:100,height:74,fill:'#fff',stroke:'#6e6e73','stroke-width':3},bs);
+  svgEl('path',{d:'M'+(hx-66)+' '+f1(hy-66)+' L'+hx+' '+f1(hy-126)+' L'+(hx+66)+' '+f1(hy-66)+'Z',fill:'#d9534f'},bs);
+  c.surf=svgEl('path',{fill:'none',stroke:'#0a5c94','stroke-width':5},bs);
   svgEl('line',{x1:0,y1:S4.y0,x2:1340,y2:S4.y0,stroke:'#1d1d1f','stroke-width':3,'stroke-dasharray':'12 10','stroke-opacity':.6},g);   // 평상시 해수면
   const t0=svgEl('text',{x:32,y:S4.y0+46,'font-size':32,'font-weight':700,fill:'#fff'},g);t0.textContent='평상시 해수면';
-  c.surf=svgEl('path',{fill:'none',stroke:'#0a5c94','stroke-width':5},g);
   c.buoy=svgEl('g',{},g);                                                                 // 부표: 한 곳의 해수면이 오르내리는 모습
   svgEl('line',{x1:0,y1:-6,x2:0,y2:-62,stroke:'#48484a','stroke-width':4},c.buoy);
   svgEl('path',{d:'M0 -62 L26 -53 L0 -44Z',fill:'#FFD60A',stroke:'#b88a00','stroke-width':1.5},c.buoy);
@@ -580,9 +616,10 @@ function s4build(c){
   c.slosh=svgEl('text',Object.assign({'text-anchor':'middle','font-size':32,'font-weight':800,fill:'#0a3d66',opacity:0},halo),g);c.slosh.textContent='물이 출렁';
   // 저기압 중심으로 불어 들어오는 바람 → 중심에서 상승 기류(점선이 흐르는 방향 = 공기가 움직이는 방향)
   c.air=svgEl('g',{opacity:.9},g);
-  c.airL=svgEl('path',{fill:'none',stroke:'#8a94a6','stroke-width':5,'stroke-linecap':'round','stroke-dasharray':'16 12'},c.air);
-  c.airR=svgEl('path',{fill:'none',stroke:'#8a94a6','stroke-width':5,'stroke-linecap':'round','stroke-dasharray':'16 12'},c.air);
-  c.airH=[0,1,2,3].map(()=>svgEl('polygon',{fill:'#8a94a6'},c.air));
+  [c.airL0,c.airR0]=[0,1].map(()=>svgEl('path',{fill:'none',stroke:'#fff','stroke-width':11,'stroke-linecap':'round','stroke-opacity':.8},c.air));   // 구름·바다 위에서도 보이게 흰 테두리
+  c.airL=svgEl('path',{fill:'none',stroke:'#5d687c','stroke-width':5,'stroke-linecap':'round','stroke-dasharray':'16 12'},c.air);
+  c.airR=svgEl('path',{fill:'none',stroke:'#5d687c','stroke-width':5,'stroke-linecap':'round','stroke-dasharray':'16 12'},c.air);
+  c.airH=[0,1,2,3].map(()=>svgEl('polygon',{fill:'#5d687c',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},c.air));
   c.airT1=svgEl('text',Object.assign({'font-size':30,'font-weight':800,fill:'#4a5568'},halo),c.air);c.airT1.textContent='바람';
   c.airT2=svgEl('text',Object.assign({'font-size':30,'font-weight':800,fill:'#4a5568'},halo),c.air);c.airT2.textContent='상승 기류';
   c.storm=svgEl('g',{},g);const st=c.storm;                                               // 저기압 중심(태풍 기호)
@@ -590,8 +627,8 @@ function s4build(c){
   svgEl('path',{d:'M0 -40 C 55 -40, 64 -9, 58 16',fill:'none',stroke:'#d9534f','stroke-width':7,'stroke-linecap':'round'},st);
   svgEl('path',{d:'M0 40 C -55 40, -64 9, -58 -16',fill:'none',stroke:'#d9534f','stroke-width':7,'stroke-linecap':'round'},st);
   const tl=svgEl('text',{x:0,y:13,'text-anchor':'middle','font-size':36,'font-weight':800,fill:'#d9534f'},st);tl.textContent='저';
-  c.stormLab=svgEl('text',{x:0,y:-58,'text-anchor':'middle','font-size':32,'font-weight':700,fill:'#1d1d1f'},st);
-  c.rise=svgEl('g',{},g);
+  c.stormLab=svgEl('text',Object.assign({x:0,y:-58,'text-anchor':'middle','font-size':32,'font-weight':700,fill:'#1d1d1f'},halo),st);
+  c.rise=svgEl('g',{style:'filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)'},g);
   c.riseLine=svgEl('line',{stroke:'#d9534f','stroke-width':5},c.rise);
   c.riseHead=svgEl('polygon',{fill:'#d9534f'},c.rise);
   c.windLine=svgEl('line',{stroke:'#30a46c','stroke-width':5},c.rise);
@@ -629,7 +666,7 @@ function s4draw(c){
     for(let x=x0;d<0?x<xe:x>xe;x-=d*20)pts.push(f1(x)+' '+f1(yAir(x)));
     const yb=yAir(sc+d*105);pts.push(f1(xe)+' '+f1(yAir(xe)));
     return 'M'+pts.join(' L')+' Q'+f1(sc+d*105)+' '+f1(yAir(xe))+' '+f1(sc+d*105)+' '+f1(yb-45)+' L'+f1(sc+d*105)+' 40';};
-  c.airL.setAttribute('d',side(-1));c.airR.setAttribute('d',side(1));
+  {const l=side(-1),r=side(1);c.airL.setAttribute('d',l);c.airL0.setAttribute('d',l);c.airR.setAttribute('d',r);c.airR0.setAttribute('d',r);}
   const off=f1(-((c.tt||0)*60)%28);c.airL.setAttribute('stroke-dashoffset',off);c.airR.setAttribute('stroke-dashoffset',off);
   [-1,1].forEach((d,i)=>{const xu=sc+d*105,xm=clamp(sc+d*250,40,1640),ym=yAir(xm);
     c.airH[i*2].setAttribute('points',f1(xu)+',22 '+f1(xu-11)+',42 '+f1(xu+11)+',42');                       // 위쪽 끝: 올라감
@@ -645,7 +682,7 @@ function s4draw(c){
     c.riseLine.setAttribute('x1',xa);c.riseLine.setAttribute('x2',xa);c.riseLine.setAttribute('y1',y0);c.riseLine.setAttribute('y2',f1(top+16));
     c.riseHead.setAttribute('points',xa+','+f1(top)+' '+(xa-12)+','+f1(top+22)+' '+(xa+12)+','+f1(top+22));
     const lx=left?xa-22:xa+22,wv=top-topW>24;
-    c.riseLab.setAttribute('x',lx);c.riseLab.setAttribute('text-anchor',left?'end':'start');
+    c.riseLab.setAttribute('x',Math.max(lx,230));c.riseLab.setAttribute('text-anchor',left?'end':'start');
     c.riseLab.setAttribute('y',f1(y0+42));c.riseLab.textContent='약 '+dp+' cm';   // 평상시 해수면 아래 물속, 화살표 밑동 옆(하늘의 기압 화살표와 겹치지 않게)
     c.windLine.setAttribute('x1',xa);c.windLine.setAttribute('x2',xa);c.windLine.setAttribute('y1',f1(top));c.windLine.setAttribute('y2',f1(topW));c.windLine.setAttribute('opacity',wv?1:0);
     c.windLab.setAttribute('x',lx);c.windLab.setAttribute('text-anchor',left?'end':'start');c.windLab.setAttribute('y',f1((top+topW)/2+10));c.windLab.textContent=wv?'바람 몫':'';
@@ -654,18 +691,51 @@ function s4draw(c){
   const pg=c.press;pg.innerHTML='';
   for(let k=-9;k<=9;k++){const x=sc+k*160;if(x<26||x>S4.shore-24)continue;
     const P=1013-dp*Math.exp(-Math.pow((x-sc)/S4.R,2)),L=14+60*Math.pow(clamp((P-900)/113,0,1),1.5),ys=y0-s4at(c,x)*S-4;
-    svgEl('line',{x1:x,y1:f1(ys-L),x2:x,y2:f1(ys-12),stroke:'#24408e','stroke-width':5,'stroke-linecap':'round'},pg);
-    svgEl('polygon',{points:x+','+f1(ys)+' '+(x-9)+','+f1(ys-15)+' '+(x+9)+','+f1(ys-15),fill:'#24408e'},pg);}
+    svgEl('line',{x1:x,y1:f1(ys-L),x2:x,y2:f1(ys-12),stroke:'#fff','stroke-width':11,'stroke-linecap':'round'},pg);
+    svgEl('polygon',{points:x+','+f1(ys)+' '+(x-9)+','+f1(ys-15)+' '+(x+9)+','+f1(ys-15),fill:'#24408e',stroke:'#fff','stroke-width':6,'stroke-linejoin':'round','paint-order':'stroke'},pg);
+    svgEl('line',{x1:x,y1:f1(ys-L),x2:x,y2:f1(ys-12),stroke:'#24408e','stroke-width':5,'stroke-linecap':'round'},pg);}
   const wg=c.windG;wg.innerHTML='';                                                  // 강풍: 해안 쪽으로 부는 바람 화살표(수면 위, 기압 화살표보다 높이)
   if(c.wind)[[-500,0],[-370,1],[-620,2]].forEach(([dx,k])=>{const x=Math.min(s,S4.sEnd)+dx;if(x<30)return;const L=110,y=f1(y0-s4at(c,Math.min(x+L/2,S4.shore))*S-125-k*38);
-    svgEl('line',{x1:x,y1:y,x2:x+L-18,y2:y,stroke:'#30a46c','stroke-width':6,'stroke-linecap':'round'},wg);
-    svgEl('polygon',{points:(x+L)+','+y+' '+(x+L-22)+','+(y-12)+' '+(x+L-22)+','+(+y+12),fill:'#30a46c'},wg);});
+    svgEl('line',{x1:x,y1:y,x2:x+L-18,y2:y,stroke:'#fff','stroke-width':12,'stroke-linecap':'round'},wg);
+    svgEl('polygon',{points:(x+L)+','+y+' '+(x+L-22)+','+(y-12)+' '+(x+L-22)+','+(+y+12),fill:'#1E8B3E',stroke:'#fff','stroke-width':6,'stroke-linejoin':'round','paint-order':'stroke'},wg);
+    svgEl('line',{x1:x,y1:y,x2:x+L-18,y2:y,stroke:'#1E8B3E','stroke-width':6,'stroke-linecap':'round'},wg);});
   $id('s05i-pv').textContent=p+' hPa';
   $id('s05i-h').textContent=dp>0?'약 '+dp+' cm':'없음';
 }
+/* 6쪽의 그래픽 카드 그림(engine/coast-kit.js): 앞면은 SVG와 같은 자리의 단면(해안선 x 1320, 평상시 해수면 y 330)이고 그 뒤로 바다와 마을이 이어진다.
+   물 높이는 s4step과 같은 식을 기압 몫(row.x)과 바람 몫(row.y)으로 나누어 풀어(식이 1차라 둘을 더하면 c.E와 같음) 기압 몫은 저기압 중심에서 뒤로 멀어질수록 낮아지는 둥근 언덕으로, 바람 몫은 해안을 따라 고르게 그린다 */
+const S4ROW={X0:0,DX:8,N:166};
+const S4G=CoastKit.scene({key:'폭풍',W:1680,H:600,V:[660,130,1150,330],row:S4ROW,spill:.8,shadow:[1200,-20,900,1800],
+  light:{LS:[-.45,.74,-.50],LC:[.62,.62,.60],AM:[.42,.48,.55],HZ:[.60,.70,.78],fog:[260,3200],wa:[.045,.270,.370],wb:[.010,.095,.215],wd:150,sl:3.2,sh:.55},
+  uni:'uniform float uSt,uDp,uWn;',
+  glsl:`float cst(float z){return smoothstep(0.,260.,z)*(30.*sin(z/190.+.5)+12.*sin(z/77.)-9.);}
+float toX(vec2 q){return q.x+cst(q.y)*smoothstep(620.,1200.,q.x);}
+float bed(vec2 q){float X=toX(q);if(X<820.)return -230.;if(X<1320.)return -230.+230.*smoothstep(820.,1320.,X);float u=max(X-1320.,0.)/360.,h=230.*pow(min(u,1.),1.3)+60.*clamp(u-1.,0.,1.5);return h+(nz(q/900.+.2)-.42)*230.*smoothstep(260.,700.,X-1320.)*smoothstep(50.,420.,q.y)+nz(q/3000.+.55)*620.*smoothstep(800.,2800.,q.y)*smoothstep(260.,1900.,X-1320.);}
+float wat(vec2 q){vec4 r=row(toX(q));return r.x*exp(-q.y*q.y/62500.)+r.y;}
+float foam(vec2 q,float d){float n=nb(q/vec2(150.,230.)-vec2(uT*.045,0.));return uWn*smoothstep(.56,.70,n)*.85*smoothstep(2600.,300.,q.y)*step(4.,d)*step(1.,q.y);}
+/* 구름: 저기압 둘레는 짙고 두껍게, 멀어지면 엷은 층 */
+float cd(vec2 p){return n3(vec3(p*vec2(1.,1.5),.23)).r*.62+n3(vec3(p*2.3+.4,.57)).b*.38;}
+vec3 sky(vec3 d){float z=max(d.z,.05),x=uV.x+uV.z*d.x/z,y=uV.z*max(d.y,0.)/z;vec3 c=mix(uHZ*1.08,vec3(.36,.50,.66),smoothstep(0.,260.,y));
+  float s=exp(-pow((x-uSt)/330.,2.))*uDp,th=mix(.52,.16,s),lo=mix(150.,64.,s);vec2 p=vec2(x-uSt*.8,y)/620.+vec2(uT*.004,0.);float a=cd(p),b=cd(p+vec2(-.022,.030)),m=smoothstep(lo-50.,lo+90.,y+(a-.5)*150.),k=smoothstep(th,th+.10,a+.16*m-.08)*m;
+  float li=clamp(.55+(a-b)*3.4,0.,1.);vec3 cl=mix(vec3(.30,.34,.40),vec3(.74,.78,.82),li);cl=mix(cl,cl*vec3(.62,.66,.72),s*.7);return mix(c,cl,k*.94);}
+vec4 ground(vec2 q,float h,vec3 N){float n=nb(q/150.),n2=nz(q/90.);vec3 c=mix(vec3(.60,.47,.29),mix(vec3(.120,.235,.060),vec3(.215,.335,.105),n),smoothstep(12.,26.,h+(n2-.5)*18.));return vec4(c*(.80+.40*n2),smoothstep(9.,1.,h)*.6);}
+vec3 soil(vec2 p,float d,float h){vec3 g=strata(p,-p.y,vec3(.47,.33,.19),vec3(.66,.50,.31),46.,.05);g=mix(g,vec3(.215,.135,.075),smoothstep(26.,16.,d)*smoothstep(8.,30.,h));return mix(g,mix(vec3(.60,.47,.29),vec3(.17,.30,.08),smoothstep(12.,24.,h)),smoothstep(9.,6.,d));}`,
+  gy:X=>230*Math.pow(clamp((X-1320)/360,0,1),1.3)+60*Math.max((X-1680)/360,0),cx:(X,z)=>{const s=clamp(z/260,0,1);return X-s*s*(3-2*s)*(30*Math.sin(z/190+.5)+12*Math.sin(z/77)-9);},
+  town(M){const H=(X,z,w,d,h,r,a,i)=>M.house({X,z,w,d,h,r,a,i});H(1460,44,84,62,60,36,0,0);let i=1;
+    for(let z=140;z<1900;z+=92)for(let X=1396;X<1600;X+=84){const jx=(M.rn()-.5)*22,jz=(M.rn()-.5)*28;if(M.rn()<.14)continue;const w=50+M.rn()*16;if(M.free(X+jx,z+jz,38))H(X+jx,z+jz,w,46+M.rn()*14,38+M.rn()*12,22+M.rn()*8,(M.rn()-.5)*.24+(M.rn()<.25?Math.PI/2:0),i++);}
+    for(let k=0;k<460;k++){const z=16+M.rn()*1900,X=1390+Math.pow(M.rn(),.7)*300;if(X<1590&&M.rn()<.7)continue;const s=38+M.rn()*28;if(X<1700&&M.free(X,z,s*.36))M.tree({X,z,s});}}});
+/* 기압 몫과 바람 몫을 따로 푼 물 높이(px) */
+function s4rows(c,dt){const n=c.E.length,R=S4ROW,Z=c.row||(c.row=new Float32Array(R.N*4));
+  if(dt>0){const o={p:c.p,s:c.s,wind:false,E:c.gE,V:c.gV};s4step(o,dt);}
+  for(let i=0;i<R.N;i++){const j=Math.min(i,n-1);Z[i*4]=c.gE[j]*S4.S;Z[i*4+1]=(c.E[j]-c.gE[j])*S4.S;}
+  return Z;}
 Deck.scene('s05i',{
   enter(c){
     s4build(c);c.p=950;c.s=S4.s0;c.wind=false;c.play=false;s4init(c);s4draw(c);iaIsolate(c);
+    c.gl=S4G.mount(c.$('.ia-box'));c.wn=0;
+    const paint=(t,dt)=>{c.wn+=((c.wind?1:0)-c.wn)*Math.min(1,dt*2.2);   // 강풍: 물결이 거칠어짐
+      if(c.gl&&!S4G.draw({t,row:s4rows(c,dt),val:{uSt:Math.min(c.s,S4.sEnd),uDp:clamp((1013-c.p)/90,.15,1),uWn:c.wn},light:{rp:1+1.6*c.wn}}))c.gl=false;
+      c.base.setAttribute('display',c.gl?'none':'inline');};paint(1,0);
     const r=c.$('#s05i-range'),go=c.$('#s05i-go');
     r.addEventListener('input',()=>{c.p=+r.value;});
     go.addEventListener('click',()=>{if(c.s>=S4.sEnd){c.s=S4.s0;s4init(c);}c.play=!c.play;go.textContent=c.play?'멈춤 ❚❚':'폭풍 이동 ▶';});
@@ -674,50 +744,12 @@ Deck.scene('s05i',{
     c.loop((t,dt)=>{
       c.tt=t;
       if(c.play){c.s=Math.min(S4.sEnd,c.s+S4.speed*dt);if(c.s>=S4.sEnd){c.play=false;go.textContent='폭풍 이동 ▶';}}
-      s4step(c,dt);s4draw(c);
+      s4step(c,dt);s4draw(c);paint(t+1,dt);
     });
   }
 });
 
-/* ═══ 그래픽 카드로 그리는 장면의 바탕(WebGL2, 라이브러리 없음) — 2026-12-30 ═══
-   GX.mount(상자,너비,높이) : 장에 들어올 때 캔버스를 상자에 붙인다. 쓸 수 없는 PC·인쇄면 false → 원래 SVG 그림을 그대로 쓴다
-   GX.begin() … GX.end()    : 한 프레임. 화면에 보이는 크기에 맞춰 캔버스 크기를 정하고, 느리면 화질(GX.q)을 저절로 낮추고, 그래도 느리면 원래 SVG 그림으로 돌아간다. 그래픽 카드 시간은 GX.stat.gpu(ms)
-   GX.ready() : 그릴 수 있는가. GX.gen 이 바뀌면 만들어 둔 셰이더·텍스처를 다시 만들어야 한다
-   발표자 보기의 작은 미리보기 창(?thumb=1)은 그린 뒤 그림만 남기고 그래픽 카드를 놓아준다(창이 여럿이라 다 잡고 있으면 브라우저가 앞의 것을 끊음)
-   캔버스는 창에 하나이고 장이 바뀌면 옮겨 붙인다. 부르는 쪽의 c.loop가 장을 떠나면 멈추므로 보이지 않는 장은 그리지 않는다 */
-const GX=(()=>{
-  const QS=new URLSearchParams(location.search),THUMB=QS.get('thumb')==='1',stat={gpu:0,w:0,h:0,list:[]};
-  let gl=null,cv=null,st=0,W=1,H=1,TQ=null,qr=null,run=false,last=0,slow=0,skip=0,prog={},box0=null,rt=0;
-  const G={stat,q:1,gen:0,get gl(){return gl;},get ok(){return st>0;}};
-  G.init=()=>{if(st)return st>0;st=-1;if(document.documentElement.classList.contains('print')||QS.get('gl')==='0')return false;
-    cv=document.createElement('canvas');cv.className='gx';try{gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});}catch(e){}
-    if(!gl)return false;TQ=gl.getExtension('EXT_disjoint_timer_query_webgl2');
-    const me=cv;cv.addEventListener('webglcontextlost',()=>{if(me===cv){st=-1;cv.remove();}});st=1;G.gen++;return true;};
-  const copy=()=>{const k=document.createElement('canvas');k.className='gx';k.width=cv.width;k.height=cv.height;try{k.getContext('2d').drawImage(cv,0,0);}catch(e){}cv.replaceWith(k);};
-  const free=()=>{if(st<1)return;copy();const e=gl.getExtension('WEBGL_lose_context');cv=gl=qr=null;run=false;prog={};st=0;if(e)e.loseContext();};
-  G.ready=()=>st>0||(st===0&&!!box0&&G.mount(box0,W,H));
-  G.mount=(box,w,h)=>{if(!box||!G.init())return false;W=w;H=h;
-    if(cv.parentNode&&cv.parentNode!==box)copy();   // 떠나는 장에는 마지막 모습을 남김(장이 겹쳐 바뀌는 동안 그림이 사라지지 않게)
-    box.querySelectorAll(':scope>canvas.gx').forEach(e=>e.remove());box0=box;box.prepend(cv);skip=20;slow=0;return true;};
-  /* 셰이더: G.prog('이름',꼭짓점,조각) — 처음 쓸 때 한 번만 만든다. 못 만들면 null */
-  G.prog=(n,vs,fs)=>{if(n in prog)return prog[n];const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;precision highp sampler3D;\n'+s);gl.compileShader(o);
-      if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){if(!gl.isContextLost())console.error(n+': '+gl.getShaderInfoLog(o));return prog[n]=null;}gl.attachShader(p,o);}
-    gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.error(n+': '+gl.getProgramInfoLog(p));return prog[n]=null;}
-    const u={};for(let i=0,k=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<k;i++){const a=gl.getActiveUniform(p,i),nm=a.name.replace('[0]','');u[nm]=[gl.getUniformLocation(p,a.name),a.type];}return prog[n]={p,u};};
-  G.use=(P,v)=>{gl.useProgram(P.p);let tu=0;for(const k in P.u){const [l,t]=P.u[k],x=v[k];if(x==null)continue;
-      if(t===gl.SAMPLER_2D||t===gl.SAMPLER_3D){gl.activeTexture(gl.TEXTURE0+tu);gl.bindTexture(t===gl.SAMPLER_3D?gl.TEXTURE_3D:gl.TEXTURE_2D,x);gl.uniform1i(l,tu++);}
-      else if(t===gl.FLOAT)x.length?gl.uniform1fv(l,x):gl.uniform1f(l,x);else if(t===gl.FLOAT_VEC2)gl.uniform2fv(l,x);else if(t===gl.FLOAT_VEC3)gl.uniform3fv(l,x);else if(t===gl.FLOAT_VEC4)gl.uniform4fv(l,x);else if(t===gl.INT)gl.uniform1i(l,x);}};
-  G.tex=(w,h,ifm,fm,ty,data,lin,wrap)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,ifm,w,h,0,fm,ty,data);const f=lin?gl.LINEAR:gl.NEAREST,e=wrap?gl.REPEAT:gl.CLAMP_TO_EDGE;
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,e);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;};
-  G.begin=()=>{const s=document.getElementById('stage'),k=s?s.getBoundingClientRect().width/1920:1,q=THUMB?.5:Math.max(.5,Math.min(2,k*(devicePixelRatio||1)))*G.q,w=Math.round(W*q),h=Math.round(H*q);
-    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}stat.w=w;stat.h=h;
-    const now=performance.now(),d=now-last;last=now;if(skip>0)skip--;else if(d<1500&&!THUMB){slow=d>50?slow+5:d>26?slow+1:Math.max(0,slow-.5);if(slow>40){if(G.q>.45)G.q*=.78;else if(d>70){st=-1;cv.remove();}slow=0;skip=20;}}   // 1초쯤 계속 느리면 화질을 한 단계 낮춤. 가장 낮춰도 1초에 14번을 못 그리면 원래 그림으로
-    if(TQ&&!run){if(qr){if(gl.getQueryParameter(qr,gl.QUERY_RESULT_AVAILABLE)){if(!gl.getParameter(TQ.GPU_DISJOINT_EXT)){stat.gpu=gl.getQueryParameter(qr,gl.QUERY_RESULT)/1e6;stat.list.push(stat.gpu);if(stat.list.length>300)stat.list.shift();}gl.deleteQuery(qr);qr=null;}}
-      if(!qr){qr=gl.createQuery();gl.beginQuery(TQ.TIME_ELAPSED_EXT,qr);run=true;}}
-    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);return q;};
-  G.end=()=>{if(run){gl.endQuery(TQ.TIME_ELAPSED_EXT);run=false;}if(THUMB){clearTimeout(rt);rt=setTimeout(free,500);}};
-  return G;
-})();
+const GX=CoastKit.GX;   // 그래픽 카드로 그리는 장면의 바탕(engine/coast-kit.js, 2026-12-30에 이 파일에서 옮김)
 
 /* ── 지진 해일 직접 해 보기(장면 상자 1680×600): 깊은 바다(4000 m) → 대륙붕(1000 m) → 해안(20 m) ──
    속도 v = √(gh)(실제 값), 같은 시간 간격의 위치를 점으로 찍어 느려짐을 보임.

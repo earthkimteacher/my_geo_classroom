@@ -42,6 +42,7 @@
 ═══════════════════════════════════════════════════════════════════
 -->
 <link rel="stylesheet" href="../engine/deck.css">
+<script src="../engine/flow-kit.js"></script>
 <script type="importmap">{"imports":{"three":"../engine/vendor/three@0.160.0/build/three.module.min.js","three/addons/":"../engine/vendor/three@0.160.0/examples/jsm/"}}</script>
 <style>
 /* ── 지권의 변화와 판 구조론 수업 전용 스타일 ──
@@ -2135,15 +2136,31 @@ function s10once(){if(S10G.T)return;
   // 판이 지나가는 길: 가운데(새 판) → 바깥쪽 → 휘어 내려감. 왼쪽만 만들고 오른쪽은 거울처럼 그림
   S10G.P=S10path([[962,446],[900,452],[760,462],[560,470],[380,473],[262,480],[178,522],[134,604],[116,710],[108,830],[106,1010]]);S10G.mk=[S10marks(170,11),S10marks(170,911)];}
 function s10grains(){return [0,1].map(k=>Array.from({length:1050},(_,i)=>[S10.x0+rnd(k*9000+i*4)*S10.W,S10.y0+rnd(k*9000+i*4+1)*S10.H,rnd(k*9000+i*4+2),rnd(k*9000+i*4+3)]));}
+/* 그래픽 카드 그림(engine/flow-kit.js): 아래에서 데워지고 위(판)와 가라앉는 판 옆에서 식는 물질이 온도 차(부력) 때문에 저절로 오르고 가라앉는 것을 계산한다.
+   바탕의 큰 흐름은 s10vel과 같은 식이라 화살표 · 판의 이동과 맞는다. d.r 온도(0~1), d.g 결(흐름을 따라 늘어나는 무늬). 처음 화면은 이미 대류하고 있는 모습에서 멈춰 있다 */
+const S10Y=430,s10th=s=>lerp(20,74,sm(s/560))*(1-.5*sm((s-S10G.P.L+300)/300));
+function s10flow(){if(PRINT||!window.FlowKit)return null;s10once();const P=S10G.P;
+  const F=FlowKit.make({key:'s10',w:1920,h:650,cell:6,dye:.7,uni:'uniform float uE;',
+    init:`float y=p.y+430.,a=abs(p.x-960.),n=ns(p/46.)*.6+ns(p/19.)*.4;d.r=clamp(.50+.42*exp(-a*a/7200.)*smoothstep(430.,520.,y)+.42*exp(-(1080.-y)/46.)-.42*exp(-max(y-540.,0.)/52.)*smoothstep(60.,420.,a)-.34*exp(-pow((830.-a)/110.,2.))*smoothstep(1080.,700.,y),0.,1.);d.g=n;`,
+    force:`float X=3.14159*(p.x-130.)/830.,Y=3.14159*clamp((p.y-40.)/618.,0.,1.);vec2 t=vec2(-36.*sin(X)*cos(Y),36.*618./830.*cos(X)*sin(Y)*1.25);v+=(t-v)*(1.-exp(-DT*1.3));v.y-=DT*(112.+30.*uE)*(d.r-.52);`,
+    src:`float y=p.y+430.,a=abs(p.x-960.),hot=.12+2.6*smoothstep(.42,.72,ns(vec2(p.x/190.+3.,T*.17)));vec2 b=p-DT*v,k=vec2(8.,0.);d.r=mix(d.r,.25*(dyl(b+k).r+dyl(b-k).r+dyl(b+k.yx).r+dyl(b-k.yx).r),1.-exp(-DT*2.1));   /* 열이 둘레로 퍼짐 */
+     d.r+=(1.-d.r)*(1.-exp(-DT*(1.1+.5*uE)*hot*exp(-max(1072.-y,0.)/24.)));
+      float base=460.+84.*smoothstep(10.,560.,a),cl=.25+1.7*smoothstep(.40,.70,ns(vec2(p.x/170.+40.,T*.12+7.)));d.r-=d.r*(1.-exp(-DT*.62*cl*smoothstep(60.,330.,a)*exp(-max(y-base,0.)/20.)));
+      float in_=mix(700.,762.,smoothstep(540.,940.,y));d.r-=d.r*(1.-exp(-DT*.40*exp(-max(in_-a,0.)/22.)*step(a,880.)*smoothstep(1060.,900.,y)));
+      d.r+=(.50-d.r)*DT*.006;d.g+=(ns(p/15.+floor(T*.5)*7.3)*.6+ns(p/6.5+floor(T*.5)*3.1)*.4-d.g)*(1.-exp(-DT*.055));d.r=clamp(d.r,0.,1.);`,
+    shade:`float g=d.g-.5,e=dyl(p+vec2(1.6,2.6)).g-dyl(p-vec2(1.6,2.6)).g,s=ns(p*.42)-.5;if(p.y<17.+24.*smoothstep(0.,400.,abs(p.x-960.)))c=vec4(0.);else c=vec4(lut(d.r*1.04+g*.16).rgb*(1.+.42*g+.55*e+.07*s),1.);`,
+    solid:g=>{g.translate(0,-S10Y);[1,-1].forEach(q=>{g.save();if(q<0){g.translate(1920,0);g.scale(-1,1);}S10ribbon(g,P,0,P.L*.86,()=>0,s=>s10th(s)-3,'#fff');g.beginPath();g.moveTo(-10,430);g.lineTo(962,430);for(let s=0;s<P.L*.5;s+=8){const a=P.at(s);g.lineTo(a[0],a[1]+4);}g.lineTo(150,548);g.lineTo(-10,548);g.fill();g.restore();});},
+    val:{uE:0},parts:{n:1500,life:7,len:.34,w:3.4,col:'float m=step(.5,seed);c=vec4(lut(clamp(d.r+mix(-.30,.26,m),0.,1.)).rgb,1.)*mix(.55,.72,m);ln*=.7+.8*seed;'}});
+  if(!F)return null;F.lut(u=>'rgb('+s10col(u).map(v=>v|0)+')');F.to(26,1/20);return F.ok?F:null;}
 function s10draw(c,t,dt){const x=c.cv.getContext('2d'),st=c.st,{x0,W}=S10;s10once();x.imageSmoothingEnabled=true;
-  x.drawImage(S10G.sky,0,0,1920,448);x.drawImage(S10G.base,0,436,1920,644);
+  const on=c.F&&c.F.ok;x.drawImage(S10G.sky,0,0,1920,on?484:448);if(on){c.F.set({uE:st.en});if(dt>0)c.F.tick(dt);c.F.draw(x,0,S10Y);}else x.drawImage(S10G.base,0,436,1920,644);
   // 맨틀 물질의 알갱이: 흐름을 따라감
-  if(!c.g)c.g=s10grains();const Bk=Array.from({length:10},()=>[]);
+  if(!on){if(!c.g)c.g=s10grains();const Bk=Array.from({length:10},()=>[]);
   c.g.forEach((S,k)=>S.forEach(p=>{if(dt>0){const a=s10vel(p[0],p[1]),b=s10vel(p[0]+a[0]*dt/2,p[1]+a[1]*dt/2);p[0]=clamp(p[0]+b[0]*dt,x0+.5,x0+W-.5);p[1]=clamp(p[1]+b[1]*dt,S10.y0+2,S10.y0+S10.H-1);}
     const v=s10vel(p[0],p[1]),l=(5+p[2]*9)*(.35+Math.hypot(v[0],v[1])/S10.U)/(Math.hypot(v[0],v[1])||1),q=Math.min(4,(S10G.T(p[0],p[1])*5)|0)+(p[3]>.5?5:0),X=k?2*(x0+W)-p[0]:p[0],s=k?-1:1;Bk[q].push([X,p[1],v[0]*l*s,v[1]*l]);if(p[0]<x0+150)Bk[q].push([k?2*x0-p[0]:2*(x0+W)-x0+p[0]-x0,p[1],-v[0]*l*(k?1:-1),v[1]*l]);}));
-  x.lineCap='round';Bk.forEach((b,i)=>{const T=(i%5+.5)/5,hi=i>4,cc=s10col(clamp(T+(hi?.24:-.26),0,1)).map(v=>v|0);x.beginPath();b.forEach(q=>{x.moveTo(q[0]-q[2]/2,q[1]-q[3]/2);x.lineTo(q[0]+q[2]/2,q[1]+q[3]/2);});x.strokeStyle='rgba('+cc+','+(hi?.8:.7)+')';x.lineWidth=hi?3.4:4.2;x.stroke();});
+  x.lineCap='round';Bk.forEach((b,i)=>{const T=(i%5+.5)/5,hi=i>4,cc=s10col(clamp(T+(hi?.24:-.26),0,1)).map(v=>v|0);x.beginPath();b.forEach(q=>{x.moveTo(q[0]-q[2]/2,q[1]-q[3]/2);x.lineTo(q[0]+q[2]/2,q[1]+q[3]/2);});x.strokeStyle='rgba('+cc+','+(hi?.8:.7)+')';x.lineWidth=hi?3.4:4.2;x.stroke();});}
   // 판(왼쪽·오른쪽), 양 끝의 이웃한 판
-  const P=S10G.P,th=s=>lerp(20,74,sm(s/560))*(1-.5*sm((s-P.L+300)/300)),wm=s=>{const a=P.at(s);return s10col(clamp(S10G.T(a[0]+30,a[1])*1.06,0,1));},lm=S01rgb('#D9C49A'),cl=S01rgb('#A99C84');
+  const P=S10G.P,th=s10th,wm=s=>{const a=P.at(s);return on?s10col(.07):s10col(clamp(S10G.T(a[0]+30,a[1])*1.06,0,1));},lm=S01rgb('#D9C49A'),cl=S01rgb('#A99C84');
   [1,-1].forEach((sg,k)=>{x.save();if(sg<0){x.translate(1920,0);x.scale(-1,1);}
     x.beginPath();x.moveTo(-10,470);x.lineTo(300,474);const e=[];for(let s=0;s<P.L;s+=8){const a=P.at(s);if(a[0]<300&&a[1]<566)e.push(a);}e.forEach(a=>x.lineTo(a[0]+4,a[1]+2));x.lineTo(-10,552);x.closePath();x.fillStyle='#C9B48A';x.fill();x.strokeStyle='rgba(40,16,6,.7)';x.lineWidth=2.6;x.stroke();
     x.save();x.clip();x.fillStyle='#4A5058';x.fillRect(-10,466,330,19);x.strokeStyle='rgba(70,40,18,.45)';x.beginPath();for(let i=0;i<26;i++){const X=rnd(i*3+k*99)*250,Y=492+rnd(i*3+1+k*99)*56;x.moveTo(X,Y);x.lineTo(X+10+rnd(i*3+2)*22,Y);}x.lineWidth=2.4;x.stroke();x.restore();
@@ -2168,7 +2185,7 @@ function s10svg(sv){clearEl(sv);const o={},G=()=>svgEl('g',{},sv);o.up=G();o.ho=
 function s10lab(c){const o=c.ov,s=c.st;S01op(o.up,s.up);S01op(o.ho,s.ho);S01op(o.dn,s.dn);S01op(o.te,s.te);S01op(o.pl,s.pl);}
 const S10S=[{up:0,ho:0,dn:0,te:0,pl:0,en:0},{te:1,up:.42,ho:.42,dn:.42},{up:1,ho:.3,dn:.3},{up:.3,dn:1,ho:.3},{up:.8,ho:.8,dn:.8,pl:1},{pl:.9,en:1}];
 {const cv=$id('s10-cv');if(cv){const c={cv,st:Object.assign({},S10S[0]),ov:s10svg($id('s10-sv'))};s10draw(c,2,0);s10lab(c);}}
-Deck.scene('s10',{steps:5,enter(c){c.cv=c.$('#s10-cv');c.ov=s10svg(c.$('#s10-sv'));c.st=Object.assign({},S10S[0]);c.t=2;c.off=0;c.run=0;c.draw=()=>{s10draw(c,c.t,0);s10lab(c);};c.draw();
+Deck.scene('s10',{steps:5,enter(c){c.cv=c.$('#s10-cv');c.ov=s10svg(c.$('#s10-sv'));c.st=Object.assign({},S10S[0]);c.t=2;c.off=0;c.run=0;c.F=s10flow();c.draw=()=>{s10draw(c,c.t,0);s10lab(c);};c.draw();
     if(!STILL())c.loop((t,dt)=>{c.t=t;c.run=c.k>0?Math.min(1,c.run+dt/1.2):0;const d=Math.min(.05,dt)*c.run;c.off+=S10.vp*d;s10draw(c,t,d);s10lab(c);});},
   go(c,k){c.k=k;const n=S10S[k];return Promise.all(Object.keys(n).map(q=>S01go(c,q,n[q],q==='en'?1500:600,'out')));}});
 

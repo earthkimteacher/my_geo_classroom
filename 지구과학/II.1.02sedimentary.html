@@ -429,7 +429,7 @@ html.noans .anx>*{visibility:hidden!important}
 
 <!-- ═══ s16 ═══ -->
 <section class="slide bgf" id="s16" data-tile="black" data-title="화산재와 응회암" data-notes="교과서 85쪽과 지도서 165쪽입니다. 밤에 분출하는 화산입니다.&#10;1단계 ①2 mm: 화산재는 화산에서 나온 알갱이 가운데 크기가 2 mm 이하인 것입니다. 오른쪽 아래 사진은 화산재를 현미경으로 본 모습입니다. 구멍이 많고 모서리가 날카롭습니다.&#10;2단계: 이름 때문에 생기는 오해입니다. 나무가 타고 남은 재와는 다릅니다. 마그마가 잘게 부서져 공기 중에서 빠르게 식은 알갱이입니다. 그래서 들이마시면 폐를 다칠 수 있습니다.&#10;3단계 ②쇄설성: 쌓인 화산재가 굳으면 응회암입니다. 화산에서 나왔지만 마그마가 굳은 화성암이 아니라 퇴적암입니다.&#10;4단계 ③건층: 앞 시간에 배운 내용입니다. 응회암층은 짧은 시간에 넓은 지역에 쌓여 지층을 이어 보는 기준이 됩니다.&#10;연결: 제주도와 울릉도에서 응회암을 볼 수 있습니다. 한반도의 암석 단원에서 다시 나옵니다.">
-  <style>#s16 .ws-card.side .ws-row{grid-template-columns:140px 1fr;letter-spacing:-.04em} #s16 .pic .tag{font-size:26px;height:48px;padding:0 18px;left:14px;top:14px}</style>
+  <style>#s16 .hd .eb{color:#d1d1d6} #s16 .ws-card.side .ws-row{grid-template-columns:140px 1fr;letter-spacing:-.04em} #s16 .pic .tag{font-size:26px;height:48px;padding:0 18px;left:14px;top:14px}</style>
   <div class="hd" data-in><div class="eb"><b>2</b>퇴적암의 종류</div><h2>화산재와 응회암</h2></div>
   <div class="scene"><canvas id="s16-cv"></canvas><svg id="s16-sv" viewBox="0 0 1920 1080"></svg></div>
   <div class="ws-card side gl" data-in="300" style="left:120px;top:216px;width:900px">
@@ -1297,6 +1297,62 @@ function tScene(id,D){const st=[];D.st.forEach((s,i)=>{const p=i?st[i-1]:{cam:{a
 /* 3D 자리에 붙는 이름표(글자 + 지시선) */
 function tLb(sv,o){const g=svgEl('g',{},sv),ln=svgEl('line',{stroke:o.lc||'#1d1d1f','stroke-width':3.5,'stroke-linecap':'round'},g),d=svgEl('circle',{r:6.5,fill:o.lc||'#1d1d1f',stroke:'#fff','stroke-width':2.5},g),t=lb(g,0,0,o.s,o.fs||40,o.col||'#1d1d1f',{h:o.h||'#fff',hw:o.hw||11,cls:o.cls});return {g,draw(W){const p=W.pj(o.at),x=p[0]+(o.dx||0),y=p[1]+(o.dy||0);t.setAttribute('x',f1(x));t.setAttribute('y',f1(y+(o.fs||40)*.35));const on=Math.hypot(o.dx||0,o.dy||0)>30;ln.style.display=d.style.display=on?'':'none';if(on){const L=Math.hypot(o.dx||0,o.dy||0),k=1-Math.min(1,((o.fs||40)*.8)/Math.abs((o.dy||1)/L)/L);ln.setAttribute('x1',f1(p[0]));ln.setAttribute('y1',f1(p[1]));ln.setAttribute('x2',f1(p[0]+(o.dx||0)*k));ln.setAttribute('y2',f1(p[1]+(o.dy||0)*k));d.setAttribute('cx',f1(p[0]));d.setAttribute('cy',f1(p[1]));}}};}
 
+/* ═══ 그래픽 카드로 그리는 장면의 바탕(WebGL2, 라이브러리 없음) — 2026-12-30 ═══
+   GK.mount(상자,너비,높이) : 장에 들어올 때 캔버스를 상자에 붙인다. 쓸 수 없는 PC·인쇄면 false → 원래 SVG 그림을 그대로 쓴다
+   GK.begin() … GK.end()    : 한 프레임. 화면에 보이는 크기에 맞춰 캔버스 크기를 정하고, 느리면 화질(GK.q)을 저절로 낮추고, 그래도 느리면 원래 SVG 그림으로 돌아간다. 그래픽 카드 시간은 GK.stat.gpu(ms)
+   GK.ready() : 그릴 수 있는가. GK.gen 이 바뀌면 만들어 둔 셰이더·텍스처를 다시 만들어야 한다
+   발표자 보기의 작은 미리보기 창(?thumb=1)은 그린 뒤 그림만 남기고 그래픽 카드를 놓아준다(창이 여럿이라 다 잡고 있으면 브라우저가 앞의 것을 끊음)
+   캔버스는 창에 하나이고 장이 바뀌면 옮겨 붙인다. 부르는 쪽의 c.loop가 장을 떠나면 멈추므로 보이지 않는 장은 그리지 않는다 */
+const GK=(()=>{
+  const QS=new URLSearchParams(location.search),THUMB=QS.get('thumb')==='1',stat={gpu:0,w:0,h:0,list:[]};
+  let gl=null,cv=null,st=0,W=1,H=1,TQ=null,qr=null,run=false,last=0,slow=0,skip=0,prog={},box0=null,rt=0;
+  const G={stat,q:1,gen:0,get gl(){return gl;},get ok(){return st>0;}};
+  G.init=()=>{if(st)return st>0;st=-1;if(document.documentElement.classList.contains('print')||QS.get('gl')==='0')return false;
+    cv=document.createElement('canvas');cv.className='gx';try{gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});}catch(e){}
+    if(!gl)return false;TQ=gl.getExtension('EXT_disjoint_timer_query_webgl2');
+    const me=cv;cv.addEventListener('webglcontextlost',()=>{if(me===cv){st=-1;cv.remove();}});st=1;G.gen++;return true;};
+  const copy=()=>{const k=document.createElement('canvas');k.className='gx';k.width=cv.width;k.height=cv.height;try{k.getContext('2d').drawImage(cv,0,0);}catch(e){}cv.replaceWith(k);};
+  const free=()=>{if(st<1)return;copy();const e=gl.getExtension('WEBGL_lose_context');cv=gl=qr=null;run=false;prog={};st=0;if(e)e.loseContext();};
+  G.ready=()=>st>0||(st===0&&!!box0&&G.mount(box0,W,H));
+  G.mount=(box,w,h)=>{if(!box||!G.init())return false;W=w;H=h;
+    if(cv.parentNode&&cv.parentNode!==box)copy();   // 떠나는 장에는 마지막 모습을 남김(장이 겹쳐 바뀌는 동안 그림이 사라지지 않게)
+    box.querySelectorAll(':scope>canvas.gx').forEach(e=>e.remove());box0=box;box.prepend(cv);skip=20;slow=0;return true;};
+  /* 셰이더: G.prog('이름',꼭짓점,조각) — 처음 쓸 때 한 번만 만든다. 못 만들면 null */
+  G.prog=(n,vs,fs)=>{if(n in prog)return prog[n];const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;precision highp sampler3D;\n'+s);gl.compileShader(o);
+      if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){if(!gl.isContextLost())console.error(n+': '+gl.getShaderInfoLog(o));return prog[n]=null;}gl.attachShader(p,o);}
+    gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.error(n+': '+gl.getProgramInfoLog(p));return prog[n]=null;}
+    const u={};for(let i=0,k=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<k;i++){const a=gl.getActiveUniform(p,i),nm=a.name.replace('[0]','');u[nm]=[gl.getUniformLocation(p,a.name),a.type];}return prog[n]={p,u};};
+  G.use=(P,v)=>{gl.useProgram(P.p);let tu=0;for(const k in P.u){const [l,t]=P.u[k],x=v[k];if(x==null)continue;
+      if(t===gl.SAMPLER_2D||t===gl.SAMPLER_3D){gl.activeTexture(gl.TEXTURE0+tu);gl.bindTexture(t===gl.SAMPLER_3D?gl.TEXTURE_3D:gl.TEXTURE_2D,x);gl.uniform1i(l,tu++);}
+      else if(t===gl.FLOAT)x.length?gl.uniform1fv(l,x):gl.uniform1f(l,x);else if(t===gl.FLOAT_VEC2)gl.uniform2fv(l,x);else if(t===gl.FLOAT_VEC3)gl.uniform3fv(l,x);else if(t===gl.FLOAT_VEC4)gl.uniform4fv(l,x);else if(t===gl.INT)gl.uniform1i(l,x);}};
+  G.tex=(w,h,ifm,fm,ty,data,lin,wrap)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,ifm,w,h,0,fm,ty,data);const f=lin?gl.LINEAR:gl.NEAREST,e=wrap?gl.REPEAT:gl.CLAMP_TO_EDGE;
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,e);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;};
+  G.begin=()=>{const s=document.getElementById('stage'),k=s?s.getBoundingClientRect().width/1920:1,q=THUMB?.5:Math.max(.5,Math.min(2,k*(devicePixelRatio||1)))*G.q,w=Math.round(W*q),h=Math.round(H*q);
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}stat.w=w;stat.h=h;
+    const now=performance.now(),d=now-last;last=now;if(skip>0)skip--;else if(d<1500&&!THUMB){slow=d>50?slow+5:d>26?slow+1:Math.max(0,slow-.5);if(slow>40){if(G.q>.45)G.q*=.78;else if(d>70){st=-1;cv.remove();}slow=0;skip=20;}}   // 1초쯤 계속 느리면 화질을 한 단계 낮춤. 가장 낮춰도 1초에 14번을 못 그리면 원래 그림으로
+    if(TQ&&!run){if(qr){if(gl.getQueryParameter(qr,gl.QUERY_RESULT_AVAILABLE)){if(!gl.getParameter(TQ.GPU_DISJOINT_EXT)){stat.gpu=gl.getQueryParameter(qr,gl.QUERY_RESULT)/1e6;stat.list.push(stat.gpu);if(stat.list.length>300)stat.list.shift();}gl.deleteQuery(qr);qr=null;}}
+      if(!qr){qr=gl.createQuery();gl.beginQuery(TQ.TIME_ELAPSED_EXT,qr);run=true;}}
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);return q;};
+  G.end=()=>{if(run){gl.endQuery(TQ.TIME_ELAPSED_EXT);run=false;}if(THUMB){clearTimeout(rt);rt=setTimeout(free,500);}};
+  return G;
+})();
+/* ═══ 그래픽 카드 장면이 쓰는 3차원 잡음(2026-12-30) ═══
+   gkNoise3() = 이어 붙여도 이음매가 없는 잡음 덩어리(96칸): r 뭉게(둥근 덩어리), g 부드러운 구름, b 잔 뭉게. 셰이더에서는 GKN.N3을 앞에 붙이고 n3(vec3)로 읽는다. GKN.VQ = 화면을 덮는 네모(vP 0~1, 아래가 0) */
+const GKN={};
+GKN.N3=`uniform sampler3D uN;vec4 n3(vec3 p){return texture(uN,p);}
+`;
+/* 이어 붙여도 이음매가 없는 3차원 잡음: r 뭉게(둥근 덩어리), g 부드러운 구름, b 잔 뭉게 */
+GKN.GEN=`in vec2 vP;out vec4 o;uniform float uZ;
+uvec3 pcg(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+vec3 hh(vec3 p,float n,uint s){return vec3(pcg(uvec3(mod(p,n))+uvec3(s,s*7u,s*13u)))/4294967296.;}
+float wo(vec3 p,float n,uint s){p*=n;vec3 i=floor(p),f=p-i;float d=9.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 g=vec3(x,y,z),q=g+hh(i+g+n,n,s)-f;d=min(d,dot(q,q));}return 1.-min(sqrt(d),1.);}
+float va(vec3 p,float n,uint s){p*=n;vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);float r=0.;for(int k=0;k<8;k++){vec3 g=vec3(k&1,(k>>1)&1,k>>2);vec3 w=mix(1.-f,f,g);r+=w.x*w.y*w.z*hh(i+g+n,n,s).x;}return r;}
+void main(){vec3 p=vec3(vP,uZ);o=vec4(wo(p,4.,1u)*.60+wo(p,8.,2u)*.28+wo(p,16.,3u)*.12,va(p,4.,4u)*.5+va(p,8.,5u)*.28+va(p,16.,6u)*.15+va(p,32.,7u)*.07,wo(p,8.,8u)*.55+wo(p,16.,9u)*.3+wo(p,24.,10u)*.15,1.);}`;
+GKN.VQ=`out vec2 vP;void main(){vP=vec2(gl_VertexID&1,(gl_VertexID>>1)&1);gl_Position=vec4(vP*2.-1.,0.,1.);}`;
+function gkNoise3(){const gl=GK.gl;if(gkNoise3.gn!==GK.gen){gkNoise3.gn=GK.gen;gkNoise3.t=null;}if(gkNoise3.t)return gkNoise3.t;const P=GK.prog('잡음3',GKN.VQ,GKN.GEN),M=96,t=gl.createTexture();if(!P)return null;gl.bindTexture(gl.TEXTURE_3D,t);gl.texStorage3D(gl.TEXTURE_3D,6,gl.RGBA8,M,M,M);
+  const f=gl.createFramebuffer(),va=gl.createVertexArray();gl.bindVertexArray(va);gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.viewport(0,0,M,M);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);for(let i=0;i<M;i++){gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,t,0,i);GK.use(P,{uZ:(i+.5)/M});gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);gl.bindTexture(gl.TEXTURE_3D,t);gl.generateMipmap(gl.TEXTURE_3D);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R].forEach(e=>gl.texParameteri(gl.TEXTURE_3D,e,gl.REPEAT));return gkNoise3.t=t;}
+
 
 /* ─── s01 ─── */
 /* 표지: 해 질 녘 하늘(한 번 그려 둠) + 옮겨 가는 모래 언덕과 그 아래에 쌓이는 사층리(04-dune.js) + 언덕 위를 튀어 가는 모래 */
@@ -1491,20 +1547,105 @@ scn('s15',3,q=>{const o={},a=svIn(q,'s15-a');o.m=svgEl('g',{},a);svgEl('image',{
  (o,t,p)=>{const u=p(1);o.p.forEach((g,i)=>g.setAttribute('transform',`translate(${f1((1.5-i)*6*u)} ${f1((i-1.2)*12*u)})`));op(o.c,u);const g=o.g;g.clearRect(0,0,820,410);[30,430].forEach((x,j)=>{g.save();g.beginPath();g.roundRect(x,26,360,304,20);g.clip();g.fillStyle='#A3886C';g.fillRect(x,26,360,304);for(let i=0;i<1300;i++){g.fillStyle=i&1?'rgba(255,238,208,.4)':'rgba(56,36,18,.35)';g.fillRect(x+rnd(i*3+j)*360,26+rnd(i*5+j)*304,2.6,2.6);}pack(400,340,44,17,40,j?61:33).forEach((a,i)=>j?s15ang(g,x-20+a.x,8+a.y,a.r*.98,i*11+3):grain(g,'peb',a.i,x-20+a.x,8+a.y,a.r*.95,a.a));g.restore();g.lineWidth=4;g.strokeStyle='rgba(50,32,18,.8)';g.beginPath();g.roundRect(x,26,360,304,20);g.stroke();});},{ms:{1:1500}});
 
 /* ─── s16 ─── */
+/* s16 화산재와 응회암: 밤에 분출하는 화산. 화산재가 바람에 실려 왼쪽으로 흘러가며 떨어져 쌓이고(1 · 2단계), 굳어서 응회암이 된다(3단계).
+   하늘 · 화산 · 화산재 구름 · 땅은 그래픽 카드로 그린다(V16): 구름은 화구에서 솟은 뒤 바람에 휘는 덩어리의 모양과 뭉게뭉게한 무늬를 자리마다 계산해 화구의 불빛과 약한 달빛이 지나간 만큼 밝기를 정한다. 앞면은 땅의 단면.
+   uH = 쌓인 화산재의 두께(px), uK = 굳은 정도(0 화산재 ~ 1 응회암). 그래픽 카드를 못 쓰거나 인쇄할 때는 캔버스 s16-cv의 원래 그림이 보인다 */
 let S16B=null;
 function s16bg(){if(S16B)return S16B;const c=document.createElement('canvas');c.width=1920;c.height=1080;const g=c.getContext('2d');g.fillStyle=vgrad(g,0,820,[[0,'#0B1024'],[.6,'#2A2140'],[1,'#5E3040']]);g.fillRect(0,0,1920,1080);for(let i=0;i<130;i++){g.fillStyle=`rgba(255,255,255,${.2+.6*rnd(i*4)})`;g.beginPath();g.arc(rnd(i*3)*1920,rnd(i*3+1)*560,.7+rnd(i*5)*1.4,0,TAU);g.fill();}
   const q=g.createRadialGradient(1420,430,10,1420,430,420);q.addColorStop(0,'rgba(255,150,70,.75)');q.addColorStop(1,'rgba(255,110,50,0)');g.fillStyle=q;g.fillRect(900,0,1020,860);
   g.fillStyle='#221A24';g.beginPath();g.moveTo(860,830);g.bezierCurveTo(1120,760,1290,560,1368,440);g.lineTo(1472,440);g.bezierCurveTo(1550,560,1720,760,1920,810);g.lineTo(1920,1080);g.lineTo(860,1080);g.fill();
   g.strokeStyle='#FF6A2A';g.lineCap='round';[[1400,444,1376,560,1340,640],[1440,444,1462,540,1520,650],[1420,444,1424,520,1416,590]].forEach((p,i)=>{g.lineWidth=[13,10,8][i];g.beginPath();g.moveTo(p[0],p[1]);g.quadraticCurveTo(p[2],p[3],p[4],p[5]);g.stroke();});return S16B=c;}
 const S16G=x=>822+8*Math.sin(x/140)+4*Math.sin(x/51);
-scn('s16',4,q=>{const o={g:cvIn(q,'s16',1920,1080,1)},s=svIn(q,'s16');o.a=lb(s,700,0,'화산재',44,'#fff',{h:'rgba(20,16,26,.9)'});o.b=lb(s,700,0,'응회암',48,'#1d1d1f',{h:'#C9CCD0'});o.k=lb(s,240,950,'원래 있던 지층',34,'#F3E6D4',{h:'rgba(30,20,14,.85)'});return o;},
- (o,t,p,k)=>{const g=o.g,h=lerp(26,96,p(3));g.drawImage(s16bg(),0,0);
+const V16={V:[1100,132,1500,822]};
+V16.COM=GKN.N3+`uniform vec4 uV;uniform float uT,uH,uK;
+float nz(vec2 p){return n3(vec3(p,.37)).g;}float nb(vec2 p){return n3(vec3(p,.61)).b;}
+float h2(vec2 p){uvec2 q=uvec2(ivec2(floor(p)))*uvec2(1597334673u,3812015801u);uint n=(q.x^q.y)*1597334673u;n^=n>>15u;n*=2246822519u;n^=n>>13u;return float(n)/4294967296.;}
+float g0(float x){return -8.*sin(x/140.)-4.*sin(x/51.);}                  /* 원래 있던 땅의 윗면(앞면에서) */
+float tp(float x){return clamp((1500.-x)/620.,0.,1.);}                      /* 바람이 불어 가는 쪽(왼쪽)에 두껍게 쌓인다 */
+vec3 gm(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
+/* 흩어진 둥근 알갱이: x 중심까지의 거리(px), y 난수. s = 간격 */
+vec2 gd(vec2 p,float s){vec2 c=floor(p/s);float a=9.,r=0.;for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 k=c+vec2(i,j),o=vec2(h2(k),h2(k+41.));float d=length(p-(k+.15+.7*o)*s);if(d<a){a=d;r=h2(k+97.);}}return vec2(a,r);}
+const vec3 FIRE=vec3(1.,.27,.055),MOON=normalize(vec3(-.45,.75,-.48));
+const vec2 VC=vec2(1612.,900.);const float VK=1.84;
+float cone(vec2 q){vec2 v=(q-VC)/VK;float r=length(v);vec2 u=v/max(r,1.);float t=clamp((r-58.)/382.,0.,1.),c=292.*pow(1.-t,2.05);
+  float rg=n3(vec3(u*.62+.5,r/2600.)).g+.5*n3(vec3(u*1.35+.2,r/1500.+.4)).g;rg=abs(rg-.75)*2.;c+=(rg-.42)*62.*smoothstep(60.,150.,r)*smoothstep(440.,250.,r)*pow(1.-t,.55);c+=(n3(vec3(q/780.,.8)).b-.45)*20.*(1.-t)*smoothstep(40.,80.,r);
+  if(r<58.)c=292.-58.*(1.-r*r/3364.);return c*VK;}
+float hi(vec2 q){float z=q.y,c=cone(q),k=smoothstep(0.,120.,c);return g0(q.x)*(1.-smoothstep(0.,260.,z))+(nz(q/900.)-.5)*46.*smoothstep(60.,700.,z)*(1.-k)+c+uH*tp(q.x-z*.25)*(1.-.75*k);}
+`;
+/* 하늘: 별 · 먼 산 · 화구 둘레의 붉은 빛 */
+V16.FS=V16.COM+`in vec2 vP;out vec4 o;void main(){vec2 p=vec2(vP.x*1920.,(1.-vP.y)*1080.);float hy=uV.w-uV.y,v=clamp(p.y/hy,0.,1.);vec3 c=mix(vec3(.0025,.0045,.0150),vec3(.021,.016,.047),smoothstep(0.,.75,v));c=mix(c,vec3(.090,.032,.046),smoothstep(.55,1.05,v));
+  for(int i=0;i<2;i++){float g=i==0?44.:77.;vec2 a=p/g,f=fract(a)-.5;float r=h2(a+float(i)*31.);if(r>.78){vec2 u=vec2(h2(a+7.),h2(a+19.))*.7-.35;float d=length(f-u)*g,s=.7+1.1*pow(h2(a+3.),4.);c+=vec3(.75,.82,1.)*smoothstep(s+.8,s-.6,d)*(.20+.6*h2(a+11.))*(1.-smoothstep(.55,.95,v));}}
+  float d=length((p-vec2(1420.,410.))*vec2(1.,1.1)),fl=.92+.08*sin(uT*2.3)*sin(uT*1.1+.6);c+=FIRE*(exp(-d/95.)*.75+exp(-d/280.)*.16)*fl;
+  for(int i=0;i<2;i++){float f=float(i),h=hy+6.-(i==0?74.:40.)*(.30+1.1*n3(vec3(p.x/(i==0?1500.:900.)+f*.3,.2+f*.31,.7)).g)-n3(vec3(p.x/330.,.6,f*.4)).g*14.;vec3 m=i==0?vec3(.045,.024,.046):vec3(.027,.016,.032);c=mix(c,m,smoothstep(-.8,.8,p.y-h));}
+  o=vec4(gm(c),1.);}`;
+/* 화산재 구름: 화구(1420,436)에서 솟아 바람을 따라 왼쪽으로 휜다. d = 화구에서 바람을 따라간 거리 */
+V16.ASH=V16.COM+`in vec2 vP;out vec4 o;const vec2 CR=vec2(1420.,436.);
+float yc(float d){return 275.*(1.-exp(-d/88.))+16.*sin(d/210.+.4);}
+float rr(float d){return 35.+.34*pow(d,.84);}
+float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+/* p = (화구에서 바람을 따라간 거리, 화구 위의 높이, 앞뒤) */
+vec2 sh(vec3 p){float d=max(p.x,0.),m=275./88.*exp(-d/88.),r=rr(d);float a=length(vec3(min(p.x,0.),(p.y-yc(d))/sqrt(1.+m*m*.8),p.z))-r;float h=clamp(p.y,-30.,95.);float b=length(vec3(p.x-h*.20,p.y-h,p.z))-(31.+max(h,0.)*.24);return vec2(sm(a,b,26.),r*.60);}
+float pat(vec3 p,float lod){float d=max(p.x,0.),r=rr(d);vec3 a=vec3(2.45*log(1.+d/275.)-uT*.050,(p.y-yc(d))/r*.27,p.z/r*.27+.3);vec3 b=vec3(p.x/130.,p.y/150.-uT*.30,p.z/130.+.2);float w=smoothstep(20.,95.,p.x+max(p.y-110.,0.)*.5);
+  float n=0.;if(w>0.)n+=w*(n3(a).r+(lod<.5?(n3(a*2.7+.31).b-.45)*.44+(n3(a*6.1+.13).b-.45)*.16:0.));if(w<1.)n+=(1.-w)*(n3(b*.62).r+(lod<.5?(n3(b*1.7+.31).b-.45)*.42:0.));return n;}
+float den(vec3 p,float lod){vec2 s=sh(p);if(s.x>s.y*.55)return 0.;float e=s.x-(pat(p,lod)-.42)*s.y*1.75;return clamp(-e/(9.+p.x*.012),0.,1.)*(1.-.55*smoothstep(500.,1450.,p.x));}
+float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+void main(){vec2 px=vec2(vP.x*1640.,(1.-vP.y)*560.);vec3 q0=vec3(CR.x-px.x,CR.y-px.y,0.);const vec3 D=vec3(0.,.10,.995);float R=rr(max(q0.x,0.))*1.75+24.,s=-R,T=1.;vec3 C=vec3(0.);float st=max(7.,R/22.);s+=ign(gl_FragCoord.xy)*st;const vec3 L=vec3(.45,.80,-.40);
+  for(int i=0;i<64;i++){if(s>R||T<.02)break;vec3 p=q0+D*s;vec2 q=sh(p);float gap=q.x-q.y*.55;if(gap>0.){s+=max(gap,st);continue;}
+    float d=den(p,0.);if(d>.01){float sd=0.,t=.10*R;for(int j=0;j<4;j++){sd+=den(p+L*t,1.)*R*(.10+.08*float(j));t+=R*(.14+.10*float(j));}
+      float f=length(p*vec3(1.,1.,1.));vec3 toF=normalize(-p+vec3(0.,-20.,-60.));float sf=den(p+toF*(.16*R),1.)*.16*R+den(p+toF*(.42*R),1.)*.3*R;
+      vec3 c=vec3(.150,.146,.170)*mix(1.,.46,smoothstep(520.,1050.,p.x))*(vec3(.50,.60,.90)*(exp(-sd*.030)*.95+exp(-sd*.006)*.14)+vec3(.20,.20,.30)*(.35+.65*smoothstep(-q.y*2.,q.y*2.,p.y-yc(max(p.x,0.)))));
+      c+=FIRE*(exp(-f/70.)*1.8+exp(-f/235.)*.46*exp(-sf*.020));
+      float a=1.-exp(-d*st*.075);C+=T*a*c;T*=1.-a;}
+    s+=st;}
+  float A=1.-T;A=A>.97?1.:A;o=vec4(gm(C/max(A,.01)),A);}`;
+V16.CMP=`in vec2 vP;out vec4 o;uniform sampler2D uP;void main(){vec2 p=vec2(vP.x*1920.,(1.-vP.y)*1080.);if(p.x>1640.||p.y>560.)discard;vec4 c=texture(uP,vec2(p.x/1640.,1.-p.y/560.));o=vec4(c.rgb*c.a,c.a);}`;
+/* 화산과 땅 */
+V16.VT=V16.COM+`in vec2 aP;out vec3 vW;void main(){float s=mix(1.,.10,pow(aP.y,.62)),z=uV.z/s-uV.z,x=uV.x+(mix(-30.,1950.,aP.x)-uV.x)/s,y=hi(vec2(x,z)),w=(uV.z+z)/uV.z;vW=vec3(x,y,z);const float wn=.98,wm=14.;float b=-2.*wm*wn/(wm-wn),a=(wm+wn)/(wm-wn);gl_Position=vec4((uV.x*w+x-uV.x)/960.-w,w-((uV.w-uV.y)*w-(y-uV.y))/540.,a*w+b,w);}`;
+V16.FT=V16.COM+`in vec3 vW;out vec4 o;void main(){vec2 q=vW.xz;float z=q.y,e=3.+z*.002;vec3 N=normalize(vec3(hi(q-vec2(e,0))-hi(q+vec2(e,0)),2.*e,hi(q-vec2(0,e))-hi(q+vec2(0,e))));vec2 v=(q-VC)/VK;float r=length(v),n=nb(q/240.),n4=n3(vec3(q/90.,.5)).g,cn=smoothstep(4.,60.,cone(q));
+  vec3 rock=mix(vec3(.105,.080,.080),vec3(.195,.150,.140),n),ash=mix(vec3(.30,.30,.33),vec3(.42,.42,.45),nz(q/70.));ash=mix(ash,ash*1.10,uK);vec3 c=mix(ash,rock,clamp(cn*1.15-(1.-smoothstep(.62,.9,N.y))*0.-tp(q.x)*.35*smoothstep(.70,.92,N.y),0.,1.));c*=.74+.52*n4;
+  vec3 P=vec3(VC.x,292.*VK+30.,VC.y)-vW;float d=length(P);vec3 fp=P/d;vec3 li=vec3(.30,.36,.60)*max(dot(N,MOON),0.)*.34+vec3(.10,.085,.14)*(.55+.45*N.y)*.95;li+=FIRE*2.2*(.30+.70*max(dot(N,fp),0.))*(exp(-d/150.)*1.4+exp(-d/520.)*.26);
+  /* 용암 */
+  float a=atan(v.x,-v.y),lv=0.,gw=0.;for(int i=0;i<3;i++){float f=float(i),a0=i==0?.10:i==1?-.66:.80,ln=i==0?205.:i==1?150.:120.,w=i==0?8.:6.,m=a0+(nz(vec2(r/300.,f*.37))-.5)*.60,dd=abs(a-m)*r,L=smoothstep(58.+ln,58.+ln-30.,r)*step(38.,r);lv=max(lv,smoothstep(w,w*.30,dd+n4*3.)*L);gw+=exp(-dd/17.)*L;}
+  c=c*(li+FIRE*gw*.75);float hot=nb(vec2(a*3.,r/70.-uT*.10));c=mix(c,mix(vec3(1.,.20,.025),vec3(1.,.66,.20),smoothstep(.30,.62,hot)),lv);if(r<58.)c+=FIRE*1.3*smoothstep(58.,20.,r);
+  c=mix(c,vec3(.060,.028,.044),(1.-exp(-max(z-300.,0.)/3600.))*(1.-lv));o=vec4(gm(c),1.);}`;
+/* 앞면(단면): 원래 있던 지층 위에 쌓인 화산재 → 응회암 */
+V16.FQ=V16.COM+`in vec2 vP;out vec4 o;uniform float uPx;void main(){float x=vP.x*1920.,y=uV.w-(1.-vP.y)*1080.,aa=.8/uPx,b=g0(x),h=uH*tp(x),tpy=b+h+(nb(vec2(x/64.,.2))-.45)*3.*(1.-uK)*smoothstep(2.,14.,h);float A=smoothstep(-aa,aa,tpy-y);if(A<.004)discard;
+  float n=nz(vec2(x/260.,y/60.)),m=nb(vec2(x/120.,y/120.)),f=nb(vec2(x/34.,y/34.)),d=b-y;vec3 c;
+  {float ly=d/68.,id=floor(ly+(n-.5)*.16),fr=fract(ly+(n-.5)*.16);vec3 C=id<1.?vec3(.195,.108,.055):id<2.?vec3(.300,.165,.078):id<3.?vec3(.150,.086,.044):vec3(.375,.232,.108);c=C*(.80+.26*m+.16*f);float fine=fract(d/17.+n*1.4);c*=1.-.14*smoothstep(.22,0.,fine);c*=1.-.45*smoothstep(.045,0.,min(fr,1.-fr));vec2 s=gd(vec2(x,y),7.);c*=1.+(s.y>.72?.50:s.y<.30?-.42:0.)*smoothstep(2.1,.9,s.x);c*=1.-.30*smoothstep(0.,250.,d);}
+  /* 화산재: 성긴 알갱이 → 굳으면 치밀하고 밝은 암석, 드문드문 박힌 암석 조각 */
+  float u=smoothstep(-aa,aa,y-b);if(u>0.){vec2 g=vec2(x,y);vec2 a1=gd(g,4.4),a2=gd(g+31.,8.5);float s1=smoothstep(2.4,1.,a1.x);vec3 l=vec3(.255,.258,.275)*(.72+.34*f+.20*m);l*=.62+s1*mix(.25,1.05,a1.y);l=mix(l,mix(vec3(.16,.16,.18),vec3(.66,.66,.69),a2.y),smoothstep(2.9,1.9,a2.x)*step(.45,h2(floor(a2.yy*999.)))*.8);
+    vec3 t=vec3(.430,.432,.440)*(.86+.18*m+.10*f);float ly=fract((y-b)/19.+n*1.2);t*=1.-.10*smoothstep(.30,0.,ly);t*=1.+(a1.y>.80?.16:a1.y<.16?-.20:0.)*s1;
+    vec2 k=g/vec2(46.,27.),ki=floor(k),kf=fract(k)-.5;float kr=h2(ki+3.);if(kr>.60){vec2 o2=vec2(h2(ki+11.),h2(ki+23.))*.5-.25;float an=h2(ki+31.)*3.1;vec2 w=(kf-o2)*vec2(46.,27.);w=vec2(w.x*cos(an)+w.y*sin(an),-w.x*sin(an)+w.y*cos(an));float sz=2.2+5.5*h2(ki+41.),e=max(abs(w.x)*.75+abs(w.y)*.45,abs(w.y)*1.15)-sz+(f-.5)*3.;vec3 cc=h2(ki+53.)>.5?vec3(.20,.165,.155):vec3(.62,.60,.56);float cv=smoothstep(.8,-.8,e);t=mix(t,cc*(.85+.3*f),cv);l=mix(l,cc*.8,cv*.55);}
+    vec3 w=mix(l,t,uK);w=mix(w,w*1.35,smoothstep(5.,0.,tpy-y)*.6);c=mix(c,w,u);c*=1.-.55*smoothstep(3.,.5,abs(y-b))*step(1.5,h);}
+  /* 밤의 빛: 화구 쪽이 조금 밝고 붉다 */
+  c*=mix(vec3(.80,.82,.95),vec3(1.10,.86,.74),smoothstep(700.,1500.,x)*.8)*.92;o=vec4(gm(c)*A,A);}`;
+/* 떨어지는 화산재와 튀어 오르는 뜨거운 조각 */
+V16.FP=V16.COM+`in vec2 vP;out vec4 o;uniform float uF;const vec2 CR=vec2(1420.,436.);void main(){vec2 p=vec2(vP.x*1920.,(1.-vP.y)*1080.);vec4 s=vec4(0.);float d=max(CR.x-p.x,0.),top=CR.y-275.*(1.-exp(-d/88.))+.55*(35.+.34*pow(d,.84));
+  float gy=uV.w-g0(p.x)-uH*tp(p.x);
+  if(p.x<1440.&&p.y>top-40.&&p.y<gy+2.){float in_=smoothstep(top-40.,top+70.,p.y)*smoothstep(1440.,1330.,p.x)*uF;
+    /* 멀리 보이는 화산재 비 */
+    float vl=nz(vec2((p.x+(p.y-top)*-.32)/260.+uT*.012,(p.y)/900.-uT*.060));float va=smoothstep(.36,.75,vl)*.24*in_*smoothstep(gy+10.,gy-130.,p.y);s=vec4(vec3(.23,.21,.25)*va,va);
+    for(int i=0;i<4;i++){float f=float(i),g=26.+f*13.,sp=70.+f*34.;vec2 v=vec2(-sp*.34,sp),q=p-v*uT;q.x+=6.*sin(p.y/60.+f*2.);vec2 c=floor(q/g);float r=h2(c+f*71.);if(r>.50){vec2 u=(vec2(h2(c+f*13.+5.),h2(c+f*17.+9.))*.8+.1)*g,w=q-c*g-u;float sz=.95+f*.42+.7*h2(c+3.),a=smoothstep(sz+.8,sz-.7,length(w*vec2(1.,.82)))*in_*(.50+.45*h2(c+29.));vec3 col=mix(vec3(.50,.50,.55),vec3(.80,.80,.84),h2(c+37.));col=mix(col,vec3(1.,.62,.34),smoothstep(420.,60.,length(p-CR))*.7);s=vec4(col*a,a)+s*(1.-a);}}}
+  /* 뜨거운 조각: 던져진 물체의 포물선 */
+  if(p.x>1130.&&p.x<1710.&&p.y<800.){vec3 e=vec3(0.);for(int i=0;i<34;i++){float f=float(i),r1=h2(vec2(f,1.)),u=fract(h2(vec2(f,2.))+uT*(.26+.16*r1)),a=-1.5708+(h2(vec2(f,3.))-.5)*1.05,v=410.+270.*h2(vec2(f,4.));vec2 V=vec2(cos(a),sin(a))*v,c=CR+vec2(0.,-4.)+V*u+vec2(0.,470.*u*u),dr=normalize(V+vec2(0.,940.*u)),w=p-c;float l=dot(w,dr),k=length(vec2(max(abs(l)-7.,0.),w.x*dr.y-w.y*dr.x));e+=mix(vec3(1.,.62,.22),vec3(1.,.20,.04),smoothstep(.1,.7,u))*(smoothstep(2.7,.6,k)+exp(-k/5.)*.22)*(1.-u)*(1.-u);}s.rgb+=gm(min(max(e-vec3(.030,.012,.004),0.),1.));}
+  o=s;}`;
+V16.init=()=>{const G=V16;if(G.gn!==GK.gen){G.gn=GK.gen;G.r=undefined;}if(G.r!==undefined)return G.r;const gl=GK.gl,Q=GKN.VQ,R=G.r={N:gkNoise3(),s:GK.prog('밤하늘',Q,G.FS),a:GK.prog('화산재 구름',Q,G.ASH),c:GK.prog('구름 얹기',Q,G.CMP),t:GK.prog('화산',G.VT,G.FT),q:GK.prog('땅의 단면',Q,G.FQ),p:GK.prog('떨어지는 화산재',Q,G.FP)};if(!R.N||!R.s||!R.a||!R.c||!R.t||!R.q||!R.p)return G.r=null;
+  const NX=420,NZ=190,g=new Float32Array((NX+1)*(NZ+1)*2),ix=new Uint32Array(NX*NZ*6);let k=0;for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){g[k++]=i/NX;g[k++]=j/NZ;}k=0;for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i;ix[k++]=a;ix[k++]=a+1;ix[k++]=a+NX+1;ix[k++]=a+1;ix[k++]=a+NX+2;ix[k++]=a+NX+1;}
+  R.v=gl.createVertexArray();gl.bindVertexArray(R.v);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,g,gl.STATIC_DRAW);const l=gl.getAttribLocation(R.t.p,'aP');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);R.n=ix.length;R.v0=gl.createVertexArray();gl.bindVertexArray(null);R.f=gl.createFramebuffer();return R;};
+V16.draw=(t,H,K)=>{const G=V16,R=GK.ready()&&G.init();if(!R)return false;const gl=GK.gl,q=GK.begin(),U={uN:R.N,uV:G.V,uT:t,uH:H,uK:K,uF:1-.8*K,uPx:q},k=Math.min(1,q)*(GK.q<.7?.42:.60),w=Math.round(1640*k),h=Math.round(560*k),Z=()=>gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  if(R.w!==w){if(R.x)gl.deleteTexture(R.x);R.x=GK.tex(w,h,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,null,true);R.w=w;gl.bindFramebuffer(gl.FRAMEBUFFER,R.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,R.x,0);}
+  gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindVertexArray(R.v0);gl.bindFramebuffer(gl.FRAMEBUFFER,R.f);gl.viewport(0,0,w,h);GK.use(R.a,U);Z();gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,GK.stat.w,GK.stat.h);gl.clear(gl.DEPTH_BUFFER_BIT);
+  GK.use(R.s,U);Z();gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);U.uP=R.x;GK.use(R.c,U);Z();gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);GK.use(R.t,U);gl.bindVertexArray(R.v);gl.drawElements(gl.TRIANGLES,R.n,gl.UNSIGNED_INT,0);
+  gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.bindVertexArray(R.v0);GK.use(R.q,U);Z();GK.use(R.p,U);Z();gl.disable(gl.BLEND);gl.bindVertexArray(null);GK.end();return true;};
+const s16draw=(o,t,p,k)=>{const h=lerp(26,96,p(3)),g=o.g;o.last=[t,p,k];if(o.gx&&!V16.draw(t,h,p(3)))o.gx=false;if(o.gx!==o.gx0){o.gx0=o.gx;o.cv.style.display=o.gx?'none':'';}
+  o.a.setAttribute('y',f1(822-h-20));op(o.a,1-p(3));o.b.setAttribute('y',f1(830-h/2+14));op(o.b,p(3));if(o.gx)return;g.drawImage(s16bg(),0,0);
   for(let i=0;i<70;i++){const u=((i/70+t*.035)%1),b=1-Math.pow(1-u,2),x=1420-Math.pow(u,1.5)*1500+26*Math.sin(i*2.7+t*.3),y=430-330*b*(1-.32*u)+40*Math.sin(i*1.9),r=22+150*Math.pow(u,.7);g.globalAlpha=.34*Math.min(1,u*14)*(1-Math.pow(u,3));g.fillStyle=u<.12?'#A8593E':mixHex('#6A6470','#3C3946',u);g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}g.globalAlpha=1;
   for(let i=0;i<34;i++){const u=(rnd(i*3)+t*(.5+.3*rnd(i)))%1,a=-Math.PI/2+(rnd(i*7)-.5)*1.1,v=420+260*rnd(i*5),x=1420+Math.cos(a)*v*u,y=436+Math.sin(a)*v*u+470*u*u;g.globalAlpha=1-u;g.fillStyle=u<.4?'#FFD27A':'#FF7A3A';g.beginPath();g.arc(x,y,4.2*(1-u*.5),0,TAU);g.fill();}g.globalAlpha=1;
   const G=x=>S16G(x)-h*seg(1300-x,-200,420);for(let i=0;i<330;i++){const u=(rnd(i*3+1)+t*(.05+.05*rnd(i)))%1,x=rnd(i*7)*1560-u*70,y=lerp(120+rnd(i*5)*220,G(clamp(x,0,1919)),u);g.globalAlpha=(1-.75*p(3))*Math.min(1,u*8)*.85;g.fillStyle=i%3?'#A9ACB2':'#E2E3E6';const r=1.3+2*rnd(i*9);g.fillRect(x,y,r*1.5,r*1.3);}g.globalAlpha=1;
   const C=['#7A5C42','#94714E','#6B513C','#A5835B'];g.save();g.beginPath();g.moveTo(0,1080);for(let x=0;x<=1920;x+=12)g.lineTo(x,S16G(x));g.lineTo(1920,1080);g.closePath();g.clip();for(let i=0;i<4;i++){g.fillStyle=C[i];g.beginPath();g.moveTo(0,1080);for(let x=0;x<=1920;x+=12)g.lineTo(x,S16G(x)+i*68);g.lineTo(1920,1080);g.fill();}for(let i=0;i<900;i++){g.fillStyle=i&1?'rgba(255,240,215,.2)':'rgba(20,10,4,.3)';g.fillRect(rnd(i*3)*1920,820+rnd(i*5)*260,2.4,2.4);}g.restore();
-  g.save();g.beginPath();for(let x=0;x<=1510;x+=12)g.lineTo(x,G(x));for(let x=1510;x>=0;x-=12)g.lineTo(x,S16G(x)+1);g.closePath();g.fillStyle=mixHex('#8D9095','#B4B8BC',p(3));g.fill();g.clip();for(let i=0;i<1500;i++){const x=rnd(i*3)*1510;g.fillStyle=i&1?'rgba(255,255,255,.4)':'rgba(40,42,48,.5)';g.fillRect(x,S16G(x)-rnd(i*7)*h,2.8,2.4);}g.restore();g.strokeStyle='rgba(20,16,20,.6)';g.lineWidth=3;g.beginPath();for(let x=0;x<=1510;x+=12)g.lineTo(x,S16G(x));g.stroke();
-  o.a.setAttribute('y',f1(822-h-20));op(o.a,1-p(3));o.b.setAttribute('y',f1(830-h/2+14));op(o.b,p(3));},{ms:{3:2400}});
+  g.save();g.beginPath();for(let x=0;x<=1510;x+=12)g.lineTo(x,G(x));for(let x=1510;x>=0;x-=12)g.lineTo(x,S16G(x)+1);g.closePath();g.fillStyle=mixHex('#8D9095','#B4B8BC',p(3));g.fill();g.clip();for(let i=0;i<1500;i++){const x=rnd(i*3)*1510;g.fillStyle=i&1?'rgba(255,255,255,.4)':'rgba(40,42,48,.5)';g.fillRect(x,S16G(x)-rnd(i*7)*h,2.8,2.4);}g.restore();g.strokeStyle='rgba(20,16,20,.6)';g.lineWidth=3;g.beginPath();for(let x=0;x<=1510;x+=12)g.lineTo(x,S16G(x));g.stroke();};
+scn('s16',4,q=>{const o={g:cvIn(q,'s16',1920,1080,1),cv:q('#s16-cv')},s=svIn(q,'s16');o.a=lb(s,700,0,'화산재',44,'#fff',{h:'rgba(20,16,26,.9)'});o.b=lb(s,700,0,'응회암',48,'#1d1d1f',{h:'#C9CCD0'});o.k=lb(s,240,950,'원래 있던 지층',34,'#F3E6D4',{h:'rgba(30,20,14,.85)'});return o;},
+ s16draw,{ms:{3:2400},enter(c,o){o.gx=GK.mount(c.$('.scene'),1920,1080);if(o.gx&&STILL())s16draw(o,...o.last);}});
 
 /* ─── s17 ─── */
 const S17G=x=>x<60?430:x<980?430+430*Math.pow(Math.sin(Math.PI*seg(x,60,980)),.62):430+16*Math.sin((x-980)/130);

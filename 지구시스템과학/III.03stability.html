@@ -10,7 +10,7 @@
 <meta property="og:description" content="단열 변화 · 상승 응결 고도 · 대기 안정도 · 구름과 안개 · 강수 과정">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://earth.esbest.net/%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%ED%95%99/III.03stability.html">
-<meta property="og:image" content="https://earth.esbest.net/%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%ED%95%99/img/og/III.03stability.jpg?v=ac87fde7">
+<meta property="og:image" content="https://earth.esbest.net/%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%ED%95%99/img/og/III.03stability.jpg?v=4b7f8105">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
@@ -42,6 +42,7 @@
 -->
 <link rel="stylesheet" href="../engine/deck.css">
 <script src="../engine/flow-kit.js"></script>
+<script src="../engine/cloud-kit.js"></script>
 <style>
 /* ── 지구의 대기와 생명체 · 지구 열수지 수업에서 가져온 공용 스타일(학습지 카드·흐름 칩·식·인터랙티브 틀) ──
    격자(모든 장 공통): 좌우 여백 120px → 내용 x 120~1800(폭 1680), 머리(.hd) 아래 내용 시작 y 250,
@@ -142,6 +143,8 @@ html.print .slide[data-tile="parchment"] .note-box{background:#f5f5f7}
 .slide[data-tile="parchment"] .scn{background:#fff}
 .scn svg{display:block;width:100%;height:100%}
 html.print .scn{background:#fff;outline:2px solid #e0e0e0}
+.scn .cut,.ia-box .cut{position:absolute;left:0;top:0;pointer-events:none}   /* 입체 구름 캔버스와 그 뒤 배경(skyCut) */
+.cut+canvas.cut+svg{position:relative}
 /* 오늘의 키워드 5개 */
 /* 조작 막대: 막대 세 개까지 들어가게 */
 .ia-panel{gap:22px;padding:0 26px}
@@ -180,16 +183,16 @@ html.print .mini{display:none}
 #s15 .tbl thead th{font-size:26px}
 html.print #s01 .sky{fill:#eef1f6!important} html.print #s01 .grd{fill:#d8d8dc!important}
 /* 22장 복사 안개(밤 장면) — 학생용 인쇄에서는 밤하늘·땅을 연하게, 어두운 바탕용 흰 글자·연한 색은 진하게(2026-11-03 학생용 PDF) */
-html.print #s20-a rect[fill="url(#s20-ask)"]{opacity:.3}
-html.print #s20-a circle[fill="#122444"]{fill:#b7bcc4}   /* 초승달을 만드는 가림 원 = 연해진 하늘색 */
-html.print #s20-a circle[fill="#fff"]:not([stroke]){fill:#8e9bb0}   /* 별 */
-html.print #s20-a path[stroke="#ffffff"]{stroke:#1f6fae}   /* 복사 냉각 화살표 */
-html.print #s20-a text[fill="#9fd4ff"]{fill:#1f6fae}
-html.print #s20-a path[fill="#1b3527"]{fill:#9fb3a3}   /* 땅(흰 안개가 보이게 중간 밝기) */
-html.print #s20-a [fill="#10221a"]{fill:#6f8576}   /* 나무·집 */
-html.print #s20-a text[fill="#fff"]{fill:#1d1d1f}
-html.print #s20-a text[fill="#ffa07f"]{fill:#C4391B} html.print #s20-a text[fill="#d9a6ff"]{fill:#8944AB}
-html.print #s20-a rect[fill="rgba(255,255,255,.16)"]{fill:rgba(0,0,0,.08)}
+html.print :is(#s20-a,#s20-a-bg) rect[fill="url(#s20-ask)"]{opacity:.3}
+html.print :is(#s20-a,#s20-a-bg) circle[fill="#122444"]{fill:#b7bcc4}   /* 초승달을 만드는 가림 원 = 연해진 하늘색 */
+html.print :is(#s20-a,#s20-a-bg) circle[fill="#fff"]:not([stroke]){fill:#8e9bb0}   /* 별 */
+html.print :is(#s20-a,#s20-a-bg) path[stroke="#ffffff"]{stroke:#1f6fae}   /* 복사 냉각 화살표 */
+html.print :is(#s20-a,#s20-a-bg) text[fill="#9fd4ff"]{fill:#1f6fae}
+html.print :is(#s20-a,#s20-a-bg) path[fill="#1b3527"]{fill:#9fb3a3}   /* 땅(흰 안개가 보이게 중간 밝기) */
+html.print :is(#s20-a,#s20-a-bg) [fill="#10221a"]{fill:#6f8576}   /* 나무·집 */
+html.print :is(#s20-a,#s20-a-bg) text[fill="#fff"]{fill:#1d1d1f}
+html.print :is(#s20-a,#s20-a-bg) text[fill="#ffa07f"]{fill:#C4391B} html.print :is(#s20-a,#s20-a-bg) text[fill="#d9a6ff"]{fill:#8944AB}
+html.print :is(#s20-a,#s20-a-bg) rect[fill="rgba(255,255,255,.16)"]{fill:rgba(0,0,0,.08)}
 html.print text[paint-order="stroke"]{stroke:none}   /* 글자 둘레 흰 띠(halo)는 학생용 인쇄에서 뺌 — 벡터 PDF를 pdf.js(파이어폭스·웹 PDF 보기)로 열면 띠가 글자색 덩어리로 그려짐(2026-11-03) */
 /* 확인 문제의 보기 상자·가로 선택지(조석 수업과 같은 모양) */
 .qz-box{border:2px solid var(--hl);border-radius:16px;padding:16px 28px;font-size:34px;line-height:1.6;background:#fff}
@@ -206,6 +209,7 @@ html.print text[paint-order="stroke"]{stroke:none}   /* 글자 둘레 흰 띠(ha
 <!-- ═══ s01 표지 ═══ -->
 <section class="slide" id="s01" data-tile="black" data-title="표지" data-notes="III.03 대기 안정도와 강수(교과서 92~99쪽, 5~9차시). 표지 장면: 데워진 땅에서 공기 덩어리가 떠오르며 커지고(단열 팽창) 식어(주황 → 하늘색), 모두 같은 높이에서 구름이 됩니다. 그래서 구름 밑면이 평평하고 높이가 같습니다 — 이 높이가 오늘 배울 상승 응결 고도입니다. 높이·크기는 모식.">
   <svg class="full-svg" viewBox="0 0 1920 1080" id="s01-svg"></svg>
+  <canvas id="s01-cv" width="1920" height="1080" style="position:absolute;left:0;top:0"></canvas>
   <div class="abs" style="right:120px;top:80px;font-size:26px;font-weight:600;color:#a1a1a6;letter-spacing:-.01em" data-in="900">2027 진광고등학교 교사 김덕영</div>
   <div class="abs t-eyebrow" style="left:160px;top:300px" data-in="900">지구시스템과학 · Ⅲ. 강수 과정과 대기의 운동</div>
   <div class="abs t-title" style="left:156px;top:352px;font-size:124px;letter-spacing:-.035em;line-height:1.1" data-in="1100">03. 대기 안정도와 강수</div>
@@ -941,6 +945,15 @@ function stratus(par,x0,x1,yb,th,o={}){
 /* 다시 그리는 그림(구름 등): 키 값이 바뀔 때만 지우고 새로 만든다 */
 function redraw(holder,key,make){if(holder.__k===key)return;holder.__k=key;while(holder.firstChild)holder.firstChild.remove();make(holder);}
 
+/* ── 입체 구름(그래픽 카드, ../engine/cloud-kit.js) ──
+   ck(x,{t,c:[구름…]}): 그렸으면 true, 못 쓰는 기기면 false → 예전 구름(cumulus·C_layer·흐린 타원)이 그대로 나옴
+   skyCut(svg,at): 그림 상자를 배경 | 캔버스 | 앞 그림 셋으로 나눔(at 앞의 요소가 배경으로 감) → 이름표·덩어리·화살표는 구름 앞에 그대로 */
+const CKL={sk:[.58,.64,.72],gd:[.54,.61,.72],dk:.62,tilt:.035},CKF={sc:[.50,.49,.47],sk:[.82,.84,.88],gd:[.82,.86,.90],dk:.32,cell:120};   // 밝은 낮 하늘 속 구름 · 안개의 빛깔
+const ck=(x,o)=>!!(x&&window.CloudKit&&Deck.ctx&&CloudKit.draw(x,o));
+function skyCut(svg,at,w,h){const p=svg.parentNode,b=document.createElementNS(svg.namespaceURI,'svg'),v=document.createElement('canvas');b.setAttribute('viewBox',svg.getAttribute('viewBox'));b.id=svg.id+'-bg';b.setAttribute('class','cut');while(svg.firstChild&&svg.firstChild!==at)b.appendChild(svg.firstChild);v.id=svg.id+'-cv';v.className='cut';v.width=w;v.height=h;p.insertBefore(b,svg);p.insertBefore(v,svg);}
+/* 여러 칸의 구름을 한 번에 그려(칸마다 dx만큼 옆으로) 칸 캔버스로 나눔 */
+let CKO=null;function ckPanels(cv,o,dx=600){if(!CKO){CKO=document.createElement('canvas');CKO.width=2000;CKO.height=540;}const x=CKO.getContext('2d');x.clearRect(0,0,2000,540);const ok=ck(x,o);cv.forEach((v,i)=>{const y=v.getContext('2d');y.clearRect(0,0,v.width,v.height);if(ok)y.drawImage(CKO,i*dx,0,v.width,v.height,0,0,v.width,v.height);});return ok;}
+
 /* ═══ 묶음 A — 1~8장(s01~s08) ═══
    s01 노을 표지(떠오르는 공기 덩어리 · 밑면이 같은 적운) · s03 두 하늘(치수선) · s04 펌프와 풍선(분자 빠르기 ↔ 온도계)
    s05 공기 덩어리 엘리베이터(기압 화살표 · 확대경) · s06 두 덩어리 경주(도장 · 단열선도) · s07 두 온도계가 만나는 곳 · s08 구름 밑면 찾기(끌기) */
@@ -1029,8 +1042,12 @@ Deck.scene('s01',{enter(c){
   c.cl=S01A.cl.map(o=>{const g=svgEl('g',{},cg);A_cloud(g,o.x,S01A.yb,o.w,o.h,{seed:o.seed,stops:[[0,'#fff4e8'],[.4,'#f9dccb'],[.75,'#c3a6b4'],[1,'#8a7d9e']],edge:'rgba(255,222,200,.55)'});return {g,o};});
   c.pc=[];S01A.cl.forEach((o,j)=>o.px.forEach((f,k)=>{const g=svgEl('g',{},pg);
     c.pc.push({g,h:svgEl('circle',{r:10},g),c:svgEl('circle',{r:10,'stroke-width':2.5},g),x:o.x+f*o.w,off:k*S01A.T/o.px.length+j*1.7,r0:12+3*rnd(j*7+k)});}));
+  const x=c.$('#s01-cv').getContext('2d');
   const draw=t=>{
-    c.cl.forEach(({g,o})=>{const s=Math.sin(TAU*t/12+o.ph),sy=1+.05*s,sx=1+.012*s;   // 밑면은 그대로, 위로만 숨 쉬듯
+    x.clearRect(0,0,1920,1080);   // 노을빛을 받는 구름 — 밑면(응결 높이)은 셋이 같음
+    const G=ck(x,{t,sun:[.62,.20,.50],sc:[1.16,.72,.48],sk:[.40,.33,.47],gd:[.62,.36,.34],c:S01A.cl.map((o,i)=>({x:o.x,y:S01A.yb+4,w:[250,350,240][i],h:[128,206,112][i]*(1+.04*Math.sin(TAU*t/12+o.ph)),sd:[12,4,7][i],up:16,nk:.60}))});
+    cg.setAttribute('opacity',G?0:1);
+    if(!G)c.cl.forEach(({g,o})=>{const s=Math.sin(TAU*t/12+o.ph),sy=1+.05*s,sx=1+.012*s;   // 밑면은 그대로, 위로만 숨 쉬듯
       g.setAttribute('transform','translate('+o.x+' '+S01A.yb+') scale('+sx.toFixed(4)+' '+sy.toFixed(4)+') translate('+(-o.x)+' '+(-S01A.yb)+')');});
     c.pc.forEach(P=>{const u=(((t+P.off)%S01A.T)+S01A.T)%S01A.T/S01A.T,y=lerp(s01hill(P.x)-P.r0,S01A.yb-18,u),r=P.r0*(1+.5*u),
       a=clamp(u/.12,0,1)*(1-sm(clamp((u-.78)/.22,0,1))),x=P.x+4*Math.sin(TAU*u+P.off),col=parcelCol(u);
@@ -2594,6 +2611,7 @@ S17.Tp=z=>z<=S17.H?S17.T0-10*z:S17.T0-10*S17.H-5*(z-S17.H);
     txt(lb,66,y,z?z+' km':'지표',{'font-size':24,'font-weight':z===S17.H?800:500,fill:z===S17.H?C.wet:'#55595f','text-anchor':'end',...halo(bg,6)});
     txt(lb,78,y,degC(S17.T0-g*z),{'font-size':24,'font-weight':700,fill:C.env,...halo(bg,6)});}
   ['pu','pa','tg'].forEach(s=>svgEl('g',{id:id+'-'+s},svg));
+  skyCut(svg,$id(id+'-cl'),W,520);
 });})();
 function S17draw(s,dt){
   const z=s.z,Y=S17.Y,px=S17.px,y=Y(z),tp=S17.Tp(z),te=S17.T0-s.g*z,sat=z>=S17.H-1e-6,r=24+2.2*z;
@@ -2607,14 +2625,20 @@ function S17draw(s,dt){
   const d=tp-te,L=clamp(Math.abs(d),0,10)*3.2+18,ax=px-r-20,op=clamp((Math.abs(d)-.4)/1.2,0,1);
   if(d>0){s.bu.set(ax,y+L/2,ax,y-L/2,op);s.bd.set(0,0,0,0,0);}else{s.bd.set(ax,y-L/2,ax,y+L/2,op);s.bu.set(0,0,0,0,0);}
   // 층운형 구름: 가로로 펼쳐지며 나타남
-  if(s.layOn>0){const yb=Y(S17.H)+16,yt=Math.min(Y(s.layTop),yb-34);redraw(s.lay,'L'+Math.round(yt),h=>C_layer(h,150,s.W-14,yb,yt,{seed:7}));
+  if(!s.gl&&s.layOn>0){const yb=Y(S17.H)+16,yt=Math.min(Y(s.layTop),yb-34);redraw(s.lay,'L'+Math.round(yt),h=>C_layer(h,150,s.W-14,yb,yt,{seed:7}));
     s.lay.setAttribute('transform','translate('+px+' 0) scale('+f1(Math.max(.02,s.layOn)*100)/100+' 1) translate('+(-px)+' 0)');s.lay.setAttribute('opacity',f1(Math.min(1,s.layOn*1.6)));}
   else s.lay.setAttribute('opacity',0);
   // 적운형 구름: 밑면은 응결 고도, 꼭대기는 덩어리를 따라 자람
-  if(s.cuTop>S17.H+.3){const yb=Y(S17.H)+16,h=yb-Y(s.cuTop);redraw(s.cu,'C'+Math.round(h/4),hh=>cumulus(hh,px+30,yb,250,h,{seed:3}));s.cu.setAttribute('opacity',1);}
+  if(!s.gl&&s.cuTop>S17.H+.3){const yb=Y(S17.H)+16,h=yb-Y(s.cuTop);redraw(s.cu,'C'+Math.round(h/4),hh=>cumulus(hh,px+30,yb,250,h,{seed:3}));s.cu.setAttribute('opacity',1);}
   else s.cu.setAttribute('opacity',0);
   if(s.ln)s.ln.setAttribute('opacity',f1(s.line));
 }
+/* 세 칸의 구름: 밑면 = 응결 고도, 층운형은 옆으로 퍼지고 적운형은 덩어리를 따라 위로 자람 */
+function S17sky(c,t){const C=[],Y=S17.Y,yb=Y(S17.H)+16,px=S17.px;
+  c.s.forEach((s,i)=>{const X=i*600;
+    if(s.layOn>.01){const e=s.layOn,x0=lerp(px,136,e),x1=lerp(px,s.W+30,e);C.push({ty:1,x:X+(x0+x1)/2,y:yb,w:x1-x0,h:yb-Math.min(Y(s.layTop),yb-34)+8,sd:3+i,vx:5,a:Math.min(1,e*1.6)});}
+    if(s.cuTop>S17.H+.12)C.push({x:X+px+32,y:yb,w:262,h:yb-Y(s.cuTop),sd:i===1?12:4,nk:.70,up:30,a:sm(clamp((s.cuTop-S17.H-.12)*3,0,1))});});
+  const ok=ckPanels(c.cv,{t,id:'s17',c:C,...CKL});c.s.forEach(s=>s.gl=ok);}
 Deck.scene('s17',{steps:6,
   enter(c){
     c.s=S17.P.map(([id,name,g],i)=>{
@@ -2633,11 +2657,11 @@ Deck.scene('s17',{steps:6,
       return {g,W,lay,cu,ln,push,pl,fl,bu,bd,P,tag,z:0,pushOn:0,free:0,layOn:0,layTop:2.45,cuTop:0,line:0};
     });
     c.$('#s17-pb').style.filter='opacity(.45)';c.$('#s17-pc').style.filter='opacity(.45)';   // 아직 차례가 아닌 칸은 흐리게
-    c.s.forEach(s=>S17draw(s,0));
-    if(!PRINT)c.loop((t,dt)=>c.s.forEach(s=>S17draw(s,dt)));
+    c.cv=S17.P.map(q=>c.$('#'+q[0]+'-cv'));S17sky(c,0);c.s.forEach(s=>S17draw(s,0));
+    if(!PRINT)c.loop((t,dt)=>{S17sky(c,t);c.s.forEach(s=>S17draw(s,dt));});
   },
   async go(c,k){
-    const [A,B,Cc]=c.s,draw=()=>c.s.forEach(s=>S17draw(s,0));
+    const [A,B,Cc]=c.s,draw=()=>{S17sky(c,0);c.s.forEach(s=>S17draw(s,0));};
     if(k===1){A.pushOn=1;await c.tween(3200,e=>{A.z=2*e;},{ease:'inOut'});}
     else if(k===2){await c.tween(1500,e=>{A.layOn=e;},{ease:'out'});}
     else if(k===3){c.$('#s17-pb').style.filter='';B.free=1;await c.tween(3000,e=>{B.z=2*e;},{ease:'inOut'});}
@@ -2683,6 +2707,7 @@ S18.Y=z=>S18.gy-z*S18.k;
   row(1,y=>{svgEl('line',{x1:bx+8,y1:y,x2:bx+27,y2:y,stroke:C.dry,'stroke-width':5,'stroke-linecap':'round'},L);svgEl('line',{x1:bx+27,y1:y,x2:bx+46,y2:y,stroke:C.wet,'stroke-width':5,'stroke-linecap':'round'},L);},'덩어리 기온');
   row(2,y=>svgEl('rect',{x:bx+8,y:y-10,width:38,height:20,rx:4,fill:'rgba(192,57,43,.22)'},L),'덩어리 > 주위');
   row(3,y=>svgEl('line',{x1:bx+8,y1:y,x2:bx+46,y2:y,stroke:C.wet,'stroke-width':3,'stroke-dasharray':'8 6'},L),'상승 응결 고도');
+  skyCut(svg,$id('s18-cl'),X1,gy);
 })();
 function S18step(c,dt){
   const st=c.st,m=st.m;
@@ -2717,9 +2742,14 @@ function S18draw(c,dt){
   E.fln.setAttribute('y1',f1(yF));E.fln.setAttribute('y2',f1(yF));
   // 구름: 층운형(응결 고도 ~ 강제로 올라간 높이), 적운형(저절로 상승한 높이까지)
   const yb=Y(m.H)+12,layTop=on&&z>m.H?Math.min(z,m.zf):m.H;
-  if(on&&layTop>m.H+.03){redraw(E.lay,'L'+Math.round(Y(layTop))+'_'+Math.round(yb),h=>C_layer(h,150,S18.x1-12,yb,Math.min(Y(layTop)-6,yb-14),{seed:9}));E.lay.setAttribute('opacity',1);}
+  const layOn=on&&layTop>m.H+.03,cuOn=on&&m.free&&z>Math.max(m.H,m.zf)+.05&&m.H<6;c.tt=(c.tt||0)+dt;
+  c.cx.clearRect(0,0,S18.x1,S18.gy);const CL=[];
+  if(layOn)CL.push({ty:1,x:416,y:yb-4,w:600,h:yb-Math.min(Y(layTop)-6,yb-14)+6,sd:3,vx:5});
+  if(cuOn)CL.push({x:px+16,y:yb,w:310,h:Math.max(24,yb-Y(st.mode==='done'?6.9:z+.35)),sd:12,nk:.72,up:32,a:clamp((z-Math.max(m.H,m.zf))*4,0,1)});
+  const GL=ck(c.cx,{t:c.tt,c:CL,...CKL});
+  if(!GL&&layOn){redraw(E.lay,'L'+Math.round(Y(layTop))+'_'+Math.round(yb),h=>C_layer(h,150,S18.x1-12,yb,Math.min(Y(layTop)-6,yb-14),{seed:9}));E.lay.setAttribute('opacity',1);}
   else E.lay.setAttribute('opacity',0);
-  if(on&&m.free&&z>Math.max(m.H,m.zf)+.05&&m.H<6){const top=st.mode==='done'?6.9:z+.35,h=yb-Y(top);redraw(E.cu,'C'+Math.round(h/4)+'_'+Math.round(yb),hh=>cumulus(hh,px+16,yb,300,h,{seed:5}));E.cu.setAttribute('opacity',1);}
+  if(!GL&&cuOn){const top=st.mode==='done'?6.9:z+.35,h=yb-Y(top);redraw(E.cu,'C'+Math.round(h/4)+'_'+Math.round(yb),hh=>cumulus(hh,px+16,yb,300,h,{seed:5}));E.cu.setAttribute('opacity',1);}
   else E.cu.setAttribute('opacity',0);
   // 단열선도
   const P=(t,h)=>f1(ch.X(t))+' '+f1(ch.Y(h)),H6=Math.min(m.H,6);
@@ -2747,7 +2777,7 @@ Deck.scene('s18',{
   enter(c){
     iaIsolate(c);
     const svg=c.$('#s18-svg'),ch=S18.ch;
-    c.st={z:0,v:0,mode:'idle',m:S18.model(30,14,8,3.5)};
+    c.st={z:0,v:0,mode:'idle',m:S18.model(30,14,8,3.5)};c.cx=c.$('#s18-svg-cv').getContext('2d');
     const cl=c.$('#s18-cl'),LN=c.$('#s18-ln'),BR=c.$('#s18-br'),pu=c.$('#s18-pu');
     const E=c.el={lay:svgEl('g',{},cl),cu:svgEl('g',{},cl)};
     E.lcl=svgEl('line',{x1:76,x2:S18.x1,stroke:C.wet,'stroke-width':3,'stroke-dasharray':'10 8'},LN);
@@ -2933,6 +2963,7 @@ S20.sp=s=>{const [a,b]=S20.slope;return [lerp(a[0],b[0],s),lerp(a[1],b[1],s)];};
   svgEl('g',{id:'s20-cpa'},cc);svgEl('g',{id:'s20-cth'},cc);
   pill(cc,20,34,'산 사면을 따라 상승',{fs:24});
   const n3=svgEl('g',{'data-step':3,'data-delay':3600,'data-fx':'pop'},cc);pill(n3,312,178,'활승 안개',{fs:28,anchor:'middle',bg:'#fff',col:C.ink});
+  skyCut(a,fa,533,420);skyCut(b,fb,534,420);skyCut(cc,fc,533,420);
 })();
 /* 온도계 한 쌍(기온 주황 · 이슬점 보라): set(T,Td) */
 function S20pair(par,x,y,h,T,Td,dark){
@@ -2957,7 +2988,14 @@ Deck.scene('s20',{steps:4,
     // 활승: 사면을 따라 오르는 공기 덩어리
     c.pp=parcel(c.$('#s20-cpa'),{cx:0,cy:0,r:15,n:6,seed:5,mr:2.6,mc:'#4b3b33'});c.pp.g.setAttribute('opacity',0);
     const stars=c.$$('#s20-st circle'),fa=c.$('#s20-af'),fb=c.$('#s20-bf'),bcr=c.$('#s20-bcr'),pf=c.$$('#s20-cf .s20-pf'),aw=c.$('#s20-aw');
+    const cv=['a','b','c'].map(i=>c.$('#s20-'+i+'-cv')),cf=c.$('#s20-cf');
     const draw=(t,dt)=>{
+      // 안개: ① 땅 가까이 깔리며 짙어짐 ② 바다 쪽에서 해안으로 밀려옴 ③ 만난 높이부터 사면을 따라 위로
+      const F=[];if(S.a.f>.01)F.push({ty:2,x:266,y:400,w:690,h:lerp(34,84,S.a.f),sd:3,vx:3,a:S.a.f});
+      if(S.b.f>.01)F.push({ty:2,x:700+S.b.f*300-30,y:326,w:S.b.f*600+60,h:76,sd:5,vx:7,a:Math.min(1,S.b.f*3)});
+      if(S.c.f>.01){const A=S20.sp(.53),B=S20.sp(.53+.32*S.c.f);[[26,64,3,20],[72,66,9,-20]].forEach(([dy,h,sd,z])=>{const w=B[0]-A[0]+78;F.push({ty:2,x:1400+(A[0]+B[0])/2+dy*.35,y:(A[1]+B[1])/2+dy,w,h,z,lean:w*.80,sd,vx:3,a:Math.min(1,S.c.f*4)});});}
+      const G=ckPanels(cv,{t,id:'s20',c:F,...CKF},700);cf.setAttribute('visibility',G?'hidden':'visible');fa.setAttribute('visibility',G?'hidden':'visible');fb.setAttribute('visibility',G?'hidden':'visible');
+      if(G&&S.a.f>.01){const y=cv[0].getContext('2d');y.globalCompositeOperation='source-atop';y.fillStyle='rgba(44,72,120,.36)';y.fillRect(0,0,533,420);y.globalCompositeOperation='source-over';}   // 밤 안개의 빛깔
       stars.forEach((s,i)=>{if(i%4===0)s.setAttribute('opacity',f1(.45+.4*(.5+.5*Math.sin(t*.9+i))));});
       // ① 물결: 지표에서 올라가는 사인파(지표가 복사 에너지를 내보냄)
       c.wv.forEach((p,i)=>{const x0=c.wvx[i],ph=t*.8+i*.4,P=[];for(let s=0;s<=120;s+=4){const yy=336-s,o=6*Math.sin((s/30-ph)*TAU);P.push(f1(x0+o)+' '+f1(yy));}p.setAttribute('d','M'+P.join(' L'));p.setAttribute('stroke-opacity',f1(.75));});

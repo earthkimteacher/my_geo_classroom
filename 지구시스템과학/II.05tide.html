@@ -10,7 +10,7 @@
 <meta property="og:description" content="조석 · 기조력 · 조석 주기와 양상 · 사리와 조금">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://earth.esbest.net/%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%ED%95%99/II.05tide.html">
-<meta property="og:image" content="https://earth.esbest.net/%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%ED%95%99/img/og/II.05tide.jpg?v=22bc7363">
+<meta property="og:image" content="https://earth.esbest.net/%EC%A7%80%EA%B5%AC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%ED%95%99/img/og/II.05tide.jpg?v=c135929b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
@@ -39,6 +39,7 @@
 ═══════════════════════════════════════════════════════════════════
 -->
 <link rel="stylesheet" href="../engine/deck.css">
+<script src="../engine/coast-kit.js"></script>
 <style>
 /* 엔진 CSS 영역에 있던 이 수업 전용 규칙(2026-11-05 엔진을 떼어 내며 옮김) */
 html.print #s01-water{fill:#cfe6f5;opacity:1}
@@ -47,6 +48,9 @@ html.print #s01 path[fill="url(#s01-flat)"]{fill:#e6dccb}
 html.print #s01 circle[filter]{display:none}
 html.print #s01 .t-lead{color:#6e6e73}
 /* ── 조석 수업에서 추가한 스타일 ── */
+/* 1·3·5장: 그래픽 카드로 그린 해안(engine/coast-kit.js) — SVG 글자와 선은 그 위에 놓임 */
+.gxb{position:absolute;overflow:hidden}.gxb canvas.gx{position:absolute;left:0;top:0;width:100%;height:100%}
+#s01-gx{left:0;top:0;width:1920px;height:1080px}#s03-gx{left:120px;top:350px;width:1020px;height:610px;border-radius:18px}#s05-gx{left:120px;top:640px;width:940px;height:360px;border-radius:18px}
 .kw-n{width:380px;top:690px;font-size:44px;font-weight:700;letter-spacing:-.025em}
 .kw-s{width:380px;top:754px;font-size:28px}
 .pill{display:inline-flex;align-items:center;height:56px;padding:0 26px;border-radius:9999px;font-size:30px;font-weight:700;color:#fff;background:#48484a;transition:background .3s}
@@ -99,7 +103,8 @@ html.print .tg-sw{display:none}
 
 <!-- ═══ s01 표지 ═══ -->
 <section class="slide" id="s01" data-tile="black" data-title="표지" data-notes="달빛 아래 바닷물이 차올랐다 빠지는 장면으로 시작합니다. 바위 아래 갯벌이 드러났다 잠기는 모습을 보며 '바닷물은 왜, 얼마나 자주 차오를까?'를 질문합니다. 13차시: 조석·기조력 / 14차시: 조석 주기와 양상·달의 위상에 따른 조석 변화.">
-  <svg class="full-svg" viewBox="0 0 1920 1080">
+  <div class="gxb" id="s01-gx"></div>
+  <svg class="full-svg" id="s01-svg" viewBox="0 0 1920 1080">
     <defs>
       <radialGradient id="s01-moon" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e6e6ea"/><stop offset="1" stop-color="#9a9aa0"/></radialGradient>
       <filter id="s01-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="34"/></filter>
@@ -210,14 +215,16 @@ html.print .tg-sw{display:none}
 
 <!-- ═══ s03 도입: 갯벌은 언제? ═══ -->
 <section class="slide" id="s03" data-tile="dark" data-title="갯벌은 언제 볼 수 있을까?" data-notes="해안 단면에서 해수면이 오르내리는 모습을 계속 보여 줍니다(약 8초 = 12시간 25분). 우리나라 서해안과 남해안의 갯벌은 유네스코 세계 유산으로 등재된 세계 5대 갯벌 중 하나입니다. 예시 답안: 바닷물이 빠져 갯벌이 넓게 드러나는 썰물 시간(간조 무렵)에 잘 관찰할 수 있다. 서·남해안은 밀물과 썰물의 변화가 매우 커서 갯벌을 관찰할 수 있는 시간이 정해져 있음을 생각하게 합니다.">
+  <div class="gxb" id="s03-gx"></div>
   <svg class="full-svg" viewBox="0 0 1920 1080">
-    <rect id="s03-water" x="120" y="750" width="1020" height="210" fill="#1f6fb2" fill-opacity=".72"/>
+    <g id="s03-base"><rect id="s03-water" x="120" y="750" width="1020" height="210" fill="#1f6fb2" fill-opacity=".72"/>
     <line id="s03-surf" x1="120" x2="1140" y1="750" y2="750" stroke="#64D2FF" stroke-width="4"/>
     <path d="M120 960V902L300 886L1000 700L1140 600V960Z" fill="#5b4a37"/>
-    <path d="M300 886L1000 700L1140 600" stroke="#8a7357" stroke-width="5" fill="none" stroke-linejoin="round"/>
+    <path d="M300 886L1000 700L1140 600" stroke="#8a7357" stroke-width="5" fill="none" stroke-linejoin="round"/></g>
     <g data-in="400" data-fx="fade">
-      <path d="M120 640H1180" stroke="#a1a1a6" stroke-width="2" stroke-dasharray="10 10"/>
-      <path d="M120 860H1180" stroke="#a1a1a6" stroke-width="2" stroke-dasharray="10 10"/>
+      <path id="s03-dk" d="M120 640H1140M120 860H1140" stroke="#0b1a26" stroke-opacity=".45" stroke-width="5" stroke-dasharray="12 8" stroke-dashoffset="1" display="none"/>
+      <path class="s03-dl" d="M120 640H1180" stroke="#a1a1a6" stroke-width="2" stroke-dasharray="10 10"/>
+      <path class="s03-dl" d="M120 860H1180" stroke="#a1a1a6" stroke-width="2" stroke-dasharray="10 10"/>
       <text x="1190" y="648" font-size="26" fill="#a1a1a6">가장 높을 때</text>
       <text x="1190" y="868" font-size="26" fill="#a1a1a6">가장 낮을 때</text>
     </g>
@@ -234,7 +241,7 @@ html.print .tg-sw{display:none}
     <div class="ws-row" style="grid-template-columns:1fr" data-step="2"><span style="font-size:30px;line-height:1.5"><b class="c2">생각</b><br>바닷물이 빠져 갯벌이 넓게 드러나는 때</span></div>
     <div class="ws-row" style="grid-template-columns:1fr" data-step="3"><span style="font-size:28px;line-height:1.5"><b class="c4">왜?</b><br>서·남해안은 해수면 높이 변화가 매우 커서 갯벌을 볼 수 있는 시간이 정해져 있다</span></div>
   </div>
-  <div class="fine">우리나라 서·남해안 갯벌 — 유네스코 세계 유산, 세계 5대 갯벌</div>
+  <div class="fine">우리나라 서·남해안 갯벌 — 유네스코 세계 유산, 세계 5대 갯벌 · 해안은 모식 그림(높이 과장)</div>
 </section>
 
 <!-- ═══ s04 조석 곡선 읽기 ═══ -->
@@ -281,6 +288,7 @@ html.print .tg-sw{display:none}
     #s05 .ws-row.cur{background:rgba(0,102,204,.08)}
   </style>
   <div class="hd" data-in><div class="eb"><b>1</b>조석</div><h2>조석의 용어 — 그래프와 바닷가에서 찾아보기</h2></div>
+  <div class="gxb" id="s05-gx" data-in="400" data-fx="fade"></div>
   <svg class="full-svg" viewBox="0 0 1920 1080">
     <defs><clipPath id="s05-clip"><rect x="120" y="640" width="940" height="360" rx="18"/></clipPath></defs>
     <!-- 조석 곡선(4장과 같은 모양) -->
@@ -318,21 +326,22 @@ html.print .tg-sw{display:none}
     <circle id="s05-dot" cx="200" cy="310" r="11" fill="#1d1d1f" stroke="#fff" stroke-width="3" opacity="0"/>
     <!-- 갯벌 해안 단면: 곡선 위 점의 시각과 같은 해수면 -->
     <g data-in="400" data-fx="fade">
-      <g clip-path="url(#s05-clip)">
+      <g id="s05-base" clip-path="url(#s05-clip)">
         <rect x="120" y="640" width="940" height="360" fill="#eaf3f9"/>
         <rect id="s05-water" x="120" y="803" width="940" height="197" fill="#5fb3e0" fill-opacity=".55"/>
         <path id="s05-wline" d="M120 803H1060" stroke="#0077B6" stroke-width="3"/>
         <path d="M120 690L300 715L880 925L1060 985V1000H120Z" fill="#94755a"/>
         <path d="M120 690L300 715L880 925L1060 985" fill="none" stroke="#7a5f45" stroke-width="3"/>
       </g>
-      <g font-size="26" font-weight="700"><text x="186" y="830" fill="#fff">육지</text><text x="610" y="880" fill="#fff">갯벌</text><text x="1040" y="676" text-anchor="end" fill="#0077B6">바다 →</text></g>
+      <g font-size="26" font-weight="700"><text x="186" y="830" fill="#fff">육지</text><text x="610" y="880" fill="#fff">갯벌</text><text x="1040" y="676" text-anchor="end" fill="#00588a" stroke="#fff" stroke-width="5" stroke-opacity=".75" stroke-linejoin="round" paint-order="stroke">바다 →</text></g>
     </g>
     <g data-step="4" data-fx="fade">
-      <path d="M120 770H1060M120 910H1060" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="8 7" stroke-opacity=".55"/>
+      <path d="M120 770H1060M120 910H1060" stroke="#1d1d1f" stroke-width="5" stroke-dasharray="10 5" stroke-dashoffset="1" stroke-opacity=".40"/><path d="M120 770H1060M120 910H1060" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 7"/>
       <g font-size="24" font-weight="600" fill="#fff"><text x="140" y="762">만조 때 해수면</text><text x="140" y="902">간조 때 해수면</text></g>
+      <g stroke="#fff" stroke-linejoin="round"><path d="M1035 782V898" stroke-width="11"/><path d="M1035 772L1025 792H1045ZM1035 908L1025 888H1045Z" stroke-width="6" fill="#fff"/></g>
       <path d="M1035 782V898" stroke="var(--c2)" stroke-width="5"/>
       <polygon points="1035,772 1025,792 1045,792" fill="var(--c2)"/><polygon points="1035,908 1025,888 1045,888" fill="var(--c2)"/>
-      <text x="1022" y="808" text-anchor="end" font-size="28" font-weight="700" fill="var(--c2)">조차</text>
+      <text x="1018" y="808" text-anchor="end" font-size="28" font-weight="700" fill="var(--c2)" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">조차</text>
     </g>
     <text id="s05-tide" x="590" y="628" text-anchor="middle" font-size="28" font-weight="700"></text>
     <g id="s05-flow"></g>
@@ -1242,11 +1251,78 @@ S11L.ids.forEach((P,i)=>{
 
 /* ── 움직이는 장면 ── */
 
+/* ═══ 1·3·5장의 해안(engine/coast-kit.js, 그래픽 카드) ═══
+   해수면 높이는 세 장 모두 원래 그림과 같은 식이고, 갯벌의 갯골 · 배 · 마을은 모식. 그래픽 카드를 못 쓰거나 인쇄할 때는 원래 SVG 그림이 보인다 */
+const MUD=`vec3 mud(vec2 q,float w){float n=nf(q/210.),r=nb(q/vec2(46.,17.)+n*.6);return mix(vec3(.215,.170,.122),vec3(.330,.270,.200),n)*(.80+.34*r)*mix(1.12,.80,w);}
+`;
+/* 표지: 달빛 아래 바다 쪽으로 낮아지는 갯벌 — 물이 빠지면 갯골과 갯벌이 드러나고, 물이 차면 배가 떠오름 */
+const S1W={L:t=>-38+72*Math.cos(TAU*t/9),bed:z=>46-.052*z};
+const S1G=CoastKit.scene({key:'조석 표지',W:1920,H:1080,V:[1100,440,900,1080],sec:false,grid:[420,300],shadow:[600,200,1800,1800],
+  light:{LS:[360,390,900],LC:[.36,.41,.48],AM:[.020,.030,.050],HZ:[.012,.029,.056],fog:[900,5200],wa:[.010,.045,.070],wb:[.002,.014,.036],wd:60,gl:1.5,sl:9,rp:1.1},
+  uni:'uniform float uL;',
+  glsl:`float chn(vec2 q){float x=q.x+130.*sin(q.y/520.+.6)+46.*sin(q.y/207.),w=20.+q.y*.030,a=exp(-pow((x-640.)/w,2.)),b=q.x+90.*sin(q.y/430.+2.4)+30.*sin(q.y/160.+1.),v=16.+q.y*.022;a=max(a,.8*exp(-pow((b-1750.)/v,2.)));
+  float t=q.y+.42*abs(x-640.)+24.*sin(q.x/88.),f=abs(fract(t/430.+.15)-.5)*430.;a=max(a,.55*exp(-pow(f/(9.+q.y*.006),2.))*smoothstep(620.,60.,abs(x-640.))*step(60.,q.y));return a;}
+float bed(vec2 q){float h=46.-.052*min(q.y,7000.)+(nz(q/760.)-.5)*20.;h-=chn(q)*26.*smoothstep(0.,260.,q.y);h+=(nz(q/64.)-.5)*3.2*exp(-q.y/1400.);
+  float a=1.-pow(min(abs(q.y-6200.)/1500.,1.),2.),n=smoothstep(.50,.70,nz(vec2(q.x/7600.+.27,.31)));return h+a*n*(560.+620.*nz(q/2600.+.2));}
+float wat(vec2 q){float k=smoothstep(0.,900.,q.y);return uL+(1.4+2.2*k)*sin(q.y/74.+uT*1.5+1.3*sin(q.x/330.))+(.8+1.2*k)*sin(q.y/41.+uT*2.1+q.x/210.);}
+float foam(vec2 q,float d){return .0;}
+float sea(vec2 p,vec2 c,float r){return smoothstep(r*1.25,r*.62,length(p-c));}   // 달의 바다(어두운 곳)
+vec3 sky(vec3 d){float e=max(d.y,0.);vec3 c=mix(uHZ,vec3(.0010,.0022,.0060),smoothstep(0.,.34,e));float g=max(dot(d,uLS),0.),a=length(cross(d,uLS));
+  vec2 p=d.xz/(e+.13);float n=nz(p*.052+vec2(uT*.0012,.4))*.62+nb(p*.12+vec2(uT*.0018,.2))*.38,k=smoothstep(.46,.70,n)*smoothstep(.0,.07,e);
+  vec2 s=d.xy/max(d.z,.05)*170.;vec2 i=floor(s);float r=fract(sin(dot(i,vec2(127.1,311.7)))*43758.5);c+=vec3(.60,.70,.85)*step(.992,r)*fract(r*7919.)*smoothstep(.17,.0,length(fract(s)-.5))*(1.-k)*smoothstep(.06,.18,e)*smoothstep(.10,.30,a);
+  c=mix(c,vec3(.0050,.0085,.0150)+vec3(.050,.062,.080)*pow(g,26.),k*.8);c+=vec3(.070,.090,.125)*pow(g,60.)+vec3(.012,.018,.028)*pow(g,8.);
+  vec2 m=vec2(d.x/d.z-uLS.x/uLS.z,d.y/d.z-uLS.y/uLS.z)*900./92.;float q=length(m);if(d.z>0.&&q<1.03){vec2 r=m+(vec2(nz(m*.42),nz(m*.42+.5))-.5)*.30;float h=sea(r,vec2(-.26,.47),.29)+sea(r,vec2(.27,.42),.17)+sea(r,vec2(.40,.13),.20)+sea(r,vec2(.74,.27),.09)*1.3+sea(r,vec2(.60,-.10),.14)+sea(r,vec2(.44,-.27),.09)+sea(r,vec2(-.60,.12),.27)+sea(r,vec2(-.38,.06),.19)+sea(r,vec2(-.52,-.38),.11)+sea(r,vec2(-.16,-.34),.19)+sea(r*vec2(.42,1.),vec2(.0,.77),.07);
+    vec3 mc=mix(vec3(.80,.79,.75),vec3(.36,.37,.39),min(h,1.)*.78)*(.86+.28*nb(m*.55))*(.70+.30*sqrt(max(1.-q*q,0.)));mc+=.10*exp(-dot(r-vec2(-.10,-.68),r-vec2(-.10,-.68))/.006);c=mix(c,mc,smoothstep(1.,.975,q));}
+  return c;}
+`+MUD+`vec4 ground(vec2 q,float h,vec3 N){float w=smoothstep(uL+26.,uL+1.,h),far=smoothstep(4400.,4800.,q.y);return vec4(mix(mud(q,w)*.9,vec3(.05,.08,.06),far),(.42+.58*w)*(1.-far));}
+vec3 soil(vec2 p,float d,float h){return vec3(.1);}`,
+  gy:(X,z)=>S1W.bed(z),
+  town(M){M.rock({x:1700,y:22,z:520,rx:112,ry:112,rz:80});M.rock({x:1800,y:14,z:470,rx:74,ry:58,rz:56});M.rock({x:1596,y:6,z:480,rx:44,ry:30,rz:34});M.rock({x:2060,y:20,z:1050,rx:150,ry:130,rz:90});M.part('배');M.boat({L:250});}});
+/* 배: 물이 얕으면 갯벌에 기울어 얹히고, 물이 차면 떠오름 */
+const boatAt=(x,z,bed,L,dr,t,tilt)=>{const f=Math.min(1,Math.max(0,(L-dr-bed)/10)),y=Math.max(bed,L-dr);return [x,y+f*1.5*Math.sin(t*1.7),z,tilt*(1-f)+f*.022*Math.sin(t*1.3)];};
+
+/* 3장: 앞면 = 원래 단면(바다 왼쪽), 뒤로 갯골이 난 갯벌과 바닷가 마을 */
+const S3P=[[-200,-154],[0,-152],[180,-136],[880,50],[1020,150],[1160,196]],S5P=[[-300,214],[-80,176],[0,150],[180,125],[760,-85],[940,-145],[1040,-160]];
+const pline=(P,x)=>{if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<=P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}return P[P.length-1][1];};
+const glP=(P,n)=>'float '+n+'(float x){'+P.slice(1).map((b,i)=>'if(x<'+b[0].toFixed(1)+')return mix('+P[i][1].toFixed(1)+','+b[1].toFixed(1)+',clamp((x-('+P[i][0].toFixed(1)+'))/'+(b[0]-P[i][0]).toFixed(1)+',0.,1.));').join('')+'return '+P[P.length-1][1].toFixed(1)+';}\n';
+const DAY={LS:[-.42,.66,-.44],LC:[.92,.86,.76],AM:[.30,.37,.45],HZ:[.60,.74,.85],fog:[500,4200],wa:[.075,.300,.360],wb:[.015,.120,.240],wd:120,sl:2.6,sh:.5,rp:.8};
+const DSKY=`vec3 sky(vec3 d){float e=max(d.y,0.);vec3 c=mix(uHZ,vec3(.12,.32,.62),smoothstep(0.,.42,e));vec2 p=d.xz/(e+.16);float n=nz(p*.10+vec2(uT*.0016,0.))*.62+nb(p*.21+vec2(uT*.0024,.3))*.38,k=smoothstep(.50,.72,n)*smoothstep(.015,.12,e);return mix(c,vec3(.93,.95,.97),k*.75);}
+`;
+const FLATG=(edge)=>MUD+`vec4 ground(vec2 q,float h,vec3 N){float w=smoothstep(uL+20.,uL+1.,h),g=smoothstep(${edge}.,${edge}.+16.,h+(nz(q/70.)-.5)*22.),n=nb(q/130.);vec3 c=mix(mud(q,w)*.80,mix(vec3(.130,.225,.060),vec3(.235,.325,.110),n)*(.85+.3*nz(q/80.)),g);return vec4(c,(.26+.60*w)*(1.-g));}
+vec3 soil(vec2 p,float d,float h){vec3 g=strata(p,-p.y,vec3(.122,.086,.054),vec3(.168,.121,.078),44.,.04);g=mix(g,vec3(.105,.080,.058),smoothstep(24.,10.,d));return mix(g,mix(vec3(.30,.235,.165),vec3(.17,.29,.08),smoothstep(${edge}.,${edge}.+10.,h)),smoothstep(7.,4.5,d));}`;
+const S3G=CoastKit.scene({key:'갯벌',W:1020,H:610,V:[430,250,1000,400],shadow:[600,-20,1800,1800],light:DAY,uni:'uniform float uL;',
+  glsl:glP(S3P,'prof')+`float mz(float z){return smoothstep(0.,300.,z)*(70.*sin(z/310.+.3)+26.*sin(z/121.))+.10*min(z,2600.);}
+float toX(vec2 q){return q.x-mz(q.y);}
+float bed(vec2 q){float X=toX(q),h=prof(X)+smoothstep(1160.,1900.,X)*60.;h+=(nz(q/900.+.2)-.36)*300.*smoothstep(1200.,1900.,X)*smoothstep(200.,900.,q.y)+nz(q/3000.+.55)*620.*smoothstep(900.,2800.,q.y)*smoothstep(1250.,2700.,X);
+  float zz=q.y+58.*sin(X/150.+q.y/420.)+20.*sin(X/57.),f=abs(fract(zz/430.+.34)-.5)*430.,w=9.+max(880.-X,0.)*.036,m=smoothstep(860.,700.,X)*smoothstep(-260.,60.,X)*smoothstep(24.,110.,q.y);h-=36.*exp(-pow(f/w,2.))*m;
+  float g2=abs(fract((X+.8*zz+18.*sin(zz/39.))/260.)-.5)*260.;h-=15.*exp(-pow(g2/7.,2.))*m*smoothstep(150.,20.,f);return h+(nz(q/52.)-.5)*3.*m;}
+float wat(vec2 q){float k=smoothstep(0.,300.,q.y);return uL+k*(1.8*sin(q.x/61.-uT*1.4+1.2*sin(q.y/260.))+1.1*sin(q.x/33.-uT*2.+q.y/170.));}
+float foam(vec2 q,float d){return 0.;}
+`+DSKY+FLATG(66),
+  gy:(X,z)=>pline(S3P,X),cx:(X,z)=>{const s=Math.min(1,Math.max(0,z/300));return X+s*s*(3-2*s)*(70*Math.sin(z/310+.3)+26*Math.sin(z/121))+.10*Math.min(z,2600);},
+  town(M){let i=0;for(let z=210;z<2300;z+=104)for(let X=985;X<1200;X+=92){const jx=(M.rn()-.5)*24,jz=(M.rn()-.5)*30;if(M.rn()<.22)continue;if(M.free(X+jx,z+jz,40))M.house({X:X+jx,z:z+jz,w:50+M.rn()*16,d:46+M.rn()*14,h:36+M.rn()*10,r:22+M.rn()*8,a:(M.rn()-.5)*.24+(M.rn()<.25?Math.PI/2:0),i:i++});}
+    for(let k=0;k<420;k++){const z=20+M.rn()*2300,X=960+Math.pow(M.rn(),.7)*230;if(X<1150&&M.rn()<.72)continue;const s=40+M.rn()*28;if(M.free(X,z,s*.36))M.tree({X,z,s});}M.part('배');M.boat({L:120});M.part('배2');M.boat({L:104,col:[.10,.28,.52]});}});
+/* 5장: 앞면 = 원래 단면(바다 오른쪽) */
+const S5G=CoastKit.scene({key:'용어',W:940,H:360,V:[560,150,800,200],shadow:[-1700,-20,2200,2200],light:Object.assign({},DAY,{fog:[400,3400]}),uni:'uniform float uL;',
+  glsl:glP(S5P,'prof')+`float mz(float z){return smoothstep(0.,260.,z)*(52.*sin(z/270.+.3)+20.*sin(z/103.))-.10*min(z,2600.);}
+float toX(vec2 q){return q.x-mz(q.y);}
+float bed(vec2 q){float X=toX(q),h=prof(X)+smoothstep(-300.,-1100.,X)*60.;h+=(nz(q/900.+.2)-.36)*280.*smoothstep(-300.,-1000.,X)*smoothstep(200.,900.,q.y)+nz(q/2800.+.55)*520.*smoothstep(700.,2400.,q.y)*smoothstep(-350.,-1700.,X);
+  float zz=q.y+50.*sin(X/140.+q.y/390.)+17.*sin(X/53.),f=abs(fract(zz/360.+.36)-.5)*360.,w=5.+max(X-180.,0.)*.030,m=smoothstep(200.,330.,X)*smoothstep(1300.,900.,X)*smoothstep(20.,90.,q.y);h-=24.*exp(-pow(f/w,2.))*m;
+  float g2=abs(fract((X-.8*zz+15.*sin(zz/37.))/220.)-.5)*220.;h-=10.*exp(-pow(g2/5.5,2.))*m*smoothstep(130.,18.,f);return h+(nz(q/48.)-.5)*2.6*m;}
+float wat(vec2 q){float k=smoothstep(0.,260.,q.y);return uL+k*(1.5*sin(q.x/56.+uT*1.4+1.2*sin(q.y/240.))+.9*sin(q.x/31.+uT*2.+q.y/160.));}
+float foam(vec2 q,float d){return 0.;}
+`+DSKY+FLATG(98),
+  gy:(X,z)=>pline(S5P,X),cx:(X,z)=>{const s=Math.min(1,Math.max(0,z/260));return X+s*s*(3-2*s)*(52*Math.sin(z/270+.3)+20*Math.sin(z/103))-.10*Math.min(z,2600);},
+  town(M){let i=0;for(let z=150;z<1900;z+=92)for(let X=120;X>-190;X-=84){const jx=(M.rn()-.5)*22,jz=(M.rn()-.5)*26;if(M.rn()<.24)continue;if(M.free(X+jx,z+jz,34))M.house({X:X+jx,z:z+jz,w:42+M.rn()*13,d:40+M.rn()*12,h:30+M.rn()*8,r:18+M.rn()*7,a:(M.rn()-.5)*.24+(M.rn()<.25?Math.PI/2:0),i:i++});}
+    for(let k=0;k<380;k++){const z=20+M.rn()*2000,X=150-Math.pow(M.rn(),.7)*420;if(X>-120&&M.rn()<.72)continue;const s=34+M.rn()*24;if(M.free(X,z,s*.36))M.tree({X,z,s});}}});
+
 /* s01 표지: 밀물과 썰물 */
 Deck.scene('s01',{
   enter(c){
-    const w=c.$('#s01-water'),cr=c.$('#s01-crest');
+    const w=c.$('#s01-water'),cr=c.$('#s01-crest'),sv=c.$('#s01-svg');
+    let gl=S1G.mount(c.$('#s01-gx'));
     const draw=t=>{
+      if(gl){const L=S1W.L(t);gl=S1G.draw({t:t+2,val:{uL:L},parts:{배:boatAt(1290,880,S1W.bed(880),L,9,t,-.10)}});sv.style.display=gl?'none':'';if(gl)return;}
       const L=810+90*Math.cos(TAU*t/9),pts=[];
       for(let x=0;x<=1920;x+=40){const y=L+6*Math.sin(x/90+t*1.6)+3*Math.sin(x/37-t*2.3);pts.push(x+' '+y.toFixed(1));}
       const line='M'+pts.join(' L');
@@ -1260,7 +1336,9 @@ Deck.scene('s01',{
 Deck.scene('s03',{
   enter(c){
     const wr=c.$('#s03-water'),sf=c.$('#s03-surf'),clk=c.$('#s03-clock'),st=c.$('#s03-state'),hv=c.$('#s03-h');
-    const P=12.42,SEC=8;
+    const P=12.42,SEC=8,bs=c.$('#s03-base'),dk=c.$('#s03-dk'),dl=c.$$('.s03-dl');
+    let gl=S3G.mount(c.$('#s03-gx'));
+    const mode=()=>{bs.setAttribute('display',gl?'none':'inline');dk.setAttribute('display',gl?'inline':'none');dl.forEach(e=>{e.setAttribute('stroke',gl?'#ffffff':'#a1a1a6');e.setAttribute('stroke-width',gl?3:2);});};mode();
     const draw=t=>{
       const th=P*t/SEC,ph=TAU*(th+3)/P,cs=Math.cos(ph),sn=Math.sin(ph);
       const y=750-110*cs;
@@ -1271,6 +1349,7 @@ Deck.scene('s03',{
       hv.textContent=(4.5+4*cs).toFixed(1)+' m';
       const s=cs>.96?'만조':cs<-.96?'간조':(sn>0?'썰물':'밀물');
       if(st.dataset.s!==s){st.dataset.s=s;st.textContent=s;}
+      if(gl){const L=110*cs,b=pline(S3P,470),b2=pline(S3P,640);gl=S3G.draw({t:t+2,val:{uL:L},parts:{배:boatAt(500,150,b,L,7,t,.11),배2:boatAt(760,560,b2,L,6,t+1,-.12)}});if(!gl)mode();}
     };
     draw(0);c.loop(t=>draw(t));
   }
@@ -1298,7 +1377,7 @@ function s05draw(c,t,k){
   const on=t!=null;if(!on)t=0;
   const h=s05h(t),v=s05v(t),y=S05.yw(h),xs=S05.shore(y);
   const w=c.$('#s05-water');w.setAttribute('y',y.toFixed(1));w.setAttribute('height',(1000-y).toFixed(1));
-  c.$('#s05-wline').setAttribute('d','M120 '+y.toFixed(1)+'H1060');
+  c.$('#s05-wline').setAttribute('d','M120 '+y.toFixed(1)+'H1060');c.L=840-y;
   const d=c.$('#s05-dot');d.setAttribute('opacity',on?1:0);
   d.setAttribute('cx',S05.X(t).toFixed(1));d.setAttribute('cy',S05.Y(h).toFixed(1));
   // 만조·간조 무렵 해안의 모습(2단계부터)
@@ -1315,11 +1394,14 @@ function s05draw(c,t,k){
   if(still)return;
   const L=24+110*Math.abs(v),col=v>0?'var(--c4)':'var(--c3)';
   if(v>0)arrow(g,x0+L,ay,x0,ay,col,6);else arrow(g,x0,ay,x0+L,ay,col,6);
-  const s=U.el('text',{x:(x0+L/2).toFixed(1),y:ay-16,'text-anchor':'middle','font-size':26,'font-weight':700,fill:col},g);
+  g.style.filter='drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)';   // 바다 그림 위에서도 보이게 흰 테두리
+  const s=U.el('text',{x:(x0+L/2).toFixed(1),y:ay-16,'text-anchor':'middle','font-size':26,'font-weight':700,fill:col,stroke:'#fff','stroke-width':5,'stroke-linejoin':'round','paint-order':'stroke'},g);
   s.textContent=v>0?'밀물':'썰물';
 }
 Deck.scene('s05',{
-  enter(c){c.k=0;s05draw(c,null,0);},
+  enter(c){c.k=0;s05draw(c,null,0);
+    let gl=S5G.mount(c.$('#s05-gx'));const bs=c.$('#s05-base');bs.setAttribute('display',gl?'none':'inline');
+    if(gl)c.loop(t=>{if(!gl)return;gl=S5G.draw({t:t+2,val:{uL:c.L}});if(!gl)bs.setAttribute('display','inline');});},
   go(c,k){
     c.k=k;
     c.$$('.ws-row').forEach(r=>r.classList.toggle('cur',+r.dataset.r===k));

@@ -40,6 +40,8 @@
 ═══════════════════════════════════════════════════════════════════
 -->
 <link rel="stylesheet" href="../engine/deck.css">
+<script src="../engine/gl-kit.js"></script>
+<script src="../engine/neb-kit.js"></script>
 <style>
 /* ── 우주 초기에 생성된 원소 수업 전용 스타일 ──
    격자(모든 장 공통): 좌우 여백 120px → 내용 x 120~1800(폭 1680), 머리(.hd) 아래 내용 시작 y 250,
@@ -56,6 +58,7 @@
 /* 화면 가득 장면(배경 그림·캔버스): 머리·카드 아래에 깔린다 */
 .scene{position:absolute;inset:0;z-index:0;overflow:hidden}
 .scene>svg,.scene>canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+.scene.nb .svo{display:none}   /* 그래픽 카드로 그릴 때 숨기는 SVG 조각 */
 /* 유리 카드: 어떤 면(어두운 장면 위 포함)에서도 흰 카드 + 진한 글자 — 교실 프로젝터에서 글자 대비를 지킨다 */
 .slide[data-tile] .gl{--t2:#6e6e73;--t3:#6e6e73;--hl:#e0e0e0;--act:#0066cc;color:#1d1d1f;background:rgba(255,255,255,.96);border:0;box-shadow:0 2px 6px rgba(0,0,0,.10),0 22px 60px rgba(0,0,0,.26)}
 .slide .gl .bk{border-bottom-color:#c7c7cc}
@@ -1853,7 +1856,7 @@ Deck.scene('s09',{steps:5,enter(c){scRings(c);},go(c,k){scDone(c,k);}});
 const S10={C:[1430,318],T:16,DA:.32,KV:.17,TL:[1100,1750,578]};
 const S10ARM=(()=>{const P=[];for(let th=.2;th<=3.9;th+=.37){const r=5+8.4*th;P.push([r*Math.cos(th),r*Math.sin(th)]);}return smoothD(P);})();   // 나선팔 하나(중심에서 바깥으로 감기는 곡선)
 function s10gal(par,i){   // 은하 하나(나선 또는 타원) — 원점에 그리고 transform으로 옮김
-  const g=svgEl('g',{},par),sp=rnd(i*11+3)<.62,s=.7+rnd(i*5+1)*.75,col=sp?'#CFE3FF':'#FFE6BF';
+  const g=svgEl('g',{class:'svo'},par),sp=rnd(i*11+3)<.62,s=.7+rnd(i*5+1)*.75,col=sp?'#CFE3FF':'#FFE6BF';
   const b=svgEl('g',{transform:'rotate('+f1(rnd(i*7+2)*180)+') scale('+f2(s)+' '+f2(s*(sp?.46+rnd(i*3)*.3:.62))+')'},g);
   svgEl('circle',{r:40,fill:'url(#s10-h'+(sp?0:1)+')'},b);
   if(sp)[0,180].forEach(r=>svgEl('path',{d:S10ARM,fill:'none',stroke:col,'stroke-opacity':.6,'stroke-width':4,'stroke-linecap':'round',transform:'rotate('+r+')'},b));
@@ -1868,7 +1871,7 @@ function s10build(R){
   grad(d,'s10-warm',[[0,'#FFB04D',.8],[.5,'#E0621F',.42],[1,'#7A1E0A',0]],{r:.5});
   grad(d,'s10-temp',[[0,'#FFFFFF'],[.16,'#FFE28A'],[.42,'#FF9F0A'],[.7,'#B8321F'],[1,'#27408B']],{x1:0,y1:0,x2:1,y2:0});
   // 먼 은하(점)와 은하: 처음 자리 q(중심 C 기준)
-  o.dots=[];for(let i=0;i<150;i++){const x=rnd(i*3+400)*2300-190,y=rnd(i*3+401)*1400-160;o.dots.push({e:svgEl('circle',{r:f1(1+rnd(i*3+402)*1.4),fill:'#DCE8FF','fill-opacity':f2(.35+rnd(i+9)*.5)},sv),q:[x-cx,y-cy]});}
+  o.dots=[];for(let i=0;i<150;i++){const x=rnd(i*3+400)*2300-190,y=rnd(i*3+401)*1400-160;o.dots.push({e:svgEl('circle',{r:f1(1+rnd(i*3+402)*1.4),fill:'#DCE8FF','fill-opacity':f2(.35+rnd(i+9)*.5),class:'svo'},sv),q:[x-cx,y-cy]});}
   o.arrows=svgEl('g',{},sv);o.gals=[];
   const cols=9,rows=6;for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const n=j*cols+i,x=-120+(i+.2+rnd(n*2+50)*.6)*240,y=-70+(j+.2+rnd(n*2+51)*.6)*205;
     o.gals.push({g:s10gal(sv,n),q:[x-cx,y-cy]});}
@@ -1877,7 +1880,7 @@ function s10build(R){
   o.refs=[near(1310,340),near(1590,250)];
   o.ring=svgEl('circle',{r:50,fill:'none',stroke:K.lt,'stroke-width':4,'stroke-dasharray':'10 8',opacity:0},sv);
   // 빅뱅의 빛(식으면서 흰빛 → 주황빛 → 사라짐)
-  o.warm=svgEl('circle',{r:10,fill:'url(#s10-warm)',opacity:0},sv);o.hot=svgEl('circle',{r:10,fill:'url(#s10-hot)',opacity:0},sv);
+  o.warm=svgEl('circle',{r:10,fill:'url(#s10-warm)',opacity:0,class:'svo'},sv);o.hot=svgEl('circle',{r:10,fill:'url(#s10-hot)',opacity:0,class:'svo'},sv);
   // 시간 띠(먼 과거/빅뱅 ← → 현재)
   const [x0,x1,y]=S.TL;o.tl=svgEl('g',{opacity:0},sv);
   svgEl('rect',{x:1060,y:514,width:740,height:118,rx:20,fill:'#000','fill-opacity':.78,stroke:'#fff','stroke-opacity':.14,'stroke-width':2},o.tl);
@@ -1897,15 +1900,52 @@ function s10build(R){
   o.mk=svgEl('g',{},o.tl);svgEl('circle',{r:17,fill:'#fff','fill-opacity':.25},o.mk);svgEl('circle',{r:10,fill:'#fff',stroke:'#1d1d1f','stroke-width':3},o.mk);
   return o;
 }
+/* 그래픽 카드로 그리는 은하와 빅뱅의 빛(engine/gl-kit.js + neb-kit.js): SVG 은하와 같은 자리에 입체 은하를 놓음. WebGL2를 못 쓰거나 인쇄이면 SVG 그림 그대로
+   빛(fire): 우주의 크기 a를 따라 무늬가 함께 늘어나고, 온도는 a에 반비례해 낮아지며 흰빛 → 주황빛 → 붉은빛 → 사라짐 */
+const GX=(()=>{let K=null,N=null,no=false,cam,G,far,fire,seen=0;const UU=300,P=(x,y)=>[(x-960)/UU,(540-y)/UU,0];
+  const init=()=>{if(no||K)return !no;K=!PRINT&&window.GLKit&&window.NebKit?GLKit.own():null;if(!K){no=true;return false;}N=NebKit(K);cam=GLKit.cam({at:[0,0,0],w:1920/UU,sx:960,sy:540});return true;};
+  const mk10=()=>{const T=[[.34,0,3],[.62,0,8],[.8,0,5],[.5,.9,4],[.75,.8,11]];
+    G=[];for(let i=0;i<54;i++){const sp=rnd(i*11+3)<.62,s=.7+rnd(i*5+1)*.75,t=T[Math.floor(rnd(i*23+7)*5)];
+      const g=K.galaxy(sp?{kind:'S',t:t[0],bar:t[1],seed:t[2],res:512,n:5200}:{kind:'E',q:.55+.35*rnd(i*3),n:4200});g.set({R:(sp?46:30)*s/UU,el:sp?18+rnd(i*3+5)*62:20+40*rnd(i*3+5),az:360*rnd(i*13+4),roll:rnd(i*7+2)*180,b:sp?1.5:1.1});G.push(g);}
+    const n=2600,Q=[],C=[],A=[],Z=[],col=['#DCE8FF','#FFF3DC','#FFD9A8','#FFB88A','#BFD4FF'];for(let i=0;i<n;i++){Q.push((rnd(i*3+900)*2700-390-S10.C[0])/UU,(S10.C[1]-(rnd(i*3+901)*1700-310))/UU,0);C.push(col[Math.floor(rnd(i*3+902)*5)]);A.push(.10+.55*Math.pow(rnd(i*7+3),4));Z.push(.006+.012*Math.pow(rnd(i*7+5),3));}
+    far=K.stars({P:Q,col:C,a:A,z:Z});far.set({min:1.3,max:5.5});
+    const L=N.lib;L.SRC.fire=[L.GL.FULL,L.GL.H+L.GL.EXT+`in vec2 vU;out vec4 o;uniform sampler3D uN;uniform vec2 uO;uniform float uA,uGn,uT;
+void main(){vec2 x=vec2(vU.x*1920.,(1.-vU.y)*1080.),d=(x-uO)/300.;float r=length(d)*300.,R=26.+uA*2600.;vec3 q=vec3(d/uA*.055,uT*.012);float n=texture(uN,q+.3).y,m=texture(uN,q*2.3+n*.08).x,c=texture(uN,q*.5+.7).x;
+ float T=min(760./uA,4700.),k=uGn*clamp(pow(T/3200.,1.3),.0,7.)*1.5*(1.-smoothstep(.36,.84,uA)),e=smoothstep(R*1.15,R*.5,r)+.22*exp(-max(r-R*.62,0.)/(R*.7));
+ float v=mix(1.,.30+1.9*pow(clamp(n*.7+m*.5,0.,1.3),2.2)*(.55+.9*c),smoothstep(.03,.2,uA));vec3 C=bb(clamp(T*(.80+.4*n),900.,14000.));
+ float h=max(exp(-pow(length((x-vec2(290.,120.))/vec2(560.,190.)),3.)),.8*exp(-pow(length((x-vec2(1690.,60.))/vec2(360.,110.)),3.)));o=vec4(C*k*e*v*(1.-.82*h),0.);}`];
+    fire={k:0,a:1,O:[0,0],on(){return this.k>.003;},z:()=>9,prep(){L.tick();},add(){L.addB();L.use('fire',{uO:this.O,uA:this.a,uGn:this.k,uT:N.time});L.tx('uN',L.noise(),0,L.T3());L.quad();}};};
+  /* 18쪽 우주 배경 복사: 왼쪽 = 뜨겁고 뿌연 우주(빛 알갱이가 짧은 거리마다 부딪혀 꺾임, 빠르기는 늘 같음), 오른쪽 = 원자가 만들어진 뒤(같은 빠르기로 곧게) */
+  let fog,pho;
+  const mk14=()=>{const L=N.lib,S=S14;L.SRC.fog=[L.GL.FULL,L.GL.H+L.GL.EXT+`in vec2 vU;out vec4 o;uniform sampler3D uN;uniform vec4 uB;uniform float uX,uT,uM2;
+void main(){vec2 x=vec2(vU.x*1920.,(1.-vU.y)*1080.),c=(uB.xy+uB.zw)*.5,h=(uB.zw-uB.xy)*.5,q=abs(x-c)-h+22.;float sd=length(max(q,0.))+min(max(q.x,q.y),0.)-22.,in1=smoothstep(.8,-.8,sd);if(in1<=0.){o=vec4(0.);return;}
+ vec3 p=vec3(x/300.,uT*.03);float w=texture(uN,p*.55).x,n=texture(uN,p*.75+vec3(w*.5,uT*.012,0.)).y,m=texture(uN,p*2.1+vec3(uT*.02,w*.4,.3)).y;
+ float u=(x.x-uB.x)/(uX-uB.x),L=step(x.x,uX);float T=mix(3700.,2700.,clamp(u,0.,1.));vec3 a=bb(T*(.84+.26*n))*(.07+.78*pow(n*.65+m*.45,3.)*1.7)*mix(.72,.52,u);
+ float r=(x.x-uX)/(uB.z-uX);vec3 b=vec3(.20,.035,.012)*exp(-r*4.5)+vec3(.004,.005,.014);b*=(.7+.6*n)*uM2;o=vec4(mix(b,a,L)*in1,0.);}`];
+    L.SRC.pho=[L.GL.H+L.GL.HASH+`uniform float uT,uK,uM2,uPx,uX;uniform vec4 uB;out vec4 vC;const float V=230.;
+vec2 way(uint id,int j,vec2 c,float r,float a){float t=a;for(int i=0;i<j;i++)t+=(h3(id*64u+uint(i),41u).x<.5?-1.:1.)*1.75;return c+r*vec2(cos(t),sin(t));}
+void main(){uint id=uint(gl_InstanceID);float s=float(gl_VertexID);vec3 a=h3(id,31u),b=h3(id,32u);vec2 p;float al=0.;
+ if(id%4u!=0u){float r=16.+22.*b.x,ch=2.*r*sin(.875),t=uT*V/ch+b.y*16.-s*5.5/ch,k=mod(t,16.);int j=int(floor(k));vec2 c=vec2(mix(uB.x+6.,uX-6.,a.x),mix(uB.y+4.,uB.w-4.,a.y));p=mix(way(id,j,c,r,b.z*6.28),way(id,j+1,c,r,b.z*6.28),fract(k));al=uK;if(j==0&&fract(k)<.0)al=0.;if(p.x>uX-3.||p.x<uB.x+4.||p.y<uB.y+4.||p.y>uB.w-4.)al=0.;}
+ else{float W=uB.z-uX,d=mod(uT*V+a.x*W,W)-s*5.5;p=vec2(uX+d,mix(uB.y+8.,uB.w-8.,a.y));al=d<0.?0.:uM2*smoothstep(0.,1.,(uM2*1.25-d/W)*6.);}
+ vC=vec4(vec3(1.,.90,.58)*al*pow(1.-s/9.,1.6),1.);gl_Position=vec4(p.x/960.-1.,1.-p.y/540.,0.,1.);gl_PointSize=uPx*(s<.5?3.6:2.4);}`,
+      L.GL.H+`in vec4 vC;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;o=vec4(vC.rgb*max(0.,1.-dot(p,p))*1.15,0.);}`];
+    const B=[S.X0,S.Y0,S.X1,S.Y1],mkI=(n,add)=>({k:1,m2:0,ph:0,on(){return true;},z:()=>9,prep(){L.tick();},add});
+    fog=mkI('fog',function(){L.addB();L.use('fog',{uB:B,uX:S.XB,uT:N.time,uM2:this.m2});L.tx('uN',L.noise(),0,L.T3());L.quad();});
+    pho=mkI('pho',function(){if(this.ph<.01)return;const gl=L.gl;L.addB();L.use('pho',{uB:B,uX:S.XB,uT:N.time,uK:this.ph,uM2:this.m2,uPx:L.vpW()/1920});gl.drawArraysInstanced(gl.POINTS,0,9,900);});};
+  return {s14(o,st,t){if(!fog)mk14();fog.m2=seg(st.m2,0,.4);pho.ph=st.ph*1.15;pho.m2=seg(st.m2,.3,1)*.8;N.frame({cam,items:[fog,pho],time:t,bl:1.1});},
+    on(c){return init()&&NebKit.lay(K,c.$('.scene'));},get N(){return N;},get K(){return K;},P,UU,get cam(){return cam;},
+    s10(o,st,t,vis){if(!G)mk10();const ga=st.gal*st.fade;o.gals.forEach((g,i)=>{const p=s10pos(st,g.q);G[i].set({p:P(p[0],p[1]),k:p[0]<-90||p[0]>2010||p[1]<-90||p[1]>1170?0:ga*vis(p)});});
+      far.set({p:P(...st.O),S:st.a,k:ga});fire.k=st.glow;fire.a=Math.max(st.a,.012);fire.O=st.O;N.frame({cam,items:[far,...G,fire],time:t,bl:1.15});}};
+})();
 const s10pos=(st,q)=>[st.O[0]+st.a*q[0],st.O[1]+st.a*q[1]];
-function s10draw(o,st){
+function s10draw(o,st,t){
   const S=S10,vis=p=>(p[0]<820&&p[1]<228)||p[1]>1000||(p[0]>1440&&p[1]<104)?.28:1;   // 머리 제목·각주·키워드 단추 뒤에서는 흐리게
   o.dots.forEach(D=>{const p=s10pos(st,D.q);D.e.setAttribute('cx',f1(p[0]));D.e.setAttribute('cy',f1(p[1]));});
   const ref=st.ref>=0?o.gals[st.ref]:null,rp=ref?s10pos(st,ref.q):null,ga=st.gal*st.fade;
   o.gals.forEach(G=>{const p=s10pos(st,G.q);G.g.setAttribute('transform','translate('+f1(p[0])+' '+f1(p[1])+')');G.g.setAttribute('opacity',f2(ga*vis(p)));
     let al=0;if(ref&&G!==ref&&st.arr>0){const dx=p[0]-rp[0],dy=p[1]-rp[1],dd=Math.hypot(dx,dy);
       al=st.arr*st.fade*(1-seg(dd,640,800))*(dd>70?1:0)*vis(p);
-      if(al>0){const ux=dx/dd,uy=dy/dd,L=dd*S.KV,sx=p[0]+ux*30,sy=p[1]+uy*30,ex=sx+ux*L,ey=sy+uy*L,hl=Math.min(18,L*.6),bx=ex-ux*hl,by=ey-uy*hl,hw=hl*.55;
+      if(al>0){const ux=dx/dd,uy=dy/dd,L=dd*S.KV,sx=p[0]+ux*42,sy=p[1]+uy*42,ex=sx+ux*L,ey=sy+uy*L,hl=Math.min(18,L*.6),bx=ex-ux*hl,by=ey-uy*hl,hw=hl*.55;
         G.al.setAttribute('x1',f1(sx));G.al.setAttribute('y1',f1(sy));G.al.setAttribute('x2',f1(bx));G.al.setAttribute('y2',f1(by));
         G.ah.setAttribute('points',f1(ex)+','+f1(ey)+' '+f1(bx-uy*hw)+','+f1(by+ux*hw)+' '+f1(bx+uy*hw)+','+f1(by-ux*hw));}}
     G.ar.setAttribute('opacity',f2(al));});
@@ -1920,6 +1960,7 @@ function s10draw(o,st){
   o.lPast.setAttribute('opacity',f2(1-st.big));o.lBang.setAttribute('opacity',f2(st.big));
   o.tclip.setAttribute('width',f1((x1-x0+16)*st.temp));o.tt.setAttribute('opacity',f2(seg(st.temp,.6,1)));o.temp.setAttribute('opacity',st.temp>0?1:0);
   o.yrs.setAttribute('opacity',f2(st.yrs));
+  if(o.nb)GX.s10(o,st,t||0,vis);
 }
 /* 계속 팽창(1단계 = 기준 은하 화살표, 3단계 뒤 = 화살표 없이). 한 바퀴(T초)마다 살짝 사라졌다가 처음 크기에서 다시 */
 function s10tick(c,dt){
@@ -1938,8 +1979,8 @@ function s10rows(c,k){
   c.$$('.ws-row').forEach(r=>r.classList.toggle('cur',+r.dataset.r===[0,1,2,3,3,4][k]));
 }
 Deck.scene('s10',{steps:5,
-  enter(c){c.o=s10build(c);c.st={a:1,O:[S10.C[0],S10.C[1]],ref:-1,arr:0,ringA:0,gal:1,fade:1,glow:0,tl:0,u:1,big:0,temp:0,yrs:0,mode:0,tau:0};s10draw(c.o,c.st);
-    if(!STILL())c.loop((t,dt)=>{s10tick(c,dt);s10draw(c.o,c.st);});},
+  enter(c){c.o=s10build(c);c.o.nb=GX.on(c);c.st={a:1,O:[S10.C[0],S10.C[1]],ref:-1,arr:0,ringA:0,gal:1,fade:1,glow:0,tl:0,u:1,big:0,temp:0,yrs:0,mode:0,tau:0};s10draw(c.o,c.st);
+    if(!STILL())c.loop((t,dt)=>{s10tick(c,dt);s10draw(c.o,c.st,t);});},
   go(c,k){const st=c.st,o=c.o,S=S10,D=()=>{if(STILL())s10draw(o,st);};
     s10rows(c,k);
     if(k===1){st.mode=1;st.tau=STILL()?5:0;st.sw=0;st.ref=o.refs[0];st.P=[S.C[0]+o.gals[st.ref].q[0],S.C[1]+o.gals[st.ref].q[1]];st.arr=1;st.ringA=1;
@@ -1947,7 +1988,7 @@ Deck.scene('s10',{steps:5,
     if(k===2){st.mode=2;const a0=st.a,ar0=st.arr,f0=st.fade;   // 되감기: 지금 크기에서 한 점까지(등속)
       return c.tween(5200,p=>{st.a=lerp(a0,.012,p);st.arr=ar0*(1-seg(p,0,.08));st.fade=lerp(f0,1,seg(p,0,.1));st.gal=seg(st.a,.1,.42);st.glow=1-seg(st.a,.03,.5);st.tl=seg(p,0,.08);st.u=clamp(st.a,0,1);st.big=0;D();},{ease:'linear'});}
     if(k===3){st.mode=2;st.arr=0;st.fade=1;st.tl=1;   // 빅뱅: 처음에 빠르게 커지고 차츰 느려짐
-      return c.tween(7000,p=>{st.a=.012+.988*Math.pow(p,.6);st.gal=seg(st.a,.5,.9);st.glow=1;st.u=st.a;st.big=seg(p,0,.06);D();},{ease:'linear'}).then(()=>{if(c.st===st&&st.mode===2&&st.a>.99){st.mode=3;st.tau=0;st.glow=0;st.ref=-1;}});}
+      return c.tween(7000,p=>{st.a=.012+.988*Math.pow(p,.6);st.gal=seg(st.a,.62,.96);st.glow=1;st.u=st.a;st.big=seg(p,0,.06);D();},{ease:'linear'}).then(()=>{if(c.st===st&&st.mode===2&&st.a>.99){st.mode=3;st.tau=0;st.glow=0;st.ref=-1;}});}
     if(k===4)return c.tween(1200,p=>{st.temp=p;D();},{ease:'inOut'});
     if(k===5)return c.tween(600,p=>{st.yrs=p;D();},{ease:'out'});
   }});
@@ -2227,12 +2268,16 @@ const S14={X0:120,XB:700,X1:1240,Y0:250,Y1:486,MAP:[1530,368,250,118],AX:508,
   PH:[[0,2,3,1,11],[5,12,7,4,3,2],[7,8,10,9,6,4],[9,13,6,7,10]],   // 빛이 차례로 부딪히는 전자(번호) — 빙빙 돌 뿐 멀리 가지 못함
   AT:[[780,334,1],[940,334,1],[1100,334,1],[860,402,2],[1020,402,1],[1180,402,1]],RAY:[300,368,436]};
 /* 타원 지도의 얼룩(한 번만 캔버스에 그려 그림으로 씀): 파랑 바탕에 푸른·누런·붉은 작은 점을 흩뿌리고 흐리게 */
+/* 온 하늘의 온도 무늬(모양만 본뜸): 구면 위에서 세 가지 크기의 결을 더해 하늘 어디서나 얼룩의 크기가 같고, 가장자리로 갈수록 펼친 지도처럼 눌림 */
 function s14map(){
-  if(S14.url)return S14.url;const W=750,H=354,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
-  const pal=['#17307E','#2450B4','#2450B4','#3F7FD8','#3F7FD8','#7FB6EA','#F2D774','#F5A94A','#EC7436','#D23A28'];
-  g.fillStyle='#2F62C4';g.fillRect(0,0,W,H);g.filter='blur(3px)';
-  for(let i=0;i<1700;i++){g.fillStyle=pal[Math.floor(rnd(i*3+14)*pal.length)];g.beginPath();g.arc(rnd(i*3+11)*W,rnd(i*3+12)*H,3+rnd(i*3+13)*8,0,TAU);g.fill();}
-  return (S14.url=cv.toDataURL('image/jpeg',.86));
+  if(S14.url)return S14.url;
+  const W=560,H=264,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),im=g.createImageData(W,H),D=im.data,T=new Float32Array(4096);for(let i=0;i<4096;i++)T[i]=rnd(i*3+71)*2-1;
+  const f=t=>t*t*(3-2*t),N=(x,y,z)=>{const a=Math.floor(x),b=Math.floor(y),c=Math.floor(z),u=f(x-a),v=f(y-b),w=f(z-c),h=(i,j,k)=>T[((a+i)*73+(b+j)*179+(c+k)*283)&4095],m=(k)=>{const p=h(0,0,k)+(h(1,0,k)-h(0,0,k))*u,q=h(0,1,k)+(h(1,1,k)-h(0,1,k))*u;return p+(q-p)*v;};const p=m(0);return p+(m(1)-p)*w;};
+  const C=[[0,10,42,140],[.22,28,86,196],[.40,92,168,226],[.50,206,226,216],[.60,250,214,120],[.76,240,132,52],[1,170,28,22]],col=t=>{t=clamp(t,0,1);let i=1;while(i<6&&t>C[i][0])i++;const a=C[i-1],b=C[i],k=(t-a[0])/(b[0]-a[0]);return [1,2,3].map(j=>a[j]+(b[j]-a[j])*k);};
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const X=(i+.5)/W*2-1,Y=1-(j+.5)/H*2,q=(j*W+i)*4;if(X*X+Y*Y>1.03){D[q+3]=255;continue;}
+    const th=Math.asin(clamp(Y,-1,1)),la=Math.asin(clamp((2*th+Math.sin(2*th))/Math.PI,-1,1)),lo=Math.PI*clamp(X/Math.max(Math.cos(th),.02),-1,1),x=Math.cos(la)*Math.sin(lo)+9,y=Math.sin(la)+9,z=Math.cos(la)*Math.cos(lo)+9;
+    const v=.5+.60*N(x*17,y*17,z*17)+.42*N(x*31+5,y*31,z*31)+.30*N(x*6.5,y*6.5+3,z*6.5)-.04,c=col(.5+(v-.5)*.82);D[q]=c[0];D[q+1]=c[1];D[q+2]=c[2];D[q+3]=255;}
+  g.putImageData(im,0,0);return (S14.url=cv.toDataURL('image/jpeg',.92));
 }
 function s14build(R){
   const q=s=>R.$?R.$(s):R.querySelector(s),S=S14,sv=q('#s14-sv'),o={};clearEl(sv);
@@ -2246,17 +2291,17 @@ function s14build(R){
   const G=svgEl('g',{'clip-path':'url(#s14-strip)'},sv);
   svgEl('rect',{x:S.X0,y:S.Y0,width:S.XB-S.X0,height:S.Y1-S.Y0},svgEl('clipPath',{id:'s14-fogc'},d));const F=svgEl('g',{'clip-path':'url(#s14-fogc)'},G);
   // 왼쪽: 약 38만 년까지 — 뿌연 우주(전자·원자핵이 따로)
-  svgEl('rect',{x:S.X0,y:S.Y0,width:S.XB-S.X0,height:S.Y1-S.Y0,fill:'url(#s14-fog)'},F);
-  o.hz=[];for(let i=0;i<9;i++)o.hz.push({e:svgEl('circle',{r:f1(70+rnd(i*4+1)*50),fill:'url(#s14-haze)'},F),x:S.X0+40+rnd(i*4+2)*520,y:S.Y0+20+rnd(i*4+3)*200});
+  svgEl('rect',{x:S.X0,y:S.Y0,width:S.XB-S.X0,height:S.Y1-S.Y0,fill:'url(#s14-fog)',class:'svo'},F);
+  o.hz=[];for(let i=0;i<9;i++)o.hz.push({e:svgEl('circle',{r:f1(70+rnd(i*4+1)*50),fill:'url(#s14-haze)',class:'svo'},F),x:S.X0+40+rnd(i*4+2)*520,y:S.Y0+20+rnd(i*4+3)*200});
   o.gp=svgEl('g',{},F);o.el=S.EL.map(p=>({e:s11ball(o.gp,0,0,7.5,'el','s14',ol),x:p[0],y:p[1]}));
   const used=S.EL.map(p=>p.slice());o.nu=[];
   for(let k=0;o.nu.length<10&&k<3000;k++){const x=S.X0+34+rnd(k*2+700)*(S.XB-S.X0-68),y=S.Y0+30+rnd(k*2+701)*(S.Y1-S.Y0-60);if(used.some(a=>Math.hypot(a[0]-x,a[1]-y)<50))continue;used.push([x,y]);
     const he=o.nu.length===3||o.nu.length===8,g=svgEl('g',{},o.gp);if(he){svgEl('circle',{r:19,fill:'none',stroke:K.he,'stroke-width':2.5},g);s11he(g,0,0,7.5,'s14');}else s11ball(g,0,0,10,'pr','s14',ol);o.nu.push({e:g,x,y});}
   o.ph=S.PH.map((P,i)=>{const pts=P.map(j=>S.EL[j]),L=[];let tot=0;pts.forEach((a,k)=>{const b=pts[(k+1)%pts.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);L.push(l);tot+=l;});
     return {pts,L,tot,off:rnd(i*7+3)*tot,p:svgEl('path',{fill:'none',stroke:'#FFF6D0','stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round'},F),h:svgEl('circle',{r:5,fill:'#fff'},F)};});
-  o.hz2=[];for(let i=0;i<5;i++)o.hz2.push({e:svgEl('circle',{r:f1(80+rnd(i*4+41)*40),fill:'url(#s14-haze)',opacity:.5},F),x:S.X0+60+rnd(i*4+42)*480,y:S.Y0+30+rnd(i*4+43)*180});
+  o.hz2=[];for(let i=0;i<5;i++)o.hz2.push({e:svgEl('circle',{r:f1(80+rnd(i*4+41)*40),fill:'url(#s14-haze)',opacity:.5,class:'svo'},F),x:S.X0+60+rnd(i*4+42)*480,y:S.Y0+30+rnd(i*4+43)*180});
   // 오른쪽: 원자가 만들어진 뒤 — 맑아진 우주(빛이 곧게)
-  o.cl=svgEl('g',{},G);svgEl('rect',{x:S.XB,y:S.Y0,width:S.X1-S.XB,height:S.Y1-S.Y0,fill:'url(#s14-clear)'},o.cl);
+  o.cl=svgEl('g',{},G);svgEl('rect',{x:S.XB,y:S.Y0,width:S.X1-S.XB,height:S.Y1-S.Y0,fill:'url(#s14-clear)',class:'svo'},o.cl);
   o.at=S.AT.map((a,i)=>{const g=svgEl('g',{},o.cl),r=a[2]===2?25:20,A={g,x:a[0],y:a[1],r,n:a[2],el:[]};
     svgEl('circle',{r,fill:'none',stroke:'#6CB8FF','stroke-opacity':.75,'stroke-width':2,'stroke-dasharray':'3 5'},g);
     if(a[2]===2){svgEl('circle',{r:15,fill:'none',stroke:K.he,'stroke-width':2},g);s11he(g,0,0,6,'s14');}else s11ball(g,0,0,8.5,'pr','s14',ol);
@@ -2297,6 +2342,7 @@ function s14draw(o,st,t){
   const rb=seg(st.m2,.3,1);o.rays.forEach(r=>{raySet(r.g,S.XB+4,r.y,1272,r.y,26,6,r.ph+t*1.4,0,rb);op(r.g,rb>0?1:0);});
   // 현재: 지도, 시간 눈금
   op(o.map,seg(st.m3,0,.6));op(o.mtag,seg(st.m3,.6,1));op(o.now,seg(st.m3,.5,.9));op(o.mglow,st.g4*.9);
+  if(o.nb)GX.s14(o,st,t);
   o.axc.setAttribute('width',f1(10+lerp(lerp(S.XB-S.X0+60,S.X1-S.X0,seg(st.m2,0,.5)),1700,seg(st.m3,0,.7))));
 }
 s14draw(s14build(document),{ph:1,m2:1,m3:1,g4:1},1.5);   // 목차 썸네일용 완성 모습
@@ -2305,7 +2351,7 @@ function s14rows(c,k){
   c.$$('.ws-row').forEach(r=>r.classList.toggle('cur',+r.dataset.r===k));
 }
 Deck.scene('s14',{steps:4,
-  enter(c){c.o=s14build(c);c.st={ph:0,m2:0,m3:0,g4:0};s14draw(c.o,c.st,1.5);if(!STILL())c.loop(t=>s14draw(c.o,c.st,t+1.5));},
+  enter(c){c.o=s14build(c);c.o.nb=GX.on(c);c.st={ph:0,m2:0,m3:0,g4:0};s14draw(c.o,c.st,1.5);if(!STILL())c.loop(t=>s14draw(c.o,c.st,t+1.5));},
   go(c,k){const st=c.st,tw=(key,dur,ease)=>c.tween(dur,p=>{st[key]=p;if(STILL())s14draw(c.o,st,1.5);},{ease:ease||'linear'});
     s14rows(c,k);
     if(k===1)return tw('ph',700,'out');if(k===2)return tw('m2',2600);if(k===3)return tw('m3',1500);if(k===4)return tw('g4',700,'out');

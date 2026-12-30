@@ -11,7 +11,7 @@
 <meta property="og:description" content="성간 기체와 성간 티끌 · H Ⅱ 영역 · 분자운 · 성간 소광 · 암흑 성운 · 성간 적색화 · 반사 성운 · 색초과 · 성간 소광의 보정">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://earth.esbest.net/%ED%96%89%EC%84%B1%EC%9A%B0%EC%A3%BC%EA%B3%BC%ED%95%99/III.02interstellar.html">
-<meta property="og:image" content="https://earth.esbest.net/%ED%96%89%EC%84%B1%EC%9A%B0%EC%A3%BC%EA%B3%BC%ED%95%99/img/og/III.02interstellar.jpg?v=db9e3e00">
+<meta property="og:image" content="https://earth.esbest.net/%ED%96%89%EC%84%B1%EC%9A%B0%EC%A3%BC%EA%B3%BC%ED%95%99/img/og/III.02interstellar.jpg?v=1eaa287e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
@@ -1539,6 +1539,8 @@ function xstars(W){const {THREE,V}=W,HT=Math.tan(12*D2R);
       n.av(p,q) = 두 점 사이의 소광량(등급). q를 안 주면 카메라까지 · n.behind(p) = 카메라에서 볼 때 성운 뒤인가
       n.stars({P,col,z,a,ws,…}) = W.cloud와 같은 별 무리인데 성운의 앞·뒤로 저절로 나뉘어 뒤의 별만 가려진다
       n.sort(별) = W.star 하나를 앞·뒤 순서에 맞춤(프레임마다). 성운 속의 별은 n.sort 대신 n.inside(별,p,r,{…}) — 관측자까지의 소광량으로 색과 밝기를 계산해 그 앞에 그린다
+   ②-1 W.neb({fine:true, det:{s:씨앗, w:결을 비트는 정도, f:결의 잔 정도, e:가장자리를 깎는 정도, k:결의 세기, ax:true(별과 관측자를 잇는 x축에서는 결을 빼 av()의 값과 화면이 꼭 같게)}}) — 그래픽 카드가 있으면 결을 촘촘히 구워(가장 긴 쪽 288칸) 그린다.
+        자리마다 ㉠ 별에서 거기까지 지나온 티끌의 양 ㉡ 둘레 열네 방향의 별빛이 티끌을 지나 거기까지 오는 비율을 미리 계산해 두고(티끌의 양이 바뀌면 다시), 시선을 따라 파장별로 더한다. 멈춘 화면은 자리를 조금씩 바꿔 32번 겹쳐 고르게 한 뒤 쉰다(그래픽 카드를 쓰지 않음)
    ③ W.orb({col,sign:'+'|'−',into:g}) 양성자·전자·원자 공 → {set([x,y,z],반지름,투명도)} / W.grain({R,el,seed,det}) 길쭉한 티끌 모양(THREE.BufferGeometry, 색은 꼭짓점 색) — W.std({vc:true})로 재질
    ④ 2D 파동(원통에 부딪친 물결의 정확한 풀이): F=waveField({w,h,px,lam,items:[{x,y,a,m}]}) → wavePaint(ctx,F,위상,'#색',{…}). 물결은 왼쪽 → 오른쪽 */
 const exA=nm=>at1(EXC,1000/nm);
@@ -1555,10 +1557,40 @@ function nebDen(o={}){const s=(o.seed||1)*13.7,q=o.sq||[1.12,1.3,1.2],rag=o.rag?
     const v=clamp((1-r)*sh+n*2.5*rag,0,1);return Math.pow(v,1.15)*(1-cr+cr*clamp(.55*(rg+.35)+n*2.2+.35*(1-r),0,1.25))*edge;};}
 /* 여러 덩어리: nebClumps([[x,y,z,r]…], 밀도 함수) → 덩어리만 짙게 남긴 모양(별이 생길 자리) */
 const nebClumps=(L,d0,bg=.12)=>(x,y,z)=>{let v=bg*d0(x,y,z);for(const c of L){const r=Math.hypot(x-c[0],y-c[1],z-c[2])/c[3];if(r<2.4)v+=Math.exp(-r*r*2.2);}return clamp(v,0,1);};
+const NBF={H:`precision highp float;precision highp int;precision highp sampler3D;in vec2 v;out vec4 o;uniform float z;
+uvec3 pcg(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+`,
+/* 결 덩어리(이어 붙는 무늬): r 부드러운 결 · g 실 같은 결 · b 둥근 결 · a 잔결 */
+N:`uniform float sz;vec3 gh(ivec3 c,int n){c=((c%n)+n)%n;return vec3(pcg(uvec3(c)+uvec3(17,59,101)*uint(n)))/2147483648.-1.;}
+float gn(vec3 p,int n){p*=float(n);ivec3 i=ivec3(floor(p));vec3 f=p-vec3(i),u=f*f*f*(f*(f*6.-15.)+10.);float r=0.;for(int k=0;k<8;k++){ivec3 e=ivec3(k&1,(k>>1)&1,(k>>2)&1);vec3 w=mix(1.-u,u,vec3(e));r+=w.x*w.y*w.z*dot(gh(i+e,n),f-vec3(e));}return r;}
+float wn(vec3 p,int n){p*=float(n);ivec3 i=ivec3(floor(p));vec3 f=p-vec3(i);float d=9.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){ivec3 e=ivec3(x,y,z);vec3 q=vec3(e)+gh(i+e,n)*.5+.5-f;d=min(d,dot(q,q));}return 1.-sqrt(d);}
+void main(){vec3 p=vec3(v,z);float a=0.,b=0.,w=.5,d=0.;int n=4;for(int k=0;k<4;k++){a+=w*gn(p,n);b+=w*(1.-min(1.,abs(gn(p+.37,n))*2.5));n*=2;w*=.5;}
+ d=gn(p+.61,12)*.5+gn(p+.23,24)*.3+gn(p+.83,48)*.2;o=vec4(a*.95+.5,b*1.06,wn(p,5)*.6+wn(p,10)*.27+wn(p,20)*.13,d*1.1+.5);}`,
+/* 성운의 모양(D1·D2: 계산에 쓰는 격자)에 결을 입힘. r·g = 두 모양의 짙은 정도(제곱근) */
+F:`uniform sampler3D D1,D2,NT;uniform vec3 bx;uniform vec4 dt,du;uniform float two;
+float S(sampler3D t,vec3 u){float a=texture(t,u*.5+.5).r;return a*a;}
+void main(){vec3 u=vec3(v,z)*2.-1.,p=u*bx/bx.y;float s=dt.x,ax=du.z>.5?smoothstep(.02,.34,length(p.yz)):1.;
+ vec3 w=(vec3(texture(NT,p*.23+s).r,texture(NT,p*.23+s+.33).r,texture(NT,p*.23+s+.67).r)-.5)*2.,w2=(vec3(texture(NT,p*.71+s+.2).r,texture(NT,p*.71+s+.5).r,texture(NT,p*.71+s+.8).r)-.5)*2.;
+ vec3 q=p+(w*dt.y+w2*dt.y*.55)*ax,c=q*bx.y/bx,g=p+w*.34+w2*.14;
+ float r=texture(NT,g*dt.z*vec3(1.,1.3,1.)+.13+s).g,r2=texture(NT,g*dt.z*2.2+w2*.10+.57+s).g,r3=texture(NT,g*dt.z*5.1+w2*.2+.21).g,b=texture(NT,g*dt.z*.8+.4).b,f=clamp(r*.50+r2*.32+r3*.18,0.,1.);
+ float m=mix(1.,.10+4.2*pow(smoothstep(.30,.90,f),1.9)+.7*(b-.55),du.x*ax),er=dt.w*ax*(1.-smoothstep(.30,.72,f));vec2 d=vec2(S(D1,c),two>.5?S(D2,c):0.);
+ d=max(d-er*(1.-smoothstep(0.,.75,d)),0.)/(1.-er*.35)*max(m,.05);vec3 e=smoothstep(vec3(1.),vec3(.94),abs(u));d*=e.x*e.y*e.z;o=vec4(sqrt(clamp(d*.4,0.,1.)),0.,1.);}`,
+/* 자리마다: r 별빛이 티끌을 지나 남은 비율 · g 둘레의 별빛이 남은 비율 · b 이온화에 쓰인 양 */
+L:`uniform sampler3D F,L0;uniform vec3 bx,sr;uniform float tau,mx,Ls,has;
+float dn(vec3 p){vec3 u=p/bx*.5+.5;if(any(lessThan(u,vec3(0.)))||any(greaterThan(u,vec3(1.))))return 0.;vec2 a=texture(F,u).rg;return mix(a.r*a.r,a.g*a.g,mx)*2.5;}
+void main(){vec3 u=vec3(v,z)*2.-1.,p=u*bx;float T=1.,A=0.,W=0.;if(has>.5){vec3 d=sr-p;float D=length(d);d/=max(D,1e-5);vec3 iv=1./(d+vec3(1e-7)),h=max((-bx-p)*iv,(bx-p)*iv);float e=min(D,min(h.x,min(h.y,h.z))),ds=e/22.,c=0.;for(int i=0;i<22;i++)c+=dn(p+d*ds*(float(i)+.5));T=exp(-.921*tau*c*ds/Ls);}
+ for(int k=0;k<14;k++){float y=1.-2.*(float(k)+.5)/14.,r=sqrt(1.-y*y),a=float(k)*2.39996+.4;vec3 d=vec3(r*cos(a),y,r*sin(a));float w=.30+1.25*max(0.,dot(d,normalize(vec3(-.35,.80,.50)))),c=0.,ds=bx.y*.09,t=ds*.5;for(int i=0;i<8;i++){c+=dn(p+d*t)*ds;ds*=1.28;t+=ds;}A+=w*exp(-.921*max(tau,13.)*c/Ls);W+=w;}
+ o=vec4(T,A/W,texture(L0,vec3(v,z)).g,1.);}`};
 function xneb(W){const {THREE,V}=W,HF=!!(V.R.extensions.has('EXT_color_buffer_float')||V.R.extensions.has('EXT_color_buffer_half_float'));
   let NZ=null;const noise=()=>{if(NZ)return NZ;const N=32,D=new Uint8Array(N*N*N),h=(i,j,k)=>xhash((i+N)%N,(j+N)%N,(k+N)%N),L=(x,y,z,f)=>{const M=f,X=Math.floor(x*M),Y=Math.floor(y*M),Z=Math.floor(z*M),u=sm(x*M-X),v=sm(y*M-Y),w=sm(z*M-Z),n=(i,j,k)=>h((X+i)%M+f*3,(Y+j)%M+f,(Z+k)%M);return lerp(lerp(lerp(n(0,0,0),n(1,0,0),u),lerp(n(0,1,0),n(1,1,0),u),v),lerp(lerp(n(0,0,1),n(1,0,1),u),lerp(n(0,1,1),n(1,1,1),u),v),w);};
     for(let k=0;k<N;k++)for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=i/N,y=j/N,z=k/N;D[(k*N+j)*N+i]=255*clamp(.55*L(x,y,z,4)+.3*L(x,y,z,8)+.15*L(x,y,z,16),0,1);}
     const t=new THREE.Data3DTexture(D,N,N,N);t.format=THREE.RedFormat;t.minFilter=t.magFilter=THREE.LinearFilter;t.wrapS=t.wrapT=t.wrapR=THREE.RepeatWrapping;t.unpackAlignment=1;t.needsUpdate=true;return NZ=t;};
+  /* 3D 그림에 층마다 그려 넣기(그래픽 카드) */
+  const fineOK=HF&&!PRINT&&!!THREE.WebGL3DRenderTarget;let BK=null,NTX=null,fgen=0;V.R.domElement.addEventListener('webglcontextrestored',()=>{NTX=null;fgen++;});   // 그래픽 카드가 끊겼다 이어지면 다시 구움
+  const t3d=(w,h,d,f,ty,rep)=>{const r=new THREE.WebGL3DRenderTarget(w,h,d,{depthBuffer:false}),t=r.texture;t.format=f;t.type=ty;t.minFilter=t.magFilter=THREE.LinearFilter;t.wrapS=t.wrapT=t.wrapR=rep?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping;t.generateMipmaps=false;return r;};
+  const bakeM=(fs,U)=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,depthTest:false,depthWrite:false,uniforms:Object.assign({z:{value:0}},U),vertexShader:'out vec2 v;void main(){v=uv;gl_Position=vec4(position.xy*2.,0.,1.);}',fragmentShader:NBF.H+fs});
+  const bake3=(R,rt,m)=>{if(!BK){BK={s:new THREE.Scene(),c:new THREE.Camera(),q:new THREE.Mesh(new THREE.PlaneGeometry(1,1))};BK.q.frustumCulled=false;BK.s.add(BK.q);}BK.q.material=m;const old=R.getRenderTarget(),sh=R.shadowMap.autoUpdate,ac=R.autoClear;R.shadowMap.autoUpdate=false;R.autoClear=false;for(let i=0;i<rt.depth;i++){m.uniforms.z.value=(i+.5)/rt.depth;R.setRenderTarget(rt,i);R.render(BK.s,BK.c);}R.shadowMap.autoUpdate=sh;R.autoClear=ac;R.setRenderTarget(old);};
+  const fineN=R=>{if(!NTX){NTX=t3d(96,96,96,THREE.RGBAFormat,THREE.UnsignedByteType,true);bake3(R,NTX,bakeM(NBF.N,{}));}return NTX.texture;};
   W.neb=(o={})=>{const g=o.into||V.scene,B=o.box||[2,1.3,1.3],[nx,ny,nz]=o.n||[112,80,80],Ls=2*B[2],ro=o.order??4,at=[...(o.at||[0,0,0])];
     const bake=f=>{const D=new Uint8Array(nx*ny*nz);let p=0;for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)D[p++]=Math.round(255*Math.sqrt(clamp(f((i+.5)/nx*2-1,(j+.5)/ny*2-1,(k+.5)/nz*2-1),0,1)));return D;};
     const tx=(D,a,b,c,f)=>{const t=new THREE.Data3DTexture(D,a,b,c);t.format=f;t.minFilter=t.magFilter=THREE.LinearFilter;t.wrapS=t.wrapT=t.wrapR=THREE.ClampToEdgeWrapping;t.unpackAlignment=1;t.needsUpdate=true;return t;};
@@ -1573,7 +1605,7 @@ function xneb(W){const {THREE,V}=W,HF=!!(V.R.extensions.has('EXT_color_buffer_fl
     const relight=s=>{star=[...s];const C=new Float32Array(lx*ly*lz),I=new Float32Array(lx*ly*lz),S=[0,1,2].map(i=>(s[i]-at[i])/B[i]);Cm=1e-6;Im=1e-6;let p=0;for(let k=0;k<lz;k++)for(let j=0;j<ly;j++)for(let i=0;i<lx;i++,p++){const q=[(i+.5)/lx*2-1,(j+.5)/ly*2-1,(k+.5)/lz*2-1],L=Math.hypot((q[0]-S[0])*B[0],(q[1]-S[1])*B[1],(q[2]-S[2])*B[2]);let t0=0;for(let a=0;a<3;a++){const d=q[a]-S[a];if(Math.abs(S[a])>1&&Math.abs(d)>1e-9){const u=((S[a]>0?1:-1)-S[a])/d;t0=Math.max(t0,Math.min(1,u));}}
         const N=22;let c=0,v=0;for(let m=0;m<N;m++){const t=t0+(1-t0)*(m+.5)/N,d=dn(lerp(S[0],q[0],t),lerp(S[1],q[1],t),lerp(S[2],q[2],t)),r=t*L;c+=d;v+=(d*d+.02)*r*r;}C[p]=c/N*(1-t0)*L/Ls;I[p]=v/N*L;if(C[p]>Cm)Cm=C[p];if(I[p]>Im)Im=I[p];}
       for(let q=0;q<C.length;q++){LD[q*2]=255*Math.sqrt(C[q]/Cm);LD[q*2+1]=255*Math.cbrt(I[q]/Im);}lt.needsUpdate=true;};
-    const U={D1:{value:tx(D1,nx,ny,nz,THREE.RedFormat)},D2:{value:null},L:{value:lt},NZ:{value:noise()},cam:{value:new THREE.Vector3()},at:{value:new THREE.Vector3(...at)},bx:{value:new THREE.Vector3(...B)},kx:{value:new THREE.Vector3(...EXK)},st:{value:new THREE.Vector3()},sc:{value:new THREE.Vector3(1,1,1)},tau:{value:4},mx:{value:0},lit:{value:0},sat:{value:1.6},amb:{value:.35},em:{value:0},ion:{value:0},Cm:{value:1},Ls:{value:Ls},R0:{value:B[1]},dt:{value:.35},N:{value:64},ec:{value:new THREE.Vector3(1,.16,.17)},ac:{value:new THREE.Vector3(.115,.066,.036)}};
+    const U={D1:{value:tx(D1,nx,ny,nz,THREE.RedFormat)},D2:{value:null},L:{value:lt},NZ:{value:noise()},cam:{value:new THREE.Vector3()},at:{value:new THREE.Vector3(...at)},bx:{value:new THREE.Vector3(...B)},kx:{value:new THREE.Vector3(...EXK)},st:{value:new THREE.Vector3()},sc:{value:new THREE.Vector3(1,1,1)},tau:{value:4},mx:{value:0},lit:{value:0},sat:{value:1.6},amb:{value:.35},em:{value:0},ion:{value:0},Cm:{value:1},Ls:{value:Ls},R0:{value:B[1]},dt:{value:.35},N:{value:64},ec:{value:new THREE.Vector3(1,.16,.17)},ac:{value:o.fine&&fineOK?new THREE.Vector3(.150,.082,.043):new THREE.Vector3(.115,.066,.036)},F:{value:null},LF:{value:null},NT:{value:null},hT:{value:null},hS:{value:null},al:{value:1},fr:{value:0},rs:{value:new THREE.Vector2(960,540)},pi:{value:new THREE.Matrix4()}};
     U.D2.value=D2?tx(D2,nx,ny,nz,THREE.RedFormat):U.D1.value;
     const vm=new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side:THREE.BackSide,depthTest:false,depthWrite:false,uniforms:U,vertexShader:'out vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
       fragmentShader:`precision highp float;precision highp sampler3D;in vec3 w;layout(location=0) out vec4 oT;layout(location=1) out vec4 oS;uniform sampler3D D1,D2,L,NZ;uniform vec3 cam,at,bx,kx,st,sc,ec,ac;uniform float tau,mx,lit,sat,amb,em,ion,Cm,Ls,R0,dt,N;
@@ -1590,13 +1622,41 @@ function xneb(W){const {THREE,V}=W,HF=!!(V.R.extensions.has('EXT_color_buffer_fl
             if(em>0.){float w1=1.-smoothstep(ion*.72,ion*1.02+1e-4,q);S+=T*ec*em*w1*d*(.35+1.1*d)*h/Ls*3.2;}
             T*=e;if(T.r<.006)break;}}
         float g=dot(S,vec3(.3,.59,.11));S=max(mix(vec3(g),S,sat),0.);oT=vec4(1.-T,1.);oS=vec4(S,1.);}`});
-    const sc=new THREE.Scene(),bm=new THREE.Mesh(new THREE.BoxGeometry(2*B[0],2*B[1],2*B[2]),vm);bm.position.set(...at);bm.frustumCulled=false;sc.add(bm);
+    const fine=o.fine&&fineOK,dt=Object.assign({s:1.7,w:.26,f:.56,e:.34,k:1,ax:false},o.det);
+    const vf=fine?new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side:THREE.BackSide,depthTest:false,depthWrite:false,uniforms:U,vertexShader:'out vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
+      fragmentShader:`precision highp float;precision highp sampler3D;in vec3 w;layout(location=0) out vec4 oT;layout(location=1) out vec4 oS;uniform sampler3D F,LF,NT;uniform sampler2D hT,hS;uniform mat4 pi;uniform vec3 cam,at,bx,kx,st,sc,ec,ac;uniform vec2 rs;uniform float tau,mx,lit,sat,amb,em,ion,Ls,R0,dt,N,al,fr;
+      float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+      void main(){vec2 fc=gl_FragCoord.xy,jt=vec2(ign(fc.yx+3.1*fr),ign(fc+17.+2.7*fr))-.5,nd=(fc+jt)/rs*2.-1.;vec4 q4=pi*vec4(nd,.98,1.);vec3 rd=normalize(q4.xyz/q4.w-cam),ro=cam-at,iv=1./(rd+vec3(1e-7)),a=(-bx-ro)*iv,b=(bx-ro)*iv,lo=min(a,b),hi=max(a,b);float t0=max(max(lo.x,lo.y),max(lo.z,0.)),t1=min(hi.x,min(hi.y,hi.z));vec3 T=vec3(1.),S=vec3(0.),Y=vec3(0.);
+        if(t1>t0){float n=N,h=(t1-t0)/n,t=t0+h*ign(fc+5.588238*fr);vec3 ss=st-at;
+          for(float i=0.;i<n;i+=1.){vec3 p=ro+rd*t;t+=h;vec3 u=p/bx*.5+.5;vec2 f=texture(F,u).rg;float d=mix(f.r*f.r,f.g*f.g,mx)*2.5;if(d<.004)continue;
+            d*=1.+dt*(texture(NT,p*(1.9/bx.y)).a-.5)*2.4;d=max(d,0.);float A=tau*d*h/Ls;vec3 e=exp(-.921*A*kx),l=texture(LF,u).rgb;float lt=log(max(l.r,1e-6));vec3 r=p-ss;float r2=dot(r,r)/(R0*R0);
+            S+=T*(1.-e)*lit*sc*(exp(lt*kx)+.20*exp(lt*.30*kx))/(r2+.06);Y+=T*(1.-e)*amb*ac*1.7*pow(vec3(max(l.g,1e-4)),.9*kx);
+            if(em>0.){float w1=1.-smoothstep(ion*.72,ion*1.02+1e-4,l.b*l.b*l.b);S+=T*ec*em*w1*d*(.35+1.1*d)*h/Ls*3.2;}
+            T*=e;if(T.r<.006)break;}}
+        float g=dot(S,vec3(.3,.59,.11));S=max(mix(vec3(g),S,sat),0.)+Y;ivec2 c=ivec2(fc);oT=mix(texelFetch(hT,c,0),vec4(1.-T,1.),al);oS=mix(texelFetch(hS,c,0),vec4(S,1.),al);}`}):null;
+    let FT=null,LT=null,fg=0,lk='',lt0=-9,mF=null,mL=null;
+    const fineBake=R=>{if(!FT||fg!==fgen){fg=fgen;lk='';const M=Math.max(...B),q=(V.q<.9?208:288)/M,d=B.map(v=>Math.max(24,Math.round(v*q)));FT=t3d(d[0],d[1],d[2],THREE.RGFormat,THREE.UnsignedByteType);U.NT.value=fineN(R);
+        mF=bakeM(NBF.F,{D1:U.D1,D2:U.D2,NT:U.NT,bx:U.bx,dt:{value:new THREE.Vector4(dt.s,dt.w,dt.f,dt.e)},du:{value:new THREE.Vector4(dt.k,0,dt.ax?1:0,0)},two:{value:D2?1:0}});bake3(R,FT,mF);U.F.value=FT.texture;
+        const e=88/M;LT=t3d(Math.max(20,Math.round(B[0]*e)),Math.max(20,Math.round(B[1]*e)),Math.max(20,Math.round(B[2]*e)),THREE.RGBAFormat,THREE.HalfFloatType);mL=bakeM(NBF.L,{F:U.F,L0:U.L,bx:U.bx,sr:{value:new THREE.Vector3()},tau:U.tau,mx:U.mx,Ls:U.Ls,has:{value:0}});U.LF.value=LT.texture;}
+      const on=star&&(U.lit.value>.003||U.em.value>.003),k=mix.toFixed(2)+(on?star.map((v,i)=>((v-at[i])/B[1]).toFixed(3)).join():''),t=U.tau.value;if(k!==lk||Math.abs(t-lt0)>.03*Math.max(.3,lt0)){lk=k;lt0=t;mL.uniforms.has.value=on?1:0;if(on)mL.uniforms.sr.value.set(star[0]-at[0],star[1]-at[1],star[2]-at[2]);bake3(R,LT,mL);}};
+    const sc=new THREE.Scene(),bm=new THREE.Mesh(new THREE.BoxGeometry(2*B[0],2*B[1],2*B[2]),vf||vm);bm.position.set(...at);bm.frustumCulled=false;sc.add(bm);
     let rt=null,rw=0,key='';
-    const draw=(R,cam)=>{const q=(o.res||.5)*(V.q<.6?.62:V.q<.9?.8:1)*(STILL()?1.5:1),w=Math.round(1920*q),h=Math.round(1080*q);if(rw!==w){if(rt)rt.dispose();rt=new THREE.WebGLMultipleRenderTargets(w,h,2,{type:HF?THREE.HalfFloatType:THREE.UnsignedByteType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false});rw=w;key='';QT.uniforms.t.value=rt.texture[0];QS.uniforms.t.value=rt.texture[1];if(QP)QP.uniforms.t.value=rt.texture[0];}
+    /* 촘촘한 그리기: 앞 그림과 섞어 고르게 하고, 멈추면 32번 겹친 뒤 쉼 */
+    let ra=null,rb=null,nf=0,cnt=0,pc=null;const v8=new THREE.Vector4();
+    const fdraw=(R,cam)=>{const q=(o.res||.56)*(V.q<.6?.62:V.q<.9?.8:1)*(STILL()?1.45:1),w=Math.round(1920*q),h=Math.round(1080*q);if(rw!==w){[ra,rb].forEach(t=>t&&t.dispose());[ra,rb]=[0,1].map(()=>new THREE.WebGLMultipleRenderTargets(w,h,2,{type:THREE.HalfFloatType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false}));rw=w;key='';pc=null;U.rs.value.set(w,h);}
+      fineBake(R);U.cam.value.setFromMatrixPosition(cam.matrixWorld);U.pi.value.copy(cam.matrixWorld).multiply(cam.projectionMatrixInverse);U.N.value=STILL()?72:V.q<.6?30:V.q<.9?38:48;
+      const k=[...cam.matrixWorld.elements,...cam.projectionMatrix.elements].map(v=>v.toFixed(5)).join()+[U.tau,U.mx,U.lit,U.sat,U.amb,U.em,U.ion,U.dt].map(u=>u.value.toFixed(4)).join()+U.sc.value.toArray()+U.ac.value.toArray()+at+star;
+      if(k!==key){key=k;const c=[];for(let i=0;i<8;i++){v8.set(at[0]+(i&1?B[0]:-B[0]),at[1]+(i&2?B[1]:-B[1]),at[2]+(i&4?B[2]:-B[2]),1).applyMatrix4(cam.matrixWorldInverse).applyMatrix4(cam.projectionMatrix);c.push(v8.x/v8.w*960,v8.y/v8.w*540);}
+        let m=pc?0:999;if(pc)for(let i=0;i<8;i++)m=Math.max(m,Math.hypot(c[2*i]-pc[2*i],c[2*i+1]-pc[2*i+1]));pc=c;cnt=Math.min(cnt,m>14?0:m>6?1:m>2?2:4);}
+      else if(cnt>=32)return;
+      const old=R.getRenderTarget(),sh=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.setClearColor(0x000000,0);
+      for(let i=STILL()?24:1;i>0;i--){[ra,rb]=[rb,ra];U.hT.value=ra.texture[0];U.hS.value=ra.texture[1];U.al.value=1/(cnt+1);U.fr.value=(nf=(nf+1)%4096);cnt++;R.setRenderTarget(rb);R.clear();R.render(sc,cam);}
+      R.shadowMap.autoUpdate=sh;R.setRenderTarget(old);QT.uniforms.t.value=rb.texture[0];QS.uniforms.t.value=rb.texture[1];};
+    const draw=(R,cam)=>{if(fine)return fdraw(R,cam);const q=(o.res||.5)*(V.q<.6?.62:V.q<.9?.8:1)*(STILL()?1.5:1),w=Math.round(1920*q),h=Math.round(1080*q);if(rw!==w){if(rt)rt.dispose();rt=new THREE.WebGLMultipleRenderTargets(w,h,2,{type:HF?THREE.HalfFloatType:THREE.UnsignedByteType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false});rw=w;key='';QT.uniforms.t.value=rt.texture[0];QS.uniforms.t.value=rt.texture[1];if(QP)QP.uniforms.t.value=rt.texture[0];}
       U.cam.value.setFromMatrixPosition(cam.matrixWorld);U.N.value=STILL()?96:V.q<.6?40:64;const k=[...cam.matrixWorld.elements,...cam.projectionMatrix.elements].map(v=>v.toFixed(5)).join()+[U.tau,U.mx,U.lit,U.sat,U.amb,U.em,U.ion,U.dt].map(u=>u.value.toFixed(4)).join()+U.sc.value.toArray()+U.ac.value.toArray()+at+star;if(k===key)return;key=k;
       const old=R.getRenderTarget();R.setRenderTarget(rt);R.setClearColor(0x000000,0);R.clear();const sh=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.render(sc,cam);R.shadowMap.autoUpdate=sh;R.setRenderTarget(old);};
     const quad=(fs,bl,order)=>{const m=new THREE.ShaderMaterial(Object.assign({transparent:true,depthTest:false,depthWrite:false,uniforms:{t:{value:null},op:{value:1}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy*2.,0.,1.);}',fragmentShader:'varying vec2 v;uniform sampler2D t;uniform float op;'+fs},bl)),q=new THREE.Mesh(new THREE.PlaneGeometry(1,1),m);q.frustumCulled=false;q.renderOrder=order;g.add(q);m.mesh=q;return m;},C=THREE.CustomBlending,F=THREE;
-    const clr='vec4 c=texture2D(t,v);';
+    const clr=fine?'vec2 e=.5/vec2(textureSize(t,0));vec4 c=.25*(texture2D(t,v+e)+texture2D(t,v-e)+texture2D(t,v+vec2(e.x,-e.y))+texture2D(t,v+vec2(-e.x,e.y)));':'vec4 c=texture2D(t,v);';
     /* 뒤의 빛 × 남은 비율(파장별), 화면 값은 밝기의 1/2.2 제곱 */
     const QT=quad('void main(){'+clr+'vec3 T=mix(vec3(1.),pow(clamp(1.-c.rgb,0.,1.),vec3(.4545)),op);gl_FragColor=vec4(T,1.-dot(T,vec3(.3,.59,.11)));}',{blending:C,blendSrc:F.ZeroFactor,blendDst:F.SrcColorFactor,blendSrcAlpha:F.OneFactor,blendDstAlpha:F.OneMinusSrcAlphaFactor},ro);
     const QS=quad('void main(){'+clr+'vec3 s=pow(1.-exp(-c.rgb),vec3(.4545))*op;gl_FragColor=vec4(s,max(s.r,max(s.g,s.b)));}',{blending:C,blendSrc:F.OneFactor,blendDst:F.OneMinusSrcColorFactor,blendSrcAlpha:F.OneFactor,blendDstAlpha:F.OneMinusSrcAlphaFactor},ro+.1);
@@ -1606,8 +1666,8 @@ function xneb(W){const {THREE,V}=W,HF=!!(V.R.extensions.has('EXT_color_buffer_fl
     const pv=new THREE.Vector3(),zc=()=>{pv.set(...at).applyMatrix4(V.camera.matrixWorldInverse);return pv.z;},cp=()=>[V.camera.position.x,V.camera.position.y,V.camera.position.z];
     const N={at,B,U,dn,star:()=>star,meshes:[QT.mesh,QS.mesh],
       set(v){if(v.tau!=null)U.tau.value=v.tau;if(v.mix!=null)U.mx.value=mix=D2?clamp(v.mix,0,1):0;['lit','sat','amb','em'].forEach(k=>{if(v[k]!=null)U[k].value=v[k];});if(v.ion!=null)U.ion.value=v.ion;if(v.op!=null)[QT,QS,QP].forEach(q=>{if(q){q.uniforms.op.value=v.op;q.mesh.visible=(q===QT?!PRINT:true)&&v.op>.003;}});
-        if(v.ac){const c=hexL(v.ac);U.ac.value.set(...c).multiplyScalar(.2);key='';}if(v.T!=null||v.scol){const c=hexL(v.scol||tHex(v.T));U.sc.value.set(...c);}if(v.at){const d=v.at.map((x,i)=>x-at[i]);at.splice(0,3,...v.at);U.at.value.set(...at);bm.position.set(...at);if(star&&!v.star){star=star.map((x,i)=>x+d[i]);U.st.value.set(...star);}}
-        if(v.star){relight(v.star);U.Cm.value=Cm;U.st.value.set(...v.star);}return N;},
+        if(v.ac){const c=hexL(v.ac);U.ac.value.set(...c).multiplyScalar(.2);key='';}if(v.T!=null||v.scol){const c=hexL(v.scol||tHex(v.T));U.sc.value.set(...c);}if(v.at){const d=v.at.map((x,i)=>x-at[i]);at.splice(0,3,...v.at);U.at.value.set(...at);bm.position.set(...at);if(star&&!v.star&&!fine){star=star.map((x,i)=>x+d[i]);U.st.value.set(...star);}}
+        if(v.star){relight(v.star);U.Cm.value=Cm;U.st.value.set(...v.star);}return N;},fine,
       relight(){if(star){relight(star);U.Cm.value=Cm;}},
       av(p,q,n){return U.tau.value*colm(p,q||cp(),n);},behind(p){pv.set(...p).applyMatrix4(V.camera.matrixWorldInverse);const z=pv.z;return z<zc();},
       stars(c){return [1,-1].map(sd=>{const p=W.cloud(Object.assign({into:g},c,{order:sd>0?ro-1:ro+2})),m=p.material;m.uniforms.nc={value:new THREE.Vector3()};m.uniforms.sd={value:sd};m.vertexShader=m.vertexShader.replace('void main(){','uniform vec3 nc;uniform float sd;void main(){').replace(/\}$/,'if((v.z-(viewMatrix*vec4(nc,1.)).z)*sd>0.)gl_Position=vec4(9.,9.,9.,1.);}');const f=p.onBeforeRender;p.onBeforeRender=(...a)=>{f(...a);m.uniforms.nc.value.set(...at);};return p;});},
@@ -1668,7 +1728,7 @@ const NBS=[-6.4,0,0], NBE=[6.6,0,0], NBT=7600, NBB=[2.3,1.6,1.6];
 const NBTS=[[1.05,-3.3,5200,.105],[-.30,-1.75,9800,.095],[.62,-.15,5900,.125],[-.55,1.35,20000,.11],[.98,2.55,4300,.10],[-.12,3.7,7200,.09]];
 /* 성간 적색화·반사 성운 장이 함께 쓰는 값: 소광량 NBA(등급), 색이 달라진 정도를 키우는 배율 NBR(밝기는 계산 그대로) */
 const NBA=1.6, NBR=3;
-function nbBuild(W,g){const n=W.neb({into:g,box:NBB,n:[128,88,88],den:nebDen({seed:7,sq:[1.05,1.15,1.1],rag:.95,sh:1.7,core:.7}),star:NBS,T:NBT}),o={n};
+function nbBuild(W,g){const n=W.neb({into:g,box:NBB,n:[128,88,88],den:nebDen({seed:7,sq:[1.05,1.15,1.1],rag:.95,sh:1.7,core:.7}),star:NBS,T:NBT,fine:true,det:{s:2.3,ax:true}}),o={n};
   n.set({tau:1});o.K=n.av(NBS,NBE);o.g=g;n.set({scol:'#9DBBFF'});   // 산란된 빛의 파란색을 조금 키움(별은 흰색)
   o.ac0=n.U.ac.value.clone();o.ac1=new W.THREE.Vector3(...hexL(K.gas)).multiplyScalar(.2);
   const P=[],C=[],Z=[],A=[];for(let i=0;i<5600;i++){const b=Math.pow(rnd(i*5+3),7);P.push(-3.4-8*rnd(i*5+4),(rnd(i*5+2)-.5)*15,(rnd(i*5+1)-.5)*26);C.push(tHex([3700,4600,5600,6800,9500,15000][Math.floor(rnd(i*5+5)*6)]));Z.push(1.6+4.8*b);A.push(.32+.68*Math.pow(rnd(i*5+3),2));}
@@ -2059,7 +2119,7 @@ Deck.scene('s09',{steps:5,fill(c){if(STILL())s09draw(c.o,c.t,s09F(c));},
 /* H Ⅰ 영역과 분자운: 우리은하의 원반 → 원반 속 한 곳의 넓고 옅은 수소 기체(H Ⅰ 영역) → 그 속의 짙고 어두운 구름(분자운). s11이 같은 장면(grp:'cl')을 이어 쓴다
    길이의 단위 1 = 1 kpc, 태양 = 원점, 은하 중심 = [8.5,0,0]. 부피 은하는 s03Gal(s03.js). S10P 원반 속의 자리 · S10Q 분자운의 가운데
    s10Set(o,{w:카메라 폭(은하·수소 무늬·기체의 밝기를 정함), op 분자운, tau, mix 덩어리로 뭉침 0~1, em 붉은빛, ion 이온화된 범위, lit, amb, fog 기체의 밝기, on:[별 다섯의 밝기]}) — 두 장이 프레임마다 부름 */
-const S10P=[2.2,0,5.6], S10Q=[2.232,0,5.6], S10B=[.060,.036,.044];
+const S10P=[2.2,0,5.6], S10Q=[2.232,0,5.6], S10B=[.060,.036,.044], S10H=[2.2,0,5.555], S10HB=[.27,.105,.105];
 const S10O={R:19,bu:[1.05,.62,.72,1.45],ha:[.004,4],di:[.62,2.9,.26,14.6],dr:[4.6,1.3,.10,5],de:[4.4,17,1.6,14],nf:[1.2,.5,1.3,22],cl:1,cb:'#FFE2BE',cd:'#DCE2FF',res:.8};
 /* 뭉치는 자리(상자 안의 자리 −1~1)와 크기 · 별이 태어나는 순서와 온도(첫째가 가장 뜨거운 별) */
 const S10K=[[-.06,.02,.10,.25],[-.52,.16,-.08,.19],[.42,.26,.02,.20],[.26,-.34,.12,.17],[-.34,-.36,.10,.15],[.72,-.10,-.06,.14]], S10S=[[0,34000],[2,11000],[1,8600],[3,6400],[5,9600]];
@@ -2068,14 +2128,16 @@ function s10World(W,g){const o={G:s03Gal(W,g,S10O)};o.G.root.position.set(8.5,0,
   {const P=[],Z=[],A=[];for(let i=0;i<150;i++){const r=3.6+9.6*rnd(i*4+1),th=TAU*Math.floor(rnd(i*4+2)*5)/5+.9-.343*r+(rnd(i*4+3)-.5)*.5;P.push(8.5+r*Math.cos(th),0,r*Math.sin(th));Z.push(.9+1.5*rnd(i*4+4));A.push(.10+.16*rnd(i*4+5));}P.push(...S10P);Z.push(1.9);A.push(.5);
     o.h=W.cloud({P,col:PRINT?KT.gas:'#4DB4F2',z:Z,a:A,ws:1,min:2,max:1500,soft:1,into:g,order:4.6});}
   const D=[],d0=nebDen({seed:5,sq:[1.05,1.15,1.1],rag:.95,sh:1.7,core:.8});let j=0;   // 두 모양이 같은 격자를 같은 차례로 셈 → 첫째 값을 다시 씀
-  o.n=W.neb({into:g,at:S10Q,box:S10B,n:[112,72,80],den:(x,y,z)=>{const v=d0(x,y,z);D.push(v);return v;},den2:nebClumps(S10K,(x,y,z)=>j<D.length?D[j++]:d0(x,y,z),.09),star:s10at(S10K[0]),T:34000,order:5});
+  o.n=W.neb({into:g,at:S10Q,box:S10B,n:[112,72,80],den:(x,y,z)=>{const v=d0(x,y,z);D.push(v);return v;},den2:nebClumps(S10K,(x,y,z)=>j<D.length?D[j++]:d0(x,y,z),.09),star:s10at(S10K[0]),T:34000,order:5,fine:true,det:{s:3.1,w:.20,f:.60,e:.30}});
   o.n.set({mix:1});o.n.set({star:s10at(S10K[0])});o.n.set({mix:0});
-  {const P=[],Z=[],A=[],C=[];for(let i=0;i<2600;i++){const x=2*rnd(i*6+7)-1,y=(rnd(i*6+8)+rnd(i*6+9)+rnd(i*6+10)-1.5)/1.5,z=2*rnd(i*6+11)-1,q=xfbm(x*2.6+9,y*1.7+3,z*2.2+4,3);if(q<.36||x*x+y*y+z*z*.6>1.05)continue;P.push(S10P[0]+x*.21,y*.085,S10P[2]-.055+z*.085);Z.push(.030+.060*rnd(i*6+12));A.push((PRINT?.05:.030)*(1-.62*x*x)*(.36+.64*sm(seg(q,.38,.62))));C.push(PRINT?KT.gas:rnd(i*7+13)<.55?'#5DB9F0':'#3A78D8');}
-    o.f=o.n.stars({P,col:C,z:Z,a:A,ws:1,min:4,max:900,soft:1});}
+  /* H Ⅰ 영역: 넓고 옅은 수소 기체. 그래픽 카드가 있으면 결이 있는 부피로, 없으면 아래의 큰 점들로 */
+  if(o.n.fine)o.hi=W.neb({into:g,at:S10H,box:S10HB,n:[96,44,44],den:(x,y,z)=>{const q=xfbm(x*2.3+9,y*1.6+3,z*1.6+4,4),p=xfbm(x*4.6+2,y*3.4+7,z*3.4+1,3);return clamp((q*.72+p*.28-.36)*3.4,0,1)*Math.exp(-(y*y*2.3+z*z*1.7+x*x*x*x*.8));},order:4.4,fine:true,det:{s:4.6,w:.34,f:.50,e:.30,k:1}});
+  {const P=[],Z=[],A=[],C=[];for(let i=0;i<(o.hi?0:2600);i++){const x=2*rnd(i*6+7)-1,y=(rnd(i*6+8)+rnd(i*6+9)+rnd(i*6+10)-1.5)/1.5,z=2*rnd(i*6+11)-1,q=xfbm(x*2.6+9,y*1.7+3,z*2.2+4,3);if(q<.36||x*x+y*y+z*z*.6>1.05)continue;P.push(S10P[0]+x*.21,y*.085,S10P[2]-.055+z*.085);Z.push(.030+.060*rnd(i*6+12));A.push((PRINT?.05:.030)*(1-.62*x*x)*(.36+.64*sm(seg(q,.38,.62))));C.push(PRINT?KT.gas:rnd(i*7+13)<.55?'#5DB9F0':'#3A78D8');}
+    o.f=o.hi?[]:o.n.stars({P,col:C,z:Z,a:A,ws:1,min:4,max:900,soft:1});}
   {const P=[],Z=[],A=[],C=[];for(let i=0;i<1500;i++){const m=rnd(i*5+4);P.push(S10P[0]+(rnd(i*5+1)-.5)*.52,(rnd(i*5+2)-.5)*.30,S10P[2]-.06-.12*rnd(i*5+3));Z.push(1.6+2.6*Math.pow(m,6));A.push(.25+.6*Math.pow(m,3));C.push(tHex([4400,5600,7200,10000][Math.floor(rnd(i*5+5)*4)]));}o.f2=PRINT?[]:o.n.stars({P,col:C,z:Z,a:A,soft:.6});}
   o.s=S10S.map(([i,T])=>W.star({T,into:g}));return o;}
 function s10Set(o,v){const L=Math.log(v.w),gal=sm(seg(L,Math.log(.55),Math.log(3.6))),near=1-sm(seg(L,Math.log(.9),Math.log(5)));o.G.set({br:1.7,hl:0,op:gal});o.h.material.uniforms.k.value=sm(seg(L,Math.log(.5),Math.log(5)))*(v.hy??1);o.h.visible=v.w>.5;
-  o.f.forEach(p=>{p.material.uniforms.k.value=near*(v.fog??1);p.visible=near>.003;});o.f2.forEach(p=>{p.material.uniforms.k.value=near*.8;p.visible=near>.003;});
+  o.f.forEach(p=>{p.material.uniforms.k.value=near*(v.fog??1);p.visible=near>.003;});if(o.hi){const k=near*(v.fog??1);o.hi.set({op:k,tau:1.25,amb:7.5,ac:'#4DB4F2'});}o.f2.forEach(p=>{p.material.uniforms.k.value=near*.8;p.visible=near>.003;});
   o.n.set({op:near*(v.op??0),tau:v.tau??5.5,mix:v.mix??0,em:v.em??0,ion:v.ion??0,lit:v.lit??0,sat:1.1,amb:v.amb??.5,ac:'#7a5230'});
   S10S.forEach(([i,T],m)=>{const a=(v.on||[])[m]||0;o.n.inside(o.s[m],s10at(S10K[i]),(m?.0011:.0021)*(.4+.6*a),{glow:(m?1.1:2.2)*a,a:a*near});});}
 /* 확대한 원: 수소 알갱이(양성자 +, 전자 −). kind 'atom' 원자가 하나씩 · 'mol' 빽빽한 알갱이(m 0 → 1이면 둘씩 붙은 분자) · 'fly' 빠르게 움직여 흩어짐
@@ -2370,7 +2432,7 @@ Deck.scene('s17',xScene('s17',{grp:'neb',t0:0,build:nbBuild,
       return {g,draw(){const A=c.Ao||0;q.set(A);b.set(thru(A));}};})();
     it.vs=lb('성운을 지난 별',NBS,0,86);it.vn=lb('성운이 없을 때의 별',[NBS[0],0,-4.6],0,86);return it;},
   frame(c,W,dt){const o=W.S.neb,u=c.u,y=c.y=lerp(-3.35,0,eIO(c.x||0)),A=lerp(S17A,.10,u.gas);
-    nbSet(o,{A,at:[0,y,0],amb:lerp(.66,5.2,u.gas),gas:u.gas,r:u.r,glow:.8,bg:u.bg,cmp:u.cm>.004?{p:[NBS[0],0,-4.6],r:u.r,a:u.cm}:null});
+    nbSet(o,{A,at:[0,y,0],amb:lerp(.66,5.2,u.gas),gas:u.gas,lit:.55*u.sim*(1-u.gas),sat:.6,r:u.r,glow:.8,bg:u.bg,cmp:u.cm>.004?{p:[NBS[0],0,-4.6],r:u.r,a:u.cm}:null});
     /* 관측자에게 닿는 빛: 성운에서 여기까지 오는 시간만큼 늦게 달라진다 */
     const Av=o.n.av(NBS,NBE);if(STILL()||c.instant||!c.H.length)c.H=[[c.T,Av]];else c.H.push([c.T,Av]);const lg=c.T-NBE[0]/S17V;while(c.H.length>1&&c.H[1][0]<=lg)c.H.shift();c.Ao=c.H[0][0]<=lg||c.H.length===1?c.H[0][1]:c.Ao??Av;
     if(!o.ph)o.ph=W.cloud({P:new Array(S17N*3).fill(0),col:'#ffffff',z:7,a:1,into:o.g,order:7.2,soft:.55,min:1});
@@ -2613,7 +2675,7 @@ Deck.scene('s24',xScene('s24',{grp:'neb',t0:0,build:nbBuild,
     it.sh=(()=>{const g=svgEl('g',{},sv),F=300,L=[[NBS,S24T],[[NBS[0],0,-3.9],{red:1,blu:1}]].map(q=>{const h=svgEl('g',{},g),w=[q[1].red*F/2,q[1].blu*F/2],p=q[1].red/(q[1].red+q[1].blu),x0=-(w[0]+w[1])/2;
         svgEl('rect',{x:f1(x0),y:634,width:f1(w[0]),height:44,fill:cl.red},h);svgEl('rect',{x:f1(x0+w[0]),y:634,width:f1(w[1]),height:44,fill:cl.blu},h);txt(h,0,724,'붉은색 빛 '+Math.round(p*100)+' %',Object.assign({},t,{fill:ct.red}));txt(h,0,766,'파란색 빛 '+Math.round((1-p)*100)+' %',Object.assign({},t,{fill:ct.blu}));return [q[0],h];});
       return {g,draw(W){L.forEach(l=>l[1].setAttribute('transform','translate('+f1(W.pj(l[0])[0])+' 0)'));}};})();return it;},
-  frame(c,W){const u=c.u,o=W.S.neb;nbSet(o,{A:NBA,amb:lerp(.6,.42,u.ob),r:u.r,bg:u.bg,glow:.8,col:u.ob>.5?nbTint(NBA,1+(NBR-1)*sm(u.ob*2-1)):null,cmp:u.ob>.004?{p:[NBS[0],0,-3.9],r:u.r,a:u.ob}:null});}
+  frame(c,W){const u=c.u,o=W.S.neb;nbSet(o,{A:NBA,amb:lerp(.6,.42,u.ob),lit:.55*(1-u.ob),sat:.6,r:u.r,bg:u.bg,glow:.8,col:u.ob>.5?nbTint(NBA,1+(NBR-1)*sm(u.ob*2-1)):null,cmp:u.ob>.004?{p:[NBS[0],0,-3.9],r:u.r,a:u.ob}:null});}
 }));
 
 /* ─── s25 ─── */
