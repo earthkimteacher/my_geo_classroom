@@ -573,9 +573,11 @@ html.noans .qx .b2,html.noans .qx .b1>em{visibility:hidden!important} html.print
 <section class="slide" id="s19b" data-tile="black" data-title="성간 물질과 성운" data-notes="통합과학1에서 배운 내용을 다시 짚습니다. (처음) 별과 별 사이의 공간은 텅 빈 것처럼 보입니다. (1단계) 그 공간에도 아주 희박한 기체와 티끌이 퍼져 있습니다. 이것이 성간 물질입니다. 기체는 대부분 수소와 헬륨이고, 티끌은 암석 성분이나 얼음으로 된 아주 작은 알갱이입니다. (2단계) 성간 물질이 많이 모여 구름처럼 보이는 곳이 성운입니다. 별은 이런 성운에서 태어납니다. 한자 풀이: 성간(星間)은 별과 별 사이, 성운(星雲)은 별들 사이의 구름이라는 뜻입니다. 그림에서는 알갱이의 수와 크기를 실제보다 훨씬 크고 많게 나타냈습니다.">
   <style>
   #s19b .xb{background:linear-gradient(150deg,#0a1130,#060a1c)} html.print #s19b .xb{background:#fff}
+  #s19b-gx{position:absolute;left:800px;top:0;width:1120px;height:1080px;z-index:1;pointer-events:none}
   #s19b .hj{font-size:28px;font-weight:600;color:#c9d5f2;margin-left:4px;letter-spacing:0} html.print #s19b .hj{color:#48484a} html.noans #s19b .hj.ansg{visibility:hidden}
   </style>
   <div class="scene xb"></div>
+  <div id="s19b-gx"></div>
   <svg class="xov" id="s19b-sv" viewBox="0 0 1920 1080"></svg>
   <div class="hd" data-in><div class="eb"><b>2</b>전주계열 단계<span class="bs">복습</span></div><h2>성간 물질과 성운</h2></div>
   <div class="vo" style="left:120px;top:260px" data-step="1">별과 별 사이의 공간에는<br><span class="bk"><span class="n">1</span><span class="a" data-step="1">기체</span></span>와 티끌이 퍼져 있다.<br>이를 <b>성간 물질</b>이라고 한다.<span class="sm">수소와 헬륨이 대부분을 차지한다. <span class="hj">성간(星間): 별 성, 사이 간</span></span></div>
@@ -1787,6 +1789,110 @@ function secMake(par,id){const g=svgEl('g',{},par),C=[],d=svgEl('defs',{},g),cg=
 /* 주계열성의 내부 구조(152쪽 그림 Ⅲ-21): 질량(태양 = 1) → 층 */
 const secMS=M=>M<=.26?[{r:1,c:LAY.conv,m:2}]:M<1.5?[{r:.25,c:LAY.core,m:1},{r:.68,c:LAY.rad,m:3},{r:1,c:LAY.conv,m:2}]:[{r:.36,c:LAY.core,m:2},{r:1,c:LAY.rad,m:3}];
 
+/* ═══ 성간 물질과 성운(s19b)을 그래픽 카드(WebGL2)로 그림 — 2026-12-30 ═══
+   넓은 곳에 드문드문 퍼져 있던 알갱이 수십만 개가 모여 성운이 된다. 흐린 원을 덧그리지 않고 알갱이만으로 구름의 모양과 결이 생기게 했다.
+   알갱이마다 끝자리(성운 속의 자리)와 색을 처음에 한 번만 계산해 두고(place), 매 순간에는 처음 자리와 끝자리 사이를 옮긴다.
+   색: 끝자리에서 별빛 쪽과 보는 쪽으로 티끌의 양을 더해 어두워지고 붉어지게 함(티끌이 많은 곳이 어두운 줄기로 보임).
+   큰 알갱이(기체의 둥근 점, 티끌의 울퉁불퉁한 알갱이)는 s19b.js가 준 자리에 그림 — 이름표의 지시선과 같은 자리.
+   쓰는 법: NEB.mount(상자) → true면 NEB.draw({t, e 모인 정도 0~1, a 세기, P:[[x,y,종류 0·1 기체 2 티끌,크기,씨앗]…]}) · 잰 값 NEB.stat · 화질 NEB.lv 0~3(느리면 저절로 내려감, ?lv=2면 고정). WebGL2가 없거나 인쇄면 false → 원래 SVG 그림 */
+const NEB=(()=>{
+const QS=new URLSearchParams(location.search),TH=QS.get('thumb')==='1',LV=[1,.8,.62,.5],NP=[1,.7,.45,.28],BX=[800,0,1120,1080],S=800;
+const st={gpu:0,w:0,h:0,n:0},A={stat:st,lv:+(QS.get('lv')||0),ok:null};let G=null,sl=0,sn=0,lt=0,th=0;
+const QUAD=`#version 300 es
+out vec2 vU;void main(){vec2 p=vec2(gl_VertexID&1,(gl_VertexID>>1)&1);vU=p;gl_Position=vec4(p*2.-1.,0.,1.);}`,H=`#version 300 es
+precision highp float;precision highp int;precision highp sampler3D;precision highp sampler2D;
+`;
+/* 성운의 모양: 덩어리 몇 개를 무늬로 깎아 가장자리와 결이 또렷하게. x 오른쪽 · y 위 · z 보는 쪽 */
+const FIELD=`uniform sampler3D uN;
+vec4 N(vec3 p){return texture(uN,p);}
+float fb(vec3 p){return N(p).x*.55+N(p*2.03+.31).x*.28+N(p*4.1+.67).x*.17;}
+vec3 wp(vec3 p){return vec3(N(p*.23+.11).x,N(p*.23+.47).x,N(p*.23+.83).x)-.5;}
+float el(vec3 p,vec3 c,vec3 r){vec3 q=(p-c)/r;return 1.-dot(q,q);}
+float body(vec3 p){float d=el(p,vec3(-.58,.14,0.),vec3(.92,.74,.62));d=max(d,el(p,vec3(.55,.02,.05),vec3(.98,.66,.62)));d=max(d,el(p,vec3(-.02,-.42,0.),vec3(1.20,.50,.55)));d=max(d,el(p,vec3(.12,.55,-.05),vec3(.62,.48,.45)));d=max(d,el(p,vec3(1.06,-.32,0.),vec3(.44,.38,.40)));return d;}
+float gas(vec3 p,out float rg){vec3 w=wp(p);vec3 q=p+w*1.5;float n=fb(q*.42+.2),m=fb(q*.85+w*.6+.7);rg=1.-abs(2.*m-1.)*3.2;rg=clamp(rg,0.,1.);float d=body(p+w*.55)+(n-.5)*2.6-.10;return smoothstep(0.,.08,d)*(.30+.70*smoothstep(.0,.8,d));}
+float dust(vec3 p){vec3 w=wp(p*1.15+.35);vec3 q=p*vec3(1.,1.25,1.)+w*1.9;float m=fb(q*.50+.13),r=1.-abs(2.*m-1.)*5.2;return smoothstep(.25,.80,r)*smoothstep(-.10,.35,body(p));}
+`;
+const SRC={
+noise:[QUAD,`#version 300 es
+precision highp float;precision highp int;uniform float uZ;out vec4 o;
+uvec3 pcg(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+vec3 gh(ivec3 c,int n){c=((c%n)+n)%n;return vec3(pcg(uvec3(c)+uvec3(17,59,101)*uint(n)))/2147483648.-1.;}
+float gn(vec3 p,int n){p*=float(n);ivec3 i=ivec3(floor(p));vec3 f=p-vec3(i),u=f*f*f*(f*(f*6.-15.)+10.);float r=0.;for(int k=0;k<8;k++){ivec3 e=ivec3(k&1,(k>>1)&1,(k>>2)&1);vec3 w=mix(1.-u,u,vec3(e));r+=w.x*w.y*w.z*dot(gh(i+e,n),f-vec3(e));}return r;}
+void main(){vec3 p=vec3(gl_FragCoord.xy/64.,uZ);float a=0.,w=.5;int n=4;for(int k=0;k<4;k++){a+=w*gn(p,n);n*=2;w*=.5;}o=vec4(a*.95+.5,0.,0.,1.);}`],
+/* 알갱이 하나 = 그림판의 점 하나: 아무 자리나 골라 보고 성운의 짙은 정도에 맞으면 그 자리를 씀 */
+place:[QUAD,H+FIELD+`layout(location=0) out vec4 oP;layout(location=1) out vec4 oC;
+uvec4 h4(uvec4 v){v=v*1664525u+1013904223u;v.x+=v.y*v.w;v.y+=v.z*v.x;v.z+=v.x*v.y;v.w+=v.y*v.z;v^=v>>16u;v.x+=v.y*v.w;v.y+=v.z*v.x;v.z+=v.x*v.y;v.w+=v.y*v.z;return v;}
+void main(){uvec2 I=uvec2(gl_FragCoord.xy);vec3 p=vec3(0.);float k=0.,rg=0.;vec4 r;
+ for(int i=0;i<40;i++){r=vec4(h4(uvec4(I,uint(i),7u)))/4294967296.;vec3 q=(r.xyz*2.-1.)*vec3(2.05,1.35,.95);float g,d=gas(q,g),w=d*(.10+.90*pow(g,2.2));if(w>r.w*1.02){p=q;k=1.;rg=g;break;}}
+ /* 별빛 쪽(오른쪽 위 앞)과 보는 쪽으로 지나는 기체와 티끌 */
+ vec3 L=normalize(vec3(.62,.62,.42));float tl=0.,tv=0.,x;for(int i=1;i<=7;i++){float s=float(i)*.11;tl+=.55*gas(p+L*s,x)+1.5*dust(p+L*s);tv+=dust(p+vec3(0.,0.,s*1.05));}
+ float lit=exp(-tl*.30);vec3 ex=exp(-tv*vec3(.80,1.05,1.30)*1.35);
+ float n1=N(p*.21+.55).x,n2=N(p*.33+.15).x;vec3 c=mix(vec3(.15,.36,1.),vec3(.44,.27,1.),smoothstep(-.9,.9,p.x*.75+p.y*.35+(n1-.5)*3.2));c=mix(c,vec3(1.,.42,.66),smoothstep(.42,.92,lit+.13*p.x+(n2-.5)*.9)*.80);c=mix(c,vec3(.80,.88,1.),.60*pow(lit,3.)*smoothstep(.4,1.,rg));
+ c*=(.26+1.25*lit*lit+.55*lit)*(.34+1.15*rg);c*=ex;
+ oP=vec4(p,k);oC=vec4(c,r.w);}`],
+/* 점 */
+pts:[H+`uniform sampler2D uP,uC;uniform vec4 uV;uniform float uT,uE,uA,uPx,uG;uniform mat3 uR;out vec3 vC;out float vB;
+float h(float n){return fract(sin(n*12.9898)*43758.5453);}
+void main(){ivec2 I=ivec2(gl_VertexID%${S},gl_VertexID/${S});vec4 P=texelFetch(uP,I,0),C=texelFetch(uC,I,0);float i=float(gl_VertexID);vec4 r=vec4(h(i+.5),h(i*1.7+3.),h(i*.61+7.),C.w);
+ /* 처음 자리: 화면보다 훨씬 넓은 곳에 고르게 */
+ vec3 a=(r.xyz*2.-1.)*vec3(9.5,8.5,2.6);/* 먼저 닿는 알갱이와 나중에 닿는 알갱이가 섞여 4초 동안 차츰 짙어지게(닿을 때는 천천히) */
+ float dl=.52*pow(r.w,.8)+.05*length(P.xy),e=clamp((uE-dl*.86)/.46,0.,1.);e=1.-pow(1.-e,3.);e=mix(e,1.,step(.9999,uE));
+ vec3 f=vec3(sin(uT*.21+r.x*40.),cos(uT*.18+r.y*40.),sin(uT*.16+r.z*40.));vec3 p=mix(a+f*.06,P.xyz+f*.010,e);p=uR*p;float z=1./(1.-p.z*.16);vec2 s=vec2(1430.,585.)+vec2(p.x,-p.y)*300.*z;
+ vec2 n=(s-uV.xy)/uV.zw*2.-1.;gl_Position=P.w<.5?vec4(9.,9.,0.,1.):vec4(n.x,-n.y,0.,1.);
+ float big=smoothstep(.985,1.,r.y);vB=big;float ps=max(1.4,uPx*(1.9+.8*big)*z);gl_PointSize=ps;vec3 c0=vec3(.40,.55,.95)*.55;vC=mix(c0,C.rgb,e)*(1.+2.5*big)*uG*mix(uA,1.,e)*smoothstep(800.,900.,s.x)*(uPx*uPx*3.61/(ps*ps));}`,
+H+`in vec3 vC;in float vB;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;o=vec4(vC*max(0.,1.-dot(p,p)),1.);}`],
+blur:[QUAD,H+`in vec2 vU;out vec4 o;uniform sampler2D uX;uniform vec4 uD;void main(){vec3 c=vec3(0.);float w=0.;for(int i=-6;i<=6;i++){float g=exp(-float(i*i)/uD.z);c+=g*texture(uX,vU+uD.xy*float(i)).rgb;w+=g;}o=vec4(c/w,1.);}`],
+/* 알갱이가 모인 만큼 밝아지게(너무 밝은 곳은 눌러서) */
+comp:[QUAD,H+`in vec2 vU;out vec4 o;uniform sampler2D uX,uB;uniform float uE,uK;void main(){vec3 s=texture(uX,vU).rgb,b=texture(uB,vU).rgb;vec3 c=mix(s,s*.30+b*.85,smoothstep(.1,.6,uE))*uK;float l=dot(c,vec3(.3,.5,.2));c=mix(vec3(l),c,1.22);c=pow(1.-exp(-max(c,0.)),vec3(1.12));float a=max(c.r,max(c.g,c.b));o=vec4(c,a);}`],
+/* 큰 알갱이: 기체 = 둥근 점, 티끌 = 울퉁불퉁한 알갱이(빛은 오른쪽 위에서) */
+big:[H+`layout(location=0) in vec4 aP;layout(location=1) in vec4 aQ;uniform vec4 uV;uniform float uPx,uT;out vec4 vQ;out float vT;out float vS;void main(){vec2 n=(aP.xy-uV.xy)/uV.zw*2.-1.;gl_Position=vec4(n.x,-n.y,0.,1.);vS=aP.z*2.6*uPx+2.;gl_PointSize=vS;vQ=vec4(aP.w,aQ.xyz);vT=uT;}`,
+H+`uniform sampler3D uN;in vec4 vQ;in float vT;in float vS;out vec4 o;
+void main(){vec2 p=(gl_PointCoord*2.-1.)*vec2(1.,-1.)*1.3*vS/(vS-2.);float a=vQ.z,aa=2.6/vS;vec3 c;
+ if(vQ.x>1.5){float s=vQ.y*17.,q=vT*(.18+.25*fract(s*3.7))*(fract(s*1.3)>.5?1.:-1.)+s;float co=cos(q),si=sin(q);vec2 u=mat2(co,-si,si,co)*p;float r=length(u);vec2 d=u/max(r,.001);vec3 np=vec3(d*.085,s*.37);float R=.62+1.35*(texture(uN,np).x-.5)+.75*(texture(uN,np*2.3+.4).x-.5);R=clamp(R,.45,1.05);float k=r/R;a*=1.-smoothstep(1.-aa/R,1.+aa/R,k);if(a<.01)discard;
+  float hh=sqrt(max(0.,1.-k*k));vec2 g=vec2(texture(uN,vec3(u*.13+.5,s)).x-texture(uN,vec3(u*.13+.5+vec2(.02,0.),s)).x,texture(uN,vec3(u*.13+.5,s)).x-texture(uN,vec3(u*.13+.5+vec2(0.,.02),s)).x);g=mat2(co,si,-si,co)*g;vec3 n=normalize(vec3(p/R+g*6.,hh+.25));float l=clamp(dot(n,normalize(vec3(.6,.65,.5))),0.,1.);c=mix(vec3(.30,.16,.08),vec3(1.,.76,.50),l)*(.85+.5*(texture(uN,vec3(u*.21,s+.3)).x-.5));}
+ else{float k=length(p);a*=1.-smoothstep(1.-aa,1.+aa,k);if(a<.01)discard;c=vQ.x>.5?vec3(.92,.96,1.):vec3(.62,.77,1.);c*=.80+.20*clamp(1.-length(p-vec2(.3,.3)),0.,1.);}
+ o=vec4(c*a,a);}`]};
+function tex(gl,w,h,f,flt){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,f,w,h);[[gl.TEXTURE_MIN_FILTER,flt],[gl.TEXTURE_MAG_FILTER,flt],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(a=>gl.texParameteri(gl.TEXTURE_2D,...a));return t;}
+function init(){
+  const cv=document.createElement('canvas');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';
+  const gl=cv.getContext('webgl2',{alpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});if(!gl||!gl.getExtension('EXT_color_buffer_float'))return null;gl.getExtension('OES_texture_float_linear');
+  const g={cv,gl,P:{},lost:false,tq:gl.getExtension('EXT_disjoint_timer_query_webgl2'),q:null},sh=[];
+  for(const k in SRC){const p=gl.createProgram();[gl.VERTEX_SHADER,gl.FRAGMENT_SHADER].forEach((t,i)=>{const s=gl.createShader(t);gl.shaderSource(s,SRC[k][i]);gl.compileShader(s);sh.push([k,s]);gl.attachShader(p,s);});gl.linkProgram(p);g.P[k]={p,u:{}};}
+  for(const k in g.P)if(!gl.getProgramParameter(g.P[k].p,gl.LINK_STATUS)){console.warn('성운 장면 셰이더:',k,gl.getProgramInfoLog(g.P[k].p),sh.filter(s=>s[0]===k).map(s=>gl.getShaderInfoLog(s[1])).join('\n'));return null;}
+  g.use=n=>{const q=g.P[n];gl.useProgram(q.p);return (k,...v)=>{const l=k in q.u?q.u[k]:q.u[k]=gl.getUniformLocation(q.p,k);if(l&&v.length)gl['uniform'+v.length+'f'](l,...v);return l;};};
+  g.tx=(u,n,i,t,k)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(k||gl.TEXTURE_2D,t);const l=u(n);if(l)gl.uniform1i(l,i);};
+  g.va=gl.createVertexArray();g.vb=gl.createVertexArray();gl.bindVertexArray(g.vb);g.bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,g.bf);[0,1].forEach(i=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,i*16);});gl.bindVertexArray(g.va);
+  g.fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,g.fb);gl.disable(gl.BLEND);
+  g.no=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,g.no);gl.texStorage3D(gl.TEXTURE_3D,1,gl.RGBA8,64,64,64);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(a=>gl.texParameteri(gl.TEXTURE_3D,...a));
+  {const u=g.use('noise');gl.viewport(0,0,64,64);for(let z=0;z<64;z++){gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,g.no,0,z);u('uZ',(z+.5)/64);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}}
+  g.pp=tex(gl,S,S,gl.RGBA32F,gl.NEAREST);g.pc=tex(gl,S,S,gl.RGBA32F,gl.NEAREST);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,g.pp,0);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT1,gl.TEXTURE_2D,g.pc,0);gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)return null;
+  {const u=g.use('place');g.tx(u,'uN',0,g.no,gl.TEXTURE_3D);gl.viewport(0,0,S,S);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT1,gl.TEXTURE_2D,null,0);gl.drawBuffers([gl.COLOR_ATTACHMENT0]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();g.lost=true;});
+  return g;}
+A.mount=box=>{if(!box||PRINT||typeof WebGL2RenderingContext==='undefined')return false;if(TH)return true;if(G&&G.lost)G=null;if(!G){try{G=init();}catch(e){console.warn('성운 장면:',e);G=null;}}if(!G)return A.ok=false;box.replaceChildren(G.cv);return A.ok=true;};
+/* 발표자 보기의 작은 미리보기: 한 번 그려 그림으로 남기고 그래픽 카드를 놓아 줌 */
+function thumb(o,box,no){clearTimeout(th);th=setTimeout(()=>{if(!box.isConnected)return;let k=false;try{G=init();if(G){box.replaceChildren(G.cv);k=render(o);const c=document.createElement('canvas');c.width=G.cv.width;c.height=G.cv.height;c.style.cssText=G.cv.style.cssText;c.getContext('2d').drawImage(G.cv,0,0);box.replaceChildren(c);const x=G.gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}}catch(e){k=false;}G=null;if(!k)no();},60);return true;}
+A.draw=(o,box,no)=>{if(TH)return thumb(o,box,no);try{return render(o);}catch(e){console.warn('성운 장면:',e);return false;}};
+function render(o){if(!G||G.lost||!G.cv.isConnected)return false;const {gl,cv}=G;
+  const now=performance.now(),gap=now-lt;lt=now;if(!STILL()&&!TH&&!QS.has('lv')&&gap<250){sl=sl*.95+gap*.05;if(++sn>70&&sl>27&&A.lv<3){A.lv++;sn=0;sl=16;}}
+  const r=cv.getBoundingClientRect(),px=clamp((r.width||560)/BX[2]*Math.min(devicePixelRatio||1,2),.25,1.5)*LV[A.lv],w=Math.round(BX[2]*px),h=Math.round(BX[3]*px),bw=w>>1,bh=h>>1;
+  if(cv.width!==w||cv.height!==h||!G.ta){cv.width=w;cv.height=h;[G.ta,G.t1,G.t2].forEach(t=>t&&gl.deleteTexture(t));G.ta=tex(gl,w,h,gl.RGBA16F,gl.LINEAR);G.t1=tex(gl,bw,bh,gl.RGBA16F,gl.LINEAR);G.t2=tex(gl,bw,bh,gl.RGBA16F,gl.LINEAR);}st.w=w;st.h=h;
+  let tq=null;if(G.tq){if(G.q&&gl.getQueryParameter(G.q,gl.QUERY_RESULT_AVAILABLE)){if(!gl.getParameter(G.tq.GPU_DISJOINT_EXT))st.gpu=gl.getQueryParameter(G.q,gl.QUERY_RESULT)/1e6;gl.deleteQuery(G.q);G.q=null;}if(!G.q){tq=gl.createQuery();gl.beginQuery(G.tq.TIME_ELAPSED_EXT,tq);}}
+  const n=st.n=Math.round(S*S*NP[A.lv]),to=(t,W,Q)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,t?G.fb:null);if(t)gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.viewport(0,0,W,Q);};
+  gl.bindVertexArray(G.va);to(G.ta,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+  {const u=G.use('pts'),ay=.13*Math.sin(o.t*.11),ax=.06*Math.sin(o.t*.083+1),cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);G.tx(u,'uP',0,G.pp);G.tx(u,'uC',1,G.pc);u('uV',...BX);u('uT',o.t);u('uE',o.e);u('uA',o.a);u('uPx',px);u('uG',.30/NP[A.lv]);gl.uniformMatrix3fv(u('uR'),false,[cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy]);gl.drawArrays(gl.POINTS,0,n);}
+  gl.disable(gl.BLEND);[[G.ta,G.t1,1/bw,0],[G.t1,G.t2,0,1/bh]].forEach(q=>{to(q[1],bw,bh);const u=G.use('blur');G.tx(u,'uX',0,q[0]);u('uD',q[2],q[3],2*Math.pow(1.45*px,2),0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);});
+  to(null,w,h);gl.clear(gl.COLOR_BUFFER_BIT);{const u=G.use('comp');G.tx(u,'uX',0,G.ta);G.tx(u,'uB',1,G.t2);u('uE',o.e);u('uK',2.1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  if(!G.ar)G.ar=new Float32Array(o.P.length*8);o.P.forEach((p,i)=>{const a=G.ar,j=i*8;a[j]=p[0];a[j+1]=p[1];a[j+2]=p[3];a[j+3]=p[2];a[j+4]=p[4];a[j+5]=p[5];});
+  gl.bindVertexArray(G.vb);gl.bindBuffer(gl.ARRAY_BUFFER,G.bf);gl.bufferData(gl.ARRAY_BUFFER,G.ar,gl.DYNAMIC_DRAW);{const u=G.use('big');G.tx(u,'uN',0,G.no,gl.TEXTURE_3D);u('uV',...BX);u('uPx',px);u('uT',o.t);gl.drawArrays(gl.POINTS,0,o.P.length);}
+  if(tq){gl.endQuery(G.tq.TIME_ELAPSED_EXT);G.q=tq;}
+  return true;}
+return A;})();
+
 
 /* ─── s01 ─── */
 /* 표지: 흩어진 별들이 모여 H-R도 모양을 이루고(6~11초) 머물렀다가(~24초) 다시 흩어진다(24~29초). 한 바퀴 34초 */
@@ -2091,8 +2197,13 @@ function s19bbuild(R){const sv=R.querySelector('#s19b-sv');clearEl(sv);const o={
   [[960,300,15,9500],[1795,390,19,4300],[1060,880,17,6200],[1760,860,13,14000],[1340,210,11,5200]].forEach((q,i)=>starDot(sv,'s19b-s'+i,q[0],q[1],q[2],tHex(q[3])));
   o.p=[svgEl('path',{fill:PRINT?'#5b7fd6':'#A9C8FF',opacity:.9},sv),svgEl('path',{fill:PRINT?'#0b55b8':'#E4EEFF'},sv),svgEl('path',{fill:PRINT?'#8a5a2b':'#D79A5E'},sv)];
   o.l=svgEl('g',{},sv);const L=(x,y,X,Y,s,c)=>{const g=svgEl('g',{},o.l);svgEl('line',{x1:X,y1:Y,x2:x,y2:y,stroke:INK,'stroke-width':3,'stroke-linecap':'round'},g);const t=hrT(g,X,Y-14,s,{fs:36,col:c,bg});return {g,t,ln:g.firstChild};};
-  o.g1=L(0,0,1180,430,'기체',PRINT?'#0b55b8':'#BFD6FF');o.g2=L(0,0,1560,500,'티끌',PRINT?'#8a5a2b':'#E9B27A');o.hj=R.querySelector('#s19b-hj');o.n=hrT(sv,1440,960,'성운',{fs:40,bg});return o;}
-function s19bdraw(o,u,t,c){const P=[[],[],[]],e0=eIO(u.c);S19B.forEach((q,i)=>{const e=clamp(e0*1.3-(i%7)*.04,0,1),dx=16*Math.sin(t*.22+q.p),dy=13*Math.cos(t*.19+q.p*1.7);q.cx=lerp(q.x,q.X,e)+dx*(1-.5*e);q.cy=lerp(q.y,q.Y,e)+dy*(1-.5*e);P[q.k].push([q.cx,q.cy]);});o.p[0].setAttribute('d',dotsD(P[0],2.6));o.p[1].setAttribute('d',dotsD(P[1],3.4));o.p[2].setAttribute('d',dotsD(P[2],5.6));o.p.forEach(p=>on(p,lerp(.42,1,u.a)));on(o.cl,.10+.9*seg(u.c,.25,1));
+  o.g1=L(0,0,1180,430,'기체',PRINT?'#0b55b8':'#BFD6FF');o.g2=L(0,0,1560,500,'티끌',PRINT?'#8a5a2b':'#E9B27A');o.hj=R.querySelector('#s19b-hj');o.n=hrT(sv,1440,960,'성운',{fs:40,bg});
+  o.gx=R.querySelector('#s19b-gx');o.gl=Deck.list.length>0&&NEB.mount(o.gx);s19bon(o,o.gl);return o;}
+/* 그래픽 카드로 그리는 동안에는 SVG의 구름과 알갱이를 숨김(못 그리면 되살림) */
+function s19bon(o,v){o.gl=v;[o.cl,...o.p].forEach(e=>e.style.visibility=v?'hidden':'');if(o.gx)o.gx.style.display=v?'':'none';}
+function s19bdraw(o,u,t,c){const P=[[],[],[]],q=clamp(u.c,0,1),lin=q<.5?Math.cbrt(q/4):1-Math.cbrt((1-q)/4),/* 고르게 흐르는 시간으로 되돌림 */e0=o.gl?sm(seg(lin,.05,.95)):eIO(u.c);S19B.forEach((q,i)=>{const e=clamp(e0*1.3-(i%7)*.04,0,1),dx=16*Math.sin(t*.22+q.p),dy=13*Math.cos(t*.19+q.p*1.7);q.cx=lerp(q.x,q.X,e)+dx*(1-.5*e);q.cy=lerp(q.y,q.Y,e)+dy*(1-.5*e);P[q.k].push([q.cx,q.cy]);q.e=e;});
+  if(o.gl){const a=lerp(.42,1,u.a);if(!NEB.draw({t,e:lin,a,P:S19B.map((q,i)=>[q.cx,q.cy,q.k,[2.6,3.4,8][q.k]*(1-[.5,.5,.36][q.k]*q.e),rnd(i*3+1),a*(1-[.45,.45,.05][q.k]*q.e)])},o.gx,()=>{s19bon(o,false);}))s19bon(o,false);}
+  o.p[0].setAttribute('d',dotsD(P[0],2.6));o.p[1].setAttribute('d',dotsD(P[1],3.4));o.p[2].setAttribute('d',dotsD(P[2],5.6));o.p.forEach(p=>on(p,lerp(.42,1,u.a)));on(o.cl,.10+.9*seg(u.c,.25,1));
   const f=c?NOANS?0:c.k>1?1:c.k===1?fillOf(c,1):0:1,near=(k,X,Y)=>{let b=null,m=1e9;S19B.forEach((q,i)=>{if((k===2)!==(q.k===2))return;const w=Math.hypot(q.x-X,q.y-Y-60);if(w<m){m=w;b=q;}});return b;};
   o.a=o.a||near(1,1180,430);o.b=o.b||near(2,1560,500);[[o.g1,o.a],[o.g2,o.b]].forEach(q=>{const x=q[1].cx,y=q[1].cy;for(const [k,v] of [['x1',x+38],['y1',y-46],['x2',x+8],['y2',y-10]])q[0].ln.setAttribute(k,f1(v));q[0].t.setAttribute('x',f1(x+52));q[0].t.setAttribute('y',f1(y-58));});on(o.g1.g,f*(1-seg(u.c,0,.2)));on(o.g2.g,u.a*(1-seg(u.c,0,.2)));on(o.n,seg(u.c,.8,1));if(o.hj)o.hj.style.opacity=c?(c.k>2?1:c.k===2?fillOf(c,2):0):1;}
 s19bdraw(s19bbuild(document),{a:1,c:1},0);

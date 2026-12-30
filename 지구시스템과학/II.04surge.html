@@ -87,7 +87,8 @@
 .sq .in{font-style:italic;border-top:.06em solid currentColor;padding:0 .08em}
 /* 인터랙티브 장: 장면 상자(x 120~1800, y 250~850) + 아래 조작 막대(y 874~962) */
 .ia-box{position:absolute;left:120px;top:250px;width:1680px;height:600px;border-radius:18px;overflow:hidden;z-index:1}
-.ia-box svg{display:block;width:1680px;height:600px}
+.ia-box svg{display:block;width:1680px;height:600px;position:relative;z-index:1}
+.ia-box canvas.gx{position:absolute;left:0;top:0;width:1680px;height:600px}   /* 8장: 그래픽 카드로 그린 바다(SVG 글자 뒤) */
 .ia-panel{position:absolute;left:120px;width:1680px;top:874px;height:88px;display:flex;align-items:center;gap:28px;padding:0 32px;border-radius:18px;background:#f5f5f7;font-size:32px;font-weight:600;color:var(--ink);z-index:5}
 .ia-panel label{display:flex;align-items:center;gap:16px;white-space:nowrap}
 .ia-panel input[type=range]{width:340px;height:40px;accent-color:var(--act);cursor:pointer}
@@ -333,7 +334,7 @@ html.print #s01 #s01-cloud,html.print #s01 #s01-lamp{display:none}
     <label class="ia-chk"><input id="s06i-dots" type="checkbox" checked>같은 시간 간격 표시</label>
     <div class="ia-stat"><div class="st"><i>파고</i><b id="s06i-a">처음의 1.0배</b></div></div>
   </div>
-  <div class="fine">모식 그림 · 수심·거리·파고는 실제 비율과 다름 · 속도는 v = √(gh), 파고 배수는 그린의 법칙(곧은 해안 기준)으로 계산 — 실제 해안에서는 만의 모양 등에 따라 훨씬 높아지기도 함</div>
+  <div class="fine">모식 그림 · 수심·거리·파고는 실제 비율과 다름 · 여러 물결과 마을 침수도 모식<br>속도는 v = √(gh), 파고 배수는 그린의 법칙(곧은 해안 기준)으로 계산 — 실제 해안에서는 만의 모양 등에 따라 훨씬 높아지기도 함</div>
 </section>
 
 <!-- ═══ s07 해일로 인한 피해 (PPT 6쪽) ═══ -->
@@ -678,10 +679,50 @@ Deck.scene('s05i',{
   }
 });
 
+/* ═══ 그래픽 카드로 그리는 장면의 바탕(WebGL2, 라이브러리 없음) — 2026-12-30 ═══
+   GX.mount(상자,너비,높이) : 장에 들어올 때 캔버스를 상자에 붙인다. 쓸 수 없는 PC·인쇄면 false → 원래 SVG 그림을 그대로 쓴다
+   GX.begin() … GX.end()    : 한 프레임. 화면에 보이는 크기에 맞춰 캔버스 크기를 정하고, 느리면 화질(GX.q)을 저절로 낮추고, 그래도 느리면 원래 SVG 그림으로 돌아간다. 그래픽 카드 시간은 GX.stat.gpu(ms)
+   GX.ready() : 그릴 수 있는가. GX.gen 이 바뀌면 만들어 둔 셰이더·텍스처를 다시 만들어야 한다
+   발표자 보기의 작은 미리보기 창(?thumb=1)은 그린 뒤 그림만 남기고 그래픽 카드를 놓아준다(창이 여럿이라 다 잡고 있으면 브라우저가 앞의 것을 끊음)
+   캔버스는 창에 하나이고 장이 바뀌면 옮겨 붙인다. 부르는 쪽의 c.loop가 장을 떠나면 멈추므로 보이지 않는 장은 그리지 않는다 */
+const GX=(()=>{
+  const QS=new URLSearchParams(location.search),THUMB=QS.get('thumb')==='1',stat={gpu:0,w:0,h:0,list:[]};
+  let gl=null,cv=null,st=0,W=1,H=1,TQ=null,qr=null,run=false,last=0,slow=0,skip=0,prog={},box0=null,rt=0;
+  const G={stat,q:1,gen:0,get gl(){return gl;},get ok(){return st>0;}};
+  G.init=()=>{if(st)return st>0;st=-1;if(document.documentElement.classList.contains('print')||QS.get('gl')==='0')return false;
+    cv=document.createElement('canvas');cv.className='gx';try{gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});}catch(e){}
+    if(!gl)return false;TQ=gl.getExtension('EXT_disjoint_timer_query_webgl2');
+    const me=cv;cv.addEventListener('webglcontextlost',()=>{if(me===cv){st=-1;cv.remove();}});st=1;G.gen++;return true;};
+  const copy=()=>{const k=document.createElement('canvas');k.className='gx';k.width=cv.width;k.height=cv.height;try{k.getContext('2d').drawImage(cv,0,0);}catch(e){}cv.replaceWith(k);};
+  const free=()=>{if(st<1)return;copy();const e=gl.getExtension('WEBGL_lose_context');cv=gl=qr=null;run=false;prog={};st=0;if(e)e.loseContext();};
+  G.ready=()=>st>0||(st===0&&!!box0&&G.mount(box0,W,H));
+  G.mount=(box,w,h)=>{if(!box||!G.init())return false;W=w;H=h;
+    if(cv.parentNode&&cv.parentNode!==box)copy();   // 떠나는 장에는 마지막 모습을 남김(장이 겹쳐 바뀌는 동안 그림이 사라지지 않게)
+    box.querySelectorAll(':scope>canvas.gx').forEach(e=>e.remove());box0=box;box.prepend(cv);skip=20;slow=0;return true;};
+  /* 셰이더: G.prog('이름',꼭짓점,조각) — 처음 쓸 때 한 번만 만든다. 못 만들면 null */
+  G.prog=(n,vs,fs)=>{if(n in prog)return prog[n];const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;precision highp sampler3D;\n'+s);gl.compileShader(o);
+      if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){if(!gl.isContextLost())console.error(n+': '+gl.getShaderInfoLog(o));return prog[n]=null;}gl.attachShader(p,o);}
+    gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.error(n+': '+gl.getProgramInfoLog(p));return prog[n]=null;}
+    const u={};for(let i=0,k=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<k;i++){const a=gl.getActiveUniform(p,i),nm=a.name.replace('[0]','');u[nm]=[gl.getUniformLocation(p,a.name),a.type];}return prog[n]={p,u};};
+  G.use=(P,v)=>{gl.useProgram(P.p);let tu=0;for(const k in P.u){const [l,t]=P.u[k],x=v[k];if(x==null)continue;
+      if(t===gl.SAMPLER_2D||t===gl.SAMPLER_3D){gl.activeTexture(gl.TEXTURE0+tu);gl.bindTexture(t===gl.SAMPLER_3D?gl.TEXTURE_3D:gl.TEXTURE_2D,x);gl.uniform1i(l,tu++);}
+      else if(t===gl.FLOAT)x.length?gl.uniform1fv(l,x):gl.uniform1f(l,x);else if(t===gl.FLOAT_VEC2)gl.uniform2fv(l,x);else if(t===gl.FLOAT_VEC3)gl.uniform3fv(l,x);else if(t===gl.FLOAT_VEC4)gl.uniform4fv(l,x);else if(t===gl.INT)gl.uniform1i(l,x);}};
+  G.tex=(w,h,ifm,fm,ty,data,lin,wrap)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,ifm,w,h,0,fm,ty,data);const f=lin?gl.LINEAR:gl.NEAREST,e=wrap?gl.REPEAT:gl.CLAMP_TO_EDGE;
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,e);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;};
+  G.begin=()=>{const s=document.getElementById('stage'),k=s?s.getBoundingClientRect().width/1920:1,q=THUMB?.5:Math.max(.5,Math.min(2,k*(devicePixelRatio||1)))*G.q,w=Math.round(W*q),h=Math.round(H*q);
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}stat.w=w;stat.h=h;
+    const now=performance.now(),d=now-last;last=now;if(skip>0)skip--;else if(d<1500&&!THUMB){slow=d>50?slow+5:d>26?slow+1:Math.max(0,slow-.5);if(slow>40){if(G.q>.45)G.q*=.78;else if(d>70){st=-1;cv.remove();}slow=0;skip=20;}}   // 1초쯤 계속 느리면 화질을 한 단계 낮춤. 가장 낮춰도 1초에 14번을 못 그리면 원래 그림으로
+    if(TQ&&!run){if(qr){if(gl.getQueryParameter(qr,gl.QUERY_RESULT_AVAILABLE)){if(!gl.getParameter(TQ.GPU_DISJOINT_EXT)){stat.gpu=gl.getQueryParameter(qr,gl.QUERY_RESULT)/1e6;stat.list.push(stat.gpu);if(stat.list.length>300)stat.list.shift();}gl.deleteQuery(qr);qr=null;}}
+      if(!qr){qr=gl.createQuery();gl.beginQuery(TQ.TIME_ELAPSED_EXT,qr);run=true;}}
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);return q;};
+  G.end=()=>{if(run){gl.endQuery(TQ.TIME_ELAPSED_EXT);run=false;}if(THUMB){clearTimeout(rt);rt=setTimeout(free,500);}};
+  return G;
+})();
+
 /* ── 지진 해일 직접 해 보기(장면 상자 1680×600): 깊은 바다(4000 m) → 대륙붕(1000 m) → 해안(20 m) ──
    속도 v = √(gh)(실제 값), 같은 시간 간격의 위치를 점으로 찍어 느려짐을 보임.
    파고는 그린의 법칙(수심의 네제곱근에 반비례), 파장(폭)은 속도에 비례(주기가 같을 때). 그림 속 수심·거리·파고는 모식 */
-const S5={y0:250,x1:200,x2:1260,shore:1340,A0:14,W0:140,N:14};
+const S5={y0:250,x1:200,x2:1260,shore:1340,A0:14,W0:140,N:14,RUN:.30,END:1.34};   // RUN·END: 해안에 닿은 뒤 밀려드는 시간과 끝나는 시각(닿는 데 걸린 시간의 배수)
 const s5smooth=(x,a,b,ha,hb)=>{const u=clamp((x-a)/(b-a),0,1);return ha+(hb-ha)*(1-Math.cos(Math.PI*u))/2;};
 function s5h(x){   // 수심(m)
   if(x<560)return 4000;
@@ -697,9 +738,159 @@ const s5land=x=>S5.y0-Math.max(0,x-S5.shore)*0.42;          // 해안선 뒤 땅
 /* 위치 x까지 걸리는 시간 표(그림 1 px = 일정한 거리로 놓음) */
 const S5T=(()=>{const T=[0];for(let x=S5.x1+1;x<=S5.x2;x++){const h=s5h(x-.5);T.push(T[T.length-1]+1/s5v(h));}return T;})();
 const s5xAt=t=>{const T=S5T;let lo=0,hi=T.length-1;if(t>=T[hi])return S5.x2;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=t)lo=m;else hi=m;}const f=(t-T[lo])/((T[hi]-T[lo])||1);return S5.x1+lo+f;};
+/* ── 지진 해일 장면(그래픽 카드) ── 상자 앞면(z=0)은 SVG와 같은 자리의 단면이고, 그 뒤로 해수면·해안·마을이 이어진다(교과서 그림의 배치).
+   해수면 높이는 앞면의 자리 X마다 CPU에서 한 줄로 계산해(s5zeta) 단면·해수면이 함께 쓴다:
+   η(X,t) = 파고(그린의 법칙) × f(t − 그 자리까지 걸린 시간). 그래서 마루 사이의 간격(파장)은 속도에 비례해 저절로 짧아진다. */
+const TAU5=Math.PI*2,sm5=u=>{u=clamp(u,0,1);return u*u*(3-2*u);},lerp5=(a,b,t)=>a+(b-a)*t;
+const S5G={X0:-1400,DX:2,N:2100,P:840,F:1050,VX:760,VY:-270,ZM:1500,LAND:1340};
+/* 땅의 높이(px): 바닷가 → 낮고 평평한 마을 → 언덕 */
+S5G.landY=X=>{const d=X-S5G.LAND;if(d<0)return 0;const u=clamp((d-205)/330,0,1);return 13*(1-Math.exp(-d/22))+d*.045+165*u*u*(3-2*u);};
+S5G.bed=X=>X<S5G.LAND?-s5dpx(s5h(Math.max(0,X)))-0.001+(X<=S5.x1?10*sm5((X-40)/110):0):S5G.landY(X);   // 진원의 단층: 왼쪽 땅이 조금 솟아 있음
+/* 진원에서 자리 X까지 걸리는 시간(양쪽으로 퍼짐). 바닷가 가까이는 수심 8 m로 막아 멈추지 않게 */
+S5G.tau=(()=>{const A=new Float32Array(S5G.N),v0=s5v(4000);let t=S5T[S5T.length-1],x=S5.x2;const near=[];for(;x<=S5G.LAND+2;x++){near.push(t);t+=1/s5v(Math.max(8,s5h(x+.5)));}
+  for(let i=0;i<S5G.N;i++){const X=S5G.X0+i*S5G.DX;const r=Math.hypot(X-S5.x1,40)-40;A[i]=X<S5.x1+300?r/v0+(X>S5.x1?(X-S5.x1-r)/v0*sm5((X-S5.x1-30)/180):0):X<=S5.x2?S5T[Math.round(X-S5.x1)]:X<=S5G.LAND?near[Math.round(X-S5.x2)]:1e9;}return A;})();
+S5G.hx=(()=>{const A=new Float32Array(S5G.N);for(let i=0;i<S5G.N;i++){const X=S5G.X0+i*S5G.DX;A[i]=X<S5.x1?4000:Math.max(8,s5h(X));}return A;})();
+S5G.by=(()=>{const A=new Float32Array(S5G.N);for(let i=0;i<S5G.N;i++)A[i]=S5G.bed(S5G.X0+i*S5G.DX);return A;})();
+/* 해수면의 진동 f: 진원 위에서 여러 번 오르내리며 잦아든다(첫 마루 = 1). 골은 마루보다 얕게 */
+S5G.f=(s,P)=>{if(s<0){const q=s/(P*.2);return Math.exp(-q*q);}const c=Math.cos(TAU5*s/P),e=Math.exp(-Math.pow(s/(P*2.6),2));return (c>0?c:c*.5)*e;};
+/* 시각 t의 해수면 높이 Z(px)와 거품 F */
+function s5zeta(t){
+  const G=S5G,T=S5T[S5T.length-1],v0=s5v(4000),P=G.P/v0,Z=G.Z||(G.Z=new Float32Array(G.N*4)),run=clamp((t-T)/(T*S5.RUN),0,1);
+  const A2=S5.A0*Math.pow(4000/Math.max(s5h(S5.x2),8),.25),HI=A2*1.12,up=HI*(.62*sm5(run/.3)+.38*run);   // 밀려든 물의 높이
+  let Xm=G.LAND;while(Xm<1700&&G.landY(Xm)<HI)Xm+=2;const XF=G.LAND-70+(Xm+70-G.LAND)*(1-Math.pow(1-run,1.6));   // 물 앞쪽 끝: 바닷가 → 땅의 높이가 물 높이와 같아지는 곳(점점 느려짐)
+  for(let i=0;i<G.N;i++){const X=G.X0+i*G.DX,b=G.by[i],sea=X<=G.LAND;let z=-9,fo=0;
+    if(sea){const s=t-G.tau[i];z=S5.A0*Math.pow(4000/G.hx[i],.25)*G.f(s,P);if(run>0)z*=1-sm5(run/.4)*sm5((X-960)/160);fo=clamp((z/Math.max(8,-b)-.8)/1.0,0,1);z=Math.max(z,b*.82);}
+    if(run>0&&X>860&&X<=XF+2){const d=Math.max(0,XF-X),g0=Math.max(b,0),lv=up*sm5((X-880)/380),l=g0+Math.max(0,lv-g0)*Math.min(1,1.12*Math.sqrt(d/150));   // 뒤에서 계속 밀려오는 물. 앞쪽 끝은 얇은 혀 모양
+      if(l>z){fo*=clamp(1-(l-z)/14,0,1);z+=(l-z)*sm5((X-860)/220);}fo=Math.max(fo,clamp(1-d/120,0,1)*.95*Math.min(1,run*8));}
+    Z[i*4]=z;Z[i*4+1]=fo;}
+  return Z;
+}
+S5G.COM=`uniform vec4 uV;uniform float uT,uPx;uniform sampler2D uA,uB,uS,uN;const float X0=-1400.,DX=2.,NN=2100.,LAND=1340.,ZM=1500.;
+float vn(vec2 p){return texture(uN,p/32.).g;}
+float fb(vec2 p){return texture(uN,p/16.).r;}   /* 미리 구운 잡음 그림(512칸, 이어 붙여도 이음매 없음) */
+float cst(float z){return smoothstep(0.,260.,z)*(26.*sin(z/170.+.5)+13.*sin(z/71.)-8.);}
+float toX(float x,float z){return x-cst(z)*smoothstep(520.,1250.,x);}
+float ragX(float X,float z){return X+(texture(uN,vec2(z/520.,.37)).r-.5)*150.*smoothstep(0.,90.,z)*smoothstep(LAND-90.,LAND+60.,X);}   /* 물 앞쪽 끝이 들쭉날쭉하게(앞 단면에서는 그대로) */
+vec4 rd(sampler2D s,float X){float u=clamp((X-X0)/DX,0.,NN-2.);int i=int(u);return mix(texelFetch(s,ivec2(i,0),0),texelFetch(s,ivec2(i+1,0),0),u-float(i));}
+float landN(float X,float z){float k=smoothstep(60.,300.,z)*smoothstep(1540.,1750.,X);return k*(fb(vec2(X,z)/210.)-.42)*95.;}
+vec4 pj(vec3 p){float w=(uV.z+p.z)/uV.z;vec2 s=vec2(uV.x*w+(p.x-uV.x),uV.y*w+(uV.w-p.y-uV.y));float wm=(uV.z+ZM)/uV.z,b=-2./(1.-1./wm),a=-1.-b;return vec4(s.x/840.-w,w-s.y/300.,a*w+b,w);}
+vec3 eye(){return vec3(uV.x,uV.w-uV.y,-uV.z);}
+vec3 fog(vec3 c,float z){return mix(c,vec3(.885,.955,.99),smoothstep(380.,1230.,z)*.93);}
+vec3 sun(){return normalize(vec3(-.52,.62,.34));}
+vec3 gm(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
+`;
+S5G.GRID=`in vec2 aP;out vec3 vW;void main(){float s0=uV.z/(uV.z+ZM),s=mix(1.,s0,aP.y),z=uV.z/s-uV.z,x=uV.x+(mix(-40.,1720.,aP.x)-uV.x)/s;`;
+S5G.VW=S5G.COM+S5G.GRID+`float X=toX(x,z);vW=vec3(x,rd(uB,ragX(X,z)).x,z);gl_Position=pj(vW);}`;
+S5G.VL=S5G.COM+S5G.GRID+`float X=toX(x,z);float y=X<LAND-140.?-400.:rd(uA,X).x+landN(X,z);vW=vec3(x,y,z);gl_Position=pj(vW);}`;
+/* 해수면 */
+S5G.FW=S5G.COM+`in vec3 vW;out vec4 o;uniform float uI[14];uniform float uIn;
+void main(){float X=toX(vW.x,vW.z),z=vW.z,Xr=ragX(X,z);vec4 b=rd(uB,Xr);float bd=rd(uA,X).x+landN(X,z),d=vW.y-bd;if(d<.15)discard;
+  vec3 V=normalize(eye()-vW);float far=z/ZM;
+  float sl=(rd(uB,Xr+5.).x-rd(uB,Xr-5.).x)/10.;if(X>LAND-40.)sl*=.25;float sg=sl*4.6/(1.+2.3*abs(sl));
+  vec2 q=vW.xz;float e=1.6;vec2 w1=q/34.+vec2(-uT*.5,uT*.12),w2=q/13.+vec2(-uT*.7,-uT*.3);
+  vec2 rp=vec2(fb(w1+vec2(.1,0))-fb(w1-vec2(.1,0)),fb(w1+vec2(0,.1))-fb(w1-vec2(0,.1)))*1.7+vec2(vn(w2+vec2(.2,0))-vn(w2-vec2(.2,0)),vn(w2+vec2(0,.2))-vn(w2-vec2(0,.2)))*.22;
+  rp*=mix(1.,.25,smoothstep(0.,.5,far));
+  vec3 N=normalize(vec3(-sg+rp.x*.5,1.,rp.y*.5)),L=sun();
+  float path=d/max(V.y,.2);vec3 T=exp(-path*vec3(.050,.0135,.0085));
+  vec3 sand=vec3(.70,.55,.34),shal=vec3(.045,.40,.50),deep=vec3(.016,.145,.35);
+  vec3 body=mix(shal,deep,smoothstep(12.,210.,d));
+  vec3 c=sand*T*.95+body*(1.-T);
+  float li=dot(N,L)/L.y;c*=clamp(.32+.68*li,.36,1.75)*(1.+.16*clamp(vW.y/14.,-1.,1.));
+  c+=vec3(.02,.26,.30)*clamp(vW.y/60.,0.,1.)*clamp(-sl*1.3,0.,1.)*.8;                       /* 앞쪽 면: 얇은 물마루로 빛이 비침 */
+  float fr=.02+.6*pow(1.-max(dot(N,V),0.),4.);c=mix(c,vec3(.62,.80,.93),fr);
+  vec3 H=normalize(L+V);c+=vec3(1.,.96,.86)*pow(max(dot(N,H),0.),180.)*.55*(1.-far);
+  float on=smoothstep(LAND-110.,LAND+70.,X)*step(LAND-40.,X+vW.y);c=mix(c,vec3(.25,.195,.115)*(.72+.5*li),on*smoothstep(4.,22.,vW.y)*.80);     /* 땅 위로 밀려든 물: 흙탕물 */
+  if(uIn>.5){float m=0.;float fw=max(fwidth(X),.001);for(int i=0;i<14;i++){if(uI[i]<0.)break;m=max(m,1.-smoothstep(.8,1.9,abs(X-uI[i])/fw));}c=mix(c,vec3(.78,.09,.07),m*.62*(1.-smoothstep(1.6,3.4,fw))*(1.-smoothstep(.12,.55,far)));}
+  float ring=texture(uS,vec2((X-1300.)/640.,z/1000.)).g,sh=1.-smoothstep(0.,5.,d);
+  float n=fb(q/vec2(9.,15.)+vec2(-uT*1.6*step(1200.,X),0.)),n2=fb(q/4.2+vec2(-uT*2.,uT*.6));
+  float fo=b.y*1.1+sh*.7*step(1150.,X)+smoothstep(.35,.8,ring)*on*.42;float f=smoothstep(.98-fo*.90,1.36-fo*.86,n*.62+n2*.45+.28*fo);
+  c=mix(c,vec3(.93,.965,.98)*clamp(.72+.32*li,.6,1.05),f*clamp(fo*1.5,0.,1.)*.96);
+  c=fog(c,z);float al=smoothstep(.15,1.6,d);o=vec4(gm(c)*al,al);}`;
+/* 땅 */
+S5G.FL=S5G.COM+`in vec3 vW;out vec4 o;void main(){float X=toX(vW.x,vW.z),z=vW.z;float e=3.;
+  float y0=rd(uA,X-e).x+landN(X-e,z),y1=rd(uA,X+e).x+landN(X+e,z),yz=landN(X,z+e)-landN(X,z-e);vec3 N=normalize(vec3(-(y1-y0)/(2.*e),1.,-yz/(2.*e))),L=sun();
+  float y=vW.y,n=fb(vW.xz/26.),n2=fb(vW.xz/7.);
+  vec3 sand=vec3(.74,.60,.39),wet=vec3(.46,.35,.21),gr=vec3(.33,.47,.17),fo=vec3(.10,.25,.075);
+  vec3 c=mix(wet,sand,smoothstep(1.,9.,y));c=mix(c,gr,smoothstep(12.5,19.,y+n*7.-3.));c=mix(c,fo,smoothstep(38.,78.,y+n*42.-18.));c*=.78+.44*n2;
+  float li=max(dot(N,L),0.)/L.y;c*=.36+.64*li;c*=1.-.62*texture(uS,vec2((X-1300.)/640.,z/1000.)).r;
+  float hw=rd(uB,X).x;
+  o=vec4(gm(fog(c,z)),1.);}`;
+/* 집과 나무 */
+S5G.VH=S5G.COM+`in vec3 aP,aN,aC;out vec3 vC;out vec3 vW;void main(){vec3 L=sun();float li=max(dot(aN,L),0.),sk=.5+.5*aN.y;vC=aC*(li*.92+sk*.30+.13);vW=aP;vC=fog(vC,aP.z);gl_Position=pj(aP);}`;
+S5G.FH=`in vec3 vC,vW;out vec4 o;void main(){o=vec4(pow(clamp(vC,0.,1.),vec3(1./2.2)),1.);}`;
+/* 앞 단면(z=0): 바닷물과 땅속 */
+S5G.VQ=`out vec2 vP;void main(){vec2 p=vec2(gl_VertexID&1,(gl_VertexID>>1)&1);vP=p*vec2(1680.,600.);gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,-.9999,1.);}`;
+S5G.FQ=S5G.COM+`in vec2 vP;out vec4 o;uniform float uQ;void main(){float X=vP.x,y=uV.w-vP.y,aa=.75/uPx;vec4 a=rd(uA,X),b=rd(uB,X);
+  float sb=(rd(uA,X+2.).x-rd(uA,X-2.).x)/4.,sz=(rd(uB,X+2.).x-rd(uB,X-2.).x)/4.;
+  float gv=a.x-y,g=gv/sqrt(1.+sb*sb),w=(b.x-y)/sqrt(1.+sz*sz);if(b.x<=a.x)w=-9.;
+  float ds=step(X,LAND)*smoothstep(2.,5.,abs(b.x))*(1.-smoothstep(1.,1.+2.*aa,abs(y)))*smoothstep(.0,.08,fract(X/21.))*smoothstep(.55,.47,fract(X/21.));   /* 평상시 해수면(점선) */
+  float G=smoothstep(-aa,aa,g),Wt=smoothstep(-aa,aa,w),A=max(max(G,Wt),uQ<0.?0.:ds*.5);if(A<(uQ<0.?.995:.004))discard;if(uQ<0.){o=vec4(0);return;}
+  /* 물 */
+  float dp=clamp(-y/275.,0.,1.);vec3 wc=mix(vec3(.30,.70,.90),vec3(.075,.33,.57),pow(dp,.72));
+  float sh=vn(vec2((X+y*.42)/46.+uT*.05,uT*.12))*.6+vn(vec2((X+y*.42)/19.-uT*.07,2.+uT*.1))*.4;wc+=vec3(.10,.13,.12)*(sh-.45)*exp(-dp*2.6);
+  wc=mix(wc,vec3(.62,.86,.95),smoothstep(26.,0.,w)*.38);
+  float on=smoothstep(LAND-110.,LAND+70.,X)*smoothstep(4.,22.,b.x);wc=mix(wc,vec3(.63,.535,.375),on*.82);
+  float fo=b.y*smoothstep(3.+6.*b.y,1.,w);wc=mix(wc,vec3(.95,.98,1.),fo);
+  wc=mix(wc,vec3(1.),(1.-smoothstep(2.2,3.6,w))*.92);
+  /* 땅속: 해저를 따라 쌓인 층 */
+  float fx=X-(200.+(y+270.)*.42),fk=step(abs(X-200.),100.);if(fk>.5)gv=(fx<0.?-260.:-270.)-y;float n=fb(vP/vec2(120.,26.)),gr=vn(vP*.9),ly=(gv+n*15.)/21.;float li=smoothstep(.0,.12,fract(ly))*smoothstep(1.,.88,fract(ly));
+  vec3 gc=mix(vec3(.80,.675,.485),vec3(.865,.755,.575),vn(vec2(floor(ly)*3.7,3.)));gc*=.965+.035*li;gc*=.97+.06*gr;gc=mix(gc,vec3(.74,.61,.43),smoothstep(60.,330.,g)*.45);
+  float soil=step(LAND,X)*smoothstep(13.,20.,a.x);gc=mix(gc,vec3(.45,.55,.27),soil*(1.-smoothstep(5.,8.,g)));gc=mix(gc,vec3(.56,.43,.28),soil*smoothstep(5.,8.,g)*(1.-smoothstep(13.,24.,g+n*6.)));
+  gc=mix(gc,vec3(.56,.43,.27),(1.-smoothstep(1.6,3.2,g))*(1.-soil));
+  /* 해저 지진: 진원의 단층 */
+  gc=mix(gc,vec3(.42,.20,.12),fk*(1.-smoothstep(1.1,2.4,abs(fx)*.92))*smoothstep(-2.,6.,gv)*.9);
+  vec3 c=mix(mix(vec3(.10,.14,.20),wc,Wt),gc,G);c=mix(c,vec3(.08,.16,.28),ds*.5*Wt);o=vec4(c*A,A);}`;
+/* 마을: 집·나무를 한 덩어리로 만들고, 그림자와 물이 부딪히는 둘레를 그림 한 장(R = 그림자, G = 둘레)에 그려 둔다 */
+S5G.town=()=>{const P=[],N=[],C=[],G=S5G,cst=z=>{const s=clamp(z/260,0,1);return s*s*(3-2*s)*(26*Math.sin(z/170+.5)+13*Math.sin(z/71)-8);},rn=(()=>{let s=7;return()=>{s=(s*16807)%2147483647;return s/2147483647;};})();
+  const tri=(a,b,c,col)=>{const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...n)||1;n=n.map(q=>q/l);[a,b,c].forEach(p=>{P.push(...p);N.push(...n);C.push(...col);});};
+  const quad=(a,b,c,d,col)=>{tri(a,b,c,col);tri(a,c,d,col);};
+  const cv=document.createElement('canvas');cv.width=640;cv.height=1000;const g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,640,1000);g.globalCompositeOperation='lighter';
+  const blob=(X,z,rx,rz,a,col)=>{g.save();g.translate(X-1300,z);g.rotate(a);g.scale(rx,rz);const r=g.createRadialGradient(0,0,.35,0,0,1);r.addColorStop(0,col);r.addColorStop(1,'#000');g.fillStyle=r;g.fillRect(-1,-1,2,2);g.restore();};
+  const house=(X,z,w,d,h,r,a,wall,roof)=>{const x=X+cst(z),y=G.landY(X)-2,ca=Math.cos(a),sa=Math.sin(a),q=(u,v,t)=>[x+u*ca-v*sa,y+t,z+u*sa+v*ca],W=w/2,D=d/2,o=4;
+    [[-W,-D,W,-D],[W,-D,W,D],[W,D,-W,D],[-W,D,-W,-D]].forEach(e=>quad(q(e[0],e[1],h),q(e[2],e[3],h),q(e[2],e[3],0),q(e[0],e[1],0),wall));
+    tri(q(-W,-D,h),q(0,-D,h+r),q(W,-D,h),wall);tri(q(W,D,h),q(0,D,h+r),q(-W,D,h),wall);
+    const k=o*r/W;quad(q(0,-D-o,h+r+2),q(0,D+o,h+r+2),q(W+o,D+o,h-k+2),q(W+o,-D-o,h-k+2),roof);quad(q(-W-o,-D-o,h-k+2),q(-W-o,D+o,h-k+2),q(0,D+o,h+r+2),q(0,-D-o,h+r+2),roof);
+    /* 창과 문(앞면) */const win=[.16,.24,.32],e=-D-.4;[[-W*.62,-W*.18],[W*.18,W*.62]].forEach(([u0,u1])=>quad(q(u0,e,h*.78),q(u1,e,h*.78),q(u1,e,h*.40),q(u0,e,h*.40),win));
+    blob(X+w*.34,z-d*.05,w*.86,d*.92,a,'#c00000');blob(X,z,w*.80,d*.84,a,'#00ff00');};
+  const tree=(X,z,s)=>{const x=X+cst(z),y=G.landY(X)-1,K=8,c1=.75+.5*rn(),col=[.13*c1,.33*c1,.11*c1];for(let l=0;l<3;l++){const r=s*(.40-.09*l),y0=y+s*(.18+.27*l),y1=y0+s*.46;for(let i=0;i<K;i++){const a=i/K*TAU5,b=(i+1)/K*TAU5;tri([x+r*Math.cos(b),y0,z+r*Math.sin(b)],[x,y1,z],[x+r*Math.cos(a),y0,z+r*Math.sin(a)],col);}}
+    for(let i=0;i<4;i++){const a=i/4*TAU5,b=(i+1)/4*TAU5,r=s*.05;quad([x+r*Math.cos(b),y+s*.2,z+r*Math.sin(b)],[x+r*Math.cos(a),y+s*.2,z+r*Math.sin(a)],[x+r*Math.cos(a),y,z+r*Math.sin(a)],[x+r*Math.cos(b),y,z+r*Math.sin(b)],[.25,.16,.09]);}
+    blob(X+s*.18,z,s*.42,s*.36,0,'#900000');};
+  const RF=[[.68,.16,.11],[.62,.20,.13],[.20,.30,.45],[.52,.23,.13],[.36,.37,.40]],WL=[[.92,.90,.85],[.90,.84,.72],[.86,.88,.90]];
+  const put=[];const free=(X,z,r)=>put.every(p=>Math.hypot(p[0]-X,p[1]-z)>p[2]+r);
+  const H=(X,z,w,d,h,r,a,i)=>{put.push([X,z,Math.hypot(w,d)*.52]);house(X,z,w,d,h,r,a,WL[i%3],RF[i%5]);};
+  H(1450,34,62,50,40,25,0,0);H(1552,40,56,54,38,24,0,2);H(1636,74,54,46,36,23,0,1);let i=3;
+  for(let z=118;z<960;z+=74)for(let X=1412;X<1590;X+=76){const jx=(rn()-.5)*26,jz=(rn()-.5)*26;if(rn()<.16)continue;const w=44+rn()*16,d=40+rn()*16;if(free(X+jx,z+jz,34))H(X+jx,z+jz,w,d,30+rn()*12,19+rn()*8,(rn()-.5)*.28+(rn()<.3?Math.PI/2:0),i++);}
+  for(let k=0;k<520;k++){const z=14+rn()*1000,X=1400+Math.pow(rn(),.7)*430,s=X>1600?34+rn()*22:24+rn()*12;if(X<1590&&rn()<.72)continue;if(X>1690)continue;if(!free(X,z,s*.36))continue;put.push([X,z,s*.30]);tree(X,z,s);}
+  return {P:new Float32Array(P),N:new Float32Array(N),C:new Float32Array(C),cv};};
+/* 준비(한 번) */
+S5G.init=()=>{const G=S5G;if(G.gn!==GX.gen){G.gn=GX.gen;G.r=undefined;}if(G.r!==undefined)return G.r;const gl=GX.gl,R=G.r={};
+  R.w=GX.prog('해수면',G.VW,G.FW);R.l=GX.prog('땅',G.VL,G.FL);R.h=GX.prog('마을',G.VH,G.FH);R.q=GX.prog('단면',G.VQ,G.FQ);if(!R.w||!R.l||!R.h||!R.q)return G.r=null;
+  const buf=(p,name,data,n)=>{const l=gl.getAttribLocation(p.p,name);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);if(l>=0){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0);}};
+  const NX=460,NZ=190,g=new Float32Array((NX+1)*(NZ+1)*2),ix=new Uint32Array(NX*NZ*6);let k=0;for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){g[k++]=i/NX;g[k++]=j/NZ;}k=0;
+  for(let j=NZ-1;j>=0;j--)for(let i=0;i<NX;i++){const a=j*(NX+1)+i;ix[k++]=a;ix[k++]=a+1;ix[k++]=a+NX+1;ix[k++]=a+1;ix[k++]=a+NX+2;ix[k++]=a+NX+1;}
+  const grid=p=>{const v=gl.createVertexArray();gl.bindVertexArray(v);buf(p,'aP',g,2);const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);return v;};
+  R.vw=grid(R.w);R.vl=grid(R.l);R.n=ix.length;const T=G.town();R.vh=gl.createVertexArray();gl.bindVertexArray(R.vh);buf(R.h,'aP',T.P,3);buf(R.h,'aN',T.N,3);buf(R.h,'aC',T.C,3);R.nh=T.P.length/3;R.v0=gl.createVertexArray();gl.bindVertexArray(null);
+  const a=new Float32Array(G.N*4);for(let i=0;i<G.N;i++)a[i*4]=G.by[i];
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);R.A=GX.tex(G.N,1,gl.RGBA32F,gl.RGBA,gl.FLOAT,a);R.B=GX.tex(G.N,1,gl.RGBA32F,gl.RGBA,gl.FLOAT,null);
+  {const M=512,D=new Uint8Array(M*M*4),lat=(n,sd)=>{const L=new Float32Array(n*n);let q=sd;for(let i=0;i<n*n;i++){q=(q*16807)%2147483647;L[i]=q/2147483647;}return (x,y)=>{const u=x*n,v=y*n,a=Math.floor(u),b=Math.floor(v);let f=u-a,g=v-b;f=f*f*(3-2*f);g=g*g*(3-2*g);const X=a%n,Y=b%n,X1=(X+1)%n,Y1=(Y+1)%n;return lerp5(lerp5(L[Y*n+X],L[Y*n+X1],f),lerp5(L[Y1*n+X],L[Y1*n+X1],f),g);};},o=[lat(16,11),lat(32,23),lat(64,37),lat(128,51)],v=lat(32,77);
+    for(let y=0,k=0;y<M;y++)for(let x=0;x<M;x++,k+=4){const a=x/M,b=y/M;D[k]=255*(o[0](a,b)*.5+o[1](a,b)*.27+o[2](a,b)*.15+o[3](a,b)*.08);D[k+1]=255*v(a,b);D[k+3]=255;}
+    R.N=GX.tex(M,M,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,D,true,true);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);}
+  R.S=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,R.S);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,T.cv);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(e=>gl.texParameteri(gl.TEXTURE_2D,e,gl.CLAMP_TO_EDGE));
+  return R;};
+/* 한 프레임: t = 해일의 시각, tm = 잔물결의 시각, iso = 같은 시간 간격의 자리들(없으면 []) */
+S5G.draw=(t,tm,iso)=>{const G=S5G,R=GX.ready()&&G.init();if(!R)return false;const gl=GX.gl,q=GX.begin();
+  gl.bindTexture(gl.TEXTURE_2D,R.B);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,G.N,1,gl.RGBA,gl.FLOAT,s5zeta(t));
+  const I=new Float32Array(14).fill(-1);iso.forEach((x,i)=>{I[i]=x;});const U={uV:[G.VX,G.VY,G.F,S5.y0],uT:tm,uPx:q,uA:R.A,uB:R.B,uS:R.S,uI:I,uIn:iso.length?1:0,uN:R.N,uQ:1};
+  gl.clearColor(.955,.98,.993,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
+  gl.colorMask(false,false,false,false);U.uQ=-1;GX.use(R.q,U);gl.bindVertexArray(R.v0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.colorMask(true,true,true,true);U.uQ=1;   // 앞 단면이 가리는 자리를 먼저 적어 두어, 그 뒤의 바다와 땅은 계산하지 않음
+  GX.use(R.l,U);gl.bindVertexArray(R.vl);gl.drawElements(gl.TRIANGLES,R.n,gl.UNSIGNED_INT,0);
+  GX.use(R.h,U);gl.bindVertexArray(R.vh);gl.drawArrays(gl.TRIANGLES,0,R.nh);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  GX.use(R.w,U);gl.bindVertexArray(R.vw);gl.drawElements(gl.TRIANGLES,R.n,gl.UNSIGNED_INT,0);
+  gl.disable(gl.DEPTH_TEST);GX.use(R.q,U);gl.bindVertexArray(R.v0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindVertexArray(null);GX.end();return true;};
 function s5build(c){
-  const g=c.$('#s06i-svg');g.innerHTML='';
-  const defs=svgEl('defs',{},g);
+  const g0=c.$('#s06i-svg');g0.innerHTML='';
+  const defs=svgEl('defs',{},g0),g=c.base=svgEl('g',{},g0);   // base = 그래픽 카드를 못 쓸 때·인쇄 때 보이는 그림
   const lg=svgEl('linearGradient',{id:'s06i-sea',gradientUnits:'userSpaceOnUse',x1:0,y1:200,x2:0,y2:540},defs);
   svgEl('stop',{offset:0,'stop-color':'#5ec0ec'},lg);svgEl('stop',{offset:1,'stop-color':'#1b5f96'},lg);
   svgEl('rect',{x:0,y:0,width:1680,height:600,fill:'#f4f9fd'},g);
@@ -713,23 +904,24 @@ function s5build(c){
     svgEl('rect',{x:hx-34,y:f1(hy-50),width:68,height:50,fill:'#fff',stroke:'#6e6e73','stroke-width':3},g);
     svgEl('path',{d:'M'+(hx-46)+' '+f1(hy-48)+' L'+hx+' '+f1(hy-92)+' L'+(hx+46)+' '+f1(hy-48)+'Z',fill:'#d9534f'},g);});
   // 파동이 있는 곳의 수심 h(천해파의 전파 속도 v = √(gh)의 h): 해수면에서 해저까지 흰 치수선 + 보라 이름표
-  c.hm=svgEl('g',{},g);
+  c.hm=svgEl('g',{},g0);
   c.hmL=svgEl('line',{stroke:'#fff','stroke-width':4},c.hm);
   c.hmA=svgEl('polygon',{fill:'#fff'},c.hm);c.hmB=svgEl('polygon',{fill:'#fff'},c.hm);
   c.hmP=svgEl('rect',{width:44,height:44,rx:12,fill:'#6f42c1'},c.hm);
   c.hmT=svgEl('text',{'text-anchor':'middle','font-size':32,'font-weight':700,'font-style':'italic','font-family':"'Times New Roman',serif",fill:'#fff'},c.hm);c.hmT.textContent='h';
   // 수심 이름표(교과서 그림과 같은 값)
-  [[380,4000,'#fff'],[870,1000,'#fff'],[1272,20,'#6b5233']].forEach(([x,h,col])=>{const y=h>=1000?S5.y0+s5dpx(h)/2+14:S5.y0+76;const t=svgEl('text',{x,y:f1(y),'text-anchor':'middle','font-size':30,'font-weight':700,fill:col},g);t.textContent='수심 '+h+' m';});
+  [[572,4000,'#5f4729'],[870,1000,'#5f4729'],[1272,20,'#5f4729']].forEach(([x,h,col])=>{const y=h>=1000?S5.y0+s5dpx(h)+(h>1000?30:38):S5.y0+86;const t=svgEl('text',{x,y:f1(y),'text-anchor':'middle','font-size':30,'font-weight':700,fill:col},g0);t.textContent='수심 '+h+' m';});
   const ey=S5.y0+s5dpx(4000);                         // ① 해저 지진 발생
-  svgEl('path',{d:'M'+S5.x1+' '+(ey-4)+' l-16 18 l14 0 l-10 22 l26 -28 l-14 0 l10 -12Z',fill:'#ffd60a',stroke:'#b25000','stroke-width':2},g);
-  const te=svgEl('text',{x:S5.x1+28,y:ey+30,'font-size':30,'font-weight':700,fill:'#1d1d1f'},g);te.textContent='① 해저 지진 발생';
-  svgEl('line',{x1:0,y1:S5.y0,x2:S5.shore,y2:S5.y0,stroke:'#1d1d1f','stroke-width':2,'stroke-dasharray':'10 10','stroke-opacity':.35},g);
-  c.dots=svgEl('g',{},g);
+  c.qk=[0,1,2].map(()=>svgEl('circle',{cx:S5.x1-12,cy:ey+26,r:0,fill:'none',stroke:'#C4391B','stroke-width':4,opacity:0},g0));   // 퍼지는 지진파
+  svgEl('path',{d:'M'+Array.from({length:20},(_,i)=>{const a=i*Math.PI/10,r=i%2?8:19;return f1(S5.x1-12+r*Math.sin(a))+' '+f1(ey+26-r*Math.cos(a));}).join(' L')+'Z',fill:'#ffd60a',stroke:'#C4391B','stroke-width':3,'stroke-linejoin':'round'},g0);   // 진원
+  const te=svgEl('text',{x:S5.x1+28,y:ey+30,'font-size':30,'font-weight':700,fill:'#1d1d1f'},g0);te.textContent='① 해저 지진 발생';
+  svgEl('line',{x1:0,y1:S5.y0,x2:S5.shore,y2:S5.y0,stroke:'#1d1d1f','stroke-width':2,'stroke-dasharray':'10 10','stroke-opacity':.35},g);   // c.lev 평상시 해수면
+  c.dots=svgEl('g',{},g0);
   c.surf=svgEl('path',{fill:'none',stroke:'#0a4f80','stroke-width':5},g);
-  c.vLab=svgEl('text',{'text-anchor':'middle','font-size':32,'font-weight':800,fill:'#C4391B',stroke:'#f4f9fd','stroke-width':8,'stroke-linejoin':'round','paint-order':'stroke'},g);
-  c.cap=svgEl('text',{x:36,y:70,'font-size':36,'font-weight':800,fill:'#1d1d1f'},g);
+  c.vLab=svgEl('text',{'text-anchor':'middle','font-size':32,'font-weight':800,fill:'#C4391B',stroke:'#f4f9fd','stroke-width':8,'stroke-linejoin':'round','paint-order':'stroke'},g0);
+  c.cap=svgEl('text',{x:36,y:70,'font-size':36,'font-weight':800,fill:'#1d1d1f',stroke:'#f4f9fd','stroke-width':8,'stroke-linejoin':'round','paint-order':'stroke'},g0);
   // 전파 속도 식 카드(오른쪽 아래 땅속 빈자리): 파동 자리의 h를 넣어 v를 계산해 보여 줌
-  const fc=svgEl('g',{},g);
+  const fc=svgEl('g',{},g0);
   svgEl('rect',{x:1010,y:412,width:640,height:168,rx:18,fill:'#fff',stroke:'#e0e0e0','stroke-width':2},fc);
   const l0=svgEl('text',{x:1040,y:454,'font-size':26,'font-weight':600,fill:'#6e6e73'},fc);l0.textContent='천해파의 전파 속도';
   const l1=svgEl('text',{x:1040,y:504,'font-size':34,'font-weight':700,fill:'#1d1d1f'},fc);
@@ -747,7 +939,7 @@ const s5vr=hd=>{const k={4000:700,1000:350,20:50}[hd];if(k)return k;const vk=Mat
 function s5draw(c,t){
   const T=S5T[S5T.length-1],tt=Math.min(t,T),xc=s5xAt(tt),h=s5h(xc),v=s5v(h);
   const A=S5.A0*Math.pow(4000/Math.max(h,8),.25),w=Math.max(20,S5.W0*v/s5v(4000));
-  const run=clamp((t-T)/(T*.18),0,1);                          // 해안에 닿은 뒤 바닷물이 육지로 밀려듦
+  const run=clamp((t-T)/(T*S5.RUN),0,1);                          // 해안에 닿은 뒤 바닷물이 육지로 밀려듦
   const up=A*run*1.6;                                           // 해안에서 밀려 올라간 물 높이(px)
   const eta=x=>Math.max(A*Math.exp(-Math.pow((x-xc)/w,2))*(1-.6*run),up*Math.pow(clamp((x-(S5.shore-260))/260,0,1),2));   // 파도 마루와 해안의 물이 이어지게
   const pts=[];for(let x=0;x<=S5.shore;x+=4)pts.push(x+' '+f1(S5.y0-eta(x)));
@@ -767,23 +959,26 @@ function s5draw(c,t){
   c.hmL.setAttribute('x1',f1(xc));c.hmL.setAttribute('x2',f1(xc));c.hmL.setAttribute('y1',f1(hy0+10));c.hmL.setAttribute('y2',f1(hy1-10));
   c.hmA.setAttribute('points',f1(xc)+','+f1(hy0)+' '+f1(xc-9)+','+f1(hy0+16)+' '+f1(xc+9)+','+f1(hy0+16));
   c.hmB.setAttribute('points',f1(xc)+','+f1(hy1)+' '+f1(xc-9)+','+f1(hy1-16)+' '+f1(xc+9)+','+f1(hy1-16));
-  c.hmP.setAttribute('x',f1(xc+14));c.hmP.setAttribute('y',f1((hy0+hy1)/2-22));c.hmT.setAttribute('x',f1(xc+36));c.hmT.setAttribute('y',f1((hy0+hy1)/2+11));
+  c.hmP.setAttribute('x',f1(xc+14));const hy=Math.max(hy0+22,hy0+(hy1-hy0)*.27);c.hmP.setAttribute('y',f1(hy-22));c.hmT.setAttribute('x',f1(xc+36));c.hmT.setAttribute('y',f1(hy+11));
   const vms=Math.sqrt(9.8*hd0);
   c.fH.textContent=hd0;c.fM.textContent='≈ '+(vms>=20?Math.round(vms):vms.toFixed(1))+' m/s ≈ ';c.fV.textContent=s5vr(hd0)+' km/h';
   c.vLab.setAttribute('x',f1(xc));c.vLab.setAttribute('y',f1(S5.y0-A-22));c.vLab.textContent=run>0?'':'약 '+s5vr(hd0)+' km/h';
   c.cap.textContent=run>0?'⑤ 해안 지역에 심각한 피해를 입힘':(xc<420?'② 해수면 진동':(xc<760?'③ 깊은 바다에서 전파 속도가 매우 빠름':'④ 얕은 바다에서는 파고가 상승함'));   // 교과서 그림의 번호 글 그대로
+  c.qk.forEach((e,i)=>{const u=t/(T*.17)-i*.22,o=u>0&&u<1;e.setAttribute('opacity',o?f1(1-u):0);e.setAttribute('r',f1(22+58*clamp(u,0,1)));});
+  if(c.gl){c.iso=[];if(c.showDots)for(let i=1;i<S5.N;i++){const ti=T*i/S5.N;if(ti>tt)break;c.iso.push(s5xAt(ti));}}
   $id('s06i-a').textContent='처음의 '+(A/S5.A0).toFixed(1)+'배';
 }
 Deck.scene('s06i',{
   enter(c){
-    s5build(c);const T=S5T[S5T.length-1],Tall=T*1.2,SEC=12;
-    c.t=0;c.play=false;c.showDots=true;s5draw(c,0);iaIsolate(c);
+    s5build(c);const T=S5T[S5T.length-1],Tall=T*S5.END,SEC=13.5;
+    c.gl=GX.mount(c.$('.ia-box'),1680,600);c.t=0;c.play=false;c.showDots=true;s5draw(c,0);iaIsolate(c);
+    const paint=t=>{if(c.gl&&!S5G.draw(c.t,Deck.STILL?1:t,c.iso)){c.gl=false;s5draw(c,c.t);}c.base.setAttribute('display',c.gl?'none':'inline');};paint(1);
     const r=c.$('#s06i-range'),go=c.$('#s06i-go');
     const sync=()=>{r.value=Math.round(1000*c.t/Tall);};
     r.addEventListener('input',()=>{c.t=Tall*r.value/1000;c.play=false;go.textContent='재생 ▶';s5draw(c,c.t);});
     go.addEventListener('click',()=>{if(c.t>=Tall)c.t=0;c.play=!c.play;go.textContent=c.play?'멈춤 ❚❚':'재생 ▶';});
     c.$('#s06i-dots').addEventListener('change',e=>{c.showDots=e.target.checked;s5draw(c,c.t);});
-    c.loop((t,dt)=>{if(!c.play)return;c.t=Math.min(Tall,c.t+Tall*dt/SEC);if(c.t>=Tall){c.play=false;go.textContent='다시 재생 ▶';}sync();s5draw(c,c.t);});
+    c.loop((t,dt)=>{if(c.play){c.t=Math.min(Tall,c.t+Tall*dt/SEC);if(c.t>=Tall){c.play=false;go.textContent='다시 재생 ▶';}sync();s5draw(c,c.t);}paint(t+1);});
   }
 });
 

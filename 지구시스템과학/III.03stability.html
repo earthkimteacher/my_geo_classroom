@@ -41,6 +41,7 @@
 ═══════════════════════════════════════════════════════════════════
 -->
 <link rel="stylesheet" href="../engine/deck.css">
+<script src="../engine/flow-kit.js"></script>
 <style>
 /* ── 지구의 대기와 생명체 · 지구 열수지 수업에서 가져온 공용 스타일(학습지 카드·흐름 칩·식·인터랙티브 틀) ──
    격자(모든 장 공통): 좌우 여백 120px → 내용 x 120~1800(폭 1680), 머리(.hd) 아래 내용 시작 y 250,
@@ -533,7 +534,7 @@ html.print text[paint-order="stroke"]{stroke:none}   /* 글자 둘레 흰 띠(ha
 <!-- ═══ s16 역전층 — 밤에서 아침까지 ═══ -->
 <section class="slide" id="s16" data-tile="parchment" data-title="역전층" data-notes="교과서 95쪽 날개 ‘역전층’과 지도서 참고 자료 ‘역전층과 오염 물질의 확산’. 왼쪽 마을 그림과 오른쪽 높이-기온 그래프는 같은 높이 눈금(0~500 m)이라 가로로 맞물립니다. 클릭 1 저녁 7시 → 새벽 5시: 바람이 약하고 맑은 밤, 지표면이 복사 냉각으로 식어(물결 화살표) 땅에 가까운 공기부터 차가워짐 → 그래프 아래쪽이 꺾여 높이가 높아질수록 기온이 높아지는 층(지표 7 ℃ → 300 m 15 ℃) → 2 이 층을 역전층으로 표시, 위로 갈수록 따뜻하니 덩어리가 올라가면 늘 주위보다 차가움 = 절대 안정 → 3 아침 7시: 굴뚝 연기가 역전층 뚜껑 아래에 갇혀 옆으로 퍼지고 마을이 뿌옇게(오염 물질이 확산되지 않음) → 4 오전 10시: 해가 떠 지표가 데워지면 그래프가 아래부터 원래대로(지표 근처는 건조 단열 감률에 가깝게) → 역전층이 사라지고 연기가 위로 퍼짐. 학생 질문 대비: 왜 맑고 바람이 약한 날? → 구름이 없으면 지표의 복사 냉각이 강하고, 바람이 약하면 공기가 섞이지 않아 땅 가까운 공기만 식는다. 교과서 밖·모식: 해가 뜬 뒤 역전층이 사라지는 장면, 시각과 기온 값은 예로 정한 값, 연기와 시간 흐름은 모식.">
   <div class="hd" data-in><div class="eb"><b>3</b>대기 안정도</div><h2>역전층</h2></div>
-  <div class="scn" style="left:120px;top:250px;width:1060px;height:450px" data-in="200" data-fx="fade"><svg id="s16-svg" viewBox="0 0 1060 450"></svg></div>
+  <div class="scn" style="left:120px;top:250px;width:1060px;height:450px" data-in="200" data-fx="fade"><svg id="s16-svg" viewBox="0 0 1060 450"></svg><canvas id="s16-cv" style="position:absolute;left:0;top:0;width:1060px;height:450px"></canvas><svg id="s16-fr" viewBox="0 0 1060 450" style="position:absolute;left:0;top:0"></svg></div>
   <div class="scn" style="left:1220px;top:250px;width:580px;height:450px" data-in="300" data-fx="fade"><svg id="s16-ch" viewBox="0 0 580 450"></svg></div>
   <div class="ws-card sm side" id="s16-card" style="left:120px;top:740px;width:1680px;height:250px;display:flex;flex-direction:column;justify-content:center" data-in="400">
     <div class="ws-row"><span class="tm term">역전층</span><span>높이가 높아질수록 기온이 <span class="bk"><span class="a" data-step="1" data-fx="pop">높아지는</span><span class="n">1</span></span> 층 · 대기 안정도가 <span class="bk"><span class="a" data-step="2" data-fx="pop">절대 안정</span><span class="n">2</span></span>인 대기층</span></div>
@@ -2430,15 +2431,17 @@ S16.SK=[['#3d4f88','#f0a571'],['#0b1733','#26375f'],['#40609c','#ecbd92'],['#7db
   svgEl('polygon',{points:'770,380 796,380 790,'+f1(Y(120))+' 776,'+f1(Y(120)),fill:'#6e6e73'},town);
   [Y(120)+6,Y(120)+20].forEach(y=>svgEl('rect',{x:776,y:f1(y),width:14,height:6,fill:'#e8e8ed'},town));
   svgEl('g',{id:'s16-sm'},svg);
-  svgEl('rect',{id:'s16-gd',x:0,y:380,width:1060,height:70,fill:'#cbbf9f'},svg);
-  svgEl('g',{id:'s16-wv'},svg);
+  /* 뒤쪽 그림(#s16-svg) → 연기의 흐름(#s16-cv) → 앞쪽 그림(#s16-fr) */
+  const fr=$id('s16-fr');
+  svgEl('rect',{id:'s16-gd',x:0,y:380,width:1060,height:70,fill:'#cbbf9f'},fr);
+  svgEl('g',{id:'s16-wv'},fr);
   /* 역전층 표시(2단계) */
-  const iv=svgEl('g',{id:'s16-iv',opacity:0},svg);
+  const iv=svgEl('g',{id:'s16-iv',opacity:0},fr);
   svgEl('line',{id:'s16-lid',x1:0,y1:f1(Y(300)),x2:1060,y2:f1(Y(300)),stroke:'#fff','stroke-width':3,'stroke-dasharray':'12 8'},iv);
   svgEl('rect',{id:'s16-ivb',x:0,y:f1(Y(300)),width:1060,height:f1(Y(0)-Y(300)),fill:'#fff',opacity:.1},iv);
   const ip=svgEl('g',{id:'s16-ivp'},iv);svgEl('rect',{x:842,y:f1(Y(300)+12),width:202,height:48,rx:24,fill:'#0A6FB5'},ip);txt(ip,943,f1(Y(300)+45),'역전층 · 절대 안정',{'font-size':24,'font-weight':800,fill:'#fff','text-anchor':'middle'});
   /* 시각 */
-  const ck=svgEl('g',{},svg);svgEl('rect',{x:16,y:16,width:170,height:52,rx:26,fill:'rgba(0,0,0,.55)'},ck);txt(ck,101,52,'저녁 7시',{id:'s16-clk','font-size':28,'font-weight':800,fill:'#fff','text-anchor':'middle'});
+  const ck=svgEl('g',{},fr);svgEl('rect',{x:16,y:16,width:170,height:52,rx:26,fill:'rgba(0,0,0,.55)'},ck);txt(ck,101,52,'저녁 7시',{id:'s16-clk','font-size':28,'font-weight':800,fill:'#fff','text-anchor':'middle'});
   /* 그래프 */
   const cs=$id('s16-ch');if(!cs)return;
   const ch=S16.ch=adChart(cs,{x:0,y:0,w:580,h:450,Tmin:0,Tmax:25,Hmax:500,pad:{l:90,r:24,t:30,b:70},tstep:5,hstep:100,yl:'높이(m)'});
@@ -2448,6 +2451,20 @@ S16.SK=[['#3d4f88','#f0a571'],['#0b1733','#26375f'],['#40609c','#ecbd92'],['#7db
   svgEl('line',{x1:f1(ch.X(0)),y1:f1(ch.Y(300)),x2:f1(ch.X(25)),y2:f1(ch.Y(300)),stroke:'#0A6FB5','stroke-width':2.5,'stroke-dasharray':'8 6'},gl);
   txt(ch.G(),f1(ch.X(11.3)),f1(ch.Y(115)),'높이 ↑ 기온 ↑',Object.assign({id:'s16-an','font-size':24,'font-weight':800,fill:C.env,opacity:0},halo('#fff',6)));
 })();
+/* 연기의 흐름(engine/flow-kit.js). 물감 r = 연기, b = 뿌연 공기, g = 둘레 공기보다 가벼운 정도(위로 미는 힘).
+   공기가 올라가면 N²만큼 둘레보다 무거워진다: 역전층(그래프에서 기온이 높이 따라 높아지는 곳)은 크고, 그 위는 약 1/10, 아침에 데워져 섞인 층(uM m 아래)은 0 → 되돌아가려는 힘이 없어 위아래로 퍼진다.
+   섞인 층에서는 계산 격자보다 작은 소용돌이가 연기를 흩는 효과를 '굴뚝에서 멀수록 세게 번지기'(가로 16 · 세로 38 px)로 넣어, 가닥으로 남지 않고 옅어지게 한다(uM = 0인 아침 7시까지는 쓰지 않음)
+   WebGL2가 없거나 인쇄할 때는 아래의 알갱이 그림을 그대로 씀 */
+function s16flow(){return !PRINT&&window.FlowKit?FlowKit.make({key:'s16',w:1060,h:380,cell:4,dye:1.2,open:'tlr',visc:12,drag:.06,
+  uni:`uniform float uM,uQ,uO,uZ;uniform vec3 uD,uL;const vec2 CH=vec2(783.,292.);float n2(float y){float h=(380.-y)/.7;return h<uM?0.:h<300.?2.6:.25;}`,
+  force:`v.y-=DT*d.g;v.x+=(-34.*smoothstep(380.,300.,p.y)-v.x)*DT*.6;float m=uO*smoothstep(1.,.5,length((p-CH)/vec2(11.,12.)));v=mix(v,vec2(-8.,-52.),m);if(p.y>372.)v.x*=1.-DT*4.;if(uM>0.){float k=smoothstep(380.-uM*.7,420.-uM*.7,p.y)*(1.-m);v+=DT*k*((vec2(-34.*smoothstep(380.,300.,p.y),0.)-v)*vec2(.9,.55)+vec2(120.,300.)*(vec2(ns(p/30.+vec2(T*1.2,3.)),ns(p/30.+vec2(T*1.2,11.)))-.5));}`,
+  src:`float m=uO*smoothstep(1.,.6,length((p-CH)/vec2(10.,11.)));d.g+=DT*n2(p.y)*v.y*(1.-m);d.g=mix(d.g,uM>120.?130.:235.,m);d.r=max(d.r*exp(-DT*(uM>0.?.07:.02)),m);d.g*=exp(-DT*.1);
+    d.g+=DT*uQ*smoothstep(352.,378.,p.y)*(ns(vec2(p.x/46.,T*.55))-.38);
+    float k=uM>0.?smoothstep(380.-uM*.7,420.-uM*.7,p.y)*smoothstep(14.,190.,length(p-CH)):0.;if(k>0.){vec2 e=vec2(cos(T*37.),sin(T*37.)),R=vec2(16.,38.);d.rg=mix(d.rg,(dyl(p+e*R).rg+dyl(p-e*R).rg+dyl(p+vec2(-e.y,e.x)*R).rg+dyl(p-vec2(-e.y,e.x)*R).rg)*.25,min(DT*2.6*k,.5));}
+    float z=smoothstep(178.,215.,p.y);d.b+=DT*uZ*z*(.55+.9*ns(p/vec2(90.,30.)+vec2(T*.12,0.)));d.b*=exp(-DT*(uM>0.?.32:.04));`,
+  shade:`float e=5.,rr=(2.*d.r+dyl(p+vec2(e,0.)).r+dyl(p-vec2(e,0.)).r+dyl(p+vec2(0.,e)).r+dyl(p-vec2(0.,e)).r)/6.,q=1.-exp(-3.2*pow(max(rr,0.),mix(1.,.72,smoothstep(0.,300.,uM))));e=10.;float hz=1.-exp(-1.1*max(d.b,0.));vec2 g=vec2(dyl(p+vec2(e,0.)).r-dyl(p-vec2(e,0.)).r,dyl(p+vec2(0.,e)).r-dyl(p-vec2(0.,e)).r);
+    float l=clamp(.42-.6*dot(g,normalize(vec2(-.6,-1.))),0.,1.);vec3 s=mix(uD,uL,l);c=vec4(vec3(.60,.60,.62)*hz,hz);c=mix(c,vec4(s,1.),q*.94);`,
+  val:{uM:0,uQ:0,uO:0,uZ:0,uD:[.2,.2,.23],uL:[.6,.58,.58]}}):null;}
 Deck.scene('s16',{steps:4,
   enter(c){
     const ch=S16.ch,Y=S16.Y,sv=c.$('#s16-svg');
@@ -2458,9 +2475,15 @@ Deck.scene('s16',{steps:4,
     c.wl=txt(wv,492,262,'복사 냉각',Object.assign({'font-size':26,'font-weight':800,fill:'#fff'},halo('rgba(11,23,51,.6)',6)));
     const sm=c.$('#s16-sm'),hz=c.$('#s16-hz'),cold=c.$('#s16-cold');
     c.prof=h=>c.mode==='m'?S16.morn(h,c.Ts):S16.night(h,c.u);
+    c.F=s16flow();if(c.F){const k=$id('stage').getBoundingClientRect().width/1920*(window.devicePixelRatio||1),R=clamp(Math.ceil(k*4)/4,.75,2),cv=c.$('#s16-cv');cv.width=1060*R;cv.height=450*R;c.fg=cv.getContext('2d');c.fg.setTransform(R,0,0,R,0,0);}
+    /* 데워져 섞인 층의 꼭대기(m) — 그래프의 두 직선이 만나는 높이 */
+    c.flow=dt=>{const F=c.F,g=c.fg,hm=c.mode==='m'?(c.Ts<18?(c.Ts-7)/(.01+8/300):(c.Ts-16.95)/.0035):0,b=clamp(c.sky-1,0,2)/2;
+      F.set({uM:hm,uQ:c.mode==='m'?110*clamp((c.Ts-7)/5,0,1):0,uO:c.smOn?1:0,uZ:c.smOn&&hm<300?.05:0,uD:[lerp(.17,.33,b),lerp(.17,.33,b),lerp(.2,.36,b)],uL:[lerp(.55,.78,b),lerp(.53,.78,b),lerp(.55,.8,b)]});
+      if(c.smOn&&dt)F.tick(dt);g.clearRect(0,0,1060,450);if(c.smOn)F.draw(g,0,0);};
     c.hmix=()=>c.mode==='m'?clamp((c.Ts-7)/(.01+8/300),0,300):0;    // 아침: 땅에서부터 데워진 층의 높이(m)
     /* 연기 알갱이: 역전층이 있으면 뚜껑(300 m) 아래에서 옆으로 퍼지고, 없으면 위로 퍼진다 */
     c.step=dt=>{
+      if(c.F&&c.F.ok){c.flow(dt);hz.setAttribute('opacity',0);return;}
       const lid=c.hmix()<300;
       if(c.smOn){c.acc+=dt;while(c.acc>.1){c.acc-=.1;if(c.sm.length>170)continue;const s=++c.nk;
         c.sm.push({x:783+(rnd(s*3)-.5)*6,y:Y(120)-4,vx:-(10+rnd(s*7)*16),vy:-(34+rnd(s*5)*12),a:0,s,el:svgEl('circle',{r:6,fill:'#77777c',opacity:0},sm)});}}
@@ -2503,10 +2526,10 @@ Deck.scene('s16',{steps:4,
     if(k===2){await c.tween(800,e=>{iv.setAttribute('opacity',f1(e));gl.setAttribute('opacity',f1(e));gb.setAttribute('opacity',f1(.22*e));});}
     if(k===3){c.smOn=true;
       await c.tween(4500,e=>{c.sky=1+.75*e;c.hr=5+2*e;c.wv=1-clamp(e*2,0,1);},{ease:'inOut'});
-      if(c.instant){for(let i=0;i<300;i++)c.step(.05);}}
+      if(c.instant){if(c.F){c.flow(0);c.F.to(c.F.t+(Deck.STILL?16:7),1/20);}else for(let i=0;i<300;i++)c.step(.05);}}
     if(k===4){c.mode='m';c.u=1;
       await c.tween(5200,e=>{c.sky=1.75+1.25*e;c.hr=7+3*e;c.Ts=7+13*e;c.wv=0;const hm=c.hmix();iv.setAttribute('opacity',f1(clamp((300-hm)/80,0,1)));gl.setAttribute('opacity',f1(clamp((300-hm)/80,0,1)));an.setAttribute('opacity',f1(1-e));},{ease:'inOut'});
-      if(c.instant){for(let i=0;i<120;i++)c.step(.05);}}
+      if(c.instant){if(c.F){c.flow(0);c.F.to(c.F.t+(Deck.STILL?6:4),1/20);}else for(let i=0;i<120;i++)c.step(.05);}}
   }
 });
 

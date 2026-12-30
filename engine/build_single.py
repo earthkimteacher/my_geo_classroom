@@ -29,6 +29,8 @@ def kjs(m):
     return '<script>\n/* ── 수식(KaTeX 0.16.11)을 합친 것 ── */\n'+open(os.path.join(d,m.group(1)),encoding='utf-8').read().replace('</script','<\\/script')+'\n</script>'
 s=re.sub(r'<link rel="stylesheet" href="([^"]*engine/vendor/katex@[^"]*\.css)">',kcss,s,count=1)
 s=re.sub(r'<script src="([^"]*engine/vendor/katex@[^"]*\.js)"></script>',kjs,s,count=1)
+# 2-2) 그래픽 카드 그리기 도구(engine/gl-kit.js · flow-kit.js)를 쓰는 수업이면 제자리에 넣기(2026-12-30)
+s=re.sub(r'<script src="([^"]*engine/(?:gl|flow)-kit\.js)"></script>',lambda m:'<script>\n/* ── 그래픽 카드 그리기 도구를 합친 것 ── */\n'+open(os.path.join(d,m.group(1)),encoding='utf-8').read().replace('</script','<\\/script')+'\n</script>',s)
 # 3) 그림(img/…)을 파일 안에 넣기
 n=[0]
 def emb(m):
