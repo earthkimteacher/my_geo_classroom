@@ -246,7 +246,7 @@ body.notes-open #stepdots{bottom:calc(34vh + 12px)}
 #stage.ov .slide:not(.is-on){contain:strict}
 #stage.ov .slide *{pointer-events:none}
 #stage.ov .slide.is-on{outline-color:var(--o-on,#2997ff)}
-#stage.ov .slide.is-on:not(.oc-on){display:block;opacity:0;pointer-events:none;transition:opacity .15s}
+#stage.ov .slide.is-on:not(.oc-on){display:block;opacity:0;pointer-events:none}
 #stage.ov .slide.big{z-index:9;pointer-events:none} #stage.ov .slide.big.fade{opacity:0;transition:opacity .35s ease-in-out}
 #stage.ov.oc-fly .slide.is-on:not(.big){z-index:6;opacity:0;transition:transform .3s cubic-bezier(.45,0,.12,1),opacity .3s ease-in}
 #stage.ov .slide:not(.is-on) :is([data-in],[data-step]){opacity:1!important}   /* 작은 그림은 다 나온 상태로 */
@@ -256,35 +256,35 @@ body.notes-open #stepdots{bottom:calc(34vh + 12px)}
 #stage.ov-out .slide.pick{transition:transform .3s var(--ease-out),border-radius .3s}
 #stage.ov #kwbar{opacity:0;pointer-events:none}
 html.oc :is(#hud,#progress,#stepdots){display:none!important}   /* 목차 아래 줄을 가리지 않게 */
-#ovl{position:absolute;inset:0;z-index:4;display:none;color:#f5f5f7;font-size:26px;line-height:1.3;pointer-events:none;word-break:keep-all;overflow-wrap:normal;transition:opacity .15s}
+#ovl{position:absolute;inset:0;z-index:4;display:none;color:#f5f5f7;font-size:calc(20px*var(--u,1));line-height:1.3;pointer-events:none;word-break:keep-all;overflow-wrap:normal;transition:opacity .15s}
 #stage.ov #ovl{display:block} #stage.ov-out :is(#ovl,.o-pop){opacity:0}
 #ovl [data-o],#ovl [data-od]{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #stage .o-k{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em}
-#ovl .o-map{position:absolute;inset:0;display:flex;flex-direction:column;padding:36px 80px 32px}
-#ovl .o-hd{display:flex;align-items:baseline;flex:none;height:56px;white-space:nowrap}
-#ovl .o-hd>b{font-size:40px;font-weight:800;letter-spacing:-.02em} #ovl .o-hd>span{margin-left:26px;color:var(--o-t2);font-variant-numeric:tabular-nums}
-#ovl .o-map.tight .o-lg{display:none} #ovl .o-lg{display:flex;gap:26px;margin-left:60px;color:var(--o-t2);font-size:24px} #ovl .o-lg .o-k{margin-right:9px}
+#ovl .o-map{position:absolute;inset:0;display:flex;flex-direction:column;padding:64px 150px 40px}
+#ovl .o-hd{display:flex;align-items:baseline;flex:none;height:calc(44px*var(--u,1));white-space:nowrap}
+#ovl .o-hd>b{font-size:calc(28px*var(--u,1));font-weight:800;letter-spacing:-.02em} #ovl .o-hd>span{margin-left:26px;color:var(--o-t2);font-variant-numeric:tabular-nums}
+#ovl .o-map.tight .o-lg{display:none} #ovl .o-lg{display:flex;gap:26px;margin-left:60px;color:var(--o-t2);font-size:.95em} #ovl .o-lg .o-k{margin-right:9px}
 #ovl .o-c{margin-left:auto;padding-left:40px;display:flex;gap:36px;color:var(--o-t2)} #ovl .o-c span:hover{color:var(--o-t1)} #ovl .o-c kbd{font:inherit;font-weight:700;color:var(--o-t1);margin-left:8px}
 #ovl .o-no{font-variant-numeric:tabular-nums;color:var(--o-t2);flex:none}
-#ovl .o-tg{color:var(--o-t2);font-weight:500;font-size:24px;margin-left:.45em;white-space:nowrap}
+#ovl .o-tg{color:var(--o-t2);font-weight:500;font-size:.88em;margin-left:.45em;white-space:nowrap}
 #ovl .o-it{display:flex;border-radius:9px;padding:calc(1px + var(--gp)*.5) 8px;font-size:var(--fs);line-height:1.2} #ovl .o-it .o-no{width:1.6em} #ovl .o-it .o-tt{min-width:0}
 #ovl .o-it .o-k{color:var(--o-t2);margin:.12em .34em 0 0}
 #ovl .o-it.cur :is(.o-no,.o-tt){color:var(--o-ont);font-weight:700} #ovl .o-it.cur .o-tt{letter-spacing:-.02em}
 #ovl .o-it.sel{background:var(--o-t1)} #ovl .o-it.sel :is(.o-no,.o-tt,.o-tg,.o-k){color:#111113}
 #ovl .o-th{display:block;aspect-ratio:16/9;width:var(--tw);flex:none}
-#ovl .o-top{display:flex;gap:20px;flex:none;margin-left:-10px} #ovl :is(.o-top,.o-end) .o-it{padding:4px 10px;font-size:25px} #ovl .o-end .o-it{font-size:24px} #ovl :is(.o-top,.o-end) .o-no{width:auto;margin-right:.4em}
+#ovl .o-top{display:flex;gap:20px;flex:none;margin-left:-10px} #ovl :is(.o-top,.o-end) .o-it{padding:3px 9px;font-size:1em} #ovl :is(.o-top,.o-end) .o-no{width:auto;margin-right:.4em}
 #ovl .o-cs{display:flex;gap:26px;flex:1;min-height:0;margin-top:8px;position:relative} #ovl .o-cs.over{overflow:hidden}
 #ovl .o-cs::before{content:'';position:absolute;top:0;left:20px;right:var(--rt);border-top:3px solid var(--o-ln);transform-origin:0 0}
 #ovl .o-cl{flex:none;box-sizing:border-box;position:relative;padding-top:16px} #ovl .o-cl::before{content:'';position:absolute;left:20px;top:0;height:16px;border-left:3px solid var(--o-ln);transform-origin:0 0}
-#ovl .o-kh{background:var(--o-t1);color:#111113;border-radius:12px;padding:6px 14px;font-weight:800;font-size:calc(var(--fs) + 2px);line-height:1.2;display:flex;gap:.5em} #ovl .o-kh b{opacity:.6}
+#ovl .o-kh{background:var(--o-t1);color:#111113;border-radius:12px;padding:5px 13px;font-weight:800;font-size:calc(var(--fs) + 1px);line-height:1.2;display:flex;gap:.5em} #ovl .o-kh b{opacity:.6}
 #ovl .o-in{position:relative;padding-left:20px} #ovl .o-in.two{column-count:2;column-gap:20px}
 #ovl .o-gr{position:relative;font-size:var(--fs);--gt:calc(7px + var(--gp)*1.3);padding:var(--gt) 0 0 20px;break-inside:avoid} #ovl .o-gr::before{content:'';position:absolute;left:0;top:0;bottom:0;border-left:3px solid var(--o-ln);transform-origin:0 0} #ovl .o-gr:last-child::before{bottom:auto;height:calc(var(--gt) + .62em)}
 #ovl .o-gr::after{content:'';position:absolute;left:0;top:calc(var(--gt) + .62em);width:14px;border-top:3px solid var(--o-ln)}
 #ovl .o-gh{font-weight:800;font-size:var(--fs);line-height:1.2;margin:1px 0 3px}
-#ovl .o-end{flex:none;border-top:3px solid var(--o-ln);margin-top:8px;padding-top:8px;display:grid;grid-template-columns:auto 1fr;gap:4px 26px;line-height:1.24} #ovl .o-end>b{font-weight:800;padding-top:4px} #ovl .o-end>div{display:flex;flex-wrap:wrap;gap:0 12px}
-#stage .o-pop{position:absolute;width:560px;box-sizing:border-box;background:var(--o-sf);border-radius:20px;box-shadow:0 0 0 3px var(--o-t1),0 24px 70px rgba(0,0,0,.55);padding:18px;z-index:8;visibility:hidden;pointer-events:none;color:#f5f5f7;word-break:keep-all} #stage .o-pop.on{visibility:visible}
-#stage .o-pic{position:relative;width:524px;height:294.75px;border-radius:12px;overflow:hidden;margin-bottom:14px;background:#000} #stage .o-pic iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0} #stage .o-pop.shot .o-pic iframe{opacity:1}
-#stage .o-t{font-size:32px;font-weight:800;line-height:1.22} #stage .o-say{font-size:27px;line-height:1.42;margin-top:8px} #stage .o-kd{color:var(--o-t2)} #stage .o-kd .o-k{margin-right:.35em} #stage .o-tm{font-size:25px;color:var(--o-t2);margin-top:6px} #stage .o-tm b{color:var(--o-t1);font-weight:600}
+#ovl .o-end{flex:none;border-top:3px solid var(--o-ln);margin-top:20px;padding-top:10px;display:grid;grid-template-columns:auto 1fr;gap:4px 26px;line-height:1.24} #ovl .o-end>b{font-weight:800;padding-top:4px} #ovl .o-end>div{display:flex;flex-wrap:wrap;gap:0 12px}
+#stage .o-pop{position:absolute;width:calc(396px*var(--u,1) + 24px);box-sizing:border-box;background:var(--o-sf);border-radius:16px;box-shadow:0 0 0 2px var(--o-t1),0 20px 60px rgba(0,0,0,.55);padding:12px;z-index:8;visibility:hidden;pointer-events:none;color:#f5f5f7;word-break:keep-all} #stage .o-pop.on{visibility:visible}
+#stage .o-pic{position:relative;width:calc(396px*var(--u,1));height:calc(222.75px*var(--u,1));border-radius:10px;overflow:hidden;margin-bottom:10px;background:#000} #stage .o-pic iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0} #stage .o-pop.shot .o-pic iframe{opacity:1}
+#stage .o-t{font-size:calc(22px*var(--u,1));font-weight:800;line-height:1.22} #stage .o-say{font-size:calc(20px*var(--u,1));line-height:1.4;margin-top:6px} #stage .o-kd{color:var(--o-t2)} #stage .o-kd .o-k{margin-right:.35em} #stage .o-tm{font-size:calc(19px*var(--u,1));color:var(--o-t2);margin-top:6px} #stage .o-tm b{color:var(--o-t1);font-weight:600}
 #stage .o-bx{display:inline-block;height:1.02em;border-radius:5px;background:rgba(255,255,255,.16);vertical-align:-.17em;margin:0 .08em}
 /* 좁은 화면: 무대가 화면 크기의 스크롤 칸이 되고, 줄인 슬라이드가 목록의 그림 자리에 놓임 */
 #stage.ov-nr{transform:none!important;left:0;top:0;width:100%;height:100%;overflow:hidden auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
