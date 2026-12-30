@@ -239,25 +239,66 @@ body.notes-open #stepdots{bottom:calc(34vh + 12px)}
 #notes-x:hover{background:rgba(255,255,255,.26)}
 #notes .nh{font-size:15px;color:#a1a1a6;font-weight:600;margin-bottom:10px} #notes .nh b{color:#f5f5f7;font-size:18px;margin-right:10px}
 #notes p{font-size:clamp(17px,1.55vw,24px);line-height:1.6;max-width:1500px}
-/* 목차(O): 실제 슬라이드가 작아져 격자로 펼쳐지고, 누르면 그 장으로 확대되어 들어간다 */
-#stage.ov{background:#111113}
-#stage.ov .slide{display:block;cursor:pointer;transform-origin:0 0;border-radius:var(--ovr);outline:var(--ovw) solid rgba(255,255,255,.14);transition:transform .55s var(--ease-out),opacity .35s ease,outline-color .2s}
+/* 목차(O): 흐름 지도 — 키워드 → 묶음 → 장(2026-12-30). 작은 그림은 진짜 슬라이드를 줄여 놓은 것, 누르면 그 장이 커지며 들어간다. 좁은 화면(.ov-nr)은 목록 */
+#stage.ov{background:#111113;--o-sf:#2a2a2e;--o-ln:rgba(255,255,255,.17);--o-t1:#f5f5f7;--o-t2:#b4b4ba;--o-on:#2997ff;--o-ont:#6cb8ff}
+#stage.ov .slide{display:none;cursor:pointer;transform-origin:0 0;border-radius:var(--ovr,0);outline:var(--ovw,0) solid rgba(255,255,255,.22);z-index:5}
+#stage.ov .slide.oc-on{display:block}
+#stage.ov .slide:not(.is-on){contain:strict}
 #stage.ov .slide *{pointer-events:none}
-#stage.ov .slide.is-on{outline-color:#2997ff}
-#stage.ov:not(.ov-out) :is(.slide:hover,.slide.sel){outline-color:#f5f5f7}
-#stage.ov .slide:not(.is-on) :is([data-in],[data-step]){opacity:1!important}   /* 썸네일은 다 나온 상태로 */
+#stage.ov .slide.is-on{outline-color:var(--o-on,#2997ff)}
+#stage.ov .slide.is-on:not(.oc-on){display:block;opacity:0;pointer-events:none;transition:opacity .15s}
+#stage.ov .slide.big{z-index:9;pointer-events:none}
+#stage.ov.oc-fly .slide.is-on{z-index:6;transition:transform .3s cubic-bezier(.45,0,.12,1),opacity .15s}
+#stage.ov .slide:not(.is-on) :is([data-in],[data-step]){opacity:1!important}   /* 작은 그림은 다 나온 상태로 */
 #stage.ov .slide:not(.is-on) :is([data-fx="draw"],[data-fx="draw"] :is(path,line,polyline,polygon,circle,ellipse,rect)){stroke-dashoffset:0!important}
-#stage.ov .slide.pick{z-index:5;outline-color:transparent}
-#stage.ov-out .slide:not(.pick){opacity:0}
+#stage.ov .slide.seen :is(.bk .a,.qz-mark,.qz-hl,.qz-why,.sc-a){visibility:visible!important}   /* 지나온 장은 빈칸 답을 보임 */
+#stage.ov .slide.pick{z-index:10;outline-color:transparent}
+#stage.ov-out .slide.pick{transition:transform .3s var(--ease-out),border-radius .3s}
 #stage.ov #kwbar{opacity:0;pointer-events:none}
-#ovl{position:absolute;inset:0;z-index:4;display:none;pointer-events:none;color:#f5f5f7;transition:opacity .3s}
-#stage.ov #ovl{display:block} #stage.ov-out #ovl{opacity:0}
-#ovl .ovh{position:absolute;top:44px;font-size:44px;font-weight:700;letter-spacing:-.01em}
-#ovl .ovh span{margin-left:24px;font-size:24px;font-weight:500;color:#a1a1a6}
-#ovl .oc{position:absolute;line-height:1.25}
-#ovl .oc b,#ovl .oc span{display:block;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ovl .oc b{font-weight:700;color:#64D2FF} #ovl .oc.cur b{color:#2997ff}
-#ovl .oc span{font-weight:600}
+html.oc :is(#hud,#progress,#stepdots){display:none!important}   /* 목차 아래 줄을 가리지 않게 */
+#ovl{position:absolute;inset:0;z-index:4;display:none;color:#f5f5f7;font-size:26px;line-height:1.3;pointer-events:none;word-break:keep-all;overflow-wrap:normal;transition:opacity .15s}
+#stage.ov #ovl{display:block} #stage.ov-out :is(#ovl,.o-pop){opacity:0}
+#ovl [data-o],#ovl [data-od]{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#stage .o-k{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em}
+#ovl .o-map{position:absolute;inset:0;display:flex;flex-direction:column;padding:36px 80px 32px}
+#ovl .o-hd{display:flex;align-items:baseline;flex:none;height:56px;white-space:nowrap}
+#ovl .o-hd>b{font-size:40px;font-weight:800;letter-spacing:-.02em} #ovl .o-hd>span{margin-left:26px;color:var(--o-t2);font-variant-numeric:tabular-nums}
+#ovl .o-map.tight .o-lg{display:none} #ovl .o-lg{display:flex;gap:26px;margin-left:60px;color:var(--o-t2);font-size:24px} #ovl .o-lg .o-k{margin-right:9px}
+#ovl .o-c{margin-left:auto;padding-left:40px;display:flex;gap:36px;color:var(--o-t2)} #ovl .o-c span:hover{color:var(--o-t1)} #ovl .o-c kbd{font:inherit;font-weight:700;color:var(--o-t1);margin-left:8px}
+#ovl .o-no{font-variant-numeric:tabular-nums;color:var(--o-t2);flex:none}
+#ovl .o-tg{color:var(--o-t2);font-weight:500;font-size:24px;margin-left:.45em;white-space:nowrap}
+#ovl .o-it{display:flex;border-radius:9px;padding:1px 8px;font-size:var(--fs);line-height:1.2} #ovl .o-it .o-no{width:1.6em} #ovl .o-it .o-tt{min-width:0}
+#ovl .o-it .o-k{color:var(--o-t2);margin:.12em .34em 0 0}
+#ovl .o-it.cur :is(.o-no,.o-tt){color:var(--o-ont);font-weight:800}
+#ovl .o-it.sel{background:var(--o-t1)} #ovl .o-it.sel :is(.o-no,.o-tt,.o-tg,.o-k){color:#111113}
+#ovl .o-th{display:block;aspect-ratio:16/9;width:var(--tw);background:var(--o-sf);border-radius:6px;flex:none}
+#ovl .o-th.sel{box-shadow:0 0 0 5px var(--o-t1)}
+#ovl .o-top{display:flex;gap:20px;flex:none;margin-left:-10px} #ovl :is(.o-top,.o-end) .o-it{padding:4px 10px;font-size:25px} #ovl .o-end .o-it{font-size:24px} #ovl :is(.o-top,.o-end) .o-no{width:auto;margin-right:.4em}
+#ovl .o-cs{display:flex;gap:26px;flex:1;min-height:0;margin-top:8px;position:relative} #ovl .o-cs.over{overflow:hidden}
+#ovl .o-cs::before{content:'';position:absolute;top:0;left:20px;right:var(--rt);border-top:3px solid var(--o-ln);transform-origin:0 0}
+#ovl .o-cl{flex:none;box-sizing:border-box;position:relative;padding-top:16px} #ovl .o-cl::before{content:'';position:absolute;left:20px;top:0;height:16px;border-left:3px solid var(--o-ln);transform-origin:0 0}
+#ovl .o-kh{background:var(--o-t1);color:#111113;border-radius:12px;padding:6px 14px;font-weight:800;font-size:27px;line-height:1.2;display:flex;gap:.5em} #ovl .o-kh b{opacity:.6}
+#ovl .o-in{position:relative;padding-left:20px} #ovl .o-in.two{column-count:2;column-gap:20px}
+#ovl .o-gr{position:relative;padding:7px 0 0 20px;break-inside:avoid} #ovl .o-gr::before{content:'';position:absolute;left:0;top:0;bottom:0;border-left:3px solid var(--o-ln);transform-origin:0 0} #ovl .o-gr:last-child::before{bottom:auto;height:26px}
+#ovl .o-gr::after{content:'';position:absolute;left:0;top:26px;width:14px;border-top:3px solid var(--o-ln)}
+#ovl .o-gh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-weight:800;line-height:1.2;margin:1px 0 3px}
+#ovl .o-st{display:flex;flex-wrap:wrap;gap:5px}
+#ovl .o-cs.row .o-it{align-items:center;padding:3px 8px 3px 5px;margin-left:-5px} #ovl .o-cs.row .o-th{margin-right:12px} #ovl .o-cs.row .o-it .o-k{margin-top:0}
+#ovl .o-end{flex:none;border-top:3px solid var(--o-ln);margin-top:8px;padding-top:8px;display:grid;grid-template-columns:auto 1fr;gap:4px 26px;line-height:1.24} #ovl .o-end>b{font-weight:800;padding-top:4px} #ovl .o-end>div{display:flex;flex-wrap:wrap;gap:0 12px}
+#stage .o-pop{position:absolute;width:560px;box-sizing:border-box;background:var(--o-sf);border-radius:20px;box-shadow:0 0 0 3px var(--o-t1),0 24px 70px rgba(0,0,0,.55);padding:18px;z-index:8;visibility:hidden;pointer-events:none;color:#f5f5f7;word-break:keep-all} #stage .o-pop.on{visibility:visible}
+#stage .o-pic{position:relative;width:524px;height:294.75px;border-radius:12px;overflow:hidden;margin-bottom:14px;background:#000} #stage .o-pic iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0} #stage .o-pop.shot .o-pic iframe{opacity:1}
+#stage .o-t{font-size:32px;font-weight:800;line-height:1.22} #stage .o-say{font-size:27px;line-height:1.42;margin-top:8px} #stage .o-kd{color:var(--o-t2)} #stage .o-kd .o-k{margin-right:.35em} #stage .o-tm{font-size:25px;color:var(--o-t2);margin-top:6px} #stage .o-tm b{color:var(--o-t1);font-weight:600}
+#stage .o-bx{display:inline-block;height:1.02em;border-radius:5px;background:rgba(255,255,255,.16);vertical-align:-.17em;margin:0 .08em}
+/* 좁은 화면: 무대가 화면 크기의 스크롤 칸이 되고, 줄인 슬라이드가 목록의 그림 자리에 놓임 */
+#stage.ov-nr{transform:none!important;left:0;top:0;width:100%;height:100%;overflow:hidden auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#stage.ov-nr .slide{z-index:3;inset:auto;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#stage.ov-nr #ovl{position:relative;inset:auto;font-size:16px;line-height:1.4} #stage.ov-nr .o-pop{display:none}
+#ovl .o-list{padding-bottom:30px;--tw:124px}
+#ovl .o-list .o-hd{position:sticky;top:0;z-index:2;background:#111113;height:auto;padding:14px 16px 10px;flex-wrap:wrap;gap:2px 12px} #ovl .o-list .o-hd>b{font-size:20px;width:100%} #ovl .o-list .o-hd>span{margin:0;font-size:15px} #ovl .o-list .o-c{font-size:15px;gap:18px} #ovl .o-list .o-c span{padding:6px 0} #ovl .o-list kbd{display:none}
+#ovl .o-h{font-size:18px;font-weight:800;padding:22px 16px 4px} #ovl .o-h b{color:var(--o-t2);margin-right:.5em} #ovl .o-g{font-size:15px;font-weight:700;color:var(--o-t2);padding:10px 16px 2px}
+#ovl .o-rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 14px;padding:0 8px}
+#ovl .o-li{display:flex;gap:12px;padding:8px;min-width:0;align-items:center} #ovl .o-li .o-th{border-radius:7px;background:none} #ovl .o-li>div{min-width:0} #ovl .o-li b{display:block;font-weight:700;line-height:1.32} #ovl .o-li i{font-style:normal;font-weight:600;color:var(--o-t2);margin-right:6px} #ovl .o-li div span{font-size:14px;color:var(--o-t2)}
+#ovl .o-li.cur :is(b,i){color:var(--o-ont)} #ovl .o-li.sel:not(.cur) :is(b,i){text-decoration:underline}
 #help{background:rgba(0,0,0,.6);place-items:center} #help.show{display:grid}
 #help .box{background:#fff;color:#1d1d1f;border-radius:18px;padding:34px 40px;min-width:520px}
 #help h3{font-size:24px;margin-bottom:16px} #help table{border-collapse:collapse;font-size:17px} #help td{padding:7px 18px 7px 0;border-bottom:1px solid #f0f0f0}

@@ -3,7 +3,7 @@
    이 파일을 고치면 모든 수업에 적용됨. 수업 파일은 무대(#viewport > #stage > section.slide) 바로 뒤에
    <script src="../engine/deck.js"> 태그(닫는 태그까지)를 두고, 그다음 <script>에서 Deck.scene(…)을 등록한 뒤 Deck.start()를 부른다. */
 /* 도구 줄(HUD)·발표자 노트·도움말·화면 끄기 마크업 — 예전에는 수업 파일마다 무대 뒤에 있었음 */
-document.body.insertAdjacentHTML('beforeend',"<div id=\"hud\">\n  <button id=\"b-pause\" aria-label=\"애니메이션 일시정지 (P)\"><svg class=\"i-pause\" viewBox=\"0 0 20 20\"><path d=\"M7 4.5v11M13 4.5v11\"/></svg><svg class=\"i-play\" viewBox=\"0 0 20 20\"><path d=\"M7 4.5l9 5.5-9 5.5z\"/></svg></button>\n  <button id=\"b-mark\" aria-label=\"책갈피 (M)\"><svg viewBox=\"0 0 20 20\"><path d=\"M5.5 3h9v14l-4.5-3.5L5.5 17z\"/></svg></button>\n  <button id=\"b-notes\" aria-label=\"발표자 노트 (N)\"><svg viewBox=\"0 0 20 20\"><path d=\"M4 5h12M4 10h12M4 15h7\"/></svg></button>\n  <button id=\"b-laser\" aria-label=\"레이저 포인터 (L)\"><svg viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"2.6\"/><path d=\"M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3\"/></svg></button>\n  <button id=\"b-lens\" aria-label=\"돋보기 (Z)\"><svg viewBox=\"0 0 20 20\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5\"/><path d=\"M12.3 12.3 17 17\"/></svg></button>\n  <button id=\"b-ov\" aria-label=\"목차 (O)\"><svg viewBox=\"0 0 20 20\"><rect x=\"3\" y=\"3\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"11.5\" y=\"3\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"3\" y=\"11.5\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"11.5\" y=\"11.5\" width=\"5.5\" height=\"5.5\" rx=\"1\"/></svg></button>\n  <button id=\"b-pv\" aria-label=\"발표자 보기 · 프로젝터 창 연결 (V)\"><svg viewBox=\"0 0 20 20\"><rect x=\"2.5\" y=\"3.5\" width=\"15\" height=\"10\" rx=\"1.5\"/><path d=\"M7 17h6M10 13.5V17\"/></svg></button>\n  <button id=\"b-fs\" aria-label=\"전체 화면 (F)\"><svg viewBox=\"0 0 20 20\"><path d=\"M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4\"/></svg></button>\n  <button id=\"b-prev\" aria-label=\"이전 장 (Shift+←)\"><svg viewBox=\"0 0 20 20\"><path d=\"M12.5 4 6.5 10l6 6\"/></svg></button>\n  <div class=\"count\" id=\"count\">1 / 1</div>\n  <button id=\"b-next\" aria-label=\"다음 장 (남은 단계 건너뜀, Shift+→)\"><svg viewBox=\"0 0 20 20\"><path d=\"M7.5 4l6 6-6 6\"/></svg></button>\n  <i id=\"hud-tail\"></i><div id=\"hud-tip\" role=\"tooltip\"></div>\n</div>\n<div id=\"notes\"><button id=\"notes-x\" aria-label=\"노트 닫기 (N 또는 Esc)\">✕</button><div class=\"nh\"><b id=\"notes-t\"></b>발표자 노트</div><p id=\"notes-p\"></p></div>\n<div class=\"overlay\" id=\"help\"><div class=\"box\"><h3>단축키</h3><table>\n  <tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (클릭도 가능)</td></tr>\n  <tr><td><kbd>←</kbd></td><td>이전</td></tr>\n  <tr><td><kbd>↓</kbd> · <kbd>Shift</kbd>+<kbd>→</kbd> · 휠 아래로 · 아래 ▶ 버튼</td><td>다음 장 (남은 단계 건너뜀)</td></tr>\n  <tr><td><kbd>↑</kbd> · <kbd>Shift</kbd>+<kbd>←</kbd> · 휠 위로 · 아래 ◀ 버튼</td><td>이전 장</td></tr>\n  <tr><td><kbd>N</kbd></td><td>발표자 노트 (발표자 보기에서는 아래 칸의 단계 ↔ 노트 전환)</td></tr>\n  <tr><td><kbd>O</kbd></td><td>목차 (누르면 그 장으로)</td></tr>\n  <tr><td><kbd>B</kbd> <kbd>W</kbd></td><td>검은 화면 / 흰 화면</td></tr>\n  <tr><td><kbd>F</kbd></td><td>전체 화면</td></tr>\n  <tr><td><kbd>V</kbd></td><td>발표자 보기 — 이 창에서 조작 (단계·노트·이전/다음 장 미리보기). 위 ‘프로젝터 창 열기’로 연 창을 프로젝터 화면으로 옮겨 크게 (아이패드는 길게 눌러 ‘새 창에서 열기’)</td></tr>\n  <tr><td><kbd>M</kbd></td><td>책갈피 목록 (반마다 저장 · 눌러서 이동)</td></tr>\n  <tr><td><kbd>P</kbd></td><td>애니메이션 일시정지 · 이어서 재생 (멈춘 상태에서 → 도 재생)</td></tr>\n  <tr><td><kbd>L</kbd></td><td>레이저 포인터 켜기·끄기 (누른 채 움직이면 선, 떼면 사라짐)</td></tr>\n  <tr><td><kbd>Z</kbd></td><td>돋보기 켜기·끄기 (마우스를 따라 1.7배, 누르고 있으면 2.4배)</td></tr>\n  <tr><td>두 손가락 벌리기<br>트랙패드 핀치 · Ctrl+휠</td><td>부분 확대 (확대 중 끌어서 옮기기 · 두 번 톡이나 Esc로 원래대로)</td></tr>\n  <tr><td><kbd>Esc</kbd></td><td>덮개 닫기</td></tr></table></div></div>\n<div id=\"blank\"></div>\n\n");
+document.body.insertAdjacentHTML('beforeend',"<div id=\"hud\">\n  <button id=\"b-pause\" aria-label=\"애니메이션 일시정지 (P)\"><svg class=\"i-pause\" viewBox=\"0 0 20 20\"><path d=\"M7 4.5v11M13 4.5v11\"/></svg><svg class=\"i-play\" viewBox=\"0 0 20 20\"><path d=\"M7 4.5l9 5.5-9 5.5z\"/></svg></button>\n  <button id=\"b-mark\" aria-label=\"책갈피 (M)\"><svg viewBox=\"0 0 20 20\"><path d=\"M5.5 3h9v14l-4.5-3.5L5.5 17z\"/></svg></button>\n  <button id=\"b-notes\" aria-label=\"발표자 노트 (N)\"><svg viewBox=\"0 0 20 20\"><path d=\"M4 5h12M4 10h12M4 15h7\"/></svg></button>\n  <button id=\"b-laser\" aria-label=\"레이저 포인터 (L)\"><svg viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"2.6\"/><path d=\"M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3\"/></svg></button>\n  <button id=\"b-lens\" aria-label=\"돋보기 (Z)\"><svg viewBox=\"0 0 20 20\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5\"/><path d=\"M12.3 12.3 17 17\"/></svg></button>\n  <button id=\"b-ov\" aria-label=\"목차 (O)\"><svg viewBox=\"0 0 20 20\"><rect x=\"3\" y=\"3\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"11.5\" y=\"3\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"3\" y=\"11.5\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"11.5\" y=\"11.5\" width=\"5.5\" height=\"5.5\" rx=\"1\"/></svg></button>\n  <button id=\"b-pv\" aria-label=\"발표자 보기 · 프로젝터 창 연결 (V)\"><svg viewBox=\"0 0 20 20\"><rect x=\"2.5\" y=\"3.5\" width=\"15\" height=\"10\" rx=\"1.5\"/><path d=\"M7 17h6M10 13.5V17\"/></svg></button>\n  <button id=\"b-fs\" aria-label=\"전체 화면 (F)\"><svg viewBox=\"0 0 20 20\"><path d=\"M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4\"/></svg></button>\n  <button id=\"b-prev\" aria-label=\"이전 장 (Shift+←)\"><svg viewBox=\"0 0 20 20\"><path d=\"M12.5 4 6.5 10l6 6\"/></svg></button>\n  <div class=\"count\" id=\"count\">1 / 1</div>\n  <button id=\"b-next\" aria-label=\"다음 장 (남은 단계 건너뜀, Shift+→)\"><svg viewBox=\"0 0 20 20\"><path d=\"M7.5 4l6 6-6 6\"/></svg></button>\n  <i id=\"hud-tail\"></i><div id=\"hud-tip\" role=\"tooltip\"></div>\n</div>\n<div id=\"notes\"><button id=\"notes-x\" aria-label=\"노트 닫기 (N 또는 Esc)\">✕</button><div class=\"nh\"><b id=\"notes-t\"></b>발표자 노트</div><p id=\"notes-p\"></p></div>\n<div class=\"overlay\" id=\"help\"><div class=\"box\"><h3>단축키</h3><table>\n  <tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (클릭도 가능)</td></tr>\n  <tr><td><kbd>←</kbd></td><td>이전</td></tr>\n  <tr><td><kbd>↓</kbd> · <kbd>Shift</kbd>+<kbd>→</kbd> · 휠 아래로 · 아래 ▶ 버튼</td><td>다음 장 (남은 단계 건너뜀)</td></tr>\n  <tr><td><kbd>↑</kbd> · <kbd>Shift</kbd>+<kbd>←</kbd> · 휠 위로 · 아래 ◀ 버튼</td><td>이전 장</td></tr>\n  <tr><td><kbd>N</kbd></td><td>발표자 노트 (발표자 보기에서는 아래 칸의 단계 ↔ 노트 전환)</td></tr>\n  <tr><td><kbd>O</kbd></td><td>목차 (장에 마우스를 올리거나 방향키로 고르면 미리보기, 누르면 그 장으로, <kbd>A</kbd> 빈칸 답 보이기)</td></tr>\n  <tr><td><kbd>B</kbd> <kbd>W</kbd></td><td>검은 화면 / 흰 화면</td></tr>\n  <tr><td><kbd>F</kbd></td><td>전체 화면</td></tr>\n  <tr><td><kbd>V</kbd></td><td>발표자 보기 — 이 창에서 조작 (단계·노트·이전/다음 장 미리보기). 위 ‘프로젝터 창 열기’로 연 창을 프로젝터 화면으로 옮겨 크게 (아이패드는 길게 눌러 ‘새 창에서 열기’)</td></tr>\n  <tr><td><kbd>M</kbd></td><td>책갈피 목록 (반마다 저장 · 눌러서 이동)</td></tr>\n  <tr><td><kbd>P</kbd></td><td>애니메이션 일시정지 · 이어서 재생 (멈춘 상태에서 → 도 재생)</td></tr>\n  <tr><td><kbd>L</kbd></td><td>레이저 포인터 켜기·끄기 (누른 채 움직이면 선, 떼면 사라짐)</td></tr>\n  <tr><td><kbd>Z</kbd></td><td>돋보기 켜기·끄기 (마우스를 따라 1.7배, 누르고 있으면 2.4배)</td></tr>\n  <tr><td>두 손가락 벌리기<br>트랙패드 핀치 · Ctrl+휠</td><td>부분 확대 (확대 중 끌어서 옮기기 · 두 번 톡이나 Esc로 원래대로)</td></tr>\n  <tr><td><kbd>Esc</kbd></td><td>덮개 닫기</td></tr></table></div></div>\n<div id=\"blank\"></div>\n\n");
 /* ═══════════════════════════════════════════════════════════════
    엔진: 1920×1080 무대 · 장면(enter + 클릭 단계 go) · 선언형 등장 · 복원 후 순간 재생
    ═══════════════════════════════════════════════════════════════ */
@@ -435,64 +435,231 @@ function zoomClose(now){
   z.animate([{transform:'none'},{transform:from}],{duration:300,easing:EASE.inOut,fill:'forwards'}).onfinish=done;
 }
 
-/* 목차(O): 실제 슬라이드를 줄여 격자로 펼친다. 장 수에 맞춰 썸네일이 가장 커지는 열 수를 고른다 */
-let OV=0,ovSel=0,ovCols=1;   // OV: 0 닫힘 · 1 열림 · 2 닫히는 중
-function ovLayout(n){
-  const T=130,B=30,gx=36,gy=26,cap=68,W=1720,H=SH-T-B;
-  let best=null;
-  for(let cols=1;cols<=n;cols++){
-    const rows=Math.ceil(n/cols),s=Math.min((W-(cols-1)*gx)/cols/SW,((H-(rows-1)*gy)/rows-cap)/SH);
-    if(!best||s>best.s)best={cols,s};
-  }
-  const s=best.s,tw=SW*s,th=SH*s,x0=(SW-(best.cols*tw+(best.cols-1)*gx))/2;
-  ovCols=best.cols;
-  return {s,tw,th,x0,at:i=>({x:x0+(i%best.cols)*(tw+gx),y:T+Math.floor(i/best.cols)*(th+cap+gy)})};
+/* ═══ 목차(O) — 흐름 지도 ═══ 2026-12-30 교사 결정(시안 네 가지 가운데 4번, 시안은 보관함/목차_시안): 키워드 → 묶음 → 장이 가지처럼 이어지는 한 장.
+   제목 · 키워드 · 종류(직접 해 보기, 탐구, 문제)는 수업 파일에서 저절로 뽑고, 묶음 이름만 수업 파일의 window.KW.grp에 적는다:
+     grp:[['장 id','묶음 이름'],…]  — 그 장부터 다음 묶음 앞까지. 이름이 '*'이면 거기부터 아래 '확인과 정리' 줄. 첫 묶음보다 앞의 장은 맨 위 줄.
+     셋째 칸에 키워드 번호(0부터)를 적으면 그 키워드 아래에 놓고, 안 적으면 묶음에 가장 많은 키워드 아래에 놓는다. grp가 없으면 키워드 → 장만 보인다.
+   작은 그림은 진짜 슬라이드를 줄여 놓은 것: 글을 먼저 보여 주고 가까운 장부터 몇 장씩 채운다(한꺼번에 펼치면 0.2~1초 멈춤). 들어가는 크기 가운데 가장 큰 것을 고름(OC_M).
+   장을 고르면 큰 미리보기: 먼저 줄인 슬라이드, 장면 코드가 있는 장은 미리보기 창(?thumb=1)이 다 그리면 그것으로 바꿈(아직 안 연 장은 계산으로 그리는 그림이 비어 있으므로).
+   빈칸 답: 지금 장부터는 가리고 지나온 장만 보임, 학생 화면은 모두 가림. A로 바꿈. 좁은 화면(배율 .55 미만: 휴대폰, 세로로 든 아이패드)은 목록 */
+let OV=0;   // 0 닫힘 · 1 열림 · 2 닫히는 중
+const OC={d:null,sel:0,ans:false,nr:false,had:false,run:[],q:0,hv:0,touch:false,spot:{},big:-1,mem:{},txt:{},map:null,pop:null,fr:null,frT:0,tok:0};
+const OC_M=[['row',150,32],['row',130,31],['row',108,30],['row',90,28],['row',72,27],['row',68,26],['row',64,26],['row',58,26],['row',52,25],['row',46,25],['strip',56,28],['strip',50,27],['strip',46,26],['strip',42,26],['strip',42,25],['strip',38,25],['strip',38,24],['strip',34,25],['strip',34,24],['strip',30,24],['none',0,24]];   // 그림 자리(제목 옆 row · 묶음 이름 옆 한 줄 strip) · 그림 높이 · 글자
+const OC_K={play:['직접 해 보기','M3 6h6M13 6h4M3 14h2M9 14h8M11 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],lab:['탐구 · 해 보기','M8 3h4M8.6 3v5L4 15.4A1.2 1.2 0 0 0 5 17h10a1.2 1.2 0 0 0 1-1.6L11.4 8V3M6.4 12.5h7.2'],quiz:['확인 문제','M4 4h12v12H4zM7 10l2.3 2.4L13.4 7.6'],mix:['정리','']};
+const ocE=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),ocKey=s=>s.replace(/[\s·()]/g,''),ocT=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
+const ocIco=k=>OC_K[k]&&OC_K[k][1]?'<svg class="o-k" viewBox="0 0 20 20"><path d="'+OC_K[k][1]+'"/></svg>':'';
+const ocSeen=i=>OC.ans||(!STUDENT&&i<Deck.i),ocCalm=()=>STILL||matchMedia('(prefers-reduced-motion:reduce)').matches;
+function ocData(){   // 장마다 제목 · 종류 · 표시, 키워드 칸과 묶음(수업을 여는 동안 바뀌지 않으므로 한 번만)
+  if(OC.d)return OC.d;
+  const K=window.KW||{},at=K.at||[],n=Deck.list.length,ix=id=>Deck.list.findIndex(s=>s.id===id);
+  const L=Deck.list.map(s=>{const t=s.dataset.title||'';
+    return {k:/직접 해 보기/.test(t)?'play':/^(탐구|해 보기)/.test(t)?'lab':/^(스스로 확인|확인|물음|학평)/.test(t)?'quiz':/^헷갈리는/.test(t)?'mix':'',
+      t:ocE(t.replace(/^(직접 해 보기|탐구|해 보기|물음|확인 문제|스스로 확인하기|확인) [–—-] /,'').replace(/ [–—-] 직접 해 보기$/,'')).replace(/-/g,'\u2060-\u2060'),   // 붙임표에서 줄이 나뉘지 않게
+      tag:(ocT(s.querySelector('.hd .eb :is(.bs,.rv)')).match(/복습|기초|심화/)||[''])[0]};});
+  let a=at.findIndex(k=>k>=0),b=n,G=[];if(a<0)a=0;
+  if(K.grp){
+    const g=K.grp.map(x=>({a:ix(x[0]),n:x[1],k:x[2]})).filter(x=>x.a>=0).sort((p,q)=>p.a-q.a),e=g.find(x=>x.n==='*');
+    if(e)b=e.a;G=g.filter(x=>x.a<b&&x.n!=='*');if(G.length)a=G[0].a;
+  }else while(b>a+1&&(L[b-1].k==='quiz'||L[b-1].k==='mix'))b--;
+  if(!G.length)for(let i=a;i<b;i++)if(i===a||at[i]!==at[i-1])G.push({a:i,n:''});
+  const S=[];
+  G.forEach((g,j)=>{g.b=j<G.length-1?G[j+1].a-1:b-1;
+    if(g.k==null){const c={};let m=at[g.a];for(let i=g.a;i<=g.b;i++){c[at[i]]=(c[at[i]]||0)+1;if(c[at[i]]>c[m])m=at[i];}g.k=m==null?-1:m;}
+    const l=S[S.length-1];if(l&&l.k===g.k&&g.k>=0){l.g.push(g);l.b=g.b;}else S.push({k:g.k,a:g.a,b:g.b,g:[g]});});
+  const nm=document.title.split(' - ');
+  return OC.d={L,S,a,b,n,kw:(K.items||[]).map(x=>ocE(x).replace(/-/g,'\u2060-\u2060')),nm:ocE(nm.length>2?nm.slice(1,-1).join(' - '):nm[0]),bk:!!stage.querySelector('.bk .a'),ans:Deck.list.map(s=>[...s.querySelectorAll('.bk .a')].map(e=>ocKey(ocT(e))))};
 }
-function ovMark(i){ovSel=i;Deck.list.forEach((s,j)=>s.classList.toggle('sel',j===i));}
+const ocSeq=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,j)=>a+j),ocTh=i=>'<span class="o-th'+(i===Deck.i?' cur':'')+'" data-o="'+i+'"></span>';
+const ocIt=(i,th)=>{const s=OC.d.L[i];return '<div class="o-it'+(i===Deck.i?' cur':'')+(i===OC.sel?' sel':'')+'" data-o="'+i+'">'+(th?ocTh(i):'')+'<span class="o-no">'+(i+1)+'</span>'+ocIco(s.k)+'<span class="o-tt">'+s.t+(s.tag?'<span class="o-tg">'+s.tag+'</span>':'')+'</span></div>';};
+const ocHd=lg=>{const D=OC.d;return '<div class="o-hd"><b>'+D.nm+'</b><span>지금 '+(Deck.i+1)+' / '+D.n+'쪽</span>'+(lg?'<div class="o-lg">'+['play','lab','quiz'].map(k=>'<span>'+ocIco(k)+OC_K[k][0]+'</span>').join('')+'</div>':'')+
+  '<div class="o-c">'+(D.bk?'<span data-od="ans">'+(OC.ans?'빈칸 답 가리기':'빈칸 답 보기')+'<kbd>A</kbd></span>':'')+'<span data-od="x">돌아가기<kbd>O</kbd></span></div></div>';};
+const ocHead=c=>(c.k>=0?'<b>'+(c.k+1)+'</b>'+(OC.d.kw[c.k]||''):ocE(c.g[0].n)||'전체');
+const OC_W=[150,172,196,212,232,256,286,322,366,420,480,550,640,750,880,1040,1240];   // 칸 폭으로 시험해 보는 값
+function ocMap(){   // 지도: 그림이 들어가는 가장 큰 크기를 찾음. 크기마다 칸을 여러 폭으로 재어, 높이에 들어가는 가장 좁은 폭의 합이 화면 폭을 넘지 않으면 들어가는 것
+  const D=OC.d,S=D.S,map=OC.map;
+  const cols=m=>S.map(c=>'<div class="o-cl"><div class="o-kh">'+ocHead(c)+'</div><div class="o-in">'+c.g.map(g=>{const q=ocSeq(g.a,g.b),n=c.k>=0?g.n:'';
+    return '<div class="o-gr">'+(n||m==='strip'?'<div class="o-gh">'+(n?'<span>'+ocE(n)+'</span>':'')+(m==='strip'?'<span class="o-st">'+q.map(ocTh).join('')+'</span>':'')+'</div>':'')+q.map(i=>ocIt(i,m==='row')).join('')+'</div>';}).join('')+'</div></div>').join('');
+  map.className='o-map';
+  map.innerHTML=ocHd(true)+(D.a?'<div class="o-top">'+ocSeq(0,D.a-1).map(i=>ocIt(i)).join('')+'</div>':'')+'<div class="o-cs"></div>'+(D.b<D.n?'<div class="o-end"><b>확인과 정리</b><div>'+ocSeq(D.b,D.n-1).map(i=>ocIt(i)).join('')+'</div></div>':'');
+  const hd=map.firstChild;if(hd.scrollWidth>hd.clientWidth+1)map.classList.add('tight');   // 수업 이름이 길면 그림 설명을 뺌
+  const cs=map.querySelector('.o-cs'),h=cs.clientHeight,W=cs.clientWidth-26*(S.length-1);let C=[],was='';
+  const two=(j,w)=>w>=480&&S[j].b-S[j].a>7;   // 넓은 칸은 두 줄로
+  const mode=m=>{if(m[0]!==was){was=m[0];cs.className='o-cs '+was;cs.innerHTML=cols(was);C=[...cs.children];}cs.style.setProperty('--fs',m[2]+'px');cs.style.setProperty('--tw',Math.round(m[1]*16/9)+'px');};
+  const bot=c=>c.lastChild.offsetTop+c.lastChild.offsetHeight,fits=c=>{const x=c.lastChild;return bot(c)<=h&&x.scrollWidth<=x.clientWidth+1&&c.firstChild.scrollWidth<=c.firstChild.clientWidth+1&&![...x.querySelectorAll('.o-gh,.o-it')].some(e=>e.scrollWidth>e.clientWidth+1);};
+  const at=(c,j,w)=>{c.style.width=w+'px';c.lastChild.classList.toggle('two',two(j,w));},sum=g=>g.reduce((p,x)=>p+x,0);
+  const solve=m=>{mode(m);const g=C.map(()=>0),lo=C.map(()=>0);
+    for(const w of OC_W){if(g.every(x=>x))break;C.forEach((c,j)=>{if(!g[j])at(c,j,w);});C.forEach((c,j)=>{if(!g[j]){if(fits(c))g[j]=w;else lo[j]=w;}});}
+    if(!g.every(x=>x)||sum(g)>W*1.15)return null;
+    for(let n=0;n<4&&sum(g)>W;n++){const t=g.map((x,j)=>lo[j]?Math.round((x+lo[j])/2):0);C.forEach((c,j)=>{if(t[j])at(c,j,t[j]);});C.forEach((c,j)=>{if(t[j]){if(fits(c))g[j]=t[j];else lo[j]=t[j];}});}   // 조금 모자라면 폭을 더 잘게 나눠 봄
+    return sum(g)<=W?g:null;};
+  const key=h+'/'+(document.fonts?[...document.fonts].filter(f=>f.status==='loaded').length:0);let mem=OC.mem[key];   // 한 번 찾은 배치는 기억
+  if(!mem){let lo=0,hi=OC_M.length-1;while(lo<=hi){const k=lo+hi>>1,g=solve(OC_M[k]);if(g){mem={m:OC_M[k],g};hi=k-1;}else lo=k+1;}if(mem)OC.mem[key]=mem;}
+  cs.classList.toggle('over',!mem);if(!mem)mem={m:OC_M[OC_M.length-1],g:S.map(()=>W/S.length)};
+  mode(mem.m);
+  if(!mem.ok&&OC.mem[key]){   // 정한 크기에서 칸마다 폭 → 높이를 재어, 가장 높은 칸이 가장 낮아지는 폭을 고름
+    const H=C.map(()=>[]),need=T=>H.map((q,j)=>{const x=q.filter(v=>v[1]<=T).map(v=>v[0]);return x.length?Math.min(...x):1e6;});
+    for(const w of OC_W){C.forEach((c,j)=>at(c,j,w));C.forEach((c,j)=>{if(fits(c))H[j].push([w,bot(c)]);});}
+    H.forEach((q,j)=>q.push([mem.g[j],h]));
+    for(const T of [...new Set(H.flat().map(v=>v[1]))].sort((a,b)=>a-b)){const g=need(T);if(sum(g)<=W){mem.g=g;break;}}
+    mem.ok=true;
+  }
+  const t=sum(mem.g);C.forEach((c,j)=>{c.style.width=(mem.g[j]*W/t).toFixed(1)+'px';c.lastChild.classList.toggle('two',two(j,mem.g[j]));});   // 남는 폭은 고루
+  if(!OC.mem[key])cs.classList.add('over');
+  const lc=C[C.length-1];if(lc)cs.style.setProperty('--rt',(cs.clientWidth-lc.offsetLeft-20)+'px');
+}
+function ocList(){   // 좁은 화면: 그림 + 제목 목록(무대가 화면 크기의 스크롤 칸이 됨)
+  const D=OC.d,row=i=>{const s=D.L[i],p=[s.k?OC_K[s.k][0]:'',s.tag].filter(Boolean).join(', ');return '<div class="o-li'+(i===Deck.i?' cur':'')+(i===OC.sel?' sel':'')+'" data-o="'+i+'">'+ocTh(i)+'<div><b><i>'+(i+1)+'</i>'+s.t+'</b>'+(p?'<span>'+p+'</span>':'')+'</div></div>';};
+  const sec=(h,q)=>'<div class="o-sec"><div class="o-h">'+h+'</div>'+q+'</div>',rs=(a,b)=>'<div class="o-rs">'+ocSeq(a,b).map(row).join('')+'</div>';
+  OC.map.className='o-list';
+  OC.map.innerHTML=ocHd(false)+(D.a?sec('여는 장',rs(0,D.a-1)):'')+D.S.map(c=>sec(ocHead(c),c.g.map(g=>(c.k>=0&&g.n?'<div class="o-g">'+ocE(g.n)+'</div>':'')+rs(g.a,g.b)).join(''))).join('')+(D.b<D.n?sec('확인과 정리',rs(D.b,D.n-1)):'');
+}
+const ocRect=e=>{const r=e.getBoundingClientRect(),s=stage.getBoundingClientRect(),z=OC.nr?1:FS;return {x:(r.left-s.left)/z,y:(r.top-s.top)/z+(OC.nr?stage.scrollTop:0),w:r.width/z,h:r.height/z};};   // 무대 좌표
+function ocPut(i,r,big){   // i장을 자리 r에 줄여 놓음
+  const s=Deck.list[i],k=r.w/SW;pkHeld(s).forEach(pkBack);
+  s.style.setProperty('--ovw',((big?0:i===Deck.i?4:2)/k).toFixed(1)+'px');s.style.setProperty('--ovr',((big?12:6)/k).toFixed(1)+'px');
+  s.style.transform='translate('+r.x.toFixed(2)+'px,'+r.y.toFixed(2)+'px) scale('+k+')';s.classList.toggle('big',!!big);s.classList.add('oc-on');
+}
+const ocBack=i=>{const r=OC.spot[i];if(r)ocPut(i,r);else Deck.list[i].classList.remove('oc-on','big');};   // 큰 자리에 있던 장을 제자리로
+function ocFill(){   // 지금 장에서 가까운 장부터 몇 장씩(앞 화면이 늦어지면 적게, 빠르면 많이)
+  const q=++OC.q,near=i=>Math.abs(i-Deck.i);
+  if(OC.nr){const go=()=>{const t=stage.scrollTop-300,b=t+stage.clientHeight+900;for(const i in OC.spot){const r=OC.spot[i];if(r.y>t&&r.y<b&&!Deck.list[i].classList.contains('oc-on'))ocPut(+i,r);}};go();stage.onscroll=()=>{if(OV===1&&q===OC.q)go();};return;}
+  const W=Object.keys(OC.spot).map(Number).filter(i=>i!==Deck.i).sort((a,b)=>near(a)-near(b));
+  if(ocCalm()){W.forEach(i=>ocPut(i,OC.spot[i]));return;}
+  let n=2,last=performance.now();
+  const step=now=>{if(OV!==1||q!==OC.q)return;const d=now-last;last=now;n=d>40?Math.max(1,n>>1):d<22?Math.min(8,n+1):n;
+    for(let j=0;j<n&&W.length;j++){const i=W.shift();if(i!==OC.big)ocPut(i,OC.spot[i]);}if(W.length)requestAnimationFrame(step);};
+  requestAnimationFrame(()=>requestAnimationFrame(step));   // 글이 먼저 보인 다음
+}
+function ocDraw(){
+  ocData();const p=OC.pop.classList.contains('on')&&!OC.nr;
+  if(OC.nr)ocList();else ocMap();
+  OC.spot={};OC.map.querySelectorAll('.o-th').forEach(e=>{OC.spot[+e.dataset.o]=ocRect(e);});
+  Deck.list.forEach((s,i)=>{s.classList.toggle('seen',ocSeen(i));if(s.classList.contains('oc-on')&&i!==OC.big)ocBack(i);});
+  if(p)ocPop();
+}
+function ocNoans(){rootEl.classList.toggle('noans',OC.had||!OC.ans);}   // 빈칸 가리기는 학생용 인쇄(?ans=0)와 같은 규칙을 빌려 씀(지나온 장은 .seen이 풀어 줌)
 function openToc(){
   if(OV)return;
-  pkHeld(stage).forEach(pkBack);
   zvReset(false);OV=1;closeOverlays();if(LZ.on)lzSet(false);if(LS.on)lsSet(false);
-  const L=ovLayout(Deck.list.length),K=window.KW;
-  stage.style.setProperty('--ovw',(3/L.s).toFixed(1)+'px');
-  stage.style.setProperty('--ovr',(12/L.s).toFixed(1)+'px');
-  ovl.innerHTML='';
-  const h=document.createElement('div');h.className='ovh';h.style.left=L.x0+'px';
-  h.innerHTML='목차<span>슬라이드를 누르면 그 장으로 갑니다 · 방향키로 고르고 Enter · O 또는 Esc 돌아가기</span>';
-  ovl.appendChild(h);
-  stage.classList.add('ov');
-  Deck.list.forEach((s,i)=>{
-    const p=L.at(i);
-    s.style.transform='translate('+p.x+'px,'+p.y+'px) scale('+L.s+')';
-    if(i!==Deck.i&&!STILL)s.animate([{opacity:0},{opacity:1}],{duration:450,delay:150,easing:'ease',fill:'backwards'});
-    const kw=K&&K.at&&K.at[i]>=0?K.items[K.at[i]]:'';
-    const c=document.createElement('div');c.className='oc'+(i===Deck.i?' cur':'');
-    c.style.cssText='left:'+p.x+'px;top:'+(p.y+L.th+8)+'px;width:'+L.tw+'px';
-    const b=document.createElement('b');b.textContent=(i+1)+(kw?' · '+kw:'');
-    const t=document.createElement('span');t.textContent=s.dataset.title||'';
-    c.appendChild(b);c.appendChild(t);ovl.appendChild(c);
-  });
-  ovMark(Deck.i);
+  if(!OC.map){OC.map=document.createElement('div');OC.pop=document.createElement('div');OC.pop.className='o-pop';OC.pop.innerHTML='<div class="o-pic"></div><div class="o-tx"></div>';ovl.append(OC.map);stage.append(OC.pop);}
+  OC.sel=Deck.i;OC.nr=FS<.55;OC.ans=false;OC.had=rootEl.classList.contains('noans');ocNoans();
+  rootEl.classList.add('oc');stage.classList.add('ov');stage.classList.toggle('ov-nr',OC.nr);
+  ocDraw();
+  const cur=Deck.list[Deck.i],r=OC.spot[Deck.i];
+  if(OC.nr){if(r)stage.scrollTop=r.y-stage.clientHeight/2;}
+  else if(!ocCalm()){stage.classList.add('oc-fly');void cur.offsetWidth;setTimeout(()=>stage.classList.remove('oc-fly'),320);ocGrow();}
+  if(r)ocPut(Deck.i,r);   // 지금 장이 작아지며 제자리로 들어감
+  ocFill();
+}
+/* 열릴 때: 글이 키워드 → 묶음 차례로 나타남(모두 0.3초 안). 아무 키나 누르면 바로 끝 모습 */
+function ocSettle(){OC.run.forEach(a=>{try{a.finish();}catch(e){}});OC.run=[];stage.classList.remove('oc-fly');}
+function ocGrow(){
+  const A=(e,k,delay,duration,x)=>{if(e)OC.run.push(e.animate(k,Object.assign({delay,duration,easing:EASE.out,fill:'backwards'},x)));},m=OC.map,$=q=>m.querySelector(q);
+  const up=[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],fade=[{opacity:0},{opacity:1}],X=[{transform:'scaleX(0)'},{transform:'none'}],Y=[{transform:'scaleY(0)'},{transform:'none'}],bf={pseudoElement:'::before'};
+  A($('.o-hd'),fade,0,120);A($('.o-top'),fade,0,120);A($('.o-cs'),X,0,260,bf);A($('.o-end'),fade,60,150);
+  m.querySelectorAll('.o-cl').forEach((c,j)=>{const d=j*18;A(c,Y,d,100,bf);A(c.firstChild,up,d,150);c.querySelectorAll('.o-gr').forEach((g,n)=>{const q=d+20+n*16;A(g,up,q,150);A(g,Y,q,160,bf);});});
+}
+function ocText(i){   // 장의 핵심 문장 하나와 용어. 문제 · 탐구 장은 틀린 보기나 결과가 섞이므로 문장을 쓰지 않음. 빈칸 자리는 \u0001답\u0002로 표시
+  if(OC.txt[i])return OC.txt[i];
+  const s=Deck.list[i],d=document.createElement('div'),B='div,p,li,td,th,tr,table,ul,ol,h3,h4,figure,section,dl,dt,dd',out=[],k=OC.d.L[i].k;
+  if(!k)for(const c of s.children)if(!c.matches('style,script,svg,.scene,.hd,.fine,.ia-box,.ia-panel,.qrbox')){
+    const q=c.cloneNode(true),A=c.querySelectorAll('b,span,i,em,small,strong'),Z=q.querySelectorAll('b,span,i,em,small,strong');d.appendChild(q);
+    A.forEach((e,j)=>{if(!e.closest('.katex')&&getComputedStyle(e).display!=='inline'&&!e.closest('.bk')){Z[j].before(' ');Z[j].after(' ');}});   // 따로 놓인 칸의 글이 앞뒤 글에 달라붙지 않게
+  }
+  d.querySelectorAll('style,script,svg,canvas,button,.fine,.n,.ia-box,.ia-panel,.qz-why,.sc-a,.qz-mark,.lab,.tag,.cap,.hj').forEach(e=>e.remove());
+  const N=/^[.\s]*(\d{1,2}\.(?!\d)\s*|\d{1,2}\s+(?=[가-힣\u0001])|\d(?=[가-힣](?<![개년월일배번차억만천백도시분초세권층단학위])))?/,E=/(?<=[가-힣])\s?[A-Z][a-z]{3,}$/;   // 용어 옆의 영어 이름은 뺌
+  const terms=[...new Set([...d.querySelectorAll('.tm.term,.t.tm,.tt.tm')].filter(e=>!e.querySelector('.katex')).map(e=>ocT(e).replace(E,'')))].filter(w=>w&&w.length<15&&ocKey(w)!==ocKey(s.dataset.title||''));
+  d.querySelectorAll('.katex').forEach(e=>{e.textContent='\u0003';});d.querySelectorAll('br,small').forEach(e=>e.before(' '));
+  d.querySelectorAll('.ansg').forEach(e=>{if(e.textContent.length>14)e.remove();});
+  d.querySelectorAll('.bk .a,.h5,.ansg').forEach(e=>{e.textContent='\u0001'+e.textContent.trim()+'\u0002';});
+  for(const e of d.querySelectorAll(B)){
+    if(out.length>3)break;if(e.querySelector(B)||e.closest('.opt'))continue;
+    const m=e.querySelector(':scope>.tm'),h=ocT(m).replace(N,'').replace(E,'');if(m)m.remove();const t=ocT(e).replace(/ ([.,])/g,'$1').split(/\s왜\?/)[0];
+    if(/^왜/.test(t)||/^왜/.test(h)||/\u0003/.test(t+h))continue;
+    if(m){if(t.length>5&&h.length<14)out.push(h+': '+t);}
+    else t.split(/(?<=[가-힣]다\.)\s*/).forEach(q=>{q=q.trim().replace(N,'');if(ocKey(q).length>8&&q.length<110&&/다\.$/.test(q)&&!/[니시]다\.$/.test(q))out.push(q);});
+  }
+  return OC.txt[i]={say:out[0]||'',terms};
+}
+const ocBox=w=>'<span class="o-bx" style="width:'+Math.max(1.6,ocKey(w).length*.92).toFixed(2)+'em"></span>';
+function ocPop(){   // 큰 미리보기: 고른 장 옆에
+  const i=OC.sel,s=OC.d.L[i],T=ocText(i),see=ocSeen(i),P=OC.pop,later=new Set(OC.d.ans.flatMap((a,j)=>ocSeen(j)?[]:a));
+  const say=ocE(T.say).replace(/\u0001(.*?)\u0002/g,(m,w)=>see?w:ocBox(w)),tm=T.terms.slice(0,4).map(w=>later.has(ocKey(w))?ocBox(w):'<b>'+ocE(w)+'</b>');
+  P.lastChild.innerHTML='<div class="o-t">'+s.t+'</div>'+(say?'<div class="o-say">'+say+'</div>':s.k?'<div class="o-say o-kd">'+ocIco(s.k)+OC_K[s.k][0]+'</div>':'')+(tm.length?'<div class="o-tm">용어: '+tm.join(', ')+(T.terms.length>4?' 외 '+(T.terms.length-4)+'개':'')+'</div>':'');
+  P.classList.add('on');P.classList.remove('shot');
+  const b=OC.map.querySelector('.o-it[data-o="'+i+'"]'),c=b.closest('.o-cl'),y=ocRect(b),x=ocRect(c||b),W=P.offsetWidth,H=P.offsetHeight,cl=(v,m)=>Math.max(20,Math.min(m,v));
+  if(c){P.style.left=cl(x.x+x.w+16+W<SW-20?x.x+x.w+16:x.x-16-W,SW-W-20)+'px';P.style.top=cl(y.y-150,SH-H-20)+'px';}
+  else{P.style.left=cl(y.x,SW-W-20)+'px';P.style.top=cl(b.closest('.o-end')?y.y-H-16:y.y+y.h+16,SH-H-20)+'px';}
+  if(OC.big>=0&&OC.big!==i)ocBack(OC.big);
+  OC.big=i;ocPut(i,ocRect(P.firstChild),true);
+  clearTimeout(OC.frT);OC.tok++;if(scenes[Deck.list[i].id]&&!STILL)OC.frT=setTimeout(()=>ocShot(i),160);   // 잠깐 스쳐 지나가는 장은 그리지 않음
+}
+/* 미리보기 창(?thumb=1, 발표자 보기의 것과 같음): 장면 코드까지 다 그린 모습. 처음 쓸 때 만들고 목차를 닫아도 남겨 둠 */
+function ocShot(i){
+  if(OV!==1||OC.sel!==i)return;
+  let f=OC.fr;
+  if(!f){f=OC.fr=document.createElement('iframe');f.tabIndex=-1;f.title='장 미리보기';f.src=location.pathname+'?thumb=1&still=1&s=1&ans=0&k=99#'+(i+1);OC.pop.firstChild.appendChild(f);
+    f.onload=()=>{const t0=Date.now(),w=()=>{let ok=true;try{ok=f.contentWindow.Deck.i>=0;}catch(e){}if(!ok&&Date.now()-t0<8000){setTimeout(w,80);return;}f.__on=true;if(OV===1)ocShot(OC.sel);};w();};return;}
+  if(!f.__on||!scenes[Deck.list[i].id])return;
+  const tok=++OC.tok,na=!ocSeen(i),done=ms=>setTimeout(()=>{if(tok!==OC.tok||OV!==1||OC.sel!==i)return;OC.pop.classList.add('shot');if(OC.big===i){ocBack(i);OC.big=-1;}},ms);
+  let p=null;try{const D=f.contentWindow.Deck;f.contentWindow.document.documentElement.classList.toggle('noans',na);p=D.go(i,99,{instant:true});}catch(e){pvCall(f,i,99,na);}
+  if(p&&p.then)p.then(()=>done(60));else done(400);
+}
+function ocPick(i){   // 고른 장 표시와 미리보기
+  if(i<0||i>=Deck.list.length||i===OC.sel)return;OC.sel=i;
+  OC.map.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
+  OC.map.querySelectorAll('[data-o="'+i+'"]').forEach(e=>e.classList.add('sel'));
+  if(OC.nr){const e=OC.map.querySelector('.sel');if(e)e.scrollIntoView({block:'nearest'});}else ocPop();
+}
+function ocEnd(){   // 목차를 걷고 평소 모습으로
+  OC.q++;OC.tok++;clearTimeout(OC.hv);clearTimeout(OC.frT);ocSettle();stage.onscroll=null;stage.scrollTop=0;
+  stage.classList.remove('ov','ov-out','ov-nr');rootEl.classList.remove('oc');rootEl.classList.toggle('noans',OC.had);
+  Deck.list.forEach(s=>{s.style.transform='';s.style.removeProperty('--ovw');s.style.removeProperty('--ovr');s.classList.remove('oc-on','big','pick','seen');});
+  OC.pop.classList.remove('on','shot');OC.map.innerHTML='';OC.big=-1;OV=0;
 }
 function closeToc(i){
-  if(OV!==1)return;
-  OV=2;if(i==null||i<0)i=Deck.i;
-  const pick=Deck.list[i];
-  pick.classList.add('pick');stage.classList.add('ov-out');
-  pick.style.transform='';                                // 고른 장이 제자리로 커진다
+  if(OV!==1)return;if(i==null||i<0)i=Deck.i;
+  OV=2;OC.q++;OC.tok++;clearTimeout(OC.hv);ocSettle();
+  const p=Deck.list[i];
+  if(OC.sel===i&&OC.pop.classList.contains('on'))ocPut(i,ocRect(OC.pop.firstChild),true);   // 큰 미리보기 자리에서 커지게
+  if(OC.nr||ocCalm()||!p.classList.contains('oc-on')){ocEnd();if(i!==Deck.i)show(i,0);return;}
+  Deck.list.forEach(s=>{if(s!==p)s.classList.remove('oc-on','big');});
+  rootEl.classList.toggle('noans',OC.had);p.classList.add('pick');void p.offsetWidth;stage.classList.add('ov-out');
+  p.style.transform='';                                   // 고른 장이 제자리로 커진다
   if(i!==Deck.i)show(i,0,{noFade:true});                  // 다른 장이면 처음부터(등장 효과는 확대되는 동안 재생)
-  setTimeout(()=>{
-    stage.classList.remove('ov','ov-out');
-    Deck.list.forEach(s=>{s.style.transform='';s.classList.remove('pick','sel');});
-    ovl.innerHTML='';OV=0;
-  },STILL?0:560);
+  setTimeout(ocEnd,300);
+}
+function ocAns(){OC.ans=!OC.ans;ocNoans();ocDraw();}
+function ocNear(dx,dy){   // 그 방향으로 가장 가까운 장
+  const E=[...OC.map.querySelectorAll('.o-it,.o-li')],me=E.find(e=>+e.dataset.o===OC.sel);if(!me)return;
+  const b=me.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;let g=null;
+  E.forEach(e=>{if(e===me)return;const r=e.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy,p=x*dx+y*dy;if(p<=(dx?b.width*.4:b.height*.4))return;const c=p*(dy?6:2)+Math.abs(x*dy)+Math.abs(y*dx);if(!g||c<g.c)g={c,i:+e.dataset.o};});
+  if(g)ocPick(g.i);
 }
 function tocKey(e){
-  const k=e.key,n=Deck.list.length;
+  const k=e.key;ocSettle();
   if(k==='Escape'||k==='o'||k==='O'){closeToc();return;}
-  if(k==='Enter'||k===' '){e.preventDefault();closeToc(ovSel);return;}
-  const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:ovCols,ArrowUp:-ovCols}[k];
-  if(d){e.preventDefault();ovMark(Math.max(0,Math.min(n-1,ovSel+d)));}
+  if(k==='a'||k==='A'){if(OC.d.bk)ocAns();return;}
+  if(k==='Enter'||k===' '){e.preventDefault();closeToc(OC.sel);return;}
+  if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();ocPick(OC.sel+(k==='ArrowDown'?1:-1));}   // ↑↓ 차례대로, ←→ 옆 칸
+  else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();ocNear(k==='ArrowRight'?1:-1,0);}
+}
+const ocAt=e=>{const t=e.target.closest('[data-o]');if(t)return +t.dataset.o;const s=e.target.closest('#stage.ov>.slide.oc-on');return s?Deck.list.indexOf(s):-1;};
+function ocClick(e){   // 마우스는 한 번 = 이동, 손가락은 한 번 = 미리보기 · 한 번 더 = 이동(목록에서는 바로 이동)
+  if(OV!==1)return;const b=e.target.closest('[data-od]');
+  if(b){if(b.dataset.od==='ans')ocAns();else closeToc();return;}
+  const i=ocAt(e);if(i<0)return;
+  if(OC.nr||!OC.touch||i===OC.sel)closeToc(i);else ocPick(i);
+}
+function ocInit(){
+  Deck.toc=OC;OC.text=ocText;   // 확인용(콘솔에서 Deck.toc)
+  viewport.addEventListener('pointerdown',e=>{OC.touch=e.pointerType!=='mouse';},true);
+  viewport.addEventListener('pointermove',e=>{if(OV!==1||OC.nr||e.pointerType!=='mouse'||(!e.movementX&&!e.movementY))return;const i=ocAt(e);if(i<0||i===OC.sel)return;clearTimeout(OC.hv);OC.hv=setTimeout(()=>{if(OV===1)ocPick(i);},30);});
+  if(document.fonts&&document.fonts.addEventListener){let t=0;document.fonts.addEventListener('loadingdone',()=>{clearTimeout(t);t=setTimeout(()=>{if(OV===1)ocDraw();},120);});}   // 글꼴이 늦게 오면 자리를 다시 잡음
+}
+function ocFit(){   // 창 크기가 바뀌면
+  if(OV!==1)return;const nr=FS<.55;if(nr!==OC.nr){const s=OC.sel;ocEnd();openToc();ocPick(s);return;}
+  if(nr)ocDraw(),ocFill();
 }
 function setBlank(c){if(blankEl.className===c)return;blankEl.className=c;lkTx({t:'blank',c});pvSync();}
 function toggleBlank(kind){setBlank(blankEl.className===kind?'':kind);}
@@ -853,7 +1020,7 @@ function lsMount(){
    한 창에서 한 일(장·단계 넘기기, 장 안의 단추·막대·체크, 레이저, 그림 크게 보기, 부분 확대, 일시정지, 검은 화면)을
    다른 창이 그대로 따라 한다. 같은 브라우저의 같은 수업 창끼리 BroadcastChannel로 주고받고(서버 없음),
    그것이 안 되는 브라우저를 위해 localStorage 'storage' 이벤트를 예비 길로 함께 쓴다(BroadcastChannel로 받으면 예비 길은 끔). */
-const ENG_CLS=['still','student','noans','print','paused','zoomed','pv','screen','thumb'];
+const ENG_CLS=['still','student','noans','print','paused','zoomed','pv','screen','thumb','oc'];
 function lkPost(m){
   if(!LINK.on)return;
   m.$f=LINK.id;m.$n=++LINK.n;m.$r=ROLE;   // 봉투(보낸 창·순번·역할)는 $ 이름으로 — 내용 칸과 겹치지 않게
@@ -907,6 +1074,7 @@ async function lkApplyState(m){
   }finally{REMOTE=false;}
 }
 function lkDo(m){
+  if(OV===1&&(m.t==='show'||m.t==='step'))ocEnd();   // 목차를 펼친 채 다른 창이 장을 넘기면 목차를 걷고 따라감
   switch(m.t){
     case 'show':show(m.i,m.k,m.o||{});break;
     case 'step':if(m.i===Deck.i&&m.k===Deck.k+1)stepTo(m.k);else if(m.i!==Deck.i||m.k!==Deck.k)show(m.i,m.k,{instant:true});break;
@@ -1082,14 +1250,14 @@ function pvFontSet(v){pvFS=Math.max(.7,Math.min(2,v));try{if(Math.abs(pvFS-1)<.0
 function pvSplitReset(){pvSX=pvSY=null;try{localStorage.removeItem(PVK);}catch(e){}pvLayout();fit();}   // 비율 원래대로
 /* 미리보기 창을 i장 k단계로: 같은 출처면 바로 Deck.go를 부르고, HTML 파일을 직접 연 경우(file://)처럼
    Chrome이 창 사이 접근을 막으면 postMessage로 보낸다(미리보기 창은 아래 'message'를 받아 Deck.go). */
-function pvCall(fr,i,k){
+function pvCall(fr,i,k,na){   // na: 빈칸 답 가리기(목차의 미리보기만 줌)
   const w=fr.contentWindow;if(!w)return false;
   let ok=false,blocked=false;try{ok=!!(w.Deck&&w.Deck.go);}catch(e){blocked=true;}   // 출처가 다르면 w.Deck을 읽는 순간 막힘
   if(ok){try{w.Deck.go(i,k,{instant:true});}catch(e){}return true;}                 // 웹사이트(같은 출처): 예전과 똑같이
-  if(blocked){try{w.postMessage({deckPv:1,i,k},'*');return true;}catch(e){}}         // 파일로 연 경우만 메시지로
+  if(blocked){try{w.postMessage({deckPv:1,i,k,na},'*');return true;}catch(e){}}         // 파일로 연 경우만 메시지로
   return false;                                                                      // 그 밖에는 예전처럼 주소로 다시 불러옴
 }
-if(THUMB)addEventListener('message',e=>{const d=e.data;if(e.source===parent&&d&&d.deckPv===1&&Deck.go)Deck.go(d.i,d.k,{instant:true});});
+if(THUMB)addEventListener('message',e=>{const d=e.data;if(e.source===parent&&d&&d.deckPv===1&&Deck.go){if(d.na!=null)rootEl.classList.toggle('noans',d.na);Deck.go(d.i,d.k,{instant:true});}});
 function pvThumb(box,j){
   const ok=j>=0&&j<Deck.list.length;
   box.classList.toggle('empty',!ok);box.dataset.j=ok?j:-1;
@@ -1273,7 +1441,7 @@ Deck.start=function(){
   });
   buildKw();
   ovl=document.createElement('div');ovl.id='ovl';stage.appendChild(ovl);
-  fit();addEventListener('resize',()=>{pvLayout();fit();});zoomInit();
+  fit();addEventListener('resize',()=>{pvLayout();fit();ocFit();});zoomInit();ocInit();
   document.getElementById('b-prev').onclick=prevPage;   // 아래 메뉴 ◀ ▶ = 장 단위(단계 건너뜀)
   document.getElementById('b-next').onclick=nextPage;
   document.getElementById('b-mark').onclick=openMark;
@@ -1291,7 +1459,7 @@ Deck.start=function(){
     if(REMOTE)return;   // 프로젝터 창에서 따라 누른 단추의 클릭이 올라온 것
     if(ZM){zoomClose();return;}
     if(ZV.z>1.01||performance.now()-PZ.eat<600)return;   // 부분 확대 중(또는 두 번 톡으로 막 되돌린 직후)에는 눌러도 넘어가지 않음
-    if(OV){if(OV===1){const s=e.target.closest('.slide');closeToc(s?Deck.list.indexOf(s):-1);}return;}
+    if(OV){ocClick(e);return;}
     if(e.target.closest('#kwbar'))return;
     const zp=e.target.closest('.slide .pic');if(zp&&!STILL&&!LZ.on){zoomOpen(zp);return;}   // 그림을 누르면 크게 보기
     const r=vpR();((e.clientX-r.left)/r.width<.28)?prev():next();
