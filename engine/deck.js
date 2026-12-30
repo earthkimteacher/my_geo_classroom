@@ -439,12 +439,12 @@ function zoomClose(now){
    제목 · 키워드 · 종류(직접 해 보기, 탐구, 문제)는 수업 파일에서 저절로 뽑고, 묶음 이름만 수업 파일의 window.KW.grp에 적는다:
      grp:[['장 id','묶음 이름'],…]  — 그 장부터 다음 묶음 앞까지. 이름이 '*'이면 거기부터 아래 '확인과 정리' 줄. 첫 묶음보다 앞의 장은 맨 위 줄.
      셋째 칸에 키워드 번호(0부터)를 적으면 그 키워드 아래에 놓고, 안 적으면 묶음에 가장 많은 키워드 아래에 놓는다. grp가 없으면 키워드 → 장만 보인다.
-   작은 그림은 진짜 슬라이드를 줄여 놓은 것: 글을 먼저 보여 주고 가까운 장부터 몇 장씩 채운다(한꺼번에 펼치면 0.2~1초 멈춤). 들어가는 크기 가운데 가장 큰 것을 고름(OC_M).
+   글만 보인다(작은 그림은 교사 결정으로 뺌: 장을 고르면 미리보기가 나오므로). 글자는 한 화면에 들어가는 가장 큰 크기로(OC_M).
    장을 고르면 큰 미리보기: 먼저 줄인 슬라이드, 장면 코드가 있는 장은 미리보기 창(?thumb=1)이 다 그리면 그것으로 바꿈(아직 안 연 장은 계산으로 그리는 그림이 비어 있으므로).
-   빈칸 답: 지금 장부터는 가리고 지나온 장만 보임, 학생 화면은 모두 가림. A로 바꿈. 좁은 화면(배율 .55 미만: 휴대폰, 세로로 든 아이패드)은 목록 */
+   빈칸 답: 지금 장부터는 가리고 지나온 장만 보임, 학생 화면은 모두 가림. A로 바꿈. 좁은 화면(배율 .55 미만: 휴대폰, 세로로 든 아이패드)은 그림이 든 목록 */
 let OV=0;   // 0 닫힘 · 1 열림 · 2 닫히는 중
 const OC={d:null,sel:0,ans:false,nr:false,had:false,run:[],q:0,hv:0,mv:0,want:-1,touch:false,spot:{},big:-1,mem:{},txt:{},map:null,pop:null,fr:null,frT:0,off:false,tok:0};
-const OC_M=[['row',150,32],['row',130,31],['row',108,30],['row',90,28],['row',72,27],['row',68,26],['row',64,26],['row',58,26],['row',52,25],['row',46,25],['strip',56,28],['strip',50,27],['strip',46,26],['strip',42,26],['strip',42,25],['strip',38,25],['strip',38,24],['strip',34,25],['strip',34,24],['strip',30,24],['none',0,24]];   // 그림 자리(제목 옆 row · 묶음 이름 옆 한 줄 strip) · 그림 높이 · 글자
+const OC_M=[[34,.4],[34,.28],[33,.24],[32,.24],[32,.16],[31,.14],[30,.14],[30,.08],[29,.08],[28,.08],[28,.04],[27,.04],[26,.04],[26,0],[25,.03],[25,0],[24,.03],[24,0]];   // 글자 크기 · 장 사이 간격(글자의 배수)
 const OC_K={play:['직접 해 보기','M3 6h6M13 6h4M3 14h2M9 14h8M11 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],lab:['탐구 · 해 보기','M8 3h4M8.6 3v5L4 15.4A1.2 1.2 0 0 0 5 17h10a1.2 1.2 0 0 0 1-1.6L11.4 8V3M6.4 12.5h7.2'],quiz:['확인 문제','M4 4h12v12H4zM7 10l2.3 2.4L13.4 7.6'],mix:['정리','']};
 const ocE=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),ocKey=s=>s.replace(/[\s·()]/g,''),ocT=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
 const ocIco=k=>OC_K[k]&&OC_K[k][1]?'<svg class="o-k" viewBox="0 0 20 20"><path d="'+OC_K[k][1]+'"/></svg>':'';
@@ -470,22 +470,21 @@ function ocData(){   // 장마다 제목 · 종류 · 표시, 키워드 칸과 �
   return OC.d={L,S,a,b,n,kw:(K.items||[]).map(x=>ocE(x).replace(/-/g,'\u2060-\u2060')),nm:ocE(nm.length>2?nm.slice(1,-1).join(' - '):nm[0]),bk:!!stage.querySelector('.bk .a'),ans:Deck.list.map(s=>[...s.querySelectorAll('.bk .a')].map(e=>ocKey(ocT(e))))};
 }
 const ocSeq=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,j)=>a+j),ocTh=i=>'<span class="o-th'+(i===Deck.i?' cur':'')+'" data-o="'+i+'"></span>';
-const ocIt=(i,th)=>{const s=OC.d.L[i];return '<div class="o-it'+(i===Deck.i?' cur':'')+(i===OC.sel?' sel':'')+'" data-o="'+i+'">'+(th?ocTh(i):'')+'<span class="o-no">'+(i+1)+'</span>'+ocIco(s.k)+'<span class="o-tt">'+s.t+(s.tag?'<span class="o-tg">'+s.tag+'</span>':'')+'</span></div>';};
+const ocIt=i=>{const s=OC.d.L[i];return '<div class="o-it'+(i===Deck.i?' cur':'')+(i===OC.sel?' sel':'')+'" data-o="'+i+'">'+'<span class="o-no">'+(i+1)+'</span>'+ocIco(s.k)+'<span class="o-tt">'+s.t+(s.tag?'<span class="o-tg">'+s.tag+'</span>':'')+'</span></div>';};
 const ocHd=lg=>{const D=OC.d;return '<div class="o-hd"><b>'+D.nm+'</b><span>지금 '+(Deck.i+1)+' / '+D.n+'쪽</span>'+(lg?'<div class="o-lg">'+['play','lab','quiz'].map(k=>'<span>'+ocIco(k)+OC_K[k][0]+'</span>').join('')+'</div>':'')+
   '<div class="o-c">'+(D.bk?'<span data-od="ans">'+(OC.ans?'빈칸 답 가리기':'빈칸 답 보기')+'<kbd>A</kbd></span>':'')+'<span data-od="x">돌아가기<kbd>O</kbd></span></div></div>';};
 const ocHead=c=>(c.k>=0?'<b>'+(c.k+1)+'</b>'+(OC.d.kw[c.k]||''):ocE(c.g[0].n)||'전체');
 const OC_W=[150,172,196,212,232,256,286,322,366,420,480,550,640,750,880,1040,1240];   // 칸 폭으로 시험해 보는 값
 function ocMap(){   // 지도: 그림이 들어가는 가장 큰 크기를 찾음. 크기마다 칸을 여러 폭으로 재어, 높이에 들어가는 가장 좁은 폭의 합이 화면 폭을 넘지 않으면 들어가는 것
   const D=OC.d,S=D.S,map=OC.map;
-  const cols=m=>S.map(c=>'<div class="o-cl"><div class="o-kh">'+ocHead(c)+'</div><div class="o-in">'+c.g.map(g=>{const q=ocSeq(g.a,g.b),n=c.k>=0?g.n:'';
-    return '<div class="o-gr">'+(n||m==='strip'?'<div class="o-gh">'+(n?'<span>'+ocE(n)+'</span>':'')+(m==='strip'?'<span class="o-st">'+q.map(ocTh).join('')+'</span>':'')+'</div>':'')+q.map(i=>ocIt(i,m==='row')).join('')+'</div>';}).join('')+'</div></div>').join('');
+  const cols=S.map(c=>'<div class="o-cl"><div class="o-kh">'+ocHead(c)+'</div><div class="o-in">'+c.g.map(g=>'<div class="o-gr">'+(c.k>=0&&g.n?'<div class="o-gh">'+ocE(g.n)+'</div>':'')+ocSeq(g.a,g.b).map(ocIt).join('')+'</div>').join('')+'</div></div>').join('');
   map.className='o-map';
-  map.innerHTML=ocHd(true)+(D.a?'<div class="o-top">'+ocSeq(0,D.a-1).map(i=>ocIt(i)).join('')+'</div>':'')+'<div class="o-cs"></div>'+(D.b<D.n?'<div class="o-end"><b>확인과 정리</b><div>'+ocSeq(D.b,D.n-1).map(i=>ocIt(i)).join('')+'</div></div>':'');
+  map.innerHTML=ocHd(true)+(D.a?'<div class="o-top">'+ocSeq(0,D.a-1).map(ocIt).join('')+'</div>':'')+'<div class="o-cs">'+cols+'</div>'+(D.b<D.n?'<div class="o-end"><b>확인과 정리</b><div>'+ocSeq(D.b,D.n-1).map(ocIt).join('')+'</div></div>':'');
   const hd=map.firstChild;if(hd.scrollWidth>hd.clientWidth+1)map.classList.add('tight');   // 수업 이름이 길면 그림 설명을 뺌
-  const cs=map.querySelector('.o-cs'),h=cs.clientHeight,W=cs.clientWidth-26*(S.length-1);let C=[],was='';
+  const cs=map.querySelector('.o-cs'),h=cs.clientHeight,W=cs.clientWidth-26*(S.length-1);const C=[...cs.children],cu=cs.querySelector('.cur');if(cu)cu.classList.remove('cur');   // 굵은 글씨(지금 장) 없이 잼: 어느 장에서 열어도 같은 배치
   const two=(j,w)=>w>=480&&S[j].b-S[j].a>7;   // 넓은 칸은 두 줄로
-  const mode=m=>{if(m[0]!==was){was=m[0];cs.className='o-cs '+was;cs.innerHTML=cols(was);C=[...cs.children];}cs.style.setProperty('--fs',m[2]+'px');cs.style.setProperty('--tw',Math.round(m[1]*16/9)+'px');};
-  const bot=c=>c.lastChild.offsetTop+c.lastChild.offsetHeight,fits=c=>{const x=c.lastChild;return bot(c)<=h&&x.scrollWidth<=x.clientWidth+1&&c.firstChild.scrollWidth<=c.firstChild.clientWidth+1&&![...x.querySelectorAll('.o-gh,.o-it')].some(e=>e.scrollWidth>e.clientWidth+1);};
+  const mode=m=>{cs.style.setProperty('--fs',m[0]+'px');cs.style.setProperty('--gp',m[1]+'em');};
+  const bot=c=>c.lastChild.offsetTop+c.lastChild.offsetHeight,fits=c=>{const x=c.lastChild;return bot(c)<=h&&x.scrollWidth<=x.clientWidth+1&&c.firstChild.scrollWidth<=c.firstChild.clientWidth+1&&![...x.querySelectorAll('.o-gh,.o-tt')].some(e=>e.scrollWidth>e.clientWidth+3);};
   const at=(c,j,w)=>{c.style.width=w+'px';c.lastChild.classList.toggle('two',two(j,w));},sum=g=>g.reduce((p,x)=>p+x,0);
   const solve=m=>{mode(m);const g=C.map(()=>0),lo=C.map(()=>0);
     for(const w of OC_W){if(g.every(x=>x))break;C.forEach((c,j)=>{if(!g[j])at(c,j,w);});C.forEach((c,j)=>{if(!g[j]){if(fits(c))g[j]=w;else lo[j]=w;}});}
@@ -505,6 +504,7 @@ function ocMap(){   // 지도: 그림이 들어가는 가장 큰 크기를 찾�
   }
   const t=sum(mem.g);C.forEach((c,j)=>{c.style.width=(mem.g[j]*W/t).toFixed(1)+'px';c.lastChild.classList.toggle('two',two(j,mem.g[j]));});   // 남는 폭은 고루
   if(!OC.mem[key])cs.classList.add('over');
+  if(cu)cu.classList.add('cur');
   const lc=C[C.length-1];if(lc)cs.style.setProperty('--rt',(cs.clientWidth-lc.offsetLeft-20)+'px');
 }
 function ocList(){   // 좁은 화면: 그림 + 제목 목록(무대가 화면 크기의 스크롤 칸이 됨)
@@ -517,19 +517,14 @@ const ocRect=e=>{const r=e.getBoundingClientRect(),s=stage.getBoundingClientRect
 function ocPut(i,r,big){   // i장을 자리 r에 줄여 놓음
   const s=Deck.list[i],k=r.w/SW;pkHeld(s).forEach(pkBack);
   s.style.setProperty('--ovw',((big?0:i===Deck.i?4:2)/k).toFixed(1)+'px');s.style.setProperty('--ovr',((big?12:6)/k).toFixed(1)+'px');
-  s.style.transform='translate('+r.x.toFixed(2)+'px,'+r.y.toFixed(2)+'px) scale('+k+')';s.classList.toggle('big',!!big);s.classList.add('oc-on');
+  s.style.transform='translate('+r.x.toFixed(2)+'px,'+r.y.toFixed(2)+'px) scale('+k+')';s.classList.toggle('big',!!big);s.classList.remove('fade');s.classList.add('oc-on');
 }
-const ocBack=i=>{const r=OC.spot[i];if(r)ocPut(i,r);else Deck.list[i].classList.remove('oc-on','big');};   // 큰 자리에 있던 장을 제자리로
-function ocFill(){   // 지금 장에서 가까운 장부터 몇 장씩(앞 화면이 늦어지면 적게, 빠르면 많이)
-  const q=++OC.q,near=i=>Math.abs(i-Deck.i);
-  if(OC.nr){const go=()=>{const t=stage.scrollTop-300,b=t+stage.clientHeight+900;for(const i in OC.spot){const r=OC.spot[i];if(r.y>t&&r.y<b&&!Deck.list[i].classList.contains('oc-on'))ocPut(+i,r);}};go();stage.onscroll=()=>{if(OV===1&&q===OC.q)go();};return;}
-  const W=Object.keys(OC.spot).map(Number).filter(i=>i!==Deck.i).sort((a,b)=>near(a)-near(b));
-  if(ocCalm()){W.forEach(i=>ocPut(i,OC.spot[i]));return;}
-  let n=2,last=performance.now();
-  const step=now=>{if(OV!==1||q!==OC.q)return;const d=now-last;last=now;n=d>40?Math.max(1,n>>1):d<22?Math.min(8,n+1):n;
-    for(let j=0;j<n&&W.length;j++){const i=W.shift();if(i!==OC.big)ocPut(i,OC.spot[i]);}if(W.length)requestAnimationFrame(step);};
-  requestAnimationFrame(()=>requestAnimationFrame(step));   // 글이 먼저 보인 다음
+const ocBack=i=>{const r=OC.spot[i];if(r)ocPut(i,r);else Deck.list[i].classList.remove('oc-on','big','fade');};   // 큰 자리에 있던 장을 제자리로
+function ocFill(){   // 목록의 그림: 보이는 곳 가까이만
+  if(!OC.nr)return;const q=++OC.q,go=()=>{const t=stage.scrollTop-300,b=t+stage.clientHeight+900;for(const i in OC.spot){const r=OC.spot[i];if(r.y>t&&r.y<b&&!Deck.list[i].classList.contains('oc-on'))ocPut(+i,r);}};
+  go();stage.onscroll=()=>{if(OV===1&&q===OC.q)go();};
 }
+const ocNest=i=>{const r=ocRect(OC.map.querySelector('.o-it[data-o="'+i+'"]')),w=Math.min(r.w,180);return {x:r.x,y:r.y+r.h/2-w*9/32,w,h:w*9/16};};   // 지도에서 그 장의 이름 자리(들어가고 나올 때)
 function ocDraw(){
   ocData();const p=OC.pop.classList.contains('on')&&!OC.nr;
   if(OC.nr)ocList();else ocMap();
@@ -546,13 +541,13 @@ function openToc(){
   rootEl.classList.add('oc');stage.classList.add('ov');stage.classList.toggle('ov-nr',OC.nr);
   ocDraw();
   const cur=Deck.list[Deck.i],r=OC.spot[Deck.i];
-  if(OC.nr){if(r)stage.scrollTop=r.y-stage.clientHeight/2;}
-  else if(!ocCalm()){stage.classList.add('oc-fly');void cur.offsetWidth;setTimeout(()=>stage.classList.remove('oc-fly'),320);ocGrow();}
-  if(r)ocPut(Deck.i,r);   // 지금 장이 작아지며 제자리로 들어감
+  if(OC.nr){if(r){stage.scrollTop=r.y-stage.clientHeight/2;ocPut(Deck.i,r);}}
+  else if(!ocCalm()){stage.classList.add('oc-fly');void cur.offsetWidth;ocPut(Deck.i,ocNest(Deck.i));setTimeout(ocLand,320);ocGrow();}   // 지금 장이 작아지며 제 이름 자리로 들어감
   ocFill();setTimeout(ocWarm,600);
 }
 /* 열릴 때: 글이 키워드 → 묶음 차례로 나타남(모두 0.3초 안). 아무 키나 누르면 바로 끝 모습 */
-function ocSettle(){OC.run.forEach(a=>{try{a.finish();}catch(e){}});OC.run=[];stage.classList.remove('oc-fly');}
+function ocSettle(){OC.run.forEach(a=>{try{a.finish();}catch(e){}});OC.run=[];ocLand();}
+function ocLand(){if(!stage.classList.contains('oc-fly'))return;stage.classList.remove('oc-fly');if(OC.big!==Deck.i)ocBack(Deck.i);}
 function ocGrow(){
   const A=(e,k,delay,duration,x)=>{if(e)OC.run.push(e.animate(k,Object.assign({delay,duration,easing:EASE.out,fill:'backwards'},x)));},m=OC.map,$=q=>m.querySelector(q);
   const up=[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],fade=[{opacity:0},{opacity:1}],X=[{transform:'scaleX(0)'},{transform:'none'}],Y=[{transform:'scaleY(0)'},{transform:'none'}],bf={pseudoElement:'::before'};
@@ -610,7 +605,9 @@ function ocShot(i){
   if(OV!==1||OC.sel!==i)return;
   const f=OC.fr;if(!f){ocFrame();return;}
   if(!f.__on||!scenes[Deck.list[i].id])return;
-  const tok=++OC.tok,na=!ocSeen(i),done=ms=>setTimeout(()=>{if(tok!==OC.tok||OV!==1||OC.sel!==i)return;OC.pop.classList.add('shot');if(OC.big===i){ocBack(i);OC.big=-1;}},ms);
+  const tok=++OC.tok,na=!ocSeen(i),done=ms=>setTimeout(()=>{if(tok!==OC.tok||OV!==1||OC.sel!==i)return;OC.pop.classList.add('shot');if(OC.big!==i)return;
+    const end=()=>{if(tok===OC.tok&&OC.big===i){ocBack(i);OC.big=-1;}};if(ocCalm()){end();return;}
+    Deck.list[i].classList.add('fade');setTimeout(end,380);},ms);   // 줄인 슬라이드가 서서히 걷히며 밑의 다 그린 그림이 드러남
   let p=null;const t0=performance.now();try{const D=f.contentWindow.Deck;f.contentWindow.document.documentElement.classList.toggle('noans',na);p=D.go(i,99,{instant:true});}catch(e){pvCall(f,i,99,na);}
   if(p&&p.then)p.then(()=>{if(performance.now()-t0>700)OC.off=true;done(60);});else done(400);
 }
@@ -623,7 +620,7 @@ function ocPick(i){   // 고른 장 표시와 미리보기
 function ocEnd(){   // 목차를 걷고 평소 모습으로
   OC.q++;OC.tok++;cancelAnimationFrame(OC.hv);OC.hv=0;clearTimeout(OC.frT);ocSettle();stage.onscroll=null;stage.scrollTop=0;
   stage.classList.remove('ov','ov-out','ov-nr');rootEl.classList.remove('oc');rootEl.classList.toggle('noans',OC.had);
-  Deck.list.forEach(s=>{s.style.transform='';s.style.removeProperty('--ovw');s.style.removeProperty('--ovr');s.classList.remove('oc-on','big','pick','seen');});
+  Deck.list.forEach(s=>{s.style.transform='';s.style.removeProperty('--ovw');s.style.removeProperty('--ovr');s.classList.remove('oc-on','big','fade','pick','seen');});
   OC.pop.classList.remove('on','shot');OC.map.innerHTML='';OC.big=-1;OV=0;
 }
 function closeToc(i){
@@ -631,6 +628,7 @@ function closeToc(i){
   OV=2;OC.q++;OC.tok++;cancelAnimationFrame(OC.hv);OC.hv=0;ocSettle();
   const p=Deck.list[i];
   if(OC.sel===i&&OC.pop.classList.contains('on'))ocPut(i,ocRect(OC.pop.firstChild),true);   // 큰 미리보기 자리에서 커지게
+  else if(!OC.nr&&!ocCalm())ocPut(i,ocNest(i));                                                       // 미리보기가 없으면 제 이름 자리에서
   if(OC.nr||ocCalm()||!p.classList.contains('oc-on')){ocEnd();if(i!==Deck.i)show(i,0);return;}
   Deck.list.forEach(s=>{if(s!==p)s.classList.remove('oc-on','big');});
   rootEl.classList.toggle('noans',OC.had);p.classList.add('pick');void p.offsetWidth;stage.classList.add('ov-out');
@@ -639,10 +637,10 @@ function closeToc(i){
   setTimeout(ocEnd,300);
 }
 function ocAns(){OC.ans=!OC.ans;ocNoans();ocDraw();}
-function ocNear(dx,dy){   // 그 방향으로 가장 가까운 장
-  const E=[...OC.map.querySelectorAll('.o-it,.o-li')],me=E.find(e=>+e.dataset.o===OC.sel);if(!me)return;
-  const b=me.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;let g=null;
-  E.forEach(e=>{if(e===me)return;const r=e.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy,p=x*dx+y*dy;if(p<=(dx?b.width*.4:b.height*.4))return;const c=p*(dy?6:2)+Math.abs(x*dy)+Math.abs(y*dx);if(!g||c<g.c)g={c,i:+e.dataset.o};});
+function ocNear(d){   // ←→ : 지도에서는 바로 옆 칸의 가장 가까운 높이, 맨 위 · 아래 줄과 목록에서는 앞뒤 장
+  const E=[...OC.map.querySelectorAll('.o-cs .o-it')],me=E.find(e=>+e.dataset.o===OC.sel);if(!me){ocPick(OC.sel+d);return;}
+  const mid=e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,r.width];},[x,y,w]=mid(me);let g=null;
+  E.forEach(e=>{const q=mid(e),p=(q[0]-x)*d;if(p<w*.4)return;const c=Math.round(p/(w*.3))*1e4+Math.abs(q[1]-y);if(!g||c<g.c)g={c,i:+e.dataset.o};});
   if(g)ocPick(g.i);
 }
 function tocKey(e){
@@ -651,12 +649,13 @@ function tocKey(e){
   if(k==='a'||k==='A'){if(OC.d.bk)ocAns();return;}
   if(k==='Enter'||k===' '){e.preventDefault();closeToc(OC.sel);return;}
   if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();ocPick(OC.sel+(k==='ArrowDown'?1:-1));}   // ↑↓ 차례대로, ←→ 옆 칸
-  else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();ocNear(k==='ArrowRight'?1:-1,0);}
+  else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();ocNear(k==='ArrowRight'?1:-1);}
 }
 const ocAt=e=>{const t=e.target.closest('[data-o]');if(t)return +t.dataset.o;const s=e.target.closest('#stage.ov>.slide.oc-on');return s?Deck.list.indexOf(s):-1;};
 function ocClick(e){   // 마우스는 한 번 = 이동, 손가락은 한 번 = 미리보기 · 한 번 더 = 이동(목록에서는 바로 이동)
   if(OV!==1)return;const b=e.target.closest('[data-od]');
   if(b){if(b.dataset.od==='ans')ocAns();else closeToc();return;}
+  if(OC.touch&&!OC.nr&&OC.pop.classList.contains('on')){const q=OC.pop.getBoundingClientRect();if(e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom){closeToc(OC.sel);return;}}   // 미리보기를 누르면 그 장으로
   const i=ocAt(e);if(i<0)return;
   if(OC.nr||!OC.touch||i===OC.sel)closeToc(i);else ocPick(i);
 }
