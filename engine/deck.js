@@ -443,7 +443,7 @@ function zoomClose(now){
    장을 고르면 큰 미리보기: 먼저 줄인 슬라이드, 장면 코드가 있는 장은 미리보기 창(?thumb=1)이 다 그리면 그것으로 바꿈(아직 안 연 장은 계산으로 그리는 그림이 비어 있으므로).
    빈칸 답: 지금 장부터는 가리고 지나온 장만 보임, 학생 화면은 모두 가림. A로 바꿈. 좁은 화면(배율 .55 미만: 휴대폰, 세로로 든 아이패드)은 목록 */
 let OV=0;   // 0 닫힘 · 1 열림 · 2 닫히는 중
-const OC={d:null,sel:0,ans:false,nr:false,had:false,run:[],q:0,hv:0,touch:false,spot:{},big:-1,mem:{},txt:{},map:null,pop:null,fr:null,frT:0,tok:0};
+const OC={d:null,sel:0,ans:false,nr:false,had:false,run:[],q:0,hv:0,mv:0,want:-1,touch:false,spot:{},big:-1,mem:{},txt:{},map:null,pop:null,fr:null,frT:0,off:false,tok:0};
 const OC_M=[['row',150,32],['row',130,31],['row',108,30],['row',90,28],['row',72,27],['row',68,26],['row',64,26],['row',58,26],['row',52,25],['row',46,25],['strip',56,28],['strip',50,27],['strip',46,26],['strip',42,26],['strip',42,25],['strip',38,25],['strip',38,24],['strip',34,25],['strip',34,24],['strip',30,24],['none',0,24]];   // 그림 자리(제목 옆 row · 묶음 이름 옆 한 줄 strip) · 그림 높이 · 글자
 const OC_K={play:['직접 해 보기','M3 6h6M13 6h4M3 14h2M9 14h8M11 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'],lab:['탐구 · 해 보기','M8 3h4M8.6 3v5L4 15.4A1.2 1.2 0 0 0 5 17h10a1.2 1.2 0 0 0 1-1.6L11.4 8V3M6.4 12.5h7.2'],quiz:['확인 문제','M4 4h12v12H4zM7 10l2.3 2.4L13.4 7.6'],mix:['정리','']};
 const ocE=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),ocKey=s=>s.replace(/[\s·()]/g,''),ocT=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
@@ -549,7 +549,7 @@ function openToc(){
   if(OC.nr){if(r)stage.scrollTop=r.y-stage.clientHeight/2;}
   else if(!ocCalm()){stage.classList.add('oc-fly');void cur.offsetWidth;setTimeout(()=>stage.classList.remove('oc-fly'),320);ocGrow();}
   if(r)ocPut(Deck.i,r);   // 지금 장이 작아지며 제자리로 들어감
-  ocFill();
+  ocFill();setTimeout(ocWarm,600);
 }
 /* 열릴 때: 글이 키워드 → 묶음 차례로 나타남(모두 0.3초 안). 아무 키나 누르면 바로 끝 모습 */
 function ocSettle(){OC.run.forEach(a=>{try{a.finish();}catch(e){}});OC.run=[];stage.classList.remove('oc-fly');}
@@ -592,18 +592,27 @@ function ocPop(){   // 큰 미리보기: 고른 장 옆에
   else{P.style.left=cl(y.x,SW-W-20)+'px';P.style.top=cl(b.closest('.o-end')?y.y-H-16:y.y+y.h+16,SH-H-20)+'px';}
   if(OC.big>=0&&OC.big!==i)ocBack(OC.big);
   OC.big=i;ocPut(i,ocRect(P.firstChild),true);
-  clearTimeout(OC.frT);OC.tok++;if(scenes[Deck.list[i].id]&&!STILL)OC.frT=setTimeout(()=>ocShot(i),160);   // 잠깐 스쳐 지나가는 장은 그리지 않음
+  OC.tok++;ocRest();
+}
+function ocRest(){   // 다 그린 그림은 마우스가 멈춘 다음에(그리는 동안 화면이 잠깐 멈추므로 움직이는 중에는 그리지 않음)
+  clearTimeout(OC.frT);if(STILL||OC.off||!scenes[Deck.list[OC.sel].id])return;
+  OC.frT=setTimeout(()=>{if(performance.now()-OC.mv<240)ocRest();else ocShot(OC.sel);},250);
 }
 /* 미리보기 창(?thumb=1, 발표자 보기의 것과 같음): 장면 코드까지 다 그린 모습. 처음 쓸 때 만들고 목차를 닫아도 남겨 둠 */
+function ocFrame(){
+  const f=OC.fr=document.createElement('iframe');f.tabIndex=-1;f.title='장 미리보기';f.src=location.pathname+'?thumb=1&still=1&s=1&ans=0&k=99#'+(OC.sel+1);OC.pop.firstChild.appendChild(f);
+  f.onload=()=>{const t0=Date.now(),w=()=>{let ok=true;try{ok=f.contentWindow.Deck.i>=0;}catch(e){}if(!ok&&Date.now()-t0<8000){setTimeout(w,80);return;}f.__on=true;if(OV===1)ocRest();};w();};
+}
+/* 미리보기 창을 만들면 수업 파일을 한 번 더 읽느라 화면이 잠깐 멈춤(수업을 열 때의 가장 긴 멈춤과 거의 같음, 이 맥에서 0~1.1초) → 목차가 열린 뒤 마우스가 가만히 있을 때 미리 만들고,
+   0.7초 넘게 멈출 수업 · PC에서는 만들지 않고 줄인 슬라이드만 보임(OC.off) */
+function ocWarm(){if(OV!==1||OC.nr||OC.off||OC.fr||STILL)return;if(performance.now()-OC.mv<140)setTimeout(ocWarm,150);else ocFrame();}
 function ocShot(i){
   if(OV!==1||OC.sel!==i)return;
-  let f=OC.fr;
-  if(!f){f=OC.fr=document.createElement('iframe');f.tabIndex=-1;f.title='장 미리보기';f.src=location.pathname+'?thumb=1&still=1&s=1&ans=0&k=99#'+(i+1);OC.pop.firstChild.appendChild(f);
-    f.onload=()=>{const t0=Date.now(),w=()=>{let ok=true;try{ok=f.contentWindow.Deck.i>=0;}catch(e){}if(!ok&&Date.now()-t0<8000){setTimeout(w,80);return;}f.__on=true;if(OV===1)ocShot(OC.sel);};w();};return;}
+  const f=OC.fr;if(!f){ocFrame();return;}
   if(!f.__on||!scenes[Deck.list[i].id])return;
   const tok=++OC.tok,na=!ocSeen(i),done=ms=>setTimeout(()=>{if(tok!==OC.tok||OV!==1||OC.sel!==i)return;OC.pop.classList.add('shot');if(OC.big===i){ocBack(i);OC.big=-1;}},ms);
-  let p=null;try{const D=f.contentWindow.Deck;f.contentWindow.document.documentElement.classList.toggle('noans',na);p=D.go(i,99,{instant:true});}catch(e){pvCall(f,i,99,na);}
-  if(p&&p.then)p.then(()=>done(60));else done(400);
+  let p=null;const t0=performance.now();try{const D=f.contentWindow.Deck;f.contentWindow.document.documentElement.classList.toggle('noans',na);p=D.go(i,99,{instant:true});}catch(e){pvCall(f,i,99,na);}
+  if(p&&p.then)p.then(()=>{if(performance.now()-t0>700)OC.off=true;done(60);});else done(400);
 }
 function ocPick(i){   // 고른 장 표시와 미리보기
   if(i<0||i>=Deck.list.length||i===OC.sel)return;OC.sel=i;
@@ -612,14 +621,14 @@ function ocPick(i){   // 고른 장 표시와 미리보기
   if(OC.nr){const e=OC.map.querySelector('.sel');if(e)e.scrollIntoView({block:'nearest'});}else ocPop();
 }
 function ocEnd(){   // 목차를 걷고 평소 모습으로
-  OC.q++;OC.tok++;clearTimeout(OC.hv);clearTimeout(OC.frT);ocSettle();stage.onscroll=null;stage.scrollTop=0;
+  OC.q++;OC.tok++;cancelAnimationFrame(OC.hv);OC.hv=0;clearTimeout(OC.frT);ocSettle();stage.onscroll=null;stage.scrollTop=0;
   stage.classList.remove('ov','ov-out','ov-nr');rootEl.classList.remove('oc');rootEl.classList.toggle('noans',OC.had);
   Deck.list.forEach(s=>{s.style.transform='';s.style.removeProperty('--ovw');s.style.removeProperty('--ovr');s.classList.remove('oc-on','big','pick','seen');});
   OC.pop.classList.remove('on','shot');OC.map.innerHTML='';OC.big=-1;OV=0;
 }
 function closeToc(i){
   if(OV!==1)return;if(i==null||i<0)i=Deck.i;
-  OV=2;OC.q++;OC.tok++;clearTimeout(OC.hv);ocSettle();
+  OV=2;OC.q++;OC.tok++;cancelAnimationFrame(OC.hv);OC.hv=0;ocSettle();
   const p=Deck.list[i];
   if(OC.sel===i&&OC.pop.classList.contains('on'))ocPut(i,ocRect(OC.pop.firstChild),true);   // 큰 미리보기 자리에서 커지게
   if(OC.nr||ocCalm()||!p.classList.contains('oc-on')){ocEnd();if(i!==Deck.i)show(i,0);return;}
@@ -653,8 +662,9 @@ function ocClick(e){   // 마우스는 한 번 = 이동, 손가락은 한 번 = 
 }
 function ocInit(){
   Deck.toc=OC;OC.text=ocText;   // 확인용(콘솔에서 Deck.toc)
+  try{const t=performance.now();new PerformanceObserver(q=>{if(q.getEntries().some(e=>e.startTime<t&&e.duration>700))OC.off=true;}).observe({type:'longtask',buffered:true});}catch(e){}   // 수업을 여는 동안의 긴 멈춤
   viewport.addEventListener('pointerdown',e=>{OC.touch=e.pointerType!=='mouse';},true);
-  viewport.addEventListener('pointermove',e=>{if(OV!==1||OC.nr||e.pointerType!=='mouse'||(!e.movementX&&!e.movementY))return;const i=ocAt(e);if(i<0||i===OC.sel)return;clearTimeout(OC.hv);OC.hv=setTimeout(()=>{if(OV===1)ocPick(i);},30);});
+  viewport.addEventListener('pointermove',e=>{if(OV!==1||OC.nr||e.pointerType!=='mouse'||(!e.movementX&&!e.movementY))return;OC.mv=performance.now();OC.want=ocAt(e);if(!OC.hv&&OC.want>=0&&OC.want!==OC.sel)OC.hv=requestAnimationFrame(()=>{OC.hv=0;if(OV===1)ocPick(OC.want);});});   // 기다리지 않고 바로 따라감(한 화면에 한 번만)
   if(document.fonts&&document.fonts.addEventListener){let t=0;document.fonts.addEventListener('loadingdone',()=>{clearTimeout(t);t=setTimeout(()=>{if(OV===1)ocDraw();},120);});}   // 글꼴이 늦게 오면 자리를 다시 잡음
 }
 function ocFit(){   // 창 크기가 바뀌면
