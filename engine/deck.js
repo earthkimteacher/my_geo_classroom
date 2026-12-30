@@ -3,7 +3,7 @@
    이 파일을 고치면 모든 수업에 적용됨. 수업 파일은 무대(#viewport > #stage > section.slide) 바로 뒤에
    <script src="../engine/deck.js"> 태그(닫는 태그까지)를 두고, 그다음 <script>에서 Deck.scene(…)을 등록한 뒤 Deck.start()를 부른다. */
 /* 도구 줄(HUD)·발표자 노트·도움말·화면 끄기 마크업 — 예전에는 수업 파일마다 무대 뒤에 있었음 */
-document.body.insertAdjacentHTML('beforeend',"<div id=\"hud\">\n  <button id=\"b-pause\" aria-label=\"애니메이션 일시정지 (P)\"><svg class=\"i-pause\" viewBox=\"0 0 20 20\"><path d=\"M7 4.5v11M13 4.5v11\"/></svg><svg class=\"i-play\" viewBox=\"0 0 20 20\"><path d=\"M7 4.5l9 5.5-9 5.5z\"/></svg></button>\n  <button id=\"b-mark\" aria-label=\"책갈피 (M)\"><svg viewBox=\"0 0 20 20\"><path d=\"M5.5 3h9v14l-4.5-3.5L5.5 17z\"/></svg></button>\n  <button id=\"b-notes\" aria-label=\"발표자 노트 (N)\"><svg viewBox=\"0 0 20 20\"><path d=\"M4 5h12M4 10h12M4 15h7\"/></svg></button>\n  <button id=\"b-laser\" aria-label=\"레이저 포인터 (L)\"><svg viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"2.6\"/><path d=\"M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3\"/></svg></button>\n  <button id=\"b-lens\" aria-label=\"돋보기 (Z)\"><svg viewBox=\"0 0 20 20\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5\"/><path d=\"M12.3 12.3 17 17\"/></svg></button>\n  <button id=\"b-ov\" aria-label=\"목차 (O)\"><svg viewBox=\"0 0 20 20\"><rect x=\"3\" y=\"3\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"11.5\" y=\"3\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"3\" y=\"11.5\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"11.5\" y=\"11.5\" width=\"5.5\" height=\"5.5\" rx=\"1\"/></svg></button>\n  <button id=\"b-pv\" aria-label=\"발표자 보기 · 프로젝터 창 연결 (V)\"><svg viewBox=\"0 0 20 20\"><rect x=\"2.5\" y=\"3.5\" width=\"15\" height=\"10\" rx=\"1.5\"/><path d=\"M7 17h6M10 13.5V17\"/></svg></button>\n  <button id=\"b-fs\" aria-label=\"전체 화면 (F)\"><svg viewBox=\"0 0 20 20\"><path d=\"M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4\"/></svg></button>\n  <button id=\"b-prev\" aria-label=\"이전 장 (Shift+←)\"><svg viewBox=\"0 0 20 20\"><path d=\"M12.5 4 6.5 10l6 6\"/></svg></button>\n  <div class=\"count\" id=\"count\">1 / 1</div>\n  <button id=\"b-next\" aria-label=\"다음 장 (남은 단계 건너뜀, Shift+→)\"><svg viewBox=\"0 0 20 20\"><path d=\"M7.5 4l6 6-6 6\"/></svg></button>\n  <i id=\"hud-tail\"></i><div id=\"hud-tip\" role=\"tooltip\"></div>\n</div>\n<div id=\"notes\"><button id=\"notes-x\" aria-label=\"노트 닫기 (N 또는 Esc)\">✕</button><div class=\"nh\"><b id=\"notes-t\"></b>발표자 노트</div><p id=\"notes-p\"></p></div>\n<div class=\"overlay\" id=\"help\"><div class=\"box\"><h3>단축키</h3><table>\n  <tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (클릭도 가능)</td></tr>\n  <tr><td><kbd>←</kbd></td><td>이전</td></tr>\n  <tr><td><kbd>↓</kbd> · <kbd>Shift</kbd>+<kbd>→</kbd> · 휠 아래로 · 아래 ▶ 버튼</td><td>다음 장 (남은 단계 건너뜀)</td></tr>\n  <tr><td><kbd>↑</kbd> · <kbd>Shift</kbd>+<kbd>←</kbd> · 휠 위로 · 아래 ◀ 버튼</td><td>이전 장</td></tr>\n  <tr><td><kbd>N</kbd></td><td>발표자 노트 (발표자 보기에서는 아래 칸의 단계 ↔ 노트 전환)</td></tr>\n  <tr><td><kbd>O</kbd></td><td>목차 (장에 마우스를 올리거나 방향키로 고르면 미리보기, 누르면 그 장으로, <kbd>A</kbd> 빈칸 답 보이기)</td></tr>\n  <tr><td><kbd>B</kbd> <kbd>W</kbd></td><td>검은 화면 / 흰 화면</td></tr>\n  <tr><td><kbd>F</kbd></td><td>전체 화면</td></tr>\n  <tr><td><kbd>V</kbd></td><td>발표자 보기 — 이 창에서 조작 (단계·노트·이전/다음 장 미리보기). 위 ‘프로젝터 창 열기’로 연 창을 프로젝터 화면으로 옮겨 크게 (아이패드는 길게 눌러 ‘새 창에서 열기’)</td></tr>\n  <tr><td><kbd>M</kbd></td><td>책갈피 목록 (반마다 저장 · 눌러서 이동)</td></tr>\n  <tr><td><kbd>P</kbd></td><td>애니메이션 일시정지 · 이어서 재생 (멈춘 상태에서 → 도 재생)</td></tr>\n  <tr><td><kbd>L</kbd></td><td>레이저 포인터 켜기·끄기 (누른 채 움직이면 선, 떼면 사라짐)</td></tr>\n  <tr><td><kbd>Z</kbd></td><td>돋보기 켜기·끄기 (마우스를 따라 1.7배, 누르고 있으면 2.4배)</td></tr>\n  <tr><td>두 손가락 벌리기<br>트랙패드 핀치 · Ctrl+휠</td><td>부분 확대 (확대 중 끌어서 옮기기 · 두 번 톡이나 Esc로 원래대로)</td></tr>\n  <tr><td><kbd>Esc</kbd></td><td>덮개 닫기</td></tr></table></div></div>\n<div id=\"blank\"></div>\n\n");
+document.body.insertAdjacentHTML('beforeend',"<div id=\"hud\">\n  <button id=\"b-pause\" aria-label=\"애니메이션 일시정지 (P)\"><svg class=\"i-pause\" viewBox=\"0 0 20 20\"><path d=\"M7 4.5v11M13 4.5v11\"/></svg><svg class=\"i-play\" viewBox=\"0 0 20 20\"><path d=\"M7 4.5l9 5.5-9 5.5z\"/></svg></button>\n  <button id=\"b-speed\" aria-label=\"움직임 빠르기(배속) 고르기\"><b>1</b><small>배속</small></button>\n  <button id=\"b-mark\" aria-label=\"책갈피 (M)\"><svg viewBox=\"0 0 20 20\"><path d=\"M5.5 3h9v14l-4.5-3.5L5.5 17z\"/></svg></button>\n  <button id=\"b-notes\" aria-label=\"발표자 노트 (N)\"><svg viewBox=\"0 0 20 20\"><path d=\"M4 5h12M4 10h12M4 15h7\"/></svg></button>\n  <button id=\"b-laser\" aria-label=\"레이저 포인터 (L)\"><svg viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"2.6\"/><path d=\"M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3\"/></svg></button>\n  <button id=\"b-lens\" aria-label=\"돋보기 (Z)\"><svg viewBox=\"0 0 20 20\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5\"/><path d=\"M12.3 12.3 17 17\"/></svg></button>\n  <button id=\"b-ov\" aria-label=\"목차 (O)\"><svg viewBox=\"0 0 20 20\"><rect x=\"3\" y=\"3\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"11.5\" y=\"3\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"3\" y=\"11.5\" width=\"5.5\" height=\"5.5\" rx=\"1\"/><rect x=\"11.5\" y=\"11.5\" width=\"5.5\" height=\"5.5\" rx=\"1\"/></svg></button>\n  <button id=\"b-pv\" aria-label=\"발표자 보기 · 프로젝터 창 연결 (V)\"><svg viewBox=\"0 0 20 20\"><rect x=\"2.5\" y=\"3.5\" width=\"15\" height=\"10\" rx=\"1.5\"/><path d=\"M7 17h6M10 13.5V17\"/></svg></button>\n  <button id=\"b-fs\" aria-label=\"전체 화면 (F)\"><svg viewBox=\"0 0 20 20\"><path d=\"M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4\"/></svg></button>\n  <button id=\"b-prev\" aria-label=\"이전 장 (Shift+←)\"><svg viewBox=\"0 0 20 20\"><path d=\"M12.5 4 6.5 10l6 6\"/></svg></button>\n  <div class=\"count\" id=\"count\">1 / 1</div>\n  <button id=\"b-next\" aria-label=\"다음 장 (남은 단계 건너뜀, Shift+→)\"><svg viewBox=\"0 0 20 20\"><path d=\"M7.5 4l6 6-6 6\"/></svg></button>\n  <i id=\"hud-tail\"></i><div id=\"hud-tip\" role=\"tooltip\"></div>\n</div>\n<div id=\"notes\"><button id=\"notes-x\" aria-label=\"노트 닫기 (N 또는 Esc)\">✕</button><div class=\"nh\"><b id=\"notes-t\"></b>발표자 노트</div><p id=\"notes-p\"></p></div>\n<div class=\"overlay\" id=\"help\"><div class=\"box\"><h3>단축키</h3><table>\n  <tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (클릭도 가능)</td></tr>\n  <tr><td><kbd>←</kbd></td><td>이전</td></tr>\n  <tr><td><kbd>↓</kbd> · <kbd>Shift</kbd>+<kbd>→</kbd> · 휠 아래로 · 아래 ▶ 버튼</td><td>다음 장 (남은 단계 건너뜀)</td></tr>\n  <tr><td><kbd>↑</kbd> · <kbd>Shift</kbd>+<kbd>←</kbd> · 휠 위로 · 아래 ◀ 버튼</td><td>이전 장</td></tr>\n  <tr><td><kbd>N</kbd></td><td>발표자 노트 (발표자 보기에서는 아래 칸의 단계 ↔ 노트 전환)</td></tr>\n  <tr><td><kbd>O</kbd></td><td>목차 (장에 마우스를 올리거나 방향키로 고르면 미리보기, 누르면 그 장으로, <kbd>A</kbd> 빈칸 답 보이기)</td></tr>\n  <tr><td><kbd>B</kbd> <kbd>W</kbd></td><td>검은 화면 / 흰 화면</td></tr>\n  <tr><td><kbd>F</kbd></td><td>전체 화면</td></tr>\n  <tr><td><kbd>V</kbd></td><td>발표자 보기 — 이 창에서 조작 (단계·노트·이전/다음 장 미리보기). 위 ‘프로젝터 창 열기’로 연 창을 프로젝터 화면으로 옮겨 크게 (아이패드는 길게 눌러 ‘새 창에서 열기’)</td></tr>\n  <tr><td><kbd>M</kbd></td><td>책갈피 목록 (반마다 저장 · 눌러서 이동)</td></tr>\n  <tr><td><kbd>P</kbd></td><td>애니메이션 일시정지 · 이어서 재생 (멈춘 상태에서 → 도 재생)</td></tr>\n  <tr><td>아래 ‘배속’ 버튼</td><td>글과 그림이 나타나는 움직임을 1~2배로 (다음 장부터, 모든 수업에 기억)</td></tr>\n  <tr><td><kbd>L</kbd></td><td>레이저 포인터 켜기·끄기 (누른 채 움직이면 선, 떼면 사라짐)</td></tr>\n  <tr><td><kbd>Z</kbd></td><td>돋보기 켜기·끄기 (마우스를 따라 1.7배, 누르고 있으면 2.4배)</td></tr>\n  <tr><td>두 손가락 벌리기<br>트랙패드 핀치 · Ctrl+휠</td><td>부분 확대 (확대 중 끌어서 옮기기 · 두 번 톡이나 Esc로 원래대로)</td></tr>\n  <tr><td><kbd>Esc</kbd></td><td>덮개 닫기</td></tr></table></div></div>\n<div id=\"blank\"></div>\n\n");
 /* ═══════════════════════════════════════════════════════════════
    엔진: 1920×1080 무대 · 장면(enter + 클릭 단계 go) · 선언형 등장 · 복원 후 순간 재생
    ═══════════════════════════════════════════════════════════════ */
@@ -13,6 +13,12 @@ const SW=1920,SH=1080;
 const Q=new URLSearchParams(location.search);
 const ENG_DIR=((document.currentScript&&document.currentScript.src)||'').replace(/[^\/]*$/,'');   // 이 엔진 파일이 있는 폴더 주소(인쇄용 QR 생성 코드를 불러올 때만 씀)
 const STILL=Q.get('still')==='1', STUDENT=Q.get('s')==='1';
+/* 움직임 배속(2026-12-30 교사 요청): 클릭·등장 움직임(data-in·data-step, c.a·c.tween·c.count·c.wait, 장 안의 CSS transition)만 1~2배로 빠르게. 계속 도는 것(c.loop의 t, 무한 반복)은 그대로.
+   고른 값(SPEED)은 이 브라우저에 기억해 모든 수업에 쓰고(주소 ?speed= 가 있으면 그것이 먼저), 다음 장에 들어갈 때부터 적용한다(장 중간에는 그대로).
+   장면 코드는 지금 단계의 배속을 c.speed(장 밖의 함수는 Deck.speed)로 읽는다. 화면에 시간 배율을 적은 단계는 장면에 real:true(장 전체)나 real:[단계,…]를 주면 늘 1배 */
+const SPEEDS=[1,1.1,1.2,1.3,1.5,1.75,2],SPK='deck-speed';
+let SPEED=1;
+if(!STILL&&Q.get('thumb')!=='1'){let v=Q.get('speed');if(v==null)try{v=localStorage.getItem(SPK);}catch(e){}SPEED=Math.min(2,Math.max(1,+v||1));}
 const rootEl=document.documentElement;
 if(STILL)rootEl.classList.add('still');
 /* 값 조절 막대 = 스크러버 — 2026-11-17 교사 질문('해 보기 장의 수치 조절에 Scrubber를 쓰면 보기 좋지 않을까?')으로 ?alt=scrub 시안을 만든 뒤,
@@ -113,15 +119,15 @@ function setPause(v){
 
 /* 장면 도구 상자: 장면을 떠나면 dispose 로 타이머·루프·애니메이션이 한꺼번에 정리된다 */
 class Ctx{
-  constructor(root){this.root=root;this.instant=false;this.alive=true;this._anims=[];this._loops=[];this._timers=[];this._waits=[];this._tweens=[];}
+  constructor(root,speed){this.root=root;this.speed0=this.speed=speed||1;this.instant=false;this.alive=true;this._anims=[];this._loops=[];this._timers=[];this._waits=[];this._tweens=[];}
   $(s){return this.root.querySelector(s);}
   $$(s){return Array.from(this.root.querySelectorAll(s));}
   _els(x){if(typeof x==='string')return this.$$(x);if(!x)return [];if(x instanceof Element)return [x];return Array.from(x);}
   a(el,kf,o={}){
     if(typeof el==='string')el=this.$(el);
     if(!el||!this.alive)return STUB;
-    const inst=this.instant&&o.iter!==Infinity;
-    const an=el.animate(kf,{duration:inst?0:(o.dur??700),delay:inst?0:(o.delay??0),easing:EASE[o.ease]||o.ease||EASE.out,fill:o.fill||'both',iterations:o.iter??1,direction:o.dir||'normal'});
+    const inst=this.instant&&o.iter!==Infinity,sp=o.iter===Infinity?1:this.speed;
+    const an=el.animate(kf,{duration:inst?0:(o.dur??700)/sp,delay:inst?0:(o.delay??0)/sp,easing:EASE[o.ease]||o.ease||EASE.out,fill:o.fill||'both',iterations:o.iter??1,direction:o.dir||'normal'});
     if(inst){try{an.finish();}catch(e){}}
     this._anims.push(an);return an;
   }
@@ -152,13 +158,13 @@ class Ctx{
       tw.kill=()=>{if(done)return;done=true;cancelAnimationFrame(id);rm();res();};
       this._tweens.push(tw);
       if(!o.noInit){try{fn(0,0);}catch(e){console.error(e);}}
-      const delay=o.delay||0;let last=null;
+      const delay=(o.delay||0)/this.speed,len=dur/this.speed;let last=null;
       const tick=now=>{
         if(done)return;
         if(PAUSED){if(start!==null&&last!==null)start+=now-last;last=now;id=requestAnimationFrame(tick);return;}   // 멈춘 시간만큼 뒤로 민다
         last=now;
         if(start===null)start=now+delay;
-        const t=(now-start)/dur;
+        const t=(now-start)/len;
         if(t<0){id=requestAnimationFrame(tick);return;}
         if(t>=1){tw.finish();return;}
         try{fn(ease(t),t);}catch(e){console.error(e);tw.kill();return;}
@@ -205,7 +211,7 @@ class Ctx{
 }
 
 const scenes={};
-const Deck={scene(id,def){scenes[id]=def;},list:[],i:-1,k:0,ctx:null,token:0,U,STILL};
+const Deck={scene(id,def){scenes[id]=def;},list:[],i:-1,k:0,ctx:null,token:0,U,STILL,get speed(){return this.ctx?this.ctx.speed:SPEED;}};
 window.Deck=Deck;
 
 let stage,viewport,hud,progI,dotsEl,countEl,notesEl,notesT,notesP,ovl,helpEl,blankEl,kwbar,hudTimer;
@@ -220,6 +226,7 @@ function stepsOf(sec){
 const safe=async(fn,c)=>{try{await fn();}catch(e){if(c&&c.alive)console.error('[scene '+c.root.id+']',e);}};
 
 function runDecl(c,k){
+  const r=(scenes[c.root.id]||{}).real;c.speed=r===true||(r&&r.includes(k))?1:c.speed0;   // 이 단계의 배속(시간 배율을 적은 단계는 1)
   if(k===0){
     c.$$('[data-in]').forEach(el=>{
       const v=el.getAttribute('data-in');
@@ -241,6 +248,7 @@ async function show(i,k=0,o={}){
   k=Math.max(0,Math.min(stepsOf(to),k));
   lkTx({t:'show',i,k,o:{instant:!!o.instant,noFade:!!o.noFade}});
   const instant=!!o.instant||STILL, fade=!instant&&!o.noFade;   // noFade: 목차에서 확대해 들어갈 때(장면 등장은 그대로)
+  const speed=from===to?Deck.ctx.speed0:SPEED;   // 바꾼 배속은 다른 장에 들어갈 때부터
   if(Deck.ctx){Deck.ctx.hurry();Deck.ctx.dispose();}
   const token=++Deck.token;
   if(from&&from!==to){
@@ -256,7 +264,7 @@ async function show(i,k=0,o={}){
   to.innerHTML=to.__pristine;
   to.classList.remove('is-out');to.classList.add('is-on');
   if(from!==to&&fade)to.__fade=to.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease'});
-  const c=new Ctx(to);Deck.ctx=c;Deck.i=i;Deck.k=k;
+  const c=new Ctx(to,speed);Deck.ctx=c;Deck.i=i;Deck.k=k;
   document.body.classList.toggle('on-light',/light|parchment/.test(to.dataset.tile));
   updateChrome();
   pkRun();
@@ -303,7 +311,7 @@ const WH={sum:0,lock:false,t:0};
 function whScrolls(el,dy){for(let n=el;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){const s=getComputedStyle(n).overflowY;if((s==='auto'||s==='scroll')&&n.scrollHeight>n.clientHeight+1&&(dy>0?n.scrollTop+n.clientHeight<n.scrollHeight-1:n.scrollTop>0))return true;}return false;}
 function whNav(e){
   if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  if((e.target.closest&&e.target.closest('#markbox,#resume,#help,#notes'))||helpEl.classList.contains('show')||blankEl.className||whScrolls(e.target,e.deltaY))return;
+  if((e.target.closest&&e.target.closest('#markbox,#resume,#spbox,#help,#notes'))||helpEl.classList.contains('show')||blankEl.className||whScrolls(e.target,e.deltaY))return;
   e.preventDefault();
   clearTimeout(WH.t);WH.t=setTimeout(()=>{WH.lock=false;WH.sum=0;},250);
   if(WH.lock)return;
@@ -344,7 +352,7 @@ const fmtWhen=t=>{const d=new Date(t);return (d.getMonth()+1)+'월 '+d.getDate()
 const slideName=i=>(i+1)+'번 ‘'+(Deck.list[i].dataset.title||'')+'’';
 const posName=p=>slideName(p.i)+(p.k?' · '+p.k+'단계':'');
 function popup(id,html){  // 화면 위쪽 작은 창; 바깥을 누르거나 Esc로 닫힌다
-  document.getElementById('resume')?.remove();document.getElementById('markbox')?.remove();
+  document.querySelectorAll('#resume,#markbox,#spbox').forEach(e=>e.remove());
   const box=document.createElement('div');box.id=id;box.innerHTML=html;document.body.appendChild(box);
   const outside=e=>{if(!box.contains(e.target))close();};
   const key=e=>{if(e.key==='Escape'||!box.contains(e.target))close();};
@@ -387,6 +395,19 @@ function offerResume(a){
   box.querySelector('.go').onclick=()=>{close();show(p.i,p.k||0,{instant:true});};
   box.querySelector('.ls').onclick=()=>{close();openMark();};
   box.querySelector('.no').onclick=close;
+}
+/* 배속 고르기: 아래 도구 줄·발표자 보기의 배속 단추를 누르면 단추 옆에 목록이 뜬다(수업 중 실수로 바뀌지 않게 한 번 더 골라야 바뀜) */
+function setSpeed(v){
+  SPEED=v;try{if(v===1)localStorage.removeItem(SPK);else localStorage.setItem(SPK,v);}catch(e){}
+  if(Q.has('speed')){Q.delete('speed');try{history.replaceState(null,'',location.pathname+(Q.toString()?'?'+Q:'')+location.hash);}catch(e){}}   // 주소에 적힌 값보다 방금 고른 값이 먼저
+  lkTx({t:'speed',v});spShow();
+}
+function spShow(){const b=document.getElementById('b-speed');b.firstElementChild.textContent=SPEED;b.classList.toggle('on',SPEED!==1);pvSync();}
+function openSpeed(a){
+  const {box,close}=popup('spbox','<div class="t">움직임 빠르기</div>'+SPEEDS.map(v=>'<button data-v="'+v+'"'+(v===SPEED?' class="cur"':'')+'>'+v+'배'+(v===1?'<span>원래 빠르기</span>':'')+'</button>').join('')+'<div class="f">다음 장부터 적용되고,<br>모든 수업에 기억됩니다</div>');
+  const r=a.getBoundingClientRect();box.style.left=Math.max(12,Math.min(innerWidth-box.offsetWidth-12,r.left+r.width/2-box.offsetWidth/2))+'px';
+  if(r.top>innerHeight/2)box.style.bottom=(innerHeight-r.top+10)+'px';else box.style.top=(r.bottom+8)+'px';
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(b){close();setSpeed(+b.dataset.v);}});
 }
 function buildKw(){
   const K=window.KW;if(!K)return;
@@ -769,7 +790,7 @@ function zoomInit(){
 function pokeHud(){
   hud.classList.add('show');clearTimeout(hudTimer);
   hudTimer=setTimeout(function hide(){
-    if(hud.matches(':hover')){hudTimer=setTimeout(hide,800);return;}   // 버튼 위에 마우스가 있는 동안은 숨기지 않음
+    if(hud.matches(':hover')||document.getElementById('spbox')){hudTimer=setTimeout(hide,800);return;}   // 버튼 위에 마우스가 있거나 배속 목록이 떠 있는 동안은 숨기지 않음
     hud.classList.remove('show');if(HF.hide)HF.hide();
   },2500);
 }
@@ -785,7 +806,7 @@ function hudFx(){
   const LEAD=[620,36],TRAIL=[190,19];
   const $=id=>document.getElementById(id),tip=$('hud-tip'),tail=$('hud-tail');
   // 버튼(지금 순서 그대로) — 이름, 단축키
-  const tg=[['b-pause',()=>PAUSED?'이어서 재생':'일시정지','P'],['b-mark','책갈피','M'],['b-notes','발표자 노트','N'],['b-laser','레이저 포인터','L'],['b-lens','돋보기','Z'],
+  const tg=[['b-pause',()=>PAUSED?'이어서 재생':'일시정지','P'],['b-speed',()=>'움직임 빠르기 '+SPEED+'배',''],['b-mark','책갈피','M'],['b-notes','발표자 노트','N'],['b-laser','레이저 포인터','L'],['b-lens','돋보기','Z'],
     ['b-ov','목차','O'],['b-pv','발표자 보기','V'],['b-fs','전체 화면','F'],['b-prev','이전 장','↑ · Shift ←'],['b-next','다음 장','↓ · Shift →']].map(([id,name,key])=>({el:$(id),name,key}));
   tg.forEach(t=>{t.lab=document.createElement('span');t.lab.className='hlab';tip.appendChild(t.lab);t.o=S(0,420,32);t.dir=0;t.w=96;});
   const EL=S(0,...LEAD),ER=S(0,...LEAD),TX=S(0,300,22),A=S(0,420,24);
@@ -1079,11 +1100,11 @@ function uiRx(m){
 function lkState(to){   // 새로 연 프로젝터 창이 지금 상태를 한 번에 맞추도록
   const sec=Deck.list[Deck.i];
   const ui=Array.from(sec.querySelectorAll('input,select,textarea')).map(el=>{const ck=el.type==='checkbox'||el.type==='radio';return {p:uiPath(el).p,e:(ck||el.tagName==='SELECT')?'change':'input',v:ck?el.checked:el.value};});
-  return {t:'state',to,i:Deck.i,k:Deck.k,ps:PAUSED,bk:blankEl.className,lz:LZ.on,zv:[ZV.z,ZV.x/FS,ZV.y/FS],
+  return {t:'state',to,i:Deck.i,k:Deck.k,sp:[Deck.ctx.speed0,SPEED],ps:PAUSED,bk:blankEl.className,lz:LZ.on,zv:[ZV.z,ZV.x/FS,ZV.y/FS],
     pic:ZM?Array.from(sec.querySelectorAll('.pic')).indexOf(ZM.fig):-1,hc:Array.from(rootEl.classList).filter(c=>!ENG_CLS.includes(c)),ui};
 }
 async function lkApplyState(m){
-  let pr;REMOTE=true;try{pr=show(m.i,m.k,{instant:true});}finally{REMOTE=false;}
+  let pr;if(m.sp)SPEED=m.sp[0];REMOTE=true;try{pr=show(m.i,m.k,{instant:true});if(m.sp){Deck.ctx.speed0=m.sp[0];setSpeed(m.sp[1]);}}finally{REMOTE=false;}
   await pr;
   REMOTE=true;
   try{
@@ -1102,6 +1123,7 @@ function lkDo(m){
     case 'step':if(m.i===Deck.i&&m.k===Deck.k+1)stepTo(m.k);else if(m.i!==Deck.i||m.k!==Deck.k)show(m.i,m.k,{instant:true});break;
     case 'hurry':if(Deck.ctx&&Deck.ctx.isBusy())Deck.ctx.hurry();break;
     case 'pause':setPause(!!m.v);break;
+    case 'speed':setSpeed(m.v);break;
     case 'blank':setBlank(m.c||'');break;
     case 'lzon':if(LZ.on!==!!m.v)lzSet(!!m.v);break;
     case 'lz':lzRx(m.q||[]);break;
@@ -1183,6 +1205,7 @@ const PVI={
   ov:'<svg viewBox="0 0 20 20"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></svg>',
   lz:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3"/></svg>',
   ps:'<svg viewBox="0 0 20 20"><path d="M7 4.5v11M13 4.5v11"/></svg>',
+  sd:'<svg viewBox="0 0 20 20"><path d="M4.6 15.5a7 7 0 1 1 10.8 0M10 11.2l3.2-4"/></svg>',
   bk:'<svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="11" rx="1.5"/><path d="M6 8l8 4M14 8l-8 4"/></svg>',
   x:'<svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>',
   pp:'<svg viewBox="0 0 20 20"><path d="M10 5l-5 5 5 5M16 5l-5 5 5 5"/></svg>',
@@ -1197,7 +1220,7 @@ function pvBuild(){
     '<div class="pv-top"><div class="pv-link"><i></i><span></span></div>'+
     '<a class="pv-open" target="_blank">'+PVI.scr+'<span>프로젝터 창 열기</span></a><span class="pv-sp"></span>'+
     '<div class="pv-time"><span>경과</span><button type="button" class="pv-el" title="누르면 0부터 다시">0:00</button><span class="pv-clock"></span></div>'+
-    '<div class="pv-tools">'+tool('pv-ov','목차','ov')+tool('pv-mk','책갈피','mk')+tool('pv-lz','레이저','lz')+tool('pv-ps','멈춤','ps')+tool('pv-bk','화면 끄기','bk')+tool('pv-rs','비율 원래대로','rs')+tool('pv-x','닫기','x')+'</div></div>'+
+    '<div class="pv-tools">'+tool('pv-ov','목차','ov')+tool('pv-mk','책갈피','mk')+tool('pv-lz','레이저','lz')+tool('pv-ps','멈춤','ps')+tool('pv-sd','움직임 빠르기','sd')+tool('pv-bk','화면 끄기','bk')+tool('pv-rs','비율 원래대로','rs')+tool('pv-x','닫기','x')+'</div></div>'+
     '<div class="pv-lab pv-lc"><span class="k">지금</span><b class="pv-pos"></b><em class="pv-t"></em><span class="pv-badge ps">멈춤</span><span class="pv-badge bk">프로젝터 화면 꺼짐</span><span class="pv-dots"></span></div>'+
     '<div class="pv-lab pv-ln"><span class="k">다음 장</span><em></em></div>'+
     '<div class="pv-fr pv-fn"><iframe title="다음 장 미리보기" tabindex="-1" aria-hidden="true"></iframe><div class="none">마지막 장입니다</div></div>'+
@@ -1222,6 +1245,7 @@ function pvBuild(){
   $('.pv-mk').onclick=()=>openMark();   // 책갈피(2026-10-29: 아이패드에는 M 키가 없어 발표자 보기에서도 버튼으로)
   $('.pv-lz').onclick=()=>lzSet(!LZ.on);
   $('.pv-ps').onclick=()=>setPause(!PAUSED);
+  $('.pv-sd').onclick=e=>openSpeed(e.currentTarget);
   $('.pv-bk').onclick=()=>setBlank(blankEl.className?'':'black');
   $('.pv-x').onclick=()=>pvSet(false);
   $('.pv-pr').onclick=()=>prev();
@@ -1363,7 +1387,7 @@ function pvSync(){
   $('.pv-pr').disabled=first;$('.pv-nx').disabled=last;$('.pv-pp').disabled=first;$('.pv-np').disabled=i===n-1;
   $('.pv-nx small').textContent=Deck.k<st?'단계 '+(Deck.k+1)+' / '+st:(last?'마지막 장':'다음 장으로');
   $('.pv-tst b').textContent=st?Deck.k+' / '+st:'';
-  $('.pv-lz').classList.toggle('on',LZ.on);$('.pv-ps').classList.toggle('on',PAUSED);$('.pv-bk').classList.toggle('on',!!blankEl.className);
+  $('.pv-lz').classList.toggle('on',LZ.on);$('.pv-ps').classList.toggle('on',PAUSED);$('.pv-sd').classList.toggle('on',SPEED!==1);$('.pv-sd span').textContent=SPEED+'배속';$('.pv-bk').classList.toggle('on',!!blankEl.className);
   pvSteps();
 }
 function pvLayout(){
@@ -1442,6 +1466,8 @@ function qrMount(){
 }
 Deck.start=function(){
   stage=document.getElementById('stage');viewport=document.getElementById('viewport');
+  /* 배속일 때는 장 안의 CSS transition(지난 문장이 흐려지거나 자리를 옮기는 것)도 같은 배속으로 — 새 글이 먼저 나와 겹치지 않게 */
+  stage.addEventListener('transitionrun',e=>{const c=Deck.ctx,t=e.target;if(c&&c.speed!==1&&t!==c.root&&c.root.contains(t))t.getAnimations().forEach(a=>{if(a.transitionProperty)a.playbackRate=c.speed;});});
   hud=document.getElementById('hud');progI=document.querySelector('#progress i');dotsEl=document.getElementById('stepdots');
   countEl=document.getElementById('count');notesEl=document.getElementById('notes');notesT=document.getElementById('notes-t');notesP=document.getElementById('notes-p');
   helpEl=document.getElementById('help');blankEl=document.getElementById('blank');
@@ -1468,6 +1494,7 @@ Deck.start=function(){
   document.getElementById('b-next').onclick=nextPage;
   document.getElementById('b-mark').onclick=openMark;
   document.getElementById('b-pause').onclick=e=>{e.stopPropagation();setPause(!PAUSED);e.currentTarget.blur();};
+  document.getElementById('b-speed').onclick=e=>{e.stopPropagation();openSpeed(e.currentTarget);e.currentTarget.blur();};
   document.getElementById('b-notes').onclick=()=>setNotes(!notesEl.classList.contains('show'));
   document.getElementById('notes-x').onclick=()=>setNotes(false);
   lzMount();document.getElementById('b-laser').onclick=e=>{e.stopPropagation();lzSet(!LZ.on);e.currentTarget.blur();};
@@ -1475,7 +1502,7 @@ Deck.start=function(){
   document.getElementById('b-ov').onclick=e=>{e.stopPropagation();OV?closeToc():openToc();};
   document.getElementById('b-pv').onclick=e=>{e.stopPropagation();pvSet(!PV);e.currentTarget.blur();};
   document.getElementById('b-fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else rootEl.requestFullscreen&&rootEl.requestFullscreen();};
-  hudFx();   // 툴팁
+  spShow();hudFx();   // 배속 단추의 값 · 툴팁
   helpEl.addEventListener('click',e=>{if(e.target===helpEl)closeOverlays();});
   viewport.addEventListener('click',e=>{
     if(REMOTE)return;   // 프로젝터 창에서 따라 누른 단추의 클릭이 올라온 것
@@ -1493,7 +1520,7 @@ Deck.start=function(){
   addEventListener('keydown',e=>{
     if(e.metaKey||e.ctrlKey||e.altKey)return;
     if(ZM){e.preventDefault();zoomClose();return;}   // 크게 보기 중에는 아무 키나 닫기만
-    if(e.target.closest&&e.target.closest('#markbox,#resume,.pv-fs'))return;
+    if(e.target.closest&&e.target.closest('#markbox,#resume,#spbox,.pv-fs'))return;
     if(OV){if(OV===1)tocKey(e);return;}
     const key=e.key;
     if(key==='Escape'){if(LZ.on){lzSet(false);return;}if(LS.on){lsSet(false);return;}if(ZV.z>1.01){zvReset();return;}closeOverlays();setNotes(false);setBlank('');return;}

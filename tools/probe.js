@@ -1,4 +1,4 @@
-// 헤드리스 크롬 검사 도구(수업 슬라이드용) — 여러 검사를 함께 돌릴 수 있게 검사마다 다른 포트를 잡고(2026-12-23, 예전에는 한 번에 하나), 끝나면 프로세스째 닫는다.
+// 헤드리스 크롬 검사 도구(수업 슬라이드용) — 검사마다 다른 포트를 잡고 동시에 4개까지(2026-12-30), 끝나면 프로세스째 닫는다. jsDelivr 글꼴은 보관함/cdn캐시에 한 번만 받음.
 // 보통은 check.js를 쓴다(이 파일을 불러 씀). 직접 쓸 때: node tools/probe.js jobs.json
 //   jobs.json = [{"url":"http://localhost:8080/과목폴더/수업.html?still=1&k=99#3","out":"C:/.../a.png","wait":1200,"eval":"식","check":true,"walk":false,"scale":0.5}, ...]  (한 번에 16개까지)
 //   url   : 주소(#N = N번째 장, &k=단계, ?still=1 = 정지 화면). 같은 문서라도 새로 불러오도록 r= 값을 자동으로 붙인다.
@@ -44,6 +44,33 @@ const bad=[];Deck.list.forEach(s=>{const at=[...s.attributes].map(a=>a.name).fil
 const ids={},dup=[];document.querySelectorAll('[id]').forEach(e=>{if(ids[e.id])dup.push(e.id);ids[e.id]=1;});
 return {n,forwardKeys:f,backKeys:b,atEnd,backAt:[Deck.i,Deck.k],bad,dup:[...new Set(dup)].slice(0,30),kwLen:window.KW?window.KW.at.length:null,steps:Deck.list.map(s=>s.id+':'+(s.__steps||0)).join(' ')};})()`;
 
+/* 동시에 뜨는 크롬은 4개까지(2026-12-30 교사 결정 — 여럿이 한꺼번에 뜨면 인터넷이 끊겼음). 자리가 날 때까지 기다림.
+   검사가 강제로 죽어 자리가 남으면, 그 자리를 잡은 프로세스가 없을 때 다시 씀 */
+const MAX = 4, SLOT = i => path.join(os.tmpdir(), 'geo-chrome-slot-' + i);
+async function takeSlot() {
+  for (let n = 0; n < 900; n++) {
+    for (let i = 0; i < MAX; i++) {
+      const d = SLOT(i);
+      try { fs.mkdirSync(d); fs.writeFileSync(path.join(d, 'pid'), String(process.pid)); return d; } catch (e) {}
+      try { const pid = +fs.readFileSync(path.join(d, 'pid'), 'utf8'); try { process.kill(pid, 0); } catch (e) { if (e.code === 'ESRCH') fs.rmSync(d, { recursive: true, force: true }); } }
+      catch (e) { try { if (Date.now() - fs.statSync(d).mtimeMs > 60000) fs.rmSync(d, { recursive: true, force: true }); } catch (x) {} }
+    }
+    await sleep(2000);
+  }
+  throw new Error('30분을 기다려도 크롬 자리(4개)가 나지 않음');
+}
+/* 바깥 글꼴·라이브러리(jsDelivr)는 한 번만 받아 보관함에 두고 다시 씀(크롬마다 새로 받지 않게) */
+const CACHE = path.join(__dirname, '..', '보관함', 'cdn캐시');
+async function cdn(url) {
+  const f = path.join(CACHE, require('crypto').createHash('sha1').update(url).digest('hex'));
+  try { return { body: fs.readFileSync(f), type: fs.readFileSync(f + '.type', 'utf8') }; } catch (e) {}
+  const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error('cdn ' + r.status);
+  const body = Buffer.from(await r.arrayBuffer()), type = r.headers.get('content-type') || 'application/octet-stream';
+  fs.mkdirSync(CACHE, { recursive: true });
+  for (const [to, data] of [[f + '.type', type], [f, body]]) { const t = to + '.' + process.pid; fs.writeFileSync(t, data); fs.renameSync(t, to); }
+  return { body, type };
+}
 async function lock() {
   for (let n = 0; n < 600; n++) {
     const port = 9300 + ((process.pid + n) % 600), dir = LOCK(port);
@@ -54,12 +81,14 @@ async function lock() {
 }
 async function run(jobs, log = r => console.log(JSON.stringify(r))) {
   jobs = jobs.slice(0, 16); const results = [];
+  const slot = await takeSlot();
   const port = await lock();
   let proc = null, prof = null;
   function cleanup() {
     try { if (proc && proc.pid) { if (WIN) execSync('taskkill /PID ' + proc.pid + ' /T /F', { stdio: 'ignore' }); else proc.kill('SIGKILL'); } } catch (e) {}
     try { if (prof) fs.rmSync(prof, { recursive: true, force: true }); } catch (e) {}
     try { fs.rmSync(LOCK(port), { recursive: true, force: true }); } catch (e) {}
+    try { fs.rmSync(slot, { recursive: true, force: true }); } catch (e) {}
   }
   const killer = setTimeout(() => { log({ fatal: '5분을 넘겨 강제로 닫음' }); cleanup(); process.exit(2); }, 300000);
   try {
@@ -79,11 +108,16 @@ async function run(jobs, log = r => console.log(JSON.stringify(r))) {
       if (d.id && pend[d.id]) { pend[d.id](d); delete pend[d.id]; }
       else if (d.method === 'Runtime.exceptionThrown') errors.push((d.params.exceptionDetails.exception && d.params.exceptionDetails.exception.description || d.params.exceptionDetails.text || '').slice(0, 300));
       else if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') errors.push(d.params.args.map(a => a.value || a.description || '').join(' ').slice(0, 300));
+      else if (d.method === 'Fetch.requestPaused') { const { requestId, request } = d.params;
+        cdn(request.url).then(c => send('Fetch.fulfillRequest', { requestId, responseCode: 200, body: c.body.toString('base64'),
+          responseHeaders: [{ name: 'Content-Type', value: c.type }, { name: 'Access-Control-Allow-Origin', value: '*' }] }))
+          .catch(() => send('Fetch.continueRequest', { requestId })); }
       else if (d.method) evs.push(d.method); };
     const send = (method, params = {}) => new Promise(res => { const i = ++id; pend[i] = res; ws.send(JSON.stringify({ id: i, method, params })); });
     const ev = async (expression, aw) => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: !!aw });
       return r.result && r.result.result ? (r.result.exceptionDetails ? 'EXC ' + (r.result.exceptionDetails.exception && r.result.exceptionDetails.exception.description || r.result.exceptionDetails.text) : r.result.result.value) : null; };
     await send('Page.enable'); await send('Runtime.enable');
+    await send('Fetch.enable', { patterns: [{ urlPattern: 'https://cdn.jsdelivr.net/*' }] });
     await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
     for (let i = 0; i < jobs.length; i++) {
       const j = jobs[i]; errors = []; evs.length = 0;

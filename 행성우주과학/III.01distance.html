@@ -1587,7 +1587,7 @@ function xScene(id,D){const st=[];D.st.forEach((s,i)=>{const p=i?st[i-1]:{cam:{a
     return c.tween(TT,(q,p)=>{const ms=p*TT,e=fly?eIO(seg(ms,t0,t0+F)):1,m=sm(seg(ms,t0,t0+Math.max(F*.8,run,650)));c.ce=fly?(p>=1?1:Math.min(e,.99999)):1;c.du.az=du.az*(1-(fly?e:0));c.du.el=du.el*(1-(fly?e:0));c.last=null;
       for(const n in b)c.num[n]=lerp(a[n]??0,b[n],m);if(s.T!=null)c.T=lerp(T0,s.T,(s.ease?eIO:x=>x)(seg(ms,t0,t0+run)));
       Object.keys(c.it).forEach(n=>{const v=al[n]||0;c.al[n]=!has(s.on,n)?v*(1-seg(ms,0,260)):v>=1?1:Math.max(v,sm(seg(ms,lb-(fly||run?0:260)+inn.indexOf(n)*90,lb+380+inn.indexOf(n)*90)));});if(p>=1){for(const n in c.it)c.al[n]=has(s.on,n)?1:0;if(c.instant||STILL())frame(c,W,0);}},{ease:'linear'});};
-  return {steps:st.length-1,
+  return {steps:st.length-1,real:D.real,   // real:[단계,…] = 화면에 시간 배율을 적어 늘 1배로 보일 단계(엔진의 배속)
     async enter(c){c.k=0;if(D.onk)D.onk(c,0);const box=$(c,'-v'),kit=await XK;if(!c.alive)return;let W;try{if(!kit)throw 0;W=xworld(kit);}catch(e){if(e)console.warn('3D를 그릴 수 없음',e);box.classList.add('bad');return;}
       const gid=D.grp||id,live=W.cur&&W.cam&&!STILL()&&!c.instant&&performance.now()-W.seen<700,hot=live&&(D.join||W.cur.gid===gid||(!W.G[W.cur.gid]&&!D.build));
       if(live&&!hot)try{const ob=W.cur.c.root.querySelector('.xv'),G=W.V.R.domElement;if(ob&&G.parentNode===ob){const q=document.createElement('canvas');q.width=G.width;q.height=G.height;q.getContext('2d').drawImage(G,0,0);q.className='v3-gl';ob.append(q);}}catch(e){}   // 다른 물체가 있는 장끼리는 앞 장의 모습을 사진으로 남겨 두고 서서히 바뀐다
@@ -2473,7 +2473,7 @@ function s19make(c,W,sv){const L=[],add=(op,o)=>{const q=xLb(sv,o);L.push({q,op}
     add(()=>j?(c.z?c.z[j].g:0):seg(c.T,103,109),{s:s.yr,s2:'주계열 단계',at:[s.x+(j?0:.58),S19B+.78,.5],dx:j?0:138,fs:36,lead:false,bg:PRINT?'#fff':'rgba(10,16,32,.90)'});});
   add(()=>c.tk*(1-seg(c.T,.5,2)),{s:'연료(수소)',at:[S19[1].x+1.12,S19B+.9,.5],dx:150,dy:-2,fs:30});
   return {q:{g:svgEl('g',{},sv),draw(W){L.forEach(l=>{const a=l.op()||0;l.q.g.style.display=a>.004?'':'none';if(a>.004){l.q.g.style.opacity=a.toFixed(3);l.q.draw(W,a);}});}}};}
-Deck.scene('s19',xScene('s19',{t0:0,
+Deck.scene('s19',xScene('s19',{real:[2,3],t0:0,
   st:[{cam:{at:[S19[1].x,S19Y,0],az:0,el:4,w:4.84,sx:960,sy:476},show:'',on:'q',star:.55,rate:0,u:{in:1,m:0}},
       {cam:{at:[0,0,0],w:19.2,sx:960,sy:526,el:4},T:0,run:4600,u:{in:0,m:1},ms:2400},
       {T:20,run:6700},{T:110,run:6430}],
@@ -3411,7 +3411,7 @@ Deck.scene('s37',xScene('s37',{t0:0,grp:'s37g',
     if(k<2&&!STILL()&&c.ce>=1&&!c.instant)c.dr=(c.dr||0)+dt*1.1;   // 기다리는 동안 아주 천천히 둘러본다
     if(k<2)c.cb={...s,az:s.az+(c.dr||0)};
     c.t4=1;if(k===4&&c.ce<1){if(!c.f4)c.f4={...(c.now||c.ca),at:[...GCEN]};c.t4=s37t(c.ce);c.ca=c.cb=xmix(W,c.f4,s,eIO(seg(c.t4,.42,1)));}else if(k===4)c.ca=c.cb=s;},
-  frame(c,W){const S=W.S.s37g,k=c.k,tt=c.g0==null?99:W.clock-c.g0;if(S.s38)S.s38.off();
+  frame(c,W){const S=W.S.s37g,k=c.k,tt=c.g0==null?99:(W.clock-c.g0)*(c.speed||1);if(S.s38)S.s38.off();
     c.br=1;c.fk=0;if(k===5){c.br=tt<3.6?1-sm(seg(tt,.1,1)):sm(seg(tt,4.0,5.6));c.fa=lerp(-24,24,sm(seg(tt,3.4,6.2)));c.fk=tt>=99?0:seg(tt,3,3.5)*(1-seg(tt,6,6.8));}
     S.G.set({all:1,disc:1,bar:c.br,bul:1,gc:c.u.gc,oc:0,sh:c.u.sh,halo:lerp(.35,.9,c.u.sh)});S.G.L.gc.material.uniforms.s.value=1;S.G.root.position.set(8.5,0,0);
     s37arms(S,k===2?seg(tt,1.9,3.9):1,c.u.arm*.62);
@@ -3461,7 +3461,7 @@ Deck.scene('s38',xScene('s38',{t0:0,grp:'s37g',
       bh:xLb(sv,{s:'블랙홀',at:GCEN,dx:0,dy:230,fs:38,r0:46}),st:xLb(sv,{s:'블랙홀 둘레를 도는 별들',at:GCEN,dx:0,dy:-286,fs:30,lead:false})};},
   frame(c,W){const S=W.S.s37g,k=c.k,L=Math.log10((c.now||c.st.cam).w),far=sm(seg(L,.10,1.0)),near=1-sm(seg(L,0,.75)),cl=lerp(.34,1,sm(seg(L,.7,1.6)));   // 다가갈수록 은하의 별은 물러나고 중심의 모습이 나타난다
     S.G.set({all:c.u.all*far,disc:1,bar:1,bul:1,gc:c.u.gc*sm(seg(L,.9,1.5)),oc:c.u.oc,sh:c.u.sh,halo:.4*far});['arm','disc','bar','bul'].forEach(n=>S.G.L[n].material.uniforms.s.value=cl);
-    s37arms(S,1,c.u.arm);S.s38.set(W,c.u.gas,near,c.g0==null?99:W.clock-c.g0-2.2);
+    s37arms(S,1,c.u.arm);S.s38.set(W,c.u.gas,near,c.g0==null?99:(W.clock-c.g0)*(c.speed||1)-2.2);
     if(k===3&&c.ce>=1&&!STILL()&&!c.instant)c.al.halo=Math.min(c.al.halo,1);}
 }));
 
@@ -3571,10 +3571,10 @@ const S40X=xScene('s40',{t0:-.25,build:s40build,make:s40make,intro:{sx:1400,sy:4
       {cam:{sx:1060,sy:590},on:'',ms:1200,u:{dm:1}}],
   onk(c,k){voNow(c,k,k===6);c.g0=c.instant||STILL()||!c.W?null:c.W.clock;},
   pre(c,W){W.B.sun.px=c.u.sp;W.B.sun.glow=c.k===0?.8:.6;},
-  frame(c,W){const S=W.S.s40,k=c.k,L=c.u.L,tt=c.g0==null?99:W.clock-c.g0,q=u=>1920*u/Math.pow(10,L),fd=l=>sm(seg(L-l,-1,-.4))*(1-sm(seg(L-l,.45,1))),put=(g,s,a)=>{g.visible=a>.004;g.scale.setScalar(s);g.updateMatrixWorld(true);return a;},V3=new W.THREE.Vector3(),wp=(g,l)=>{V3.set(...l);g.localToWorld(V3);return [V3.x,V3.y,V3.z];};
+  frame(c,W){const S=W.S.s40,k=c.k,L=c.u.L,tt=c.g0==null?99:(W.clock-c.g0)*(c.speed||1),q=u=>1920*u/Math.pow(10,L),fd=l=>sm(seg(L-l,-1,-.4))*(1-sm(seg(L-l,.45,1))),put=(g,s,a)=>{g.visible=a>.004;g.scale.setScalar(s);g.updateMatrixWorld(true);return a;},V3=new W.THREE.Vector3(),wp=(g,l)=>{V3.set(...l);g.localToWorld(V3);return [V3.x,V3.y,V3.z];};
     /* 태양계 */
     {const a=put(S.sol,q(S40AU),fd(-4.7)),R={mercury:7,venus:12.5,earth:13.5,mars:10},P={mercury:.2408,venus:.6152,earth:1,mars:1.8808},H={mercury:2.4,venus:Math.atan2(.205,.694),earth:Math.atan2(-.222,.975),mars:-1.25};S.orb.forEach(o=>{const t=H[o.n]+TAU*c.T/P[o.n],x=o.a*Math.cos(t),z=-o.a*Math.sin(t);o.c.material.uniforms.a.value=.5*a;o.b.position.set(x,0,z);o.b.scale.setScalar(R[o.n]/256);o.b.rotation.y=W.clock*.3;const U=o.b.material.uniforms;U.a.value=a;U.L.value.set(-x,0,-z).normalize();});S.sol.updateMatrixWorld(true);}
-    {const u=c.g0==null?0:Math.max(0,tt-2.4)%6.6/5;c.wq=u;c.w2=c.g0==null;c.wt=c.w2?1:Math.min(1,u);if(tt<2.4)c.wq=0;}
+    {const u=c.g0==null?0:Math.max(0,tt-2.4)/(c.speed||1)%6.6/5;c.wq=u;c.w2=c.g0==null;c.wt=c.w2?1:Math.min(1,u);if(tt<2.4)c.wq=0;}
     /* 가까운 별 */
     {const a=put(S.near,q(1),fd(.813)),t=W.clock*.9;S.eo.material.uniforms.a.value=.85*a;S.eb.position.set(S40R*Math.cos(t),0,-S40R*Math.sin(t));S.eb.scale.setScalar(12/295);S.eb.material.uniforms.a.value=a;S.eb.material.uniforms.L.value.set(-Math.cos(t),0,Math.sin(t));S.bg.material.uniforms.k.value=a;S.near.updateMatrixWorld(true);S.st.set(wp(S.near,S40N),15,{px:true,a,glow:.8});}
     /* 성단 */

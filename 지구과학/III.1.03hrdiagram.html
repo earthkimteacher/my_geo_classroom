@@ -1422,7 +1422,7 @@ const fillOf=(c,k)=>c.fa?c.fa[k]||0:1;
   if(!ks.size)return scene0(id,def);
   const V=[];for(let k=0;k<=def.steps;k++){V.push([k,0]);if(ks.has(k))V.push([k,1]);}
   sec.querySelectorAll('[data-step]').forEach(e=>{const k=+e.dataset.step,f='fill' in e.dataset&&ks.has(k)?1:0;e.dataset.k0=k;e.dataset.step=V.findIndex(v=>v[0]===k&&v[1]===f);});
-  return scene0(id,Object.assign({},def,{steps:V.length-1,
+  return scene0(id,Object.assign({},def,{steps:V.length-1,real:Array.isArray(def.real)?[...V.keys()].filter(i=>def.real.includes(V[i][0])):def.real,
     enter(c){c.fa={};return def.enter(c);},
     go(c,v){const [k,f]=V[v];if(!f)return def.go(c,k);
       return c.tween(450,p=>{c.fa[k]=p;if(def.fill)def.fill(c,k,p);if(p>=1&&(c.instant||STILL())&&c.W&&c.W.cur&&c.W.cur.c===c)c.W.cur.again();});}}));};}
@@ -1616,7 +1616,7 @@ function xScene(id,D){const st=[];D.st.forEach((s,i)=>{const p=i?st[i-1]:{cam:{a
     return c.tween(TT,(q,p)=>{const ms=p*TT,e=fly?eIO(seg(ms,t0,t0+F)):1,m=sm(seg(ms,t0,t0+Math.max(F*.8,run,650)));c.ce=fly?(p>=1?1:Math.min(e,.99999)):1;c.du.az=du.az*(1-(fly?e:0));c.du.el=du.el*(1-(fly?e:0));c.last=null;
       for(const n in b)c.num[n]=lerp(a[n]??0,b[n],m);if(s.T!=null)c.T=lerp(T0,s.T,(s.ease?eIO:x=>x)(seg(ms,t0,t0+run)));
       Object.keys(c.it).forEach(n=>{const v=al[n]||0;c.al[n]=!has(s.on,n)?v*(1-seg(ms,0,260)):v>=1?1:Math.max(v,sm(seg(ms,lb-(fly||run?0:260)+inn.indexOf(n)*90,lb+380+inn.indexOf(n)*90)));});if(p>=1){for(const n in c.it)c.al[n]=has(s.on,n)?1:0;if(c.instant||STILL())frame(c,W,0);}},{ease:'linear'});};
-  return {steps:st.length-1,
+  return {steps:st.length-1,real:D.real,   // real:[단계,…] = 화면에 시간 배율을 적어 늘 1배로 보일 단계(엔진의 배속)
     async enter(c){c.k=0;if(D.onk)D.onk(c,0);const box=$(c,'-v'),kit=await XK;if(!c.alive)return;let W;try{if(!kit)throw 0;W=xworld(kit);}catch(e){if(e)console.warn('3D를 그릴 수 없음',e);box.classList.add('bad');return;}
       const gid=D.grp||id,live=W.cur&&W.cam&&!STILL()&&!c.instant&&performance.now()-W.seen<700,hot=live&&(D.join||W.cur.gid===gid||(!W.G[W.cur.gid]&&!D.build));
       if(live&&!hot)try{const ob=W.cur.c.root.querySelector('.xv'),G=W.V.R.domElement;if(ob&&G.parentNode===ob){const q=document.createElement('canvas');q.width=G.width;q.height=G.height;q.getContext('2d').drawImage(G,0,0);q.className='v3-gl';ob.append(q);}}catch(e){}   // 다른 물체가 있는 장끼리는 앞 장의 모습을 사진으로 남겨 두고 서서히 바뀐다
@@ -2164,7 +2164,7 @@ function s20build(W,g){const o={t:-9,q:null,dt:0},L=[],C=[[0,0,0,3.4,2.5,2.4,.40
 /* 모습 q: neb 어두운 성운, bk 뒤의 빛, pts 입자, rf 충격파의 반지름(pu = 밀어낸 정도), sa 껍질의 밝기, sg 초신성의 밝기(0 평소의 별), kn 눌려서 밀도가 커진 정도, kl 그곳의 빛, cl·fl·inf·inz·sp·warm(입자), dk 원반, dr 원반의 크기, or 원시별 반지름, oa, oc 색, ok 중심부의 빛, og */
 const S20Q={neb:1,bk:1,pts:.55,rf:0,pu:1,sa:0,sg:0,sz:1,kn:0,kl:0,cl:0,fl:0,inf:0,inz:0,sp:1,warm:0,dk:0,dr:4.8,dh:.35,or:.1,oa:0,oT:2700,ok:.6,orc:.34,og:.5,ow:0};
 function s20sim(c,W,dt,q1){const o=W.S.birth,Q=Object.assign({},S20Q,q1);if(c.tq==null){c.q0=o.q&&!STILL()&&!c.instant&&W.clock-o.t<.5?o.q:null;c.tq=W.clock;}
-  const b=c.q0?sm((W.clock-c.tq)/1.7):1,q={};for(const k in Q)q[k]=b<1?lerp(c.q0[k],Q[k],b):Q[k];o.q=q;o.t=W.clock;o.dt+=dt*q.sp;
+  const b=c.q0?sm((W.clock-c.tq)*(c.speed||1)/1.7):1,q={};for(const k in Q)q[k]=b<1?lerp(c.q0[k],Q[k],b):Q[k];o.q=q;o.t=W.clock;o.dt+=dt*q.sp;
   /* 구름 덩어리 */
   const ck=W.clock;o.pf.o.visible=q.neb>.004;o.bg.o.visible=q.bk>.004&&!PRINT;if(o.pf.o.visible){const U=o.pf.U;U.k.value=q.neb;U.lp.value.set(...S20N);U.li.value=(PRINT?.25:1)*(2.2*q.sg+1.25*q.sa);U.lr.value=6.5;U.rf.value=q.rf>0?q.rf+1.2:q.sg>0?99:.1;U.lc.value.set(.74,.70,1.);U.gp.value=q.kl;U.gc.value.set(.62,.42,.72);
     o.pf.R.forEach((r,i)=>{const s=o.pf.L[r.i],h=i*1.7;let x=s.p[0]+.16*Math.sin(ck*.11+h),y=s.p[1]+.12*Math.sin(ck*.09+h*2),z=s.p[2];const d0=Math.hypot(x,y,z);let f=1-.52*q.kn*Math.exp(-d0*d0/36);const near=Math.exp(-d0*d0/60);f*=lerp(1,.30,q.cl*near);x*=f;y*=f;z*=f;
@@ -2440,7 +2440,7 @@ Deck.scene('s29',xStep('s29',{t0:3,st:[{t:0,d:0,n:0},{},{d:1,ms:700},{n:1,ms:180
     hrT(o.nt,S29[1].x+67,S29B-128,'1',{fs:46,bg});hrT(o.nt,1330+215,S29B-140,'약 15000',{fs:60,bg,hw:16});return o;},
   draw(o,u,t,c){const st=STILL(),f1v=NOANS?0:c.k>1?1:c.k===1?fillOf(c,1):0,f2v=NOANS?0:c.k>2?1:c.k===2?fillOf(c,2):0;
     /* 1단계: 답이 채워지면 시계가 한결같이 흐른다 */
-    if(c.k===1){if(f1v>0){if(st||c.instant)c.ck=100;else{c.q0??=t;c.ck=Math.min(100,Math.max(0,(t-c.q0-.5)*14));}}else{c.ck=0;c.q0=null;}}
+    if(c.k===1){if(f1v>0){if(st||c.instant)c.ck=100;else{c.q0??=t;c.ck=Math.min(100,Math.max(0,((t-c.q0)*(c.speed||1)-.5)*14));}}else{c.ck=0;c.q0=null;}}
     /* 2단계: 답이 채워지면 같은 시간에 줄어드는 양을 다시 보인다(통이 가득 찬 데서) */
     let T=c.ck;if(c.k===2){if(f2v>0&&!st&&!c.instant){c.q2??=t;const w=(t-c.q2)%9;T=w<1?0:Math.min(100,(w-1)*14);}else{c.q2=null;T=f2v>0?100:0;}}if(c.k===3)T=0;
     o.s.forEach((e,i)=>{const q=S29[i],v=NOANS?1:clamp(1-T/q.life,0,1);e.v=st||c.k!==1&&c.k!==2?v:lerp(e.v??1,v,v>(e.v??1)?.25:Math.min(1,(c.dt||.016)*9));const h=(e.h-6)*e.v;e.f.setAttribute('y',f1(S29B-h));e.f.setAttribute('height',f1(Math.max(0,h)));on(e.f,1-u.n*.85);const dead=e.v<.02;e.st.set(e.sx,e.sy,e.sr,q.T,dead?.45:1);if(e.end)on(e.end,dead&&!NOANS?1:0);
@@ -2468,7 +2468,7 @@ Deck.scene('s30',xStep('s30',{t0:3,st:[{l:0,b:0},{},{l:1,ms:1800}],
     o.n=svgEl('g',{},sv);hrT(o.n,1800,864,'60개 가운데 54개',{fs:40,an:'end',bg});return o;},
   draw(o,u,t,c){const st=STILL(),v=NOANS?0:c.k>1?1:c.k===1?fillOf(c,1):0,b=st&&c.k===2?1:c.b||0;
     /* 답이 채워지면 단계의 색이 태어난 때부터 차례로 칠해진다 */
-    if(c.k===1&&v>0&&!st&&!c.instant){c.q0??=t;c.g=clamp((t-c.q0)/2.2,0,1);}else if(c.k<=1){c.q0=null;c.g=v;}else c.g=1;const g=c.g;
+    if(c.k===1&&v>0&&!st&&!c.instant){c.q0??=t;c.g=clamp((t-c.q0)*(c.speed||1)/2.2,0,1);}else if(c.k<=1){c.q0=null;c.g=v;}else c.g=1;const g=c.g;
     o.r.forEach((q,i)=>{const w=clamp(g*1.35-.35*(i/60),0,1);if(q.w!==w){q.w=w;q.G.style.clipPath='inset(0 '+f2((1-w)*100)+'% 0 0)';q.G.style.display=w<.002?'none':'';}});
     on(o.k,g>.02?Math.min(1,g*3):0);const l=u.l;on(o.g0,lerp(1,.35,l));on(o.g1,lerp(1,.40,l));on(o.ln,l>.01?1:0);on(o.lt,seg(l,.93,1));o.ln.setAttribute('transform','translate('+f1((l-1)*820)+' 0)');o.ln.style.opacity=f2(sm(seg(l,0,.12)));
     on(o.d,l>.97&&b>0?1:0);on(o.d0,l>.97?1:0);const e0=b;o.r.forEach((q,i)=>{const e=eIO(seg(e0,i/60*.45,i/60*.45+.5)),X=1086+(q.n%20)*36.6,Y=900+Math.floor(q.n/20)*36;q.d.setAttribute('cx',f1(lerp(S30X,X,e)));q.d.setAttribute('cy',f1(lerp(q.y+2.7,Y,e)));q.d.setAttribute('r',f1(lerp(5,14,e)));});on(o.n,NOANS?0:sm(seg(b,.9,1)));}
@@ -2668,7 +2668,7 @@ function s35leg(sv,x,y,A){const g=svgEl('g',{},sv),B=(q,a,b,r,c)=>svgEl('circle'
 function s35lid(W,o={}){const s=W.star({T:o.T||5800,into:o.into}),m=s.o.material;m.fragmentShader=m.fragmentShader.replace('void main(){','void main(){if(!(p.z>0.'+(o.half?'':'&&p.x>0.')+'))discard;');s.o.renderOrder=8;
   return {s,set(p,r,u,k={}){const e=eIO(u),y=(k.yaw??(o.half?0:-45))*D2R,d=o.half?y:y+Math.PI/4,q=1.5*e*r;s.set([p[0]+Math.sin(d)*q+(k.sx||0)*e*r,p[1]+(k.sy??.35)*e*r,p[2]+Math.cos(d)*q],r,{a:u>=1?0:(k.a??1)*(1-sm(seg(u,.30,.95))),glow:.001});s.o.rotation.y=y;s.s.visible=false;}};}
 /* 장에 들어온 뒤 흐른 시간으로 겉면 조각을 연다(정지 화면이나 뒤로 가기에서는 이미 열린 모습) */
-const s35open=(c,W,t0=.7,t1=2.6)=>{if(STILL()||c.k>0||c.instant)c.op=1;if(c.op===1)return 1;c.o0??=W.clock;const u=seg(W.clock-c.o0,t0,t1);if(u>=1)c.op=1;return u;};
+const s35open=(c,W,t0=.7,t1=2.6)=>{if(STILL()||c.k>0||c.instant)c.op=1;if(c.op===1)return 1;c.o0??=W.clock;const u=seg((W.clock-c.o0)*(c.speed||1),t0,t1);if(u>=1)c.op=1;return u;};
 
 Deck.scene('s35',xScene('s35',{
   onk(c,k){voNow(c,k,k===3);},
@@ -2725,7 +2725,7 @@ Deck.scene('s37',xScene('s37',{
   make(c,W,sv){const L=(i,s,d,a,f,k,o={})=>{const q=nLb(sv,Object.assign({s,at:()=>W.S.s37[i].z.at(d,a,f),fs:32},o)),dr=q.draw;if(k)q.draw=(w,al)=>{dr(w,al);q.g.style.opacity=f2(al*(NOANS?0:fillOf(c,k)));};return q;};
     return {a1:L(0,'대류층',.86,30,1,1,{dx:-90,dy:-92,lead:true}),b1:L(1,'핵',0,0,0,0),b2:L(1,'대류층',.86,38,1,0,{dx:-92,dy:-66,lead:true}),b3:L(1,'복사층',.50,-90,0,2),c1:L(2,'복사층',.72,90,0,0),c2:L(2,'대류핵',.0,0,0,3)};},
   frame(c,W,dt){const Z=W.S.s37,st=STILL(),A=[[{r:1,c:LAY.conv}],[{r:.25,c:LAY.core,m:1},{r:.7,c:LAY.rad},{r:1,c:LAY.conv}],[{r:.44,c:LAY.conv},{r:1,c:LAY.rad}]];
-    Z.forEach((e,i)=>{const k=i+1,u=c.k<k?0:c.k>k||st||c.instant?1:seg(W.clock-(c.tk||0),.1,1.5),p=s37p(e.q.x,e.q.y),f=NOANS?0:c.k>k?1:c.k===k?fillOf(c,k):0;e.z.lay(A[i]);e.z.set(p,e.q.r,{yaw:e.q.w,glow:.35});e.lid.set(p,e.q.r,u,{yaw:e.q.w,sy:.5});
+    Z.forEach((e,i)=>{const k=i+1,u=c.k<k?0:c.k>k||st||c.instant?1:seg((W.clock-(c.tk||0))*(c.speed||1),.1,1.5),p=s37p(e.q.x,e.q.y),f=NOANS?0:c.k>k?1:c.k===k?fillOf(c,k):0;e.z.lay(A[i]);e.z.set(p,e.q.r,{yaw:e.q.w,glow:.35});e.lid.set(p,e.q.r,u,{yaw:e.q.w,sy:.5});
       const run=(q,a,v,ph)=>{if(!q)return;if(st)q.ph=ph;else q.ph+=dt*v*a;if(q.set)q.set(a,q.ph);},vis=u>.02?1:0;
       if(i===0)run(e.mv,f*vis,.75,1.2);if(i===1){run(e.mv,vis,.85,1.2);e.gas.a(vis);run(e.li,f*vis,.16,3.3);}if(i===2){run(e.mv,f*vis,1.2,1.2);e.gas.a(vis);run(e.li,vis,.16,3.1);}});}
 }));
@@ -2807,7 +2807,7 @@ function s41build(W,g){return {a:s41star(W,g,7),n:s41nuc(W,g,130),f:s41fls(W,g,1
 function s41off(o){o.n.end(0);o.f.end(0);o.s.set({a:0});o.s2.set({a:0});}   // 장마다 frame 맨 앞에서: 안 쓰는 물체 숨기기
 /* 빈칸과 함께 나타나는 정도(학생용에서는 0). s41F는 T초에 걸쳐 천천히 */
 const s41A=(c,k)=>NOANS?0:fillOf(c,k);
-function s41F(c,k,dt,T=1.2){const f=c.sf||(c.sf={}),g=s41A(c,k);let v=f[k]||0;v=STILL()||c.k>k||g<v?g:g>.02?Math.min(1,v+dt/T):v;return f[k]=v;}
+function s41F(c,k,dt,T=1.2){const f=c.sf||(c.sf={}),g=s41A(c,k);let v=f[k]||0;v=STILL()||c.k>k||g<v?g:g>.02?Math.min(1,v+dt*(c.speed||1)/T):v;return f[k]=v;}
 /* 이름표(지시선 있음): 빈칸 k와 함께 나타나게 하려면 ask:k */
 function s41lb(c,sv,o){const q=nLb(sv,Object.assign({fs:34,lead:true},o)),d=q.draw;if(o.ask==null&&!o.al)return q;return {g:q.g,draw(W,a){d(W);q.g.style.opacity=(a*(o.ask!=null?s41A(c,o.ask):1)*(o.al?o.al():1)).toFixed(3);}};}
 /* 줄마다 같은 크기인 글(지시선 없음): s41tx(c,sv,[줄…],()=>[x,y](화면 자리, 첫 줄의 가운데),{fs,col,an,ask}) */
@@ -2855,7 +2855,7 @@ Deck.scene('s41',xScene('s41',{grp:'gB',
     it.pr=s41tx(c,sv,['기체의 압력으로','발생한 힘'],()=>[1290,570],{fs:31,col:KX('pr')});
     it.he=s41lb(c,sv,{s:'헬륨 중심핵',at:()=>{const q=W.look();return [.19*Math.cos(q.az*D2R),0,-.19*Math.sin(q.az*D2R)];},dx:300,dy:0,fs:38});it.hs=s41tx(c,sv,['수축하기 전의','크기'],()=>[936,572],{fs:30,col:SUB});
     return it;},
-  frame(c,W,dt){const o=W.S.gB,u=c.u;s41off(o);if(c.t0==null)c.t0=W.clock;if(c.k===0)c.m=STILL()?.30:.30*seg(W.clock-c.t0,.8,8);
+  frame(c,W,dt){const o=W.S.gB,u=c.u;s41off(o);if(c.t0==null)c.t0=W.clock;if(c.k===0)c.m=STILL()?.30:.30*seg((W.clock-c.t0)*(c.speed||1),.8,8);
     c.f2=eIO(s41F(c,2,dt,1.3));const h=sm(Math.pow(STILL()&&c.k===3?1:c.h,1.5));c.rc=lerp(S41.R,S41.R2,h);const b=1-sm(seg(c.m,.72,1));
     o.a.set({glow:u.gl,f0:u.f0,f1:u.f1,L:[{r:1,z:0,c:LAY.H,s:tHex(5800)},{r:c.rc,c:LAY.He,b}]});
     s41core(W,o,c.m,u.n,STILL()?2:W.clock);}

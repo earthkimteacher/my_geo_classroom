@@ -1531,7 +1531,7 @@ const fillOf=(c,k)=>c.fa?c.fa[k]||0:1;
   if(!ks.size)return scene0(id,def);
   const V=[];for(let k=0;k<=def.steps;k++){V.push([k,0]);if(ks.has(k))V.push([k,1]);}
   sec.querySelectorAll('[data-step]').forEach(e=>{const k=+e.dataset.step,f='fill' in e.dataset&&ks.has(k)?1:0;e.dataset.k0=k;e.dataset.step=V.findIndex(v=>v[0]===k&&v[1]===f);});
-  return scene0(id,Object.assign({},def,{steps:V.length-1,
+  return scene0(id,Object.assign({},def,{steps:V.length-1,real:Array.isArray(def.real)?[...V.keys()].filter(i=>def.real.includes(V[i][0])):def.real,
     enter(c){c.fa={};return def.enter(c);},
     go(c,v){const [k,f]=V[v];if(!f)return def.go(c,k);
       return c.tween(450,p=>{c.fa[k]=p;if(def.fill)def.fill(c,k,p);if(p>=1&&(c.instant||STILL())&&c.W&&c.W.cur&&c.W.cur.c===c)c.W.cur.again();});}}));};}
@@ -1721,7 +1721,7 @@ function xScene(id,D){const st=[];D.st.forEach((s,i)=>{const p=i?st[i-1]:{cam:{a
     return c.tween(TT,(q,p)=>{const ms=p*TT,e=fly?eIO(seg(ms,t0,t0+F)):1,m=sm(seg(ms,t0,t0+Math.max(F*.8,run,U,650)));c.ce=fly?(p>=1?1:Math.min(e,.99999)):1;c.du.az=du.az*(1-(fly?e:0));c.du.el=du.el*(1-(fly?e:0));c.last=null;
       for(const n in b)c.num[n]=lerp(a[n]??0,b[n],m);if(s.T!=null)c.T=lerp(T0,s.T,(s.ease?eIO:x=>x)(seg(ms,t0,t0+run)));
       Object.keys(c.it).forEach(n=>{const v=al[n]||0;c.al[n]=!has(s.on,n)?v*(1-seg(ms,0,260)):v>=1?1:Math.max(v,sm(seg(ms,lb-(fly||run?0:260)+inn.indexOf(n)*90,lb+380+inn.indexOf(n)*90)));});if(p>=1){for(const n in c.it)c.al[n]=has(s.on,n)?1:0;if(c.instant||STILL())frame(c,W,0);}},{ease:'linear'});};
-  return {steps:st.length-1,
+  return {steps:st.length-1,real:D.real,   // real:[단계,…] = 화면에 시간 배율을 적어 늘 1배로 보일 단계(엔진의 배속)
     async enter(c){c.k=0;if(D.onk)D.onk(c,0);const box=$(c,'-v'),kit=await XK;if(!c.alive)return;let W;try{if(!kit)throw 0;W=xworld(kit);}catch(e){if(e)console.warn('3D를 그릴 수 없음',e);box.classList.add('bad');return;}
       const gid=D.grp||id,live=W.cur&&W.cam&&!STILL()&&!c.instant&&performance.now()-W.seen<700,hot=live&&(D.join||W.cur.gid===gid||(!W.G[W.cur.gid]&&!D.build));
       if(live&&!hot)try{const ob=W.cur.c.root.querySelector('.xv'),G=W.V.R.domElement;if(ob&&G.parentNode===ob){const q=document.createElement('canvas');q.width=G.width;q.height=G.height;q.getContext('2d').drawImage(G,0,0);q.className='v3-gl';ob.append(q);}}catch(e){}   // 다른 물체가 있는 장끼리는 앞 장의 모습을 사진으로 남겨 두고 서서히 바뀐다

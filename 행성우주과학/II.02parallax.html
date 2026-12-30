@@ -1320,7 +1320,7 @@ const fillOf=(c,k)=>c.fa?c.fa[k]||0:1;
   if(!ks.size)return scene0(id,def);
   const V=[];for(let k=0;k<=def.steps;k++){V.push([k,0]);if(ks.has(k))V.push([k,1]);}
   sec.querySelectorAll('[data-step]').forEach(e=>{const k=+e.dataset.step,f='fill' in e.dataset&&ks.has(k)?1:0;e.dataset.k0=k;e.dataset.step=V.findIndex(v=>v[0]===k&&v[1]===f);});
-  return scene0(id,Object.assign({},def,{steps:V.length-1,
+  return scene0(id,Object.assign({},def,{steps:V.length-1,real:Array.isArray(def.real)?[...V.keys()].filter(i=>def.real.includes(V[i][0])):def.real,
     enter(c){c.fa={};return def.enter(c);},
     go(c,v){const [k,f]=V[v];if(!f)return def.go(c,k);
       return c.tween(450,p=>{c.fa[k]=p;if(def.fill)def.fill(c,k,p);if(p>=1&&(c.instant||STILL())&&c.W&&c.W.cur&&c.W.cur.c===c)c.W.cur.again();});}}));};}
@@ -1531,7 +1531,7 @@ function xScene(id,D){const st=[];D.st.forEach((s,i)=>{const p=i?st[i-1]:{cam:{a
     return c.tween(TT,(q,p)=>{const ms=p*TT,e=fly?eIO(seg(ms,t0,t0+F)):1,m=sm(seg(ms,t0,t0+Math.max(F*.8,run,650)));c.ce=fly?(p>=1?1:Math.min(e,.99999)):1;c.du.az=du.az*(1-(fly?e:0));c.du.el=du.el*(1-(fly?e:0));c.last=null;
       for(const n in b)c.num[n]=lerp(a[n]??0,b[n],m);if(s.T!=null)c.T=lerp(T0,s.T,(s.ease?eIO:x=>x)(seg(ms,t0,t0+run)));
       Object.keys(c.it).forEach(n=>{const v=al[n]||0;c.al[n]=!has(s.on,n)?v*(1-seg(ms,0,260)):v>=1?1:Math.max(v,sm(seg(ms,lb-(fly||run?0:260)+inn.indexOf(n)*90,lb+380+inn.indexOf(n)*90)));});if(p>=1){for(const n in c.it)c.al[n]=has(s.on,n)?1:0;if(c.instant||STILL())frame(c,W,0);}},{ease:'linear'});};
-  return {steps:st.length-1,
+  return {steps:st.length-1,real:D.real,   // real:[단계,…] = 화면에 시간 배율을 적어 늘 1배로 보일 단계(엔진의 배속)
     async enter(c){c.k=0;if(D.onk)D.onk(c,0);const box=$(c,'-v'),kit=await XK;if(!c.alive)return;let W;try{if(!kit)throw 0;W=xworld(kit);}catch(e){if(e)console.warn('3D를 그릴 수 없음',e);box.classList.add('bad');return;}
       const gid=D.grp||id,live=W.cur&&W.cam&&!STILL()&&!c.instant&&performance.now()-W.seen<700,hot=live&&(D.join||W.cur.gid===gid||(!W.G[W.cur.gid]&&!D.build));
       if(live&&!hot)try{const ob=W.cur.c.root.querySelector('.xv'),G=W.V.R.domElement;if(ob&&G.parentNode===ob){const q=document.createElement('canvas');q.width=G.width;q.height=G.height;q.getContext('2d').drawImage(G,0,0);q.className='v3-gl';ob.append(q);}}catch(e){}   // 다른 물체가 있는 장끼리는 앞 장의 모습을 사진으로 남겨 두고 서서히 바뀐다
@@ -2617,7 +2617,7 @@ Deck.scene('s19',xScene('s19',{
     const rad=(i,s,fk)=>{const g=svgEl('g',{},sv),l=svgEl('line',{stroke:dm,'stroke-width':5,'stroke-linecap':'round'},g),t=txt(g,0,0,s,Object.assign({'font-size':38,'font-weight':800,fill:dm,'text-anchor':'middle'},H));return {g,draw(W,a){const p=W.pj([0,0,0]),q=W.pj([0,0,S19R[i]]),f=fk?(s19no()?0:fillOf(c,fk)):1;g.style.opacity=(a*f).toFixed(3);l.setAttribute('x1',f1(p[0]+(i<2?20:10)));l.setAttribute('y1',f1(p[1]));l.setAttribute('x2',f1(q[0]));l.setAttribute('y2',f1(q[1]));t.setAttribute('x',f1((p[0]+q[0])/2+8));t.setAttribute('y',f1(p[1]-18));}};};
     it.r0=rad(0,'약 100 pc');it.r1=rad(1,'1000 pc',1);it.r2=rad(2,'5000 pc',4);return it;},
   pre(c,W){W.B.sun.px=c.u.sp;W.B.sun.glow=.8;},
-  frame(c,W,dt){const o=W.S.s19;c.s19t+=dt;const u=c.u;o.G.set({disc:u.g,arm:u.g,bulge:u.b,halo:u.g,dust:u.g});
+  frame(c,W,dt){const o=W.S.s19;c.s19t+=dt*(c.speed||1);const u=c.u;o.G.set({disc:u.g,arm:u.g,bulge:u.b,halo:u.g,dust:u.g});
     o.b.forEach((q,i)=>{const g=s19g(c,i),r=S19R[i]*(i?lerp(S19R[i-1]/S19R[i],1,g):1),px=r/W.upx([0,0,0]),old=c.s19k>i?lerp(1,.62,seg(c.s19k===i+1?c.s19t:9,0,1.5)):1,a=(g>.001?1:0)*seg(px,2,14)*old;q.s.visible=q.e.visible=a>.01;q.s.scale.setScalar(r);q.e.scale.setScalar(r);q.s.material.uniforms.a.value=a;q.e.material.uniforms.a.value=a*.75;q.e.material.uniforms.w.value=px<60?2:3;});
     const K1=(p,k)=>{p.visible=k>.01;p.material.uniforms.k.value=k;};K1(o.in0,u.n0);K1(o.out0,u.n0);K1(o.in1,s19g(c,1)*(1-.75*seg(u.g,.45,1)));K1(o.in2,s19g(c,2));}}));
 
@@ -3431,7 +3431,7 @@ Deck.scene('s37',xScene('s37',{t0:0,
     return {s:L({s:'태양',at:()=>[0,0,0],dx:-6,dy:-42,col:KD.sn}),r:xAr(sv,{a:()=>[c.pe[0]*.05,0,c.pe[2]*.05],b:()=>c.pe,col:KX('dm'),w:8}),r1:L({s:'수만 pc',at:()=>[c.pe[0]*.55,0,c.pe[2]*.55],dx:92,dy:26,col:KD.dm,fs:36}),
       s1:ans(L({s:'우리은하',at:()=>[8.5,0,0],dy:122}),1),g1:ans(L({s:'다른 은하',at:()=>W.S.s37.gs[0].position.toArray(),dy:-150}),1),g2:ans(L({s:'다른 은하',at:()=>W.S.s37.gs[1].position.toArray(),dy:-116}),1),
       v:lc(972,'세페이드 변광성',PRINT?'#a87400':'#FFE08A',s37cep,9.6,()=>W.S.s37.pv),n:lc(1580,'Ia형 초신성',PRINT?'#4a63a8':'#BFD6FF',s37sn,S37T,()=>c.pn||W.S.s37.pn[0])};},
-  pre(c,W,dt){const q=c.q7||(c.q7={t:0,r:0});if(STILL()||c.instant){q.r=1;if(STILL())q.t=1.75;}q.r=Math.min(1,q.r+dt/2.6);if(c.k>1)q.t+=dt;const R=20*eOut(seg(q.r,.3,1))+.01,a=52*D2R;c.pe=[R*Math.cos(a)*-1,0,R*Math.sin(a)];c.rr=R;},
+  pre(c,W,dt){const q=c.q7||(c.q7={t:0,r:0});if(STILL()||c.instant){q.r=1;if(STILL())q.t=1.75;}q.r=Math.min(1,q.r+dt*(c.speed||1)/2.6);if(c.k>1)q.t+=dt;const R=20*eOut(seg(q.r,.3,1))+.01,a=52*D2R;c.pe=[R*Math.cos(a)*-1,0,R*Math.sin(a)];c.rr=R;},
   frame(c,W){const o=W.S.s37,g=c.u.g||0,f=c.u.f||0,t=c.q7.t,R=c.rr;o.rg.scale.setScalar(R);o.dk.scale.setScalar(R);o.rg.material.uniforms.w.value=lerp(7,5,g);o.dk.material.opacity=lerp(.10,.16,g);
     o.gs.forEach((m,i)=>{m.material.opacity=g*(i<2?1:lerp(.85,.5,f))*(i===1?lerp(1,.45+.55*s37d(c),f):1);m.visible=g>.01;});o.fr.material.uniforms.k.value=g;o.fr.visible=g>.01;
     o.sn.set([0,0,0],lerp(11,4,g),{px:true,glow:lerp(1.1,.5,g)});const b=s37cep(t),n=s37sn(t);o.v.col(tHex(lerp(5300,6700,b)));o.v.set(o.pv,lerp(6,13,b),{px:true,glow:lerp(.5,1.5,b),a:f});

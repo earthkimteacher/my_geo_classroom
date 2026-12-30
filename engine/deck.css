@@ -154,14 +154,23 @@ body:not(.on-light) #kwbar .kw.cur{background:#2997ff;color:#fff}
 #markbox li .x.sure{background:#ff453a}
 #markbox li.empty{font-size:14px;font-weight:500;color:#a1a1a6;padding:6px 2px;line-height:1.5}
 #markbox .foot{display:flex;justify-content:flex-end;margin-top:12px}
+/* 배속 목록(deck.js openSpeed, 2026-12-30): 누른 단추 옆에 뜬다. 자리는 스크립트가 정함 */
+#spbox{position:fixed;z-index:60;width:190px;max-height:calc(100vh - 84px);overflow:auto;padding:12px 8px 10px;border-radius:16px;background:rgba(28,28,30,.95);color:#f5f5f7;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#spbox .t{font-size:15px;font-weight:700;padding:0 10px 8px}
+#spbox button{display:flex;align-items:baseline;gap:8px;width:100%;border:0;border-radius:9px;padding:9px 10px;background:none;color:#f5f5f7;font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
+#spbox button span{font-size:13px;font-weight:500;color:#a1a1a6}
+#spbox button:hover{background:#3a3a3c}
+#spbox button.cur{background:#0a84ff} #spbox button.cur span{color:#fff}
+#spbox .f{font-size:12px;font-weight:500;line-height:1.45;color:#a1a1a6;padding:8px 10px 0}
 #hud button.on{background:#ffd60a}
-#hud{position:fixed;right:22px;bottom:18px;display:flex;align-items:center;gap:8px;z-index:50;opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out);pointer-events:none}
+#hud{position:fixed;right:22px;bottom:18px;display:flex;align-items:center;gap:6px;z-index:50;opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out);pointer-events:none}
 #hud.show{opacity:1;transform:none}
 #hud.show>button,html.paused #hud>button{pointer-events:auto}   /* 줄 자체는 클릭을 받지 않음(단추 사이 빈틈이 슬라이드 클릭을 막지 않게) — 단추만 */
 #hud button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(210,210,215,.64);color:#1d1d1f;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:transform .15s var(--ease-out)}
 #hud button:active{transform:scale(.92)}
 #hud #b-laser.on{background:#ff2d55;color:#fff}
-#hud #b-pause.on{background:#0066cc;color:#fff}
+#hud #b-pause.on,#hud #b-speed.on{background:#0066cc;color:#fff}
+#hud #b-speed{align-content:center;justify-items:center;font-weight:700;line-height:1} #b-speed b{font-size:15px;font-variant-numeric:tabular-nums} #b-speed small{font-size:10px;font-weight:600;margin-top:2px}
 #b-pause .i-play,#b-pause.on .i-pause{display:none} #b-pause.on .i-play{display:block}
 html.paused #hud{opacity:1;transform:none}   /* 멈춘 동안은 컨트롤을 계속 보여 줌 */
 body.notes-open #hud{bottom:calc(34vh + 18px)}   /* 노트가 열려도 컨트롤이 가려지지 않게 */
@@ -225,7 +234,7 @@ body.on-light #progress i{background:rgba(0,0,0,.22)}
 #stepdots i.on{background:#fff;transform:scale(1.15)}
 body.on-light #stepdots{background:rgba(255,255,255,.9);box-shadow:0 1px 6px rgba(0,0,0,.28)} body.on-light #stepdots .pg{color:#1d1d1f} body.on-light #stepdots .pg small{color:#6e6e73} body.on-light #stepdots i{background:rgba(0,0,0,.18)} body.on-light #stepdots i.on{background:rgba(0,0,0,.7)}
 body.notes-open #stepdots{bottom:calc(34vh + 12px)}
-@media (max-width:1440px){
+@media (max-width:1500px){   /* 도구 줄이 쪽 번호까지 닿는 창 폭(배속 단추가 늘어 1440 → 1500, 2026-12-30) */
   body:has(#hud.show) #stepdots,html.paused #stepdots{bottom:72px}
   body.notes-open:has(#hud.show) #stepdots,html.paused body.notes-open #stepdots{bottom:calc(34vh + 72px)}
 }
@@ -365,7 +374,8 @@ html.pv :is(#hud,#progress,#stepdots,#notes,#blank){display:none!important}   /*
 #pv .pv-tools .pv-ps.on{background:#0a84ff;color:#fff}
 #pv .pv-tools .pv-mk.on{background:#ffd60a;color:#1d1d1f}
 html.pv #resume,html.pv #markbox{top:64px}   /* 발표자 보기: 위 도구 줄(56px)을 가리지 않게 */
-@media (max-width:1000px){#pv .pv-tools button span,#pv .pv-time > span:first-child{display:none} #pv .pv-tools button{padding:0 10px}}
+@media (max-width:1100px){#pv .pv-tools button span,#pv .pv-time > span:first-child{display:none} #pv .pv-tools button{padding:0 10px} #pv .pv-tools .pv-sd span{display:inline}}
+@media (max-width:1220px){#pv.custom .pv-tools button:not(.pv-sd) span{display:none}}   /* '비율 원래대로'가 더 나온 때. 배속 단추가 늘어 이름을 숨기는 폭을 넓힘(1000 → 1100, 2026-12-30) */
 #pv .pv-lab{display:flex;align-items:center;gap:9px;padding-bottom:6px;font-size:14px;font-weight:600;color:#98989d;white-space:nowrap;overflow:hidden}
 #pv .pv-lab .k{flex:none;padding:3px 9px;border-radius:9999px;font-size:12px;font-weight:700;background:#2c2c2e;color:#e5e5ea}
 #pv .pv-lc .k{background:#0a84ff;color:#fff}

@@ -1481,7 +1481,7 @@ const fillOf=(c,k)=>c.fa?c.fa[k]||0:1;
   if(!ks.size)return scene0(id,def);
   const V=[];for(let k=0;k<=def.steps;k++){V.push([k,0]);if(ks.has(k))V.push([k,1]);}
   sec.querySelectorAll('[data-step]').forEach(e=>{const k=+e.dataset.step,f='fill' in e.dataset&&ks.has(k)?1:0;e.dataset.k0=k;e.dataset.step=V.findIndex(v=>v[0]===k&&v[1]===f);});
-  return scene0(id,Object.assign({},def,{steps:V.length-1,
+  return scene0(id,Object.assign({},def,{steps:V.length-1,real:Array.isArray(def.real)?[...V.keys()].filter(i=>def.real.includes(V[i][0])):def.real,
     enter(c){c.fa={};return def.enter(c);},
     go(c,v){const [k,f]=V[v];if(!f)return def.go(c,k);
       return c.tween(450,p=>{c.fa[k]=p;if(def.fill)def.fill(c,k,p);if(p>=1&&(c.instant||STILL())&&c.W&&c.W.cur&&c.W.cur.c===c)c.W.cur.again();});}}));};}
@@ -1699,7 +1699,7 @@ function xScene(id,D){const st=[];D.st.forEach((s,i)=>{const p=i?st[i-1]:{cam:{a
     return c.tween(TT,(q,p)=>{const ms=p*TT,e=fly?eIO(seg(ms,t0,t0+F)):1,m=sm(seg(ms,t0,t0+Math.max(F*.8,run,650)));c.ce=fly?(p>=1?1:Math.min(e,.99999)):1;c.du.az=du.az*(1-(fly?e:0));c.du.el=du.el*(1-(fly?e:0));c.last=null;
       for(const n in b)c.num[n]=lerp(a[n]??0,b[n],m);if(s.T!=null)c.T=lerp(T0,s.T,(s.ease?eIO:x=>x)(seg(ms,t0,t0+run)));
       Object.keys(c.it).forEach(n=>{const v=al[n]||0;c.al[n]=!has(s.on,n)?v*(1-seg(ms,0,260)):v>=1?1:Math.max(v,sm(seg(ms,lb-(fly||run?0:260)+inn.indexOf(n)*90,lb+380+inn.indexOf(n)*90)));});if(p>=1){for(const n in c.it)c.al[n]=has(s.on,n)?1:0;if(c.instant||STILL())frame(c,W,0);}},{ease:'linear'});};
-  return {steps:st.length-1,
+  return {steps:st.length-1,real:D.real,   // real:[단계,…] = 화면에 시간 배율을 적어 늘 1배로 보일 단계(엔진의 배속)
     async enter(c){c.k=0;if(D.onk)D.onk(c,0);const box=$(c,'-v'),kit=await XK;if(!c.alive)return;let W;try{if(!kit)throw 0;W=xworld(kit);}catch(e){if(e)console.warn('3D를 그릴 수 없음',e);box.classList.add('bad');return;}
       const gid=D.grp||id,live=W.cur&&W.cam&&!STILL()&&!c.instant&&performance.now()-W.seen<700,hot=live&&(D.join||W.cur.gid===gid||(!W.G[W.cur.gid]&&!D.build));
       if(live&&!hot)try{const ob=W.cur.c.root.querySelector('.xv'),G=W.V.R.domElement;if(ob&&G.parentNode===ob){const q=document.createElement('canvas');q.width=G.width;q.height=G.height;q.getContext('2d').drawImage(G,0,0);q.className='v3-gl';ob.append(q);}}catch(e){}   // 다른 물체가 있는 장끼리는 앞 장의 모습을 사진으로 남겨 두고 서서히 바뀐다
@@ -2262,7 +2262,7 @@ function s10build(W,g){const T=W.THREE,S=S10,o={mats:[],std:[]},V4=()=>new T.Vec
     o.moon.visible=sp>.3;o.moon.position.set(...B);o.moon.scale.setScalar(rb*1.002);{const U=o.moon.material.uniforms,l=Math.hypot(...B);U.a.value=seg(sp,.35,.8);U.L.value.set(-B[0]/l,-B[1]/l,-B[2]/l);}
     const ea=(m,a)=>{m.visible=a>.004;m.material.uniforms.a.value=a;};ea(o.eu,A*Math.max(u.ed,u.mu));ea(o.ep,A*Math.max(u.ed,u.mp));
     /* 단면: 스치는 선 넷과 그 사이 */
-    const t=s10tan(rl,B,rb),L5=[4.13,4.13,3.9,3.9],len=i=>lerp(sp<1?s10fl(s10tan(S.rl,S.B,S.rb)[i]):0,L5[i],e);c.t=t;c.len=[0,1,2,3].map(len);const g=c.g=(a,b)=>c.k>4?1:c.k<4?0:c.s0<0?1:sm(seg(W.clock-c.s0,a,b)),fa=u.fn*(PRINT?.55:.42)*g(3.6,4.6);
+    const t=s10tan(rl,B,rb),L5=[4.13,4.13,3.9,3.9],len=i=>lerp(sp<1?s10fl(s10tan(S.rl,S.B,S.rb)[i]):0,L5[i],e);c.t=t;c.len=[0,1,2,3].map(len);const g=c.g=(a,b)=>c.k>4?1:c.k<4?0:c.s0<0?1:sm(seg((W.clock-c.s0)*(c.speed||1),a,b)),fa=u.fn*(PRINT?.55:.42)*g(3.6,4.6);
     [[3,0],[0,1],[1,2]].forEach((v,i)=>o.f[i].put(t[v[0]][1],t[v[1]][1],t[v[0]][2],t[v[1]][2],c.len[v[0]],c.len[v[1]],e,fa*(i===1?1.35:1)));},
   make(c,W,sv){const K1=PRINT?KT:KD,h=halo(PRINT?'#fff':'rgba(8,8,12,.88)',8),o={},T=(s,fs,col,an='middle')=>txt(sv,0,0,s,{'font-size':fs,'font-weight':800,fill:col,'text-anchor':an,...h}),at=(e,x,y)=>{e.setAttribute('x',f1(x));e.setAttribute('y',f1(y));};
     /* 책상 위 이름(이름표에서 그림자의 경계까지 지시선) */
@@ -2320,7 +2320,7 @@ Deck.scene('s11',emScene('s11',{
     {const g=svgEl('g',{},s2);c.cl=g;c.cln=svgEl('line',{stroke:PRINT?'#8e8e93':'#dfe8ff','stroke-width':PRINT?4:3,'stroke-linecap':'round'},g);c.clt=T(g,'코로나',38,PRINT?'#1d1d1f':'#ffffff');}
     it.p1={g:svgEl('g',{},sv),draw(){}};it.p2={g:svgEl('g',{},sv),draw(){}};return it;},
   /* 처음: 달이 공전하며(−13° → 0°) 달그림자가 지구로 들어온다 */
-  em(c,W,dt){if(c.T0==null)c.T0=0;if(c.instant||STILL()||c.k>0&&c.T0>=4.2)c.T0=9;else c.T0+=dt;return {th:-13*(1-eIO(clamp((c.T0-.7)/3.6,0,1)))};},
+  em(c,W,dt){if(c.T0==null)c.T0=0;if(c.instant||STILL()||c.k>0&&c.T0>=4.2)c.T0=9;else c.T0+=dt*(c.speed||1);return {th:-13*(1-eIO(clamp((c.T0-.7)/3.6,0,1)))};},
   frame(c,W,dt){const x=c.x,u=c.u,b=eIO(u.big),A=n=>c.al[n]||0,f1_=sm(fillOf(c,1))*(c.k>0?1:0),f2_=sm(fillOf(c,2))*(c.k>1?1:0);x.G.position.set(...EM.e);const vis=(m,a)=>{m.visible=a>.004;m.material.uniforms.a.value=a;};vis(x.u,u.rg*A('p1'));vis(x.p,u.rg*(c.k>=2?1:0)*A(c.k===3?'p1':'p2'));
     if(c.it.u1)c.it.u1.h.style.opacity=f2(f1_);if(c.it.u2)c.it.u2.h.style.opacity=f2(f2_);
     const Q=[[1690,336,76],[1690,694,76]],Z=[[1440,500,168],[1690,694,76]],a=[u.d1*f1_,u.d2*f2_*(1-seg(b,0,.35))];
@@ -2426,7 +2426,7 @@ Deck.scene('s13',xScene('s13',{
     const k=o.k=G(s2);o.bk=svgEl('circle',{fill:'#060B1A'},k);o.co=G(k);o.cc=svgEl('circle',{fill:'url(#s13-c)'},o.co);o.cr=svgEl('path',{fill:'#fff',opacity:.12},o.co);o.h=svgEl('circle',{fill:'url(#s13-h)'},k);o.s=svgEl('circle',{fill:'url(#s13-s)'},k);o.mg=G(k);o.mi=svgEl('image',{x:-1.0194,y:-1.0194,width:2.0388,height:2.0388,href:s13ball('moon')},o.mg);o.md=svgEl('circle',{r:1,fill:'#060B1A'},o.mg);
     o.nb=G(k);o.ns=T(o.nb,'태양',36,sn);o.nm=T(o.nb,'달',36,mo);o.br=G(k);o.bp=[0,1].map(()=>svgEl('path',{fill:'none',stroke:vw,'stroke-width':4,'stroke-linecap':'round'},o.br));o.bt=[0,1].map(()=>T(o.br,'약 0.5°',44,vw));o.bn=[0,1].map(()=>T(o.br,'시직경',30,vw));
     c.o=o;c.set=set;c.op=op;return {w:{g:w}};},
-  frame(c,W,dt){const o=c.o,{set,op}=c,x=W.S.s13,J=c.instant||STILL(),run=(n,on,ms)=>{c[n]=J?(on?1:0):clamp(c[n]+(on?dt*1000/ms:-1),0,1);return c[n];};
+  frame(c,W,dt){const o=c.o,{set,op}=c,x=W.S.s13,J=c.instant||STILL(),run=(n,on,ms)=>{c[n]=J?(on?1:0):clamp(c[n]+(on?dt*1000*(c.speed||1)/ms:-1),0,1);return c[n];};
     const k=c.k,p=run('p',k>=2,3000),z=run('z',k>2||(k===2&&fillOf(c,2)>0),6400),g=run('g',k>=3,3000),ep=eIO(p),sp=eIO(seg(z,0,.16)),ez=(t=>t*t*t*(t*(6*t-15)+10))(seg(z,.14,1)),V=k===2?sm(seg(p,0,.16)):k>2?1-sm(seg(g,0,.14)):0;
     /* 카메라: 지구 가까이 → 지구와 달 → 지구와 태양 */
     const yb=lerp(S13.y,S13.yb,sp),w=Math.exp(lerp(Math.log(74),Math.log(S13.w1),ep))*Math.pow(S13.ds/S13.dm,ez),u=w/1920;W.put({at:[0,0,0],az:lerp(-34,0,ep),el:lerp(15,0,ep),w,sx:lerp(560,S13.x0,ep),sy:lerp(740,yb,ep)},c.du);
@@ -2436,7 +2436,7 @@ Deck.scene('s13',xScene('s13',{
     /* 두 줄의 이름표와 확대한 원 */
     const s1=sm(seg(p,.86,1)),s2=sm(seg(z,.93,1));o.A.put(lerp(S13.y,S13.ya,sp),{a:s1*V,b:z>0?1:0,d:1,i:1,n:1,t:s13km(S13.dm)});o.B.put(yb,{a:V*sm(seg(z,.04,.16)),b:0,d:1,i:s2,k:sm(seg(ez,.3,.5)),t:s13km(u*S13.L),en:ez>.72?'지구와 달':'지구'});op(o.x4,s2*V);
     /* 하늘에서 본 모습 */
-    const s=k>=1?1:0;c.y1=J?s:clamp((c.y1||0)+(s?dt/1.1:-1),0,1);const e1=eIO(c.y1),in3=k>=3,sk=in3?sm(seg(g,.06,.3)):1-V,gm=eIO(seg(g,.3,1)),R=in3?212:lerp(236,164,e1),y=in3?690:lerp(610,712,e1),xs=in3?1410:lerp(620,640,e1),xm=in3?lerp(1410+212*2.5,1410,gm):lerp(1300,1280,e1),dk=in3?sm(seg(gm,0,.5)):0,km=1.025,sep=Math.abs(xm-xs)/R,cv=eclCov(km,sep),tot=clamp((km-sep-1)/.02+.5,0,1);
+    const s=k>=1?1:0;c.y1=J?s:clamp((c.y1||0)+(s?dt*(c.speed||1)/1.1:-1),0,1);const e1=eIO(c.y1),in3=k>=3,sk=in3?sm(seg(g,.06,.3)):1-V,gm=eIO(seg(g,.3,1)),R=in3?212:lerp(236,164,e1),y=in3?690:lerp(610,712,e1),xs=in3?1410:lerp(620,640,e1),xm=in3?lerp(1410+212*2.5,1410,gm):lerp(1300,1280,e1),dk=in3?sm(seg(gm,0,.5)):0,km=1.025,sep=Math.abs(xm-xs)/R,cv=eclCov(km,sep),tot=clamp((km-sep-1)/.02+.5,0,1);
     op(o.k,sk);if(sk<=.004)return;set(o.s,{cx:xs,cy:y,r:R});set(o.h,{cx:xs,cy:y,r:R*1.75});o.h.setAttribute('opacity',f2(1-.95*cv));set(o.bk,{cx:xs,cy:y,r:R*1.85});op(o.bk,PRINT&&in3?1:0);set(o.mg,{transform:`translate(${f2(xm)} ${f2(y)}) scale(${f4(R*(in3?km:1))})`});o.md.setAttribute('opacity',f2(dk));
     set(o.cc,{cx:xs,cy:y,r:R*1.95});if(tot>0){let d='';for(let i=0;i<28;i++){const q=TAU*(i+.6*rnd(i*3+1))/28,l=R*(1.22+.5*rnd(i*3+2)),h=.05+.05*rnd(i*3),pp=(r,t)=>f1(xs+r*Math.cos(t))+' '+f1(y+r*Math.sin(t));d+='M'+pp(R,q-h)+'L'+pp(l,q)+'L'+pp(R,q+h)+'Z';}set(o.cr,{d});}op(o.co,tot);
     op(o.nb,in3?0:1);set(o.ns,{x:xs,y:y-R-28});set(o.nm,{x:xm,y:y-R-28});const f=fillOf(c,1);op(o.br,in3?0:e1*(k>=1?1:0));[xs,xm].forEach((q,i)=>{const yy=y+R+34;set(o.bp[i],{d:`M${f1(q-R)} ${f1(yy)}H${f1(q+R)}M${f1(q-R)} ${f1(yy-14)}V${f1(yy+14)}M${f1(q+R)} ${f1(yy-14)}V${f1(yy+14)}`});set(o.bt[i],{x:q,y:yy+58});set(o.bn[i],{x:q,y:yy+50});op(o.bt[i],f);op(o.bn[i],1-f);});}
@@ -2448,7 +2448,7 @@ Deck.scene('s13',xScene('s13',{
 const S14={n:4.72,f:5.22};S14.a=(S14.n+S14.f)/2;S14.e=(S14.f-S14.n)/(S14.f+S14.n);
 const s14r=nu=>S14.a*(1-S14.e**2)/(1+S14.e*Math.cos(nu));
 /* 답을 채운 뒤에 이어지는 움직임: 값 c[n]이 0 → 1로 ms 동안(되돌아오거나 정지 화면이면 바로) */
-const s14go=(c,n,on,dt,ms)=>{const z=c.instant||STILL()?(on?1:0):clamp((c[n]||0)+(on?dt*1000/ms:-1),0,1);c[n]=z;return eIO(z);};
+const s14go=(c,n,on,dt,ms)=>{const z=c.instant||STILL()?(on?1:0):clamp((c[n]||0)+(on?dt*1000*(c.speed||1)/ms:-1),0,1);c[n]=z;return eIO(z);};
 /* 달의 모습(보름달 밝기) 그림 한 장 → SVG에 넣음(장끼리 함께 씀) */
 function s14moon(){if(s14moon.u)return s14moon.u;const v=document.createElement('canvas');v.width=v.height=420;ballPaint(v.getContext('2d'),210,210,206,'moon',(x,y,z)=>.62+.5*z,{q:1});return s14moon.u=v.toDataURL();}
 /* 태양과 달의 시직경 견주기: 나란히 → 겹치기. set({sx,mx,y,R,k,dk 달이 어두워진 정도,gl 안내선,a}) */
@@ -2634,7 +2634,7 @@ Deck.scene('s18',emScene('s18',{
   onk(c,k){voNow(c,k,k===3);c.rt=c.rt||[0,-9,-9,-9];for(let i=1;i<=3;i++)c.rt[i]=i>k?-9:i===k?(k===1?-1.9:-.35):Math.max(0,c.rt[i]);},
   st:[{cam:{at:[9.6,0,0],az:-10,el:15,w:25.6,sx:930,sy:640},on:'s e m u p',u:{ds:15,cs:0,ue:1,pe:.62,oE:0,oM:.8,spin:200,glow:.5}},
       {cam:{at:'M',az:-90,el:0,w:1920/(S18.R/.32),sx:S18.X,sy:S18.Y},on:'',ms:2500,star:.5,u:{cs:1}},{},{}],
-  em(c,W,dt){if(c.th==null)c.th=STILL()||c.instant?180:128;if(!STILL())c.th=Math.min(180,c.th+dt*13);if(c.k>0)c.th=180;const q=c.u.cs,f=1-sm(seg(q,0,.42)),g=1-sm(seg(q,.55,.95));return {th:c.th,earth:f,moon:f,oM:.8*f,ue:g,pe:.62*g,glow:.5*f};},
+  em(c,W,dt){if(c.th==null)c.th=STILL()||c.instant?180:128;if(!STILL())c.th=Math.min(180,c.th+dt*13*(c.speed||1));if(c.k>0)c.th=180;const q=c.u.cs,f=1-sm(seg(q,0,.42)),g=1-sm(seg(q,.55,.95));return {th:c.th,earth:f,moon:f,oM:.8*f,ue:g,pe:.62*g,glow:.5*f};},
   make(c,W,sv){const er=PRINT?KT.er:KD.er,mo=PRINT?KT.mo:KD.mo,um=PRINT?KT.um:KD.um,pn=PRINT?KT.pn:KD.pn;
     const g=c.$('#s18-sv');clearEl(g);c.tg=svgEl('g',{opacity:0},g);const H=halo(PRINT?'#fff':'rgba(4,8,18,.88)',8),T=(x,y,s,col,fs=30,o={})=>txt(o.g||c.tg,x,y,s,Object.assign({'font-size':fs,'font-weight':800,fill:col,'text-anchor':'middle'},H,o.at));
     const [ux,uy]=s18xy(-.88,0);T(ux,uy+10,'지구의 본그림자',um);T(S18.X,S18.Y+LUN.p*S18.R-24,'지구의 반그림자',pn);T(S18.X-352,940,'동',PRINT?'#48484a':'#cdd8ee',32);T(S18.X+352,940,'서',PRINT?'#48484a':'#cdd8ee',32);
@@ -2764,7 +2764,7 @@ Deck.scene('s20',emScene('s20',{
     it.g2=ghost('삭',-1,'g2',['2027년의 삭 13번','달의 그림자가 지구에 닿은 것은 2월 7일과 8월 2일, 두 번']);it.g3=ghost('망',1,'g3',['2027년의 망 12번','지구의 그림자에 들어간 것은 2월 21일, 7월 19일, 8월 17일, 세 번(모두 반영식)']);
     for(const n of ['g2','g3','pl'])sv.insertBefore(it[n].g,sv.firstChild);return it;},
   frame(c,W,dt){c.x.d.position.set(...EM.e);c.x.d.visible=c.u.bl>.01;c.x.d.material.uniforms.a.value=c.u.bl;if(c.u.fx>.4){EM.earth.material.uniforms.ec.value=0;EM.moon.material.uniforms.ec.value=0;}
-    const jump=STILL()||c.instant,st=(n,on,ms)=>{c[n]=on?(jump?1:Math.min(1,(c[n]||0)+dt*1000/ms)):0;};st('g2',c.k>=2&&fillOf(c,2)>.95,4200);st('g3',c.k>=3&&c.u.fy>.97,4200);}
+    const jump=STILL()||c.instant,st=(n,on,ms)=>{c[n]=on?(jump?1:Math.min(1,(c[n]||0)+dt*1000*(c.speed||1)/ms)):0;};st('g2',c.k>=2&&fillOf(c,2)>.95,4200);st('g3',c.k>=3&&c.u.fy>.97,4200);}
 }));
 
 /* ─── s21 ─── */
@@ -2793,7 +2793,7 @@ Deck.scene('s21',emScene('s21',{
       if(n==='A'||n==='C'){q.c=[cone(S21.M(n,0),S21.Rm*.95,.02,4.9),cone(e,S21.Re*.97,S21.Re*.62,5.4)];q.v=[0,1].map(f=>{const p=S21.M(n,f);return W.curve([[p[0],p[1],0],[p[0],0,0]],{col:PRINT?'#B45309':'#FFB067',w:5,into:g});});}}
     o.ln=W.curve([[0,0,-S21.ds-5],[0,0,S21.ds+5]],{col:PRINT?'#7A5900':'#FFE27A',w:6,into:g});return o;},
   em(c,W,dt){if(c.k===0&&c.ca&&Array.isArray(c.ca.at)&&!c.hot)c.ca.at=()=>EM.e;const st=STILL()||c.instant;c.L=c.L??(STILL()?44:4);if(!STILL()&&c.k<4)c.L+=dt*10;
-    if(c.k===5)c.t5=st?1:Math.min(1,(c.t5??0)+dt/2.6);else c.t5=0;
+    if(c.k===5)c.t5=st?1:Math.min(1,(c.t5??0)+dt*(c.speed||1)/2.6);else c.t5=0;
     return {ds:S21.ds,Rs:1.5,L:c.k>=4?270:c.L,th:c.k>=4?180*c.t5:c.L*12.37,spin:c.L*30};},
   make(c,W,sv){const P=(a,b)=>PRINT?a:b,wh=P('#1d1d1f','#ffffff'),mo=P(KT.mo,KD.mo),er=P(KT.er,KD.er),sn=P(KT.sn,KD.sn),it={};
     const L=(s,p,dx,dy,col,fs)=>xLb(sv,{s,at:p,dx,dy,lead:false,col:col||wh,fs:fs||32});
@@ -2901,7 +2901,7 @@ Deck.scene('s25',plScene('s25',{p:'mars',join:true,
     else if(k===2)l=lerp(c.l0,90,eIO(seg(t,.6,4)));else if(k===3)l=lerp(c.l0,-89.98,eIO(seg(t,.3,5.3)));else l=-90-20*Math.max(0,t-.8);
     c.l=k===4?d180(l):l;const f=k>1?1:k===1?fillOf(c,1):0;c.f=f;
     return {lp:c.l,ew:f,ss:f,ls:k?1:0};},
-  pre(c,W,dt){c.lt=(c.lt||0)+(dt||0);const k=c.k||0;c.nf=k===2?fillOf(c,2):k===3?fillOf(c,3):c.f;},
+  pre(c,W,dt){c.lt=(c.lt||0)+(dt||0)*(c.k===4?1:c.speed||1);const k=c.k||0;c.nf=k===2?fillOf(c,2):k===3?fillOf(c,3):c.f;},
   make(c,W,sv){const o={},C=PRINT?KT:KD,W1=PRINT?'#1d1d1f':'#ffffff',bg=PRINT?'#fff':'rgba(4,8,18,.9)',T=(g,x,y,s,fs,col,an)=>txt(g,x,y,s,{'font-size':fs,'font-weight':800,fill:col,'text-anchor':an||'middle',...halo(bg,8)});
     o.sn=xLb(sv,{s:'태양',at:'sun',dx:0,dy:-60,col:C.sn,fs:32,lead:false});o.er=xLb(sv,{s:'지구',at:'earth',dx:-50,dy:32,col:C.er,fs:32,lead:false});
     o.ma=xLb(sv,{s:'화성',at:'mars',dx:()=>S25o(W)[0],dy:()=>S25o(W)[1]-(c.k===1?40:0),col:C.pl,fs:32,lead:false});
@@ -2937,8 +2937,8 @@ Deck.scene('s26',xScene('s26',{
   st:[{cam:{at:[0,0,0],az:0,el:90,w:1920/S26.R,sx:S26.x,sy:S26.y},show:'',star:.7,on:'ray man rot sky'},{on:'ray man rot sky t0 t1'},{on:'ray man rot sky t0 t1 wd'},{on:'ray man rot sky t0 t1 t2'},{on:'ray man rot sky t0 t1 t2 t3'}],
   build(W,g){const e=W.ball({tex:'earth',atm:'#6FB4FF',amb:PRINT?.5:.17});e.material.uniforms.L.value.set(0,.12,-1).normalize();g.add(e);return {e};},
   onk(c,k){c.k=k;c.lt=0;c.h0=c.instant||c.h==null?S26H[Math.max(0,k-1)]:c.h;if(k>0)while(c.h0>S26H[k])c.h0-=24;voNow(c,k,k===4);c.$$('.vo').forEach(e=>{const s=+(e.dataset.k0||0);e.classList.toggle('off',k>=3&&s<3);});},
-  frame(c,W,dt){c.lt=(c.lt||0)+(dt||0);const k=c.k||0,t=c.lt,T=S26H[k];let h=T;
-    if(!STILL()){const n=k===2?1:12,v=k===2?.6:2.6,g=Math.max(0,T-n-c.h0),w=Math.max(4,g/1.6),d=g/w+Math.min(n,T-c.h0)/v,u=Math.max(0,t-.7);h=k===0?12:u<g/w?c.h0+w*u:Math.min(T,Math.max(c.h0,T-n)+v*(u-g/w));if(k===4&&t>d+5){const q=(t-d-5)%17;h=T+24*seg(q,0,13);}}   // 등속 자전(앞 단계를 다 보지 않고 넘기면 g시간만큼은 빨리 돈다)
+  frame(c,W,dt){c.lt=(c.lt||0)+(dt||0)*(c.speed||1);const k=c.k||0,t=c.lt,T=S26H[k];let h=T;
+    if(!STILL()){const n=k===2?1:12,v=k===2?.6:2.6,g=Math.max(0,T-n-c.h0),w=Math.max(4,g/1.6),d=g/w+Math.min(n,T-c.h0)/v,u=Math.max(0,t-.7);h=k===0?12:u<g/w?c.h0+w*u:Math.min(T,Math.max(c.h0,T-n)+v*(u-g/w));if(k===4&&t>d+5){const q=(t-d-5)/(c.speed||1)%17;h=T+24*seg(q,0,13);}}   // 등속 자전(앞 단계를 다 보지 않고 넘기면 g시간만큼은 빨리 돈다)
     c.h=h;W.S.s26.e.rotation.y=(S26A(h)-127.5)*D2R;},
   make(c,W,sv){const o={},C=PRINT?KT:KD,W1=PRINT?'#1d1d1f':'#ffffff',bg=PRINT?'#fff':'rgba(4,8,18,.9)',{x,y,R}=S26,T=(g,px,py,s,fs,col,an)=>txt(g,f1(px),f1(py),s,{'font-size':fs,'font-weight':800,fill:col||W1,'text-anchor':an||'middle',...halo(bg,8)});
     /* 태양 빛 */
@@ -2990,7 +2990,7 @@ Deck.scene('s27',plScene('s27',{p:'venus',
     else if(STILL())l=k===5?558:S27L[k];else if(k===0)l=215;
     else if(k===5)l=c.l0+36*Math.max(0,t-.5);else{let T=S27L[k];while(T<c.l0-1)T+=360;l=Math.min(T,c.l0+Math.max(46,(T-c.l0)/5)*Math.max(0,t-.4));}
     c.l=l;c.d=d;return {le,lp:l,lx:(S27D/S27.U)/(1+.743*Math.sin(l*D2R))};},
-  pre(c,W,dt){c.lt=(c.lt||0)+(dt||0);const a=c.u.tm;[['v','venus'],['e','earth']].forEach(v=>{const m=c.x[v[0]],f=plRate(v[1])*c.d/360;m.visible=a>.01&&f>.001;m.rotation.y=-90*D2R;m.material.uniforms.a.value=.9*a;m.material.uniforms.lo.value=0;m.material.uniforms.hi.value=f;});},
+  pre(c,W,dt){c.lt=(c.lt||0)+(dt||0)*(c.k===5?1:c.speed||1);const a=c.u.tm;[['v','venus'],['e','earth']].forEach(v=>{const m=c.x[v[0]],f=plRate(v[1])*c.d/360;m.visible=a>.01&&f>.001;m.rotation.y=-90*D2R;m.material.uniforms.a.value=.9*a;m.material.uniforms.lo.value=0;m.material.uniforms.hi.value=f;});},
   make(c,W,sv){const o={},C=PRINT?KT:KD,W1=PRINT?'#1d1d1f':'#ffffff',bg=PRINT?'#fff':'rgba(4,8,18,.9)',T=(g,x,y,s,fs,col,an)=>txt(g,f1(x),f1(y),s,{'font-size':fs,'font-weight':800,fill:col||W1,'text-anchor':an||'middle',...halo(bg,8)}),at=(l,r)=>[S27.x+S27.U*r*Math.cos(l*D2R),S27.sy-S27.U*r*Math.sin(l*D2R)];
     /* 태양을 보는 방향을 하늘까지 늘인 점선 */
     o.ln=(()=>{const g=svgEl('g',{},sv);svgEl('line',{x1:S27.x,x2:S27.x,y1:S27.sy-40,y2:S27.ty+54,stroke:PRINT?'#7A5900':'#FFD84D','stroke-width':3,'stroke-dasharray':'3 10','stroke-linecap':'round',opacity:.8},g);return {g,draw(){}};})();
@@ -3018,7 +3018,7 @@ Deck.scene('s28',plScene('s28',{p:'venus',
   add(W,g){const P=[];for(let i=0;i<=240;i++)P.push(plAt(.469,i*1.5));const col=PRINT?'#6b5a45':'#E8D3B0';return {o:W.curve(P,{col,w:4,closed:true,into:g}),l:(()=>{const s=PL.seg(PRINT?'#0B6E6A':'#6FE3DC',4);g.add(s);return s;})()};},
   onk(c,k){c.k=k;c.lt=0;voNow(c,k,k===3);},
   pl(c){const k=c.k||0,t=Math.max(0,(c.lt||0)-.6);c.d=STILL()?[0,150,S28M,154][k]:k===0?0:k===1?Math.min(584,48*t):k===2?Math.min(S28M,60*t):Math.min(584,34*t);return {lp:s28lp('venus',c.d)};},
-  pre(c,W,dt){c.lt=(c.lt||0)+(dt||0);const m=c.u.mc,q=plAt(.469,s28lp('mercury',c.d)),e=PL.e;W.B.mercury.fix=q;W.B.mercury.px=12;c.x.o.visible=m>.01;c.x.o.material.uniforms.a.value=.8*m;c.x.l.put(e,[0,1,2].map(i=>e[i]+(q[i]-e[i])*1.35),m);},
+  pre(c,W,dt){c.lt=(c.lt||0)+(dt||0)*(c.speed||1);const m=c.u.mc,q=plAt(.469,s28lp('mercury',c.d)),e=PL.e;W.B.mercury.fix=q;W.B.mercury.px=12;c.x.o.visible=m>.01;c.x.o.material.uniforms.a.value=.8*m;c.x.l.put(e,[0,1,2].map(i=>e[i]+(q[i]-e[i])*1.35),m);},
   make(c,W,sv){const o={},C=PRINT?KT:KD,W1=PRINT?'#1d1d1f':'#ffffff',me=PRINT?'#6b5a45':'#F0DFC4',bg=PRINT?'#fff':'rgba(4,8,18,.9)',G=S28G,T=(g,x,y,s,fs,col,an)=>txt(g,f1(x),f1(y),s,{'font-size':fs,'font-weight':800,fill:col||W1,'text-anchor':an||'middle',...halo(bg,8)}),L=(g,x1,y1,x2,y2,col,w,da)=>svgEl('line',Object.assign({x1:f1(x1),y1:f1(y1),x2:f1(x2),y2:f1(y2),stroke:col,'stroke-width':w,'stroke-linecap':'round'},da?{'stroke-dasharray':da}:{}),g),still={draw(){}};
     const inn=n=>({dx:()=>{const p=W.B[n].fix||[0,0,0],r=Math.hypot(p[0],p[2])||1;return c.k===2?p[0]/r*54:Math.abs(p[0]/r)<.35?48:-p[0]/r*54;},dy:()=>{const p=W.B[n].fix||[0,0,0],r=Math.hypot(p[0],p[2])||1;return (c.k===2?1:-1)*p[2]/r*40;}});
     o.sn=xLb(sv,{s:'태양',at:'sun',dx:0,dy:-54,col:C.sn,fs:32,lead:false});o.er=xLb(sv,{s:'지구',at:'earth',dx:0,dy:48,col:C.er,fs:32,lead:false});
@@ -3202,7 +3202,7 @@ Deck.scene('s33',plScene('s33',{p:'mars',
     if(STILL()||(c.instant&&k!==2))l=[90,-90,-139,S33W][k];
     else if(k===0)l=90;else if(k===1)l=lerp(90,-90,seg(t,1.5,8));else if(k===2)l=-90-20*t;else l=lerp(c.l0,near(S33W,c.l0),eIO(seg(t,0,1.6)));
     c.l=l;return {lp:l};},
-  pre(c,W,dt){c.lt=(c.lt||0)+(dt||0);const x=c.x,a=c.u.ph;x.a.put(PL.q,[0,0,0],a);x.b.put(PL.q,PL.e,a);[x.e,x.f,x.m].forEach(q=>{q.visible=a>.01;q.material.uniforms.a.value=.7*a;});
+  pre(c,W,dt){c.lt=(c.lt||0)+(dt||0)*(c.k===2?1:c.speed||1);const x=c.x,a=c.u.ph;x.a.put(PL.q,[0,0,0],a);x.b.put(PL.q,PL.e,a);[x.e,x.f,x.m].forEach(q=>{q.visible=a>.01;q.material.uniforms.a.value=.7*a;});
     if(c.tr){const k=c.k||0,v=[k?1:0,k>1?1:k===1?seg(-c.l,-S33W-6,-S33W+3):0,k>1?1:k===1?seg(-c.l,82,89.5):0];c.v=v.map((q,i)=>q*(1-(i===1?0:c.u.ph)));
       c.v.forEach((q,i)=>{const e=c.cv||(c.cv=[0,1,2].map(j=>c.$('#s33-c'+j)));e[i].style.opacity=q.toFixed(3);});
       /* 3단계: 구에서의 모습만 남아 오른쪽 위로 옮겨 간다 */
@@ -3511,7 +3511,7 @@ function s38wall(W,g,K0,o){const {THREE}=W,x={},N=96,P=[],U=[],ix=[],y=b=>K0.R*M
   x.set=a=>{m.uniforms.a.value=a;sm0.uniforms.a.value=a;sm0.uniforms.q.value=W.stars.material.uniforms.q.value;x.con.forEach(c=>c.material.uniforms.a.value=.55*a*(x.cn??1));};return x;}
 /* 한 장의 정의. o = {kit, ds:[번호가 붙는 날들], P:행성 이름 글, wall, path:[처음,끝] 자취를 그릴 날, off:{E,Q,H:[번호마다 dx,dy]}, st, day(c) → {d, mv} …} */
 function s38def(id,o){const K0=o.kit,n=K0.n,D=o.ds,[ta,tb]=K0.turn,[p0,p1]=o.path,pr0=d=>(d-p0)/(p1-p0);
-  return Object.assign({p:n,t0:D[0],
+  return Object.assign({p:n,t0:D[0],real:[1],
     add(W,g){const x={g,wall:s38wall(W,g,K0,o.wall)},seg0=(col,w)=>{const q=PL.seg(col,w);g.add(q);return q;},vw=PRINT?'#0B6E6A':'#6FE3DC';
       {const P=[],B=BODY[n].P*365.25;for(let i=0;i<=360;i++)P.push(K0.at(B*i/360-B/2).Q);P[360]=P[0];x.orb=W.curve(P,{col:PRINT?'#C46200':'#FF9A3C',w:4,closed:true,into:g});}
       x.old=D.map(()=>seg0(vw,2.4));x.now=seg0(vw,6);x.al=seg0(PRINT?'#7A5900':'#FFD84D',4);x.al.material.uniforms.ds.value=22;
