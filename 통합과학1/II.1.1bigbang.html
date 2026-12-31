@@ -751,7 +751,7 @@ html.print text[paint-order="stroke"]{stroke:none}
   <div class="scene"><svg id="s14b-sv" viewBox="0 0 1920 1080"></svg></div>
   <div class="hd" data-in><div class="eb"><b>4</b>초기 우주의 원소 생성</div><h2>우주 배경 복사의 온도가 낮아진 까닭</h2></div>
   <div class="ws-card vo" data-in="300">
-    <div class="ws-row cur" data-r="1"><span><b>우주가 팽창</b>하면 <b class="c-lt">빛</b>이 지나는 <b>공간</b>이 늘어나므로<br>빛의 <span class="bk"><span class="n">1</span><span class="a" data-step="1">파장</span></span>도 함께 늘어난다.</span></div>
+    <div class="ws-row cur" data-r="1"><span><b>우주가 팽창</b>하면 <b class="c-lt">빛</b>이 지나는 <span class="bk"><span class="n">1</span><span class="a" data-step="1"><b>공간</b></span></span>이 늘어나므로<br>빛의 파장도 함께 늘어난다.</span></div>
     <div class="ws-row rh" data-r="2" data-at="1"><span>파장이 길어지면 그 빛을 방출하는 물체의<br><b>온도</b>가 <span class="bk"><span class="n">2</span><span class="a" data-step="2">낮은</span></span> 것과 같다.</span></div>
     <div class="ws-row rh" data-r="3" data-at="2"><span>원자가 만들어질 때 <b>약 3000 K</b>이던 빛은<br>우주가 <b>약 1100배</b> 팽창하는 동안 파장이 길어져,<br>현재 약 <span class="bk"><span class="n">3</span><span class="a" data-step="3" data-delay="3300">2.7 K</span></span>의 <b>마이크로파</b>로 관측된다.</span></div>
   </div>
@@ -3138,10 +3138,10 @@ function s14bbuild(R){
   o.wv=svgEl('g',{class:'svo'},sv);
   o.ef=svgEl('path',{fill:'none',stroke:PRINT?'#1F2F6E':'#E6ECFF','stroke-opacity':PRINT?.8:.80,'stroke-width':2.6,'stroke-linejoin':'round'},sv);
   // 파장 표시와 처음의 파장
-  o.br=svgEl('g',{},sv);o.brl=svgEl('path',{fill:'none',stroke:W,'stroke-width':3.5,'stroke-linecap':'round'},o.br);o.bw=svgEl('g',{class:'ans'},o.br);
+  o.br=svgEl('g',{},sv);o.brl=svgEl('path',{fill:'none',stroke:W,'stroke-width':3.5,'stroke-linecap':'round'},o.br);o.bw=svgEl('g',{},o.br);
   o.brt=txt(o.bw,0,0,'파장',Object.assign({'font-size':32,'font-weight':800,fill:PRINT?KT.lt:K.lt,'text-anchor':'middle'},halo(HB,8)));
-  o.ref=svgEl('g',{},sv);o.rfl=svgEl('path',{fill:'none',stroke:SUB,'stroke-width':3.5,'stroke-linecap':'round'},o.ref);o.rft=T(svgEl('g',{class:'ans'},o.ref),0,0,'처음의 파장',Object.assign({'font-size':28},halo(HB,8)));
-  o.gt=T(sv,0,0,'모눈 = 공간',Object.assign({'font-size':28,fill:PRINT?'#3A4C96':'#B9C8FF'},halo(HB,8)));
+  o.ref=svgEl('g',{},sv);o.rfl=svgEl('path',{fill:'none',stroke:SUB,'stroke-width':3.5,'stroke-linecap':'round'},o.ref);o.rft=T(svgEl('g',{},o.ref),0,0,'처음의 파장',Object.assign({'font-size':28},halo(HB,8)));
+  o.gt=T(sv,0,0,'모눈 = 공간',Object.assign({'font-size':28,fill:PRINT?'#3A4C96':'#B9C8FF'},halo(HB,8)));o.gt.style.opacity='0';/* '공간'이 빈칸 ① 답이라 채운 뒤에 보임 */
   o.iv=T(sv,0,0,'눈에 보이지 않는 빛',Object.assign({'font-size':30,'font-weight':800,fill:PRINT?'#8A4A52':'#E3B9BE','text-anchor':'end'},halo(HB,8)));
   // 우주의 크기와 때
   o.t0=pill(sv,1262,156,'빅뱅 후 약 38만 년',{fs:28,anchor:'middle'});o.t1=pill(sv,1330,156,'현재',{fs:28,anchor:'middle',bg:'#ffffff',col:'#1d1d1f'});
@@ -3202,7 +3202,7 @@ Deck.scene('s14b',{steps:3,
   enter(c){c.o=s14bbuild(c);c.o.nb=GX.on(c);c.st={L:0,lab:0,ins:0,end:0};c.ph=.25;s14bdraw(c.o,c.st,c.ph);
     if(!STILL())c.loop((t,dt)=>{c.ph+=dt*S14B.V/s14bd(Math.pow(10,c.st.L));s14bdraw(c.o,c.st,c.ph);});},
   go(c,k){const S=S14B,st=c.st,ez=p=>.5*p+.5*sm(p),tw=(key,a,b,dur,o)=>c.tween(dur,p=>{st[key]=lerp(a,b,p);if(STILL())s14bdraw(c.o,st,.25);},o||{ease:'out'});
-    s14brows(c,k);
+    s14brows(c,k);c.o.gt.style.opacity=(k>=1&&!document.documentElement.classList.contains('noans'))?'1':'0';
     if(k===1){tw('lab',0,1,500);return tw('L',0,1,3400,{ease:ez});}
     if(k===2){tw('ins',0,1,600);return tw('L',1,2,3400,{ease:ez,delay:700});}
     if(k===3){tw('end',0,1,600,{ease:'out',delay:3300});return tw('L',2,S.LM,3600,{ease:ez});}
