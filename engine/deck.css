@@ -232,6 +232,7 @@ body.on-light #progress i{background:rgba(0,0,0,.22)}
 #stepdots .pg small{font-size:12px;font-weight:600;color:#a1a1a6}
 #stepdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.32);transition:background .3s,transform .3s}
 #stepdots i.on{background:#fff;transform:scale(1.15)}
+#stepdots .slowq{display:block;width:34px;height:22px;margin:-3px -4px -3px 2px} #pv .slowq{display:inline-block;width:34px;height:22px;margin-left:8px;vertical-align:middle} .slowq svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(0,0,0,.55))}   /* 화질을 낮춘 동안의 노란 거북이(deck.js turtle) */
 body.on-light #stepdots{background:rgba(255,255,255,.9);box-shadow:0 1px 6px rgba(0,0,0,.28)} body.on-light #stepdots .pg{color:#1d1d1f} body.on-light #stepdots .pg small{color:#6e6e73} body.on-light #stepdots i{background:rgba(0,0,0,.18)} body.on-light #stepdots i.on{background:rgba(0,0,0,.7)}
 body.notes-open #stepdots{bottom:calc(34vh + 12px)}
 @media (max-width:1500px){   /* 도구 줄이 쪽 번호까지 닿는 창 폭(배속 단추가 늘어 1440 → 1500, 2026-12-30) */

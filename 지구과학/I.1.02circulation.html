@@ -1486,8 +1486,8 @@ void main(){vec3 p=a.xyz;if(uMode<.5)p.z=-DP;vec3 q=prj(p),r=prj(vec3(p.xy,uMode
     UP.forEach((k,j)=>{for(let i=0;i<k[3];i++){const h=i+j*200+700,u=(t/11+rnd(h*3+1))%1;put(rise(k,h,u),rise(k,h,u-.055),5+2*rnd(h+9),sm((u-.5)/.4)*s.mix,(u<seg(s.up,0,.9)*1.02?1:0)*Math.min(1,s.up*3,u*8,(1-u)*7));}});
     return n;}
   const tic=()=>{if(!TQ||qt||THUMB)return;if(q0){if(!gl.getQueryParameter(q0,gl.QUERY_RESULT_AVAILABLE))return;if(!gl.getParameter(TQ.GPU_DISJOINT_EXT))stat.gpu=gl.getQueryParameter(q0,gl.QUERY_RESULT)/1e6;gl.deleteQuery(q0);}q0=gl.createQuery();gl.beginQuery(TQ.TIME_ELAPSED_EXT,q0);qt=true;},toc=()=>{if(qt){gl.endQuery(TQ.TIME_ELAPSED_EXT);qt=false;}};
-  /* 느리면 그림판을 작게: 그리는 간격의 평균이 27 ms를 넘는 일이 1초 이어지면 한 단계 */
-  let lv=0,last=0,avg=16,slow=0;const pace=()=>{const n=performance.now(),d=n-last;last=n;if(THUMB||d>400||d<2)return;avg=avg*.92+d*.08;if(avg>27){slow+=d;if(slow>1000&&lv<2){lv++;slow=0;avg=16;}}else slow=0;};
+  /* 느리면 그림판을 작게: 그리는 간격의 평균이 45 ms를 넘는 일이 3초 이어지면 한 단계(1초 30번으로 묶인 화면은 느린 것으로 보지 않음). 괜찮아지면 되돌리고, 되돌린 뒤 또 느려지면 기다리는 시간을 두 배로 */
+  let lv=0,last=0,avg=16,slow=0,fast=0,need=6000,up=0;const pace=()=>{const n=performance.now(),d=n-last;last=n;if(window.DeckQ)DeckQ.see('s23',lv);if(THUMB||d>400||d<2)return;avg=avg*.92+d*.08;if(avg>45){fast=0;slow+=d;if(slow>3000&&lv<2){if(up){need*=2;up=0;}lv++;slow=0;avg=16;}}else{slow=0;if(lv>0&&avg<36&&stat.gpu<8){fast+=d;if(fast>need){lv--;fast=0;up=1;}}}};
   /* s = {e 눕힌 정도, tip:[큰 순환, 인도양, 웨델해, 로스해] 흐름이 이른 곳(px), hd:[…] 화살촉, sink:[…], up 상승, mix·end 상승하는 곳과 침강하는 곳이 표층 순환의 색으로 이어진 정도} */
   function draw(c2,t,s){if(!boot())return false;pace();const calm=THUMB||STILL(),z=$id('stage').getBoundingClientRect().width/W*W/1920*(window.devicePixelRatio||1),Rz=PRINT?2:clamp(Math.ceil(z*5)/4,1,2)*[1,.7,.5][lv],w=Math.round(W*Rz),h=Math.round(Hh*Rz),c=cam(s.e);
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;key='';}

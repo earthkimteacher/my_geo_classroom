@@ -28,7 +28,7 @@
      산소 사이 거리 = 1. 사슬과 판은 x–z 면에 눕고 꼭대기 산소가 위(y). 'frame'은 석영의 실제 원자 자리
      R.struct(구조,{style:'tet'|'ball'|'both', ro,rs,rb, a, face, edge, ring, ox,si,ca 색, on(사면체 번호)→0~1 나타난 정도, off(번호)→[x,y,z] 옮길 양})
    [끌어서 돌리기] CrystalKit.orbit(c,요소,v,{key:'s07',minW,maxW,tilt}) — v = {az,el,w}를 바꾼다. 그냥 누르면 다음 단계, 프로젝터 창도 따라 돈다. v.user = 사람이 돌렸는가
-   [알아 둘 것] 화질 단계 R.lv 0~3은 느리면 저절로 낮아진다(?lv=2로 고정). R.stat.gpu = 그래픽 카드 시간(ms), 교사 맥에서 8 ms를 넘지 않게 */
+   [알아 둘 것] 화질 단계 R.lv 0~3은 느리면(평균 45 ms를 넘는 일이 3초 이어짐) 저절로 낮아지고 괜찮아지면 되돌아온다(?lv=2로 고정). R.stat.gpu = 그래픽 카드 시간(ms), 교사 맥에서 8 ms를 넘지 않게 */
 window.CrystalKit=(()=>{
 'use strict';
 const QS=new URLSearchParams(location.search),HT=document.documentElement,PRINT=HT.classList.contains('print')||QS.has('print'),THUMB=QS.get('thumb')==='1';
@@ -180,7 +180,7 @@ let one;
 function make(){
   if(PRINT||QS.has('nogl'))return null;
   const cv=document.createElement('canvas');cv.className='xkc';const gl=cv.getContext('webgl2',{alpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});if(!gl)return null;
-  const TQ=gl.getExtension('EXT_disjoint_timer_query_webgl2'),B=batch(),stat={gpu:0,w:0,h:0};let P={},V={},T={},GM=new Map(),lost=false,W=0,H=0,CW=0,CH=0,slow=0,fast=0,last=0,avg=16,skip=12;
+  const TQ=gl.getExtension('EXT_disjoint_timer_query_webgl2'),B=batch(),stat={gpu:0,w:0,h:0};let P={},V={},T={},GM=new Map(),lost=false,W=0,H=0,CW=0,CH=0,slow=0,fast=0,last=0,avg=16,skip=12,need=6000,up=0;
   B.gl=true;B.stat=stat;B.cv=cv;B.lv=+(QS.get('lv')||0);const FIX=QS.has('lv');
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;});cv.addEventListener('webglcontextrestored',()=>{P={};V={};T={};GM=new Map();W=H=0;lost=false;if(B.redo)B.redo();});
   const prog=(k,vs,fs)=>{if(P[k])return P[k];const p=gl.createProgram(),S=[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].map(([t,s])=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);gl.attachShader(p,x);return x;});gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost())console.error('[crystal-kit] '+k+': '+S.map(x=>gl.getShaderInfoLog(x)).join(' ')+gl.getProgramInfoLog(p));const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const q=gl.getActiveUniform(p,i);u[q.name]=[gl.getUniformLocation(p,q.name),q.type];}return P[k]={p,u};};
@@ -201,7 +201,7 @@ function make(){
     T.aw=Math.round(cw*.6);T.ah=Math.round(ch*.6);T.a=tex(T.aw,T.ah,gl.R8,0,0,true);T.g=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,T.g);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,T.a,0);stat.w=w;stat.h=h;};
   let q0=null,qr=null;
   B.end=()=>{if(lost)return B;const now=performance.now(),dt=last?now-last:16;last=now;
-    if(!FIX&&!THUMB&&dt<400){if(skip>0){skip--;avg=16;}else{avg=avg*.92+dt*.08;if(avg>27){slow+=dt;fast=0;if(slow>900&&B.lv<3){B.lv++;slow=0;skip=20;}}else{slow=Math.max(0,slow-dt*.5);if(B.lv>0&&stat.gpu>0&&stat.gpu<4&&avg<18){fast+=dt;if(fast>6000){B.lv--;fast=0;skip=20;}}}}}
+    if(window.DeckQ)DeckQ.see('crystal',B.lv);if(!FIX&&!THUMB&&dt<400){if(skip>0){skip--;avg=16;}else{avg=avg*.92+dt*.08;if(avg>45){slow+=dt;fast=0;if(slow>3000&&B.lv<3){if(up){need*=2;up=0;}B.lv++;slow=0;skip=20;}}else{slow=Math.max(0,slow-dt*.5);if(B.lv>0&&stat.gpu<8&&avg<36){fast+=dt;if(fast>need){B.lv--;fast=0;up=1;skip=20;}}}}}
     if(TQ){if(qr&&gl.getQueryParameter(qr,gl.QUERY_RESULT_AVAILABLE)){if(!gl.getParameter(TQ.GPU_DISJOINT_EXT)){const v=gl.getQueryParameter(qr,gl.QUERY_RESULT)/1e6;stat.gpu=stat.gpu?stat.gpu*.8+v*.2:v;}gl.deleteQuery(qr);qr=null;}if(!qr){q0=gl.createQuery();gl.beginQuery(TQ.TIME_ELAPSED_EXT,q0);}}
     size();gl.bindFramebuffer(gl.FRAMEBUFFER,T.f);gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.depthMask(true);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
     const clear=h=>h.mat==='quartz'||(h.o.a??1)<.99||h.o.soft;

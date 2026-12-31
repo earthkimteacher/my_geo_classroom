@@ -329,6 +329,7 @@ function updateChrome(){
   const st=stepsOf(sec);
   dotsEl.innerHTML='<span class="pg">'+(i+1)+'<small> / '+n+'</small></span>';   // 쪽 번호(늘 보임) + 이 장의 단계 점
   for(let j=0;j<st;j++){const d=document.createElement('i');if(j<Deck.k)d.className='on';dotsEl.appendChild(d);}
+  turtle();
   notesT.textContent=(i+1)+'. '+(sec.dataset.title||'');
   notesP.textContent=sec.dataset.notes||'(이 장면에는 노트가 없어요)';
   syncKw();
@@ -403,6 +404,20 @@ function setSpeed(v){
   lkTx({t:'speed',v});spShow();
 }
 function spShow(){const b=document.getElementById('b-speed');b.firstElementChild.textContent=SPEED;b.classList.toggle('on',SPEED!==1);pvSync();}
+/* 그림 화질을 낮춘 동안의 표시(2026-12-31): 그림 도구(gl · three · flow · sea · cloud · crystal-kit)는 심하게 끊길 때만(평균 45 ms를 넘는 일이 3초) 화질을 낮추고
+   괜찮아지면 되돌린다. 그릴 때마다 DeckQ.see(이름, 낮춘 단계)로 알려 주고, 낮춘 동안 쪽 번호 옆(발표자 보기에서는 위 도구 줄)에 노란 거북이가 뜬다.
+   프로젝터 창에는 띄우지 않고 발표자 창에 알린다 */
+let TURTLE=null,scrSlow=false,sentSlow=false;
+window.DeckQ={seen:{},see(n,lv){this.seen[n]=[lv,performance.now()];}};
+function turtle(){
+  if(!dotsEl)return;const now=performance.now();let on=Object.values(DeckQ.seen).some(s=>s[0]>0&&(PAUSED||now-s[1]<1500));
+  if(ROLE==='screen'){if(on!==sentSlow&&lkLinked()){sentSlow=on;Deck.link.send('slowq',on);}return;}
+  if(scrSlow&&lkLinked())on=true;
+  if(!on){if(TURTLE)TURTLE.remove();return;}
+  if(!TURTLE){TURTLE=document.createElement('span');TURTLE.setAttribute('role','img');TURTLE.className='slowq';TURTLE.title='화면이 끊겨서 그림 화질을 낮췄습니다. 괜찮아지면 저절로 돌아옵니다';TURTLE.setAttribute('aria-label',TURTLE.title);
+    TURTLE.innerHTML='<svg viewBox="0 0 34 22"><g fill="#B98900"><ellipse cx="9.5" cy="18.6" rx="3" ry="2.6"/><ellipse cx="21.5" cy="18.6" rx="3" ry="2.6"/><path d="M4.5 16.5L1 18.6 5 18.6z"/></g><path d="M24 15.5c1.4-.4 1.8-2.6 2.4-4.6.7-2.2 6.4-2 6.4 1.4 0 2.6-2.6 3.4-4.4 4.2-1.4.7-2.6 1-4.4 1z" fill="#FFE27A"/><circle cx="30.2" cy="11.8" r="1" fill="#3a2c00"/><path d="M3.6 16.8C3.6 8.6 8.6 3 15.2 3s11.4 5.6 11.4 13.8z" fill="#FFC400"/><path d="M11.2 7.2h7.6l2.6 4.6-2.6 4.8h-7.6l-2.6-4.8z" fill="none" stroke="#B98900" stroke-width="1.6" stroke-linejoin="round"/></svg>';}
+  const at=PV&&pvEl?pvEl.querySelector('.pv-link'):dotsEl;if(TURTLE.parentNode!==at)at.appendChild(TURTLE);
+}
 function openSpeed(a){
   const {box,close}=popup('spbox','<div class="t">움직임 빠르기</div>'+SPEEDS.map(v=>'<button data-v="'+v+'"'+(v===SPEED?' class="cur"':'')+'>'+v+'배'+(v===1?'<span>원래 빠르기</span>':'')+'</button>').join('')+'<div class="f">다음 장부터 적용되고,<br>모든 수업에 기억됩니다</div>');
   const r=a.getBoundingClientRect();box.style.left=Math.max(12,Math.min(innerWidth-box.offsetWidth-12,r.left+r.width/2-box.offsetWidth/2))+'px';
@@ -1468,7 +1483,7 @@ Deck.start=function(){
   stage=document.getElementById('stage');viewport=document.getElementById('viewport');
   /* 배속일 때는 장 안의 CSS transition(지난 문장이 흐려지거나 자리를 옮기는 것)도 같은 배속으로 — 새 글이 먼저 나와 겹치지 않게 */
   stage.addEventListener('transitionrun',e=>{const c=Deck.ctx,t=e.target;if(c&&c.speed!==1&&t!==c.root&&c.root.contains(t))t.getAnimations().forEach(a=>{if(a.transitionProperty)a.playbackRate=c.speed;});});
-  hud=document.getElementById('hud');progI=document.querySelector('#progress i');dotsEl=document.getElementById('stepdots');
+  hud=document.getElementById('hud');progI=document.querySelector('#progress i');dotsEl=document.getElementById('stepdots');if(!THUMB&&!STILL){setInterval(turtle,700);Deck.link.on('slowq',v=>{scrSlow=!!v;turtle();});}
   countEl=document.getElementById('count');notesEl=document.getElementById('notes');notesT=document.getElementById('notes-t');notesP=document.getElementById('notes-p');
   helpEl=document.getElementById('help');blankEl=document.getElementById('blank');
   // ?print=1: 레이저 인쇄용 — 어두운 장도 흰 배경(light)으로 바꾼다

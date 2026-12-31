@@ -278,10 +278,11 @@ function make(o={}){
   K.attach=(V,list,look)=>{const R=V.R;V.scene.onBeforeRender=(r,s,camera,rt)=>{if(rt)return;const L=list();if(!L.length||lost){R.autoClear=true;return;}if(!K.fix)K.lv=V.q>.8?0:V.q>.6?1:2;R.autoClear=false;K.frame(Object.assign({cam:camOf(camera),items:L},look?look():{}));R.resetState();};};
 
   /* 혼자 쓸 때 */
-  if(own){let slow=0,fast=0,last=0,avg=16,skip=0;const stK=()=>{const s=document.getElementById('stage');return s?s.getBoundingClientRect().width/1920:1;};
+  if(own){let slow=0,fast=0,last=0,avg=16,skip=0,need=6000,up=0;   // 1초 30번으로 묶인 화면(배터리 부족 · 저전력 모드)은 느린 것으로 보지 않음: 평균 45 ms를 넘는 일이 3초 이어질 때만 낮추고, 되돌린 뒤 또 느려지면 기다리는 시간을 두 배로
+    const stK=()=>{const s=document.getElementById('stage');return s?s.getBoundingClientRect().width/1920:1;};
     K.mount=b=>{if(lost)return false;b.append(cv);skip=12;return true;};const f0=K.frame;
     K.frame=f=>{const q=(THUMB?.36:clamp(stK()*(devicePixelRatio||1),.6,1.34))*LV[K.lv].px,w=Math.round(1920*q),h=Math.round(1080*q);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}K.tic();const r=f0(f);K.toc();
-      const now=performance.now(),dt=last?now-last:16;last=now;if(K.fix||THUMB||dt>400)return r;if(skip>0){skip--;avg=16;return r;}avg=avg*.92+dt*.08;if(avg>27){slow+=dt;fast=0;if(slow>900&&K.lv<3){K.lv++;slow=0;skip=20;}}else{slow=Math.max(0,slow-dt*.5);if(K.lv>0&&stat.gpu>0&&stat.gpu<4&&avg<18){fast+=dt;if(fast>6000){K.lv--;fast=0;skip=20;}}}return r;};}
+      const now=performance.now(),dt=last?now-last:16;last=now;if(window.DeckQ)DeckQ.see('gl',K.lv);if(K.fix||THUMB||dt>400)return r;if(skip>0){skip--;avg=16;return r;}avg=avg*.92+dt*.08;if(avg>45){slow+=dt;fast=0;if(slow>3000&&K.lv<3){if(up){need*=2;up=0;}K.lv++;slow=0;skip=20;}}else{slow=Math.max(0,slow-dt*.5);if(K.lv>0&&stat.gpu<8&&avg<36){fast+=dt;if(fast>need){K.lv--;fast=0;up=1;skip=20;}}}return r;};}
   return K;}
 
 /* three.js 카메라 → 이 도구의 카메라(setViewOffset으로 옮긴 것도 맞음) */

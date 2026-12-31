@@ -114,9 +114,9 @@ function level(g){if(g.lv===lv)return;const gl=g.gl,q=LV[lv];[g.V,g.L].forEach(t
 function board(g,w,h,vw,vh){const gl=g.gl,q=LV[lv],up=v=>Math.ceil(v/64)*64;if(g.cv.width<w||g.cv.height<h||g.big>40){g.cv.width=up(g.big>40?w:Math.max(w,g.cv.width));g.cv.height=up(g.big>40?h:Math.max(h,g.cv.height));g.big=0;}g.big=(g.cv.width*g.cv.height>4*w*h)?(g.big||0)+(CALM?0:0):0;
   if(!g.C||g.cw<vw||g.ch<vh){if(g.C)gl.deleteTexture(g.C);g.cw=up(Math.max(vw,g.cw||0));g.ch=up(Math.max(vh,g.ch||0));g.C=null;}
   if(!g.Cs)g.Cs={};const k=vw+'x'+vh;if(!g.Cs[k]){const ks=Object.keys(g.Cs);if(ks.length>5){ks.forEach(e=>gl.deleteTexture(g.Cs[e]));g.Cs={};}const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,vw,vh);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(a=>gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]));g.Cs[k]=t;}g.C=g.Cs[k];}
-/* 느린 PC: 그리는 간격이 계속 길면 한 단계씩 낮춤 */
-let last=0,avg=16,slow=0,big=0,fr=-1,sum=0;const down=()=>{slow=0;big=0;avg=16;if(lv<3)lv++;else dead=true;};
-function pace(){if(FIX||CALM)return;const now=performance.now(),dt=now-last;if(dt<4)return;last=now;if(dt>400){avg=16;if(dt<4000&&++big>3)down();return;}big=0;avg=avg*.92+dt*.08;if(avg>(lv<3?27:55)){slow+=dt;if(slow>(lv<3?900:2500))down();}else slow=Math.max(0,slow-dt*.5);}
+/* 그리는 간격이 길면(평균 45 ms를 넘는 일이 3초 이어지면) 한 단계씩 낮춤. 1초 30번으로 묶인 화면은 느린 것으로 보지 않음. 괜찮아지면 되돌리고, 되돌린 뒤 또 느려지면 기다리는 시간을 두 배로 */
+let last=0,avg=16,slow=0,fast=0,need=6000,up=0,big=0,fr=-1,sum=0;const down=()=>{slow=0;big=0;avg=16;fast=0;if(up){need*=2;up=0;}if(lv<3)lv++;else dead=true;};
+function pace(){if(window.DeckQ)DeckQ.see('cloud',lv);if(FIX||CALM)return;const now=performance.now(),dt=now-last;if(dt<4)return;last=now;if(dt>400){avg=16;if(dt<4000&&++big>3)down();return;}big=0;avg=avg*.92+dt*.08;if(avg>(lv<3?45:70)){fast=0;slow+=dt;if(slow>(lv<3?3000:4000))down();}else{slow=Math.max(0,slow-dt*.5);if(lv>0&&avg<36){fast+=dt;if(fast>need){lv--;fast=0;up=1;}}}}
 function on(){if(dead)return false;if(!G)try{G=init();}catch(e){dead=true;stat.err=String(e);console.warn(e);}return !!G;}
 const num=(v,d)=>v==null?d:v;
 function draw(x,o){const list=(o.c||[]).filter(c=>num(c.a,1)>.01&&c.w>1&&c.h>1).slice(0,MAXC),rn=(o.rain||[]).filter(r=>r[4]>.01&&r[3]>r[2]).slice(0,MAXR);if(!on())return false;if(!list.length&&!rn.length)return true;

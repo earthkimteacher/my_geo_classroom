@@ -132,9 +132,9 @@ function pass(pr,out,U){use(pr,U);if(out){gl.bindFramebuffer(gl.FRAMEBUFFER,out.
 
 /* 그래픽 카드 시간 재기 */
 let q0=null,qt=false;const tic=()=>{if(!TQ||qt||THUMB)return;if(q0){if(!gl.getQueryParameter(q0,gl.QUERY_RESULT_AVAILABLE))return;if(!gl.getParameter(TQ.GPU_DISJOINT_EXT))stat.gpu=gl.getQueryParameter(q0,gl.QUERY_RESULT)/1e6;gl.deleteQuery(q0);}q0=gl.createQuery();gl.beginQuery(TQ.TIME_ELAPSED_EXT,q0);qt=true;},toc=()=>{if(qt){gl.endQuery(TQ.TIME_ELAPSED_EXT);qt=false;}};
-/* 느리면 화질을 낮춤: 그리는 간격의 평균이 27 ms를 넘는 일이 1초 이어지면 한 단계. 잠깐 바빴던 것이면 6초 뒤 되돌림(두 번까지) */
-let last=0,avg=16,slow=0,fast=0,ups=0;const relv=d=>{lv+=d;slow=fast=0;avg=16;sims.forEach(s=>s.ok&&s.fit());};
-const pace=()=>{const n=performance.now(),d=n-last;if(d<2)return;last=n;if(FIX||THUMB||d>400)return;avg=avg*.92+d*.08;if(avg>27){fast=0;slow+=d;if(slow>1000&&lv<2)relv(1);}else{slow=0;if(lv>0&&ups<2&&avg<18&&stat.gpu>0&&stat.gpu<3){fast+=d;if(fast>6000){ups++;relv(-1);}}}};
+/* 느리면 화질을 낮춤: 그리는 간격의 평균이 45 ms를 넘는 일이 3초 이어지면 한 단계(1초 30번으로 묶인 화면은 느린 것으로 보지 않음). 괜찮아지면 6초 뒤 되돌리고, 되돌린 뒤 또 느려지면 기다리는 시간을 두 배로 */
+let last=0,avg=16,slow=0,fast=0,need=6000,up=0;const relv=d=>{lv+=d;slow=fast=0;avg=16;sims.forEach(s=>s.ok&&s.fit());};
+const pace=()=>{const n=performance.now(),d=n-last;if(d<2)return;last=n;if(window.DeckQ)DeckQ.see('flow',lv);if(FIX||THUMB||d>400)return;avg=avg*.92+d*.08;if(avg>45){fast=0;slow+=d;if(slow>3000&&lv<2){if(up){need*=2;up=0;}relv(1);}}else{slow=0;if(lv>0&&avg<36&&stat.gpu<8){fast+=d;if(fast>need){up=1;relv(-1);}}}};
 
 function make(o){
   if(!boot())return null;

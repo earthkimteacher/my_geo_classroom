@@ -168,7 +168,7 @@ const S={
   rain(o){if(o.a<.02)return;kind('rib');const C=rgb(o.col||'#2187C2');for(let i=0;i<o.n;i++){const x=lerp(o.x0,o.x1,rnd(i*5+(o.id||0)*31)),y0=o.y0+(o.j||0)*(rnd(i*3+7)-.5),y1=o.y1+(o.j||0)*(rnd(i*3+7)-.5)*2,r=(rnd(i*3+(o.id||0))+o.t*(o.v||.95))%1,y=lerp(y0,y1,r),e=Math.min(1,r*6,(1-r)*7);S.line([[x+1.5,y-(o.len||24)],[x,y]],o.w||3.6,C,.9*e*o.a);}},
   block(B,o){OPS.push({k:'block',B,o});}
 };
-let last=0,avg=16,sn=0,rt=0;
+let last=0,avg=16,sn=0,rt=0,fast=0,need=6000,up=0;   // 평균 45 ms를 넘는 일이 3초 이어질 때만 화질을 낮춤(1초 30번으로 묶인 화면은 느린 것으로 보지 않음). 되돌린 뒤 또 느려지면 기다리는 시간을 두 배로
 K.mount=(box,R)=>{if(!box||document.documentElement.classList.contains('print')||!boot())return null;const m=Object.create(S);
   const put=()=>{const g=boot();if(!g)return null;const h=g.cv.parentNode;if(h!==box){if(h)keep(g,h);box.replaceChildren(g.cv);g.box=box;}return g;};if(!put())return null;
   let D=null;
@@ -194,7 +194,7 @@ K.ok=()=>!dead;
 function keep(g,box){const c=document.createElement('canvas');c.width=g.cv.width;c.height=g.cv.height;c.style.cssText=g.cv.style.cssText;try{c.getContext('2d').drawImage(g.cv,0,0);}catch(e){}box.replaceChildren(c);}
 /* 정지 화면 · 미리보기: 그림만 남기고 그래픽 카드를 놓아줌 */
 function rest(g,box){clearTimeout(rt);rt=setTimeout(()=>{if(G!==g||g.cv.parentNode!==box)return;keep(g,box);g.off=true;G=null;const x=g.gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();},500);}
-function render(g,V,t){const {cv}=g,now=performance.now(),gap=now-last;last=now;if(!CALM&&!QS.has('lv')&&gap<250){avg=avg*.95+gap*.05;if(++sn>70&&avg>27&&K.lv<3){K.lv++;sn=0;avg=16;}}
+function render(g,V,t){const {cv}=g,now=performance.now(),gap=now-last;last=now;if(window.DeckQ)DeckQ.see('sea',K.lv);if(!CALM&&!QS.has('lv')&&gap<250){avg=avg*.95+gap*.05;if(avg>45){fast=0;sn+=gap;if(sn>3000&&K.lv<3){if(up){need*=2;up=0;}K.lv++;sn=0;avg=16;}}else if(sn=0,K.lv>0&&avg<36&&K.stat.gpu<8){fast+=gap;if(fast>need){K.lv--;sn=0;fast=0;up=1;}}}
   const r=cv.getBoundingClientRect(),px=clamp((r.width||V[2]/2)/V[2]*Math.min(devicePixelRatio||1,2),THUMB?.25:.5,1.5)*LV[K.lv],w=Math.round(V[2]*px),h=Math.round(V[3]*px);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}stat.w=w;stat.h=h;
   const tq=clock(g);paint(g,V,t,px,w,h);if(tq)g.gl.endQuery(g.tq.TIME_ELAPSED_EXT);}
 function clock(g){const {gl}=g;let tq=null;if(g.tq){if(g.q&&gl.getQueryParameter(g.q,gl.QUERY_RESULT_AVAILABLE)){if(!gl.getParameter(g.tq.GPU_DISJOINT_EXT))stat.gpu=gl.getQueryParameter(g.q,gl.QUERY_RESULT)/1e6;gl.deleteQuery(g.q);g.q=null;}if(!g.q){tq=gl.createQuery();gl.beginQuery(g.tq.TIME_ELAPSED_EXT,tq);g.q=tq;}}return tq;}

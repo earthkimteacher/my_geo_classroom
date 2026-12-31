@@ -14,7 +14,7 @@
    - preserveDrawingBuffer: 엔진 돋보기(Z)가 3D 그림을 복사해 확대, 학생용 PDF 인쇄에도 그림이 들어감
    - 3D 안에서 끌기·휠·두 손가락은 돌리기·확대만(장 넘기기로 가지 않음). 끌지 않고 그냥 누르면 다음 단계(화면 가득 3D에서도 누르기로 넘김)
    - key를 주면 발표자 창에서 돌린 카메라 각도를 프로젝터 창도 따라감(Deck.link)
-   - 느린 PC: 그리는 데 오래 걸리면(1초 넘게 평균 30 ms 넘음) 화질을 단계적으로 낮추고, 여유가 생기면(5초 넘게 14 ms 아래) 되돌림
+   - 느린 PC: 그리는 간격이 길면(3초 넘게 평균 45 ms 넘음) 화질을 단계적으로 낮추고, 괜찮아지면(5초 넘게 36 ms 아래) 되돌림. 1초 30번으로 묶인 화면(배터리 부족 · 저전력 모드)은 느린 것으로 보지 않음
    - 굵은 선은 Line2(화면 픽셀 기준 굵기), 글자는 CSS2D(보통 글자 — 선명, 돋보기 복사에도 들어감) */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -49,13 +49,14 @@ export function makeView({w,h,fov=35,pos=[3,2,3],target=[0,0,0],minD=2,maxD=9,ke
   const V={R,L,scene,camera,ctl,w,h,mats,key,q:1,home:{pos:[...pos],target:[...target]}};
   V.fitRes=()=>{R.setPixelRatio(clamp(stageK()*(devicePixelRatio||1)*V.q,.5,3));R.setSize(w,h,false);mats.forEach(m=>m.resolution.set(w,h));};
   /* 그리기 + 느린 PC 대비(그리는 시간의 이동 평균으로 화질 배율 q를 1 → .75 → .55로) */
-  let slowT=0,fastT=0,lastNow=0,avg=16;
+  let slowT=0,fastT=0,lastNow=0,avg=16,need=5000,up=0;
   V.render=()=>{
     if(V._in)return;V._in=true;
     try{ctl.update();const t0=performance.now();R.render(scene,camera);L.render(scene,camera);
       const now=performance.now(),dt=lastNow?now-lastNow:16;lastNow=now;avg=avg*.9+Math.min(dt,200)*.1;
-      if(avg>30){slowT+=dt;fastT=0;if(slowT>1000&&V.q>.56){V.q=V.q>.8?.75:.55;slowT=0;V.fitRes();}}
-      else if(avg<14){fastT+=dt;slowT=0;if(fastT>5000&&V.q<1){V.q=V.q<.6?.75:1;fastT=0;V.fitRes();}}
+      if(window.DeckQ)DeckQ.see('three',V.q<1?1:0);
+      if(avg>45){slowT+=dt;fastT=0;if(slowT>3000&&V.q>.56){if(up){need*=2;up=0;}V.q=V.q>.8?.75:.55;slowT=0;V.fitRes();}}
+      else if(avg<36){fastT+=dt;slowT=0;if(fastT>need&&V.q<1){V.q=V.q<.6?.75:1;fastT=0;up=1;V.fitRes();}}
       else{slowT=fastT=0;}
       V.drawMs=now-t0;}
     finally{V._in=false;}
